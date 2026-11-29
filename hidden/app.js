@@ -1,0 +1,294 @@
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const SC = window.SCENES || [];
+  const IW = 1280, IH = 720;
+  const LV = [
+    { n: 1, name: '아주 쉬워요', color: 'linear-gradient(160deg,#7ed957,#3fae3a)', hint: 400 },
+    { n: 2, name: '쉬워요', color: 'linear-gradient(160deg,#5cc8ff,#2a8fe0)', hint: 700 },
+    { n: 3, name: '보통', color: 'linear-gradient(160deg,#ffcd3c,#f29a12)', hint: 1000 },
+    { n: 4, name: '어려워요', color: 'linear-gradient(160deg,#ff8a5c,#e8552f)', hint: 1400 },
+    { n: 5, name: '아주 어려워요', color: 'linear-gradient(160deg,#c78bff,#8a4fe0)', hint: 1800 },
+  ];
+  const KEY = 'hidden-game-v1';
+  let save = { done: {}, muted: false };
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.done) save = Object.assign(save, s); } catch (e) { }
+  const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { } };
+
+  const levelScenes = (n) => SC.filter(s => s.level === n);
+  const sceneIdx = (sid) => SC.findIndex(s => s.id === sid);
+  const isDone = (sid) => !!save.done[sid];
+  const sceneUnlocked = (i) => i === 0 || isDone(SC[i - 1].id);
+  const levelDoneCount = (n) => levelScenes(n).filter(s => isDone(s.id)).length;
+  const levelUnlocked = (n) => n === 1 || levelDoneCount(n - 1) === levelScenes(n - 1).length;
+
+  /* ---------- 소리 ---------- */
+  let actx = null;
+  function ac() {
+    if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { } }
+    if (actx && actx.state === 'suspended') actx.resume().catch(() => { });
+    return actx;
+  }
+  function tone(freq, t0, dur, vol, type) {
+    const a = ac(); if (!a || save.muted) return;
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = type || 'sine'; o.frequency.value = freq;
+    const t = a.currentTime + t0;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + 0.05);
+  }
+  const sndFound = () => { [784, 988, 1175, 1568].forEach((f, i) => tone(f, i * 0.07, 0.35, 0.22, 'triangle')); };
+  const sndWrong = () => { tone(330, 0, 0.12, 0.06, 'sine'); };
+  const sndHint = () => { [660, 880].forEach((f, i) => tone(f, i * 0.12, 0.4, 0.12, 'sine')); };
+  const sndWin = () => { [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.12, 0.45, 0.2, 'triangle')); };
+
+  function stripForSpeech(text) {
+    return String(text)
+      .replace(/\uFE0F/g, '').replace(/\u200D/g, '')
+      .replace(/\p{Extended_Pictographic}/gu, '')
+      .replace(/[\u{1F1E6}-\u{1F1FF}]/gu, '').replace(/[\u{1F3FB}-\u{1F3FF}]/gu, '')
+      .replace(/[\u20E3\uFE0E]/g, '').replace(/[\u{E0020}-\u{E007F}]/gu, '').replace(/[\uFE00-\uFE0F]/g, '')
+      .replace(/[\u2190-\u21FF\u2300-\u23FF\u2600-\u27BF\u2B00-\u2BFF\u25A0-\u25FF]/g, '')
+      .replace(/[▶◀✕✓★☆●○■□♥♡]/g, '')
+      .replace(/[()\[\]{}"“”]/g, ' ').replace(/['‘’]/g, '').replace(/~/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+  const synth = window.speechSynthesis;
+  let voice = null;
+  const pickVoice = () => { if (!synth) return null; const v = synth.getVoices(); return v.find(x => x.lang === 'ko-KR') || v.find(x => /^ko/i.test(x.lang)) || null; };
+  if (synth) { voice = pickVoice(); try { synth.addEventListener('voiceschanged', () => { voice = pickVoice(); }); } catch (e) { } }
+  const stopSpeak = () => { if (synth) { try { synth.cancel(); } catch (e) { } } };
+  window.__spoken = [];
+  function speak(text) {
+    const t = stripForSpeech(text);
+    window.__spoken.push(t);
+    if (!synth || save.muted || !t) return;
+    stopSpeak();
+    try { const u = new SpeechSynthesisUtterance(t); u.lang = 'ko-KR'; if (voice) u.voice = voice; u.rate = 0.95; u.pitch = 1.15; synth.speak(u); } catch (e) { }
+  }
+  // 받침에 따라 을/를, 이/가
+  const jong = (w) => { const c = w.charCodeAt(w.length - 1); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0; };
+  const eul = (w) => w + (jong(w) ? '을' : '를');
+
+  function setSoundIcon() { $('soundIcon').textContent = save.muted ? '🔇' : '🔊'; }
+  $('btnSound').addEventListener('click', () => { save.muted = !save.muted; persist(); setSoundIcon(); if (save.muted) stopSpeak(); else speak('소리를 켰어요!'); });
+  setSoundIcon();
+
+  /* ---------- 화면 전환 ---------- */
+  function show(id) { ['levels', 'scenes', 'play'].forEach(s => $(s).classList.toggle('hidden', s !== id)); }
+
+  function renderLevels() {
+    const box = $('levelList'); box.innerHTML = '';
+    LV.forEach(l => {
+      const b = document.createElement('button');
+      const total = levelScenes(l.n).length, cnt = levelDoneCount(l.n), un = levelUnlocked(l.n);
+      b.className = 'level' + (un ? '' : ' locked') + (cnt === total ? ' done' : '');
+      b.style.background = l.color;
+      b.dataset.level = l.n;
+      b.setAttribute('aria-label', l.n + '단계 ' + l.name + (un ? '' : ' 잠김'));
+      b.innerHTML = `<div class="num">${l.n}</div><div class="dots">${'🔍'.repeat(l.n)}</div><div class="lname">${l.name}</div><div class="stars">⭐ ${cnt}/${total}</div>` + (un ? '' : '<div class="lock">🔒</div>');
+      b.addEventListener('click', () => {
+        ac();
+        if (!un) { speak((l.n - 1) + '단계를 다 하면 열려요!'); b.animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 300 }); return; }
+        openLevel(l.n);
+      });
+      box.appendChild(b);
+    });
+  }
+  let curLevel = 1;
+  function openLevel(n) {
+    curLevel = n;
+    $('scenesTitle').textContent = n + '단계 · ' + LV[n - 1].name;
+    const g = $('sceneGrid'); g.innerHTML = '';
+    let nextMarked = false;
+    levelScenes(n).forEach((s, k) => {
+      const i = sceneIdx(s.id), un = sceneUnlocked(i), dn = isDone(s.id);
+      const b = document.createElement('button');
+      b.className = 'stile' + (un ? '' : ' locked');
+      if (un && !dn && !nextMarked) { b.classList.add('next'); nextMarked = true; }
+      b.dataset.scene = s.id;
+      b.setAttribute('aria-label', (k + 1) + '번 ' + s.title + (un ? '' : ' 잠김'));
+      b.innerHTML = `<img src="assets/thumb/${s.id}.webp" alt="" loading="lazy"><span class="n">${k + 1}</span><span class="t">${s.emoji} ${s.title}</span>` + (dn ? '<span class="s">⭐</span>' : '') + (un ? '' : '<span class="lock">🔒</span>');
+      b.addEventListener('click', () => { ac(); if (!un) { speak('앞의 그림을 먼저 찾아요!'); return; } startScene(s.id); });
+      g.appendChild(b);
+    });
+    show('scenes');
+  }
+  $('backLevels').addEventListener('click', () => { renderLevels(); show('levels'); });
+  $('backScenes').addEventListener('click', () => { stopSpeak(); clearTimeout(hintTimer); openLevel(curLevel); });
+
+  /* ---------- 놀이 ---------- */
+  let cur = null, found = new Set(), boardRect = { w: 1, h: 1 }, hintTimer = 0, hintBusy = false, ending = false;
+  const imgCache = {};
+  function preload(sid) { if (!sid || imgCache[sid]) return; const im = new Image(); im.src = 'assets/scenes/' + sid + '.webp'; imgCache[sid] = im; }
+
+  function startScene(sid) {
+    cur = SC[sceneIdx(sid)]; curLevel = cur.level; found = new Set(); ending = false; hintBusy = false; clearTimeout(hintTimer);
+    $('btnHint').classList.remove('wait');
+    $('fx').innerHTML = '';
+    const k = levelScenes(cur.level).indexOf(cur) + 1;
+    $('playLabel').innerHTML = `${cur.level}단계<br>${k}번`;
+    const tray = $('tray'); tray.innerHTML = '';
+    cur.objs.forEach(o => {
+      const d = document.createElement('div'); d.className = 'ti'; d.dataset.obj = o.id;
+      d.innerHTML = `<img src="assets/icon/${o.id}.webp" alt="${o.name}">`;
+      d.addEventListener('click', () => { if (!found.has(o.id)) speak(o.name + ' 어디 있을까?'); else speak(o.name + ' 찾았어요!'); });
+      tray.appendChild(d);
+    });
+    const img = $('sceneImg');
+    $('loading').classList.remove('hidden');
+    img.onload = () => { $('loading').classList.add('hidden'); const nx = SC[sceneIdx(sid) + 1]; if (nx) setTimeout(() => preload(nx.id), 800); };
+    img.onerror = () => { $('loading').textContent = '그림을 못 불러왔어요. 다시 눌러 주세요.'; };
+    img.src = 'assets/scenes/' + sid + '.webp';
+    show('play'); layout();
+    setTimeout(() => speak(cur.title + '에서 ' + cur.objs.length + '개를 찾아봐요!'), 250);
+  }
+
+  function layout() {
+    const play = $('play');
+    const vw = window.innerWidth, vh = (window.visualViewport ? window.visualViewport.height : window.innerHeight);
+    const portrait = vh > vw * 1.05;
+    play.classList.toggle('portrait', portrait);
+    if (play.classList.contains('hidden')) return;
+    const st = $('stage').getBoundingClientRect();
+    let padX = portrait ? 8 : 92, padTop = portrait ? 86 : 8, padBot = 8;
+    let aw = st.width - padX * 2, ah = st.height - padTop - padBot;
+    let w = aw, h = w * IH / IW;
+    if (h > ah) { h = ah; w = h * IW / IH; }
+    const b = $('board');
+    b.style.width = w + 'px'; b.style.height = h + 'px';
+    b.style.left = (st.width - w) / 2 + 'px';
+    b.style.top = (portrait ? padTop + (ah - h) / 2 : padTop + (ah - h) / 2) + 'px';
+    boardRect = { w, h };
+  }
+  window.addEventListener('resize', layout);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', layout);
+  window.addEventListener('orientationchange', () => setTimeout(layout, 250));
+
+  function hitTest(nx, ny) {
+    // 화면에서 최소 반지름 40px 보장(아이 손가락용)
+    const minR = 40 / boardRect.h * IH;
+    let best = null, bd = 1e9;
+    cur.objs.forEach(o => {
+      if (found.has(o.id)) return;
+      const dx = (nx - o.x) * IW, dy = (ny - o.y) * IH, d = Math.hypot(dx, dy);
+      const r = Math.max(o.r * IH, minR);
+      if (d <= r && d < bd) { bd = d; best = o; }
+    });
+    return best;
+  }
+
+  let lastWrong = 0;
+  $('board').addEventListener('pointerdown', (e) => {
+    if (!cur || ending) return;
+    ac();
+    const r = $('board').getBoundingClientRect();
+    const px = e.clientX - r.left, py = e.clientY - r.top;
+    const o = hitTest(px / r.width, py / r.height);
+    if (o) foundObj(o);
+    else {
+      const dot = document.createElement('div'); dot.className = 'tapdot'; dot.style.left = px + 'px'; dot.style.top = py + 'px';
+      $('fx').appendChild(dot); setTimeout(() => dot.remove(), 520);
+      const now = Date.now();
+      if (now - lastWrong > 450) { lastWrong = now; sndWrong(); const b = $('board'); b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle'); }
+    }
+  });
+
+  function foundObj(o) {
+    found.add(o.id);
+    const fx = $('fx');
+    const cx = o.x * boardRect.w, cy = o.y * boardRect.h;
+    const size = Math.max(o.w * boardRect.w, o.h * boardRect.h) * 1.15 + 16;
+    const ring = document.createElement('div'); ring.className = 'found-ring';
+    ring.style.left = cx + 'px'; ring.style.top = cy + 'px'; ring.style.width = ring.style.height = size + 'px';
+    ring.dataset.obj = o.id; fx.appendChild(ring);
+    ['✨', '⭐', '✨', '💛', '✨', '⭐'].forEach((s, i) => {
+      const sp = document.createElement('div'); sp.className = 'spark'; sp.textContent = s;
+      const a = i / 6 * Math.PI * 2, R = size * 0.7;
+      sp.style.left = cx + 'px'; sp.style.top = cy + 'px';
+      sp.style.setProperty('--dx', Math.cos(a) * R + 'px'); sp.style.setProperty('--dy', Math.sin(a) * R + 'px');
+      fx.appendChild(sp); setTimeout(() => sp.remove(), 950);
+    });
+    const ti = document.querySelector(`.ti[data-obj="${o.id}"]`);
+    if (ti) { ti.classList.add('got', 'pop'); setTimeout(() => ti.classList.remove('pop'), 520); }
+    sndFound();
+    if (found.size === cur.objs.length) { ending = true; speak('찾았다! ' + o.name + '!'); setTimeout(complete, 1300); }
+    else speak('찾았다! ' + o.name + '!');
+  }
+
+  $('btnHint').addEventListener('click', () => {
+    if (!cur || ending || hintBusy) return;
+    ac();
+    const left = cur.objs.filter(o => !found.has(o.id));
+    if (!left.length) return;
+    hintBusy = true; $('btnHint').classList.add('wait');
+    const o = left[Math.floor(Math.random() * left.length)];
+    speak('음… ' + eul(o.name) + ' 찾아볼까?');
+    const delay = LV[cur.level - 1].hint;
+    hintTimer = setTimeout(() => {
+      if (!cur || found.has(o.id)) { hintBusy = false; $('btnHint').classList.remove('wait'); return; }
+      // 단계가 높을수록 넓은 영역만 알려 줘요
+      const base = Math.max(o.w * boardRect.w, o.h * boardRect.h);
+      const grow = [1.5, 1.8, 2.2, 2.6, 3.0][cur.level - 1];
+      const R = Math.max(base * grow, 90);
+      const off = (R - base) * 0.35, a = Math.random() * Math.PI * 2;
+      const g = document.createElement('div'); g.className = 'hintglow';
+      g.style.width = g.style.height = R + 'px';
+      g.style.left = (o.x * boardRect.w + Math.cos(a) * off) + 'px'; g.style.top = (o.y * boardRect.h + Math.sin(a) * off) + 'px';
+      g.dataset.obj = o.id;
+      $('fx').appendChild(g); sndHint();
+      setTimeout(() => { g.remove(); hintBusy = false; $('btnHint').classList.remove('wait'); }, 2700);
+    }, delay);
+  });
+
+  function complete() {
+    const i = sceneIdx(cur.id);
+    const wasLevelDone = levelDoneCount(cur.level) === 10;
+    save.done[cur.id] = true; persist();
+    const levelNow = levelDoneCount(cur.level) === levelScenes(cur.level).length;
+    const next = SC[i + 1];
+    let msg = '별을 하나 받았어요!';
+    if (levelNow && !wasLevelDone) msg = next ? cur.level + '단계를 다 깼어요! ' + (cur.level + 1) + '단계가 열렸어요!' : '50장을 모두 찾았어요! 최고의 탐정이에요!';
+    $('doneTitle').textContent = '다 찾았어요!';
+    $('doneText').textContent = msg;
+    $('doneNext').textContent = next ? (next.level !== cur.level ? (next.level + '단계로 ▶') : '다음 그림 ▶') : '처음으로 ▶';
+    $('done').classList.remove('hidden');
+    sndWin(); speak('와! 다 찾았어요! ' + msg);
+    confetti();
+  }
+  function confetti() {
+    const box = $('confetti'); const em = ['⭐', '🎉', '✨', '🌟', '🎈', '💛'];
+    for (let i = 0; i < 26; i++) {
+      const c = document.createElement('div'); c.className = 'cf'; c.textContent = em[i % em.length];
+      c.style.left = Math.random() * 100 + '%'; c.style.animationDuration = (1.8 + Math.random() * 1.6) + 's'; c.style.animationDelay = Math.random() * 0.6 + 's';
+      box.appendChild(c); setTimeout(() => c.remove(), 4200);
+    }
+  }
+  $('doneNext').addEventListener('click', () => {
+    $('done').classList.add('hidden');
+    const next = SC[sceneIdx(cur.id) + 1];
+    if (next) startScene(next.id); else { renderLevels(); show('levels'); }
+  });
+  $('doneList').addEventListener('click', () => { $('done').classList.add('hidden'); openLevel(cur.level); });
+
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  renderLevels(); show('levels');
+
+  // 테스트용
+  window.__hidden = { get cur() { return cur && cur.id; }, get found() { return [...found]; }, get save() { return JSON.parse(JSON.stringify(save)); }, startScene, openLevel, layout };
+
+  /* ---------- 오프라인(서비스 워커) ---------- */
+  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || reloaded) return;
+      if (!$('play').classList.contains('hidden')) return; // 놀이 중에는 새로고침하지 않아요
+      reloaded = true; location.reload();
+    });
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
+        .then(reg => { try { reg.update(); } catch (e) { } }).catch(() => { });
+    });
+  }
+})();
