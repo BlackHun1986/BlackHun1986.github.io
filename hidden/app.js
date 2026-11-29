@@ -3,20 +3,27 @@
   const $ = (id) => document.getElementById(id);
   const SC = window.SCENES || [];
   const IW = 1280, IH = 720;
-  const LV = [
-    { n: 1, name: '꼬마 탐정', color: 'linear-gradient(160deg,#7ed957,#3fae3a)', hint: 800, hints: 3 },
-    { n: 2, name: '초보 탐정', color: 'linear-gradient(160deg,#5cc8ff,#2a8fe0)', hint: 1000, hints: 3 },
-    { n: 3, name: '척척 탐정', color: 'linear-gradient(160deg,#ffcd3c,#f29a12)', hint: 1200, hints: 3 },
-    { n: 4, name: '베테랑 탐정', color: 'linear-gradient(160deg,#ff8a5c,#e8552f)', hint: 1500, hints: 2 },
-    { n: 5, name: '명탐정', color: 'linear-gradient(160deg,#c78bff,#8a4fe0)', hint: 1800, hints: 2 },
-  ];
-  const KEY = 'hidden-game-v4';
-  // v4: 그림이 통째로 바뀌어서 별 기록은 새로 시작. 예전에 열어 둔 단계는 그대로 열어 둬요.
+  // 단계 정보는 data.js(window.LEVELS, raw/build5.py가 raw/levels.json에서 만듦)에서 와요. 새 묶음(10판)이 추가되면 단계가 늘어나요.
+  const COLORS = ['linear-gradient(160deg,#7ed957,#3fae3a)', 'linear-gradient(160deg,#5cc8ff,#2a8fe0)', 'linear-gradient(160deg,#ffcd3c,#f29a12)', 'linear-gradient(160deg,#ff8a5c,#e8552f)', 'linear-gradient(160deg,#c78bff,#8a4fe0)', 'linear-gradient(160deg,#ff7eb6,#e0458a)', 'linear-gradient(160deg,#4fd6c4,#1f9e8f)'];
+  const maxLv = SC.reduce((a, s) => Math.max(a, s.level), 0);
+  const LV = [];
+  for (let n = 1; n <= maxLv; n++) {
+    const d = (window.LEVELS || []).find(l => l.n === n) || {};
+    LV.push({ n, name: d.name || (n + '단계 탐정'), color: d.color || COLORS[(n - 1) % COLORS.length], hint: d.hint || Math.min(800 + 250 * (n - 1), 2500), hints: d.hints || (n <= 3 ? 3 : 2) });
+  }
+  const KEY = 'hidden-game-v5';
+  // v5: 그림이 통째로 바뀌어서(빽빽한 그림) 별 기록은 새로 시작. 예전에 열어 둔 단계는 그대로 열어 둬요.
+  // 이후 새 묶음(단계)이 추가돼도 판 id(s01..)는 안 바뀌어서 기록이 그대로 이어져요.
   let save = { done: {}, stars: {}, open: 1, muted: false };
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (s && s.done) save = Object.assign(save, s);
-    else {
+    else if (localStorage.getItem('hidden-game-v4')) {
+      const o = JSON.parse(localStorage.getItem('hidden-game-v4')) || {};
+      let open = Math.max(1, o.open || 1);
+      for (let n = 1; n <= 5; n++) { let all = true; for (let k = 1; k <= 10; k++) if (!(o.done || {})['s' + String((n - 1) * 10 + k).padStart(2, '0')]) all = false; if (all) open = Math.max(open, n + 1); else break; }
+      save.open = open; save.muted = !!o.muted;
+    } else {
       const v2 = JSON.parse(localStorage.getItem('hidden-game-v3') || 'null') || JSON.parse(localStorage.getItem('hidden-game-v2') || 'null');
       const old = v2 || JSON.parse(localStorage.getItem('hidden-game-v1') || 'null');
       if (old && old.done) {
@@ -26,6 +33,7 @@
       }
     }
   } catch (e) { }
+  save.open = Math.min(save.open || 1, Math.max(1, SC.reduce((a, s) => Math.max(a, s.level), 0)));
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { } };
 
   const levelScenes = (n) => SC.filter(s => s.level === n);
@@ -102,7 +110,7 @@
       b.style.background = l.color;
       b.dataset.level = l.n;
       b.setAttribute('aria-label', l.n + '단계 ' + l.name + (un ? '' : ' 잠김'));
-      b.innerHTML = `<div class="num">${l.n}</div><div class="dots">${'🔍'.repeat(l.n)}</div><div class="lname">${l.name}</div><div class="stars">⭐ ${levelStars(l.n)}/${total * 3}</div>` + (un ? '' : '<div class="lock">🔒</div>');
+      b.innerHTML = `<div class="num">${l.n}</div><div class="dots">${'🔍'.repeat(Math.min(l.n, 5))}</div><div class="lname">${l.name}</div><div class="stars">⭐ ${levelStars(l.n)}/${total * 3}</div>` + (un ? '' : '<div class="lock">🔒</div>');
       b.addEventListener('click', () => {
         ac();
         if (!un) { speak((l.n - 1) + '단계를 다 하면 열려요!'); b.animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 300 }); return; }
@@ -110,6 +118,11 @@
       });
       box.appendChild(b);
     });
+    box.classList.toggle('many', LV.length > 5);
+    // 단계가 많으면(새 묶음 추가) 지금 할 차례인 단계가 보이게 스크롤
+    const curN = LV.filter(l => levelUnlocked(l.n)).pop();
+    const el = curN && box.querySelector(`[data-level="${curN.n}"]`);
+    if (el && LV.length > 5) requestAnimationFrame(() => el.scrollIntoView({ block: 'nearest', inline: 'center' }));
   }
   let curLevel = 1;
   function openLevel(n) {
@@ -261,7 +274,7 @@
       if (!cur || found.has(o.id)) { hintBusy = false; updHint(); return; }
       // 단계가 높을수록 넓은 영역만 알려 줘요
       const base = Math.max(o.w * boardRect.w, o.h * boardRect.h);
-      const grow = [1.5, 1.8, 2.2, 2.6, 3.0][cur.level - 1];
+      const grow = Math.min(1.5 + 0.35 * (cur.level - 1), 3.2);
       const R = Math.max(base * grow, 90);
       const off = (R - base) * 0.35, a = Math.random() * Math.PI * 2;
       const g = document.createElement('div'); g.className = 'hintglow';
@@ -280,7 +293,7 @@
   }
   function complete() {
     const i = sceneIdx(cur.id);
-    const wasLevelDone = levelDoneCount(cur.level) === 10;
+    const wasLevelDone = levelDoneCount(cur.level) === levelScenes(cur.level).length;
     const st = Math.max(1, 3 - hintsUsed);
     save.done[cur.id] = true; save.stars[cur.id] = Math.max(starsOf(cur.id), st); persist();
     $('doneStars').textContent = '⭐'.repeat(st) + '☆'.repeat(3 - st);
@@ -288,7 +301,7 @@
     const next = SC[i + 1];
     if (false) {}
     let msg = st === 3 ? '힌트 없이 찾아서 별 세 개!' : '별 ' + ['', '한', '두', '세'][st] + ' 개를 받았어요!';
-    if (levelNow && !wasLevelDone) msg = next ? cur.level + '단계를 다 깼어요! ' + (cur.level + 1) + '단계가 열렸어요!' : '50장을 모두 찾았어요! 최고의 탐정이에요!';
+    if (levelNow && !wasLevelDone) msg = next ? cur.level + '단계를 다 깼어요! ' + (cur.level + 1) + '단계가 열렸어요!' : SC.length + '장을 모두 찾았어요! 최고의 탐정이에요!';
     $('doneTitle').textContent = '다 찾았어요!';
     $('doneText').textContent = msg;
     $('doneNext').textContent = next ? (next.level !== cur.level ? (next.level + '단계로 ▶') : '다음 그림 ▶') : '처음으로 ▶';
