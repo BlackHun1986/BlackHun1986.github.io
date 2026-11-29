@@ -76,7 +76,7 @@ body { font-family: Jua, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; col
 .overlay { position: absolute; inset: 0; background: rgba(40,25,5,.55); display: flex; align-items: center; justify-content: center; z-index: 10; }
 .done-box { background: #fffaf0; border-radius: 30px; padding: 22px 30px 24px; text-align: center; box-shadow: 0 10px 0 #e0a64a, 0 20px 40px rgba(0,0,0,.3); animation: popin .5s cubic-bezier(.3,1.6,.5,1); max-width: 92vw; }
 @keyframes popin { from { transform: scale(.4); opacity: 0; } }
-.done-star { font-size: 84px; line-height: 1; animation: spin 1.2s ease; }
+.done-star { font-size: 64px; letter-spacing: 4px; line-height: 1; animation: spin 1.2s ease; }
 @keyframes spin { from { transform: rotate(-200deg) scale(.2); } }
 .done-box h2 { margin: 6px 0 4px; font-size: 36px; font-weight: normal; color: #d0601a; }
 .done-box p { margin: 0 0 16px; font-size: 20px; }
@@ -94,3 +94,10 @@ body { font-family: Jua, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; col
   .level:last-child { grid-column: 1 / -1; }
   .scene-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: none; align-content: start; overflow-y: auto; }
 }
+
+.rbtn { position: relative; }
+.badge { position: absolute; top: -6px; right: -6px; min-width: 26px; height: 26px; border-radius: 13px; background: #ff5a3d; color: #fff; font-size: 16px; font-weight: normal; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 3px rgba(0,0,0,.3); }
+#tray { gap: clamp(4px, .8vw, 10px); }
+.ti { flex: 0 1 88px; height: auto; max-height: 100%; min-width: 0; padding: 4px; border-radius: 14px; }
+#play.portrait .ti { flex: 0 1 100px; width: auto; height: auto; }
+.stile .s { font-size: 20px; letter-spacing: -3px; }

@@ -48,7 +48,7 @@
         <div id="playLabel" class="chip"></div>
       </div>
       <div class="side right">
-        <button class="rbtn big" id="btnHint" aria-label="힌트"><span>💡</span><small>힌트</small></button>
+        <button class="rbtn big" id="btnHint" aria-label="힌트"><span>💡</span><small>힌트</small><b id="hintCount" class="badge">3</b></button>
       </div>
     </div>
     <div id="tray"></div>
@@ -57,7 +57,7 @@
   <!-- 축하 -->
   <div id="done" class="overlay hidden" role="dialog" aria-label="다 찾았어요">
     <div class="done-box">
-      <div class="done-star">⭐</div>
+      <div class="done-star" id="doneStars">⭐⭐⭐</div>
       <h2 id="doneTitle">다 찾았어요!</h2>
       <p id="doneText"></p>
       <div class="done-btns">

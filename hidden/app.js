@@ -4,23 +4,37 @@
   const SC = window.SCENES || [];
   const IW = 1280, IH = 720;
   const LV = [
-    { n: 1, name: '아주 쉬워요', color: 'linear-gradient(160deg,#7ed957,#3fae3a)', hint: 400 },
-    { n: 2, name: '쉬워요', color: 'linear-gradient(160deg,#5cc8ff,#2a8fe0)', hint: 700 },
-    { n: 3, name: '보통', color: 'linear-gradient(160deg,#ffcd3c,#f29a12)', hint: 1000 },
-    { n: 4, name: '어려워요', color: 'linear-gradient(160deg,#ff8a5c,#e8552f)', hint: 1400 },
-    { n: 5, name: '아주 어려워요', color: 'linear-gradient(160deg,#c78bff,#8a4fe0)', hint: 1800 },
+    { n: 1, name: '꼬마 탐정', color: 'linear-gradient(160deg,#7ed957,#3fae3a)', hint: 1500, hints: 3 },
+    { n: 2, name: '초보 탐정', color: 'linear-gradient(160deg,#5cc8ff,#2a8fe0)', hint: 2000, hints: 3 },
+    { n: 3, name: '척척 탐정', color: 'linear-gradient(160deg,#ffcd3c,#f29a12)', hint: 2500, hints: 2 },
+    { n: 4, name: '베테랑 탐정', color: 'linear-gradient(160deg,#ff8a5c,#e8552f)', hint: 3000, hints: 2 },
+    { n: 5, name: '명탐정', color: 'linear-gradient(160deg,#c78bff,#8a4fe0)', hint: 3500, hints: 1 },
   ];
-  const KEY = 'hidden-game-v1';
-  let save = { done: {}, muted: false };
-  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.done) save = Object.assign(save, s); } catch (e) { }
+  const KEY = 'hidden-game-v2';
+  // v2: 난이도를 올리면서 별 기록은 새로 시작. 예전에 열어 둔 단계는 그대로 열어 둬요.
+  let save = { done: {}, stars: {}, open: 1, muted: false };
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (s && s.done) save = Object.assign(save, s);
+    else {
+      const old = JSON.parse(localStorage.getItem('hidden-game-v1') || 'null');
+      if (old && old.done) {
+        let open = 1;
+        for (let n = 1; n < 5; n++) { if (SC.filter(x => x.level === n).every(x => old.done[x.id])) open = n + 1; else break; }
+        save.open = open; save.muted = !!old.muted;
+      }
+    }
+  } catch (e) { }
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { } };
 
   const levelScenes = (n) => SC.filter(s => s.level === n);
   const sceneIdx = (sid) => SC.findIndex(s => s.id === sid);
   const isDone = (sid) => !!save.done[sid];
-  const sceneUnlocked = (i) => i === 0 || isDone(SC[i - 1].id);
+  const sceneUnlocked = (i) => i === 0 || isDone(SC[i - 1].id) || (SC[i].level !== SC[i - 1].level && SC[i].level <= (save.open || 1));
   const levelDoneCount = (n) => levelScenes(n).filter(s => isDone(s.id)).length;
-  const levelUnlocked = (n) => n === 1 || levelDoneCount(n - 1) === levelScenes(n - 1).length;
+  const levelUnlocked = (n) => n <= (save.open || 1) || levelDoneCount(n - 1) === levelScenes(n - 1).length;
+  const starsOf = (sid) => save.stars[sid] || 0;
+  const levelStars = (n) => levelScenes(n).reduce((a, s) => a + starsOf(s.id), 0);
 
   /* ---------- 소리 ---------- */
   let actx = null;
@@ -86,7 +100,7 @@
       b.style.background = l.color;
       b.dataset.level = l.n;
       b.setAttribute('aria-label', l.n + '단계 ' + l.name + (un ? '' : ' 잠김'));
-      b.innerHTML = `<div class="num">${l.n}</div><div class="dots">${'🔍'.repeat(l.n)}</div><div class="lname">${l.name}</div><div class="stars">⭐ ${cnt}/${total}</div>` + (un ? '' : '<div class="lock">🔒</div>');
+      b.innerHTML = `<div class="num">${l.n}</div><div class="dots">${'🔍'.repeat(l.n)}</div><div class="lname">${l.name}</div><div class="stars">⭐ ${levelStars(l.n)}/${total * 3}</div>` + (un ? '' : '<div class="lock">🔒</div>');
       b.addEventListener('click', () => {
         ac();
         if (!un) { speak((l.n - 1) + '단계를 다 하면 열려요!'); b.animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 300 }); return; }
@@ -108,7 +122,7 @@
       if (un && !dn && !nextMarked) { b.classList.add('next'); nextMarked = true; }
       b.dataset.scene = s.id;
       b.setAttribute('aria-label', (k + 1) + '번 ' + s.title + (un ? '' : ' 잠김'));
-      b.innerHTML = `<img src="assets/thumb/${s.id}.webp" alt="" loading="lazy"><span class="n">${k + 1}</span><span class="t">${s.emoji} ${s.title}</span>` + (dn ? '<span class="s">⭐</span>' : '') + (un ? '' : '<span class="lock">🔒</span>');
+      b.innerHTML = `<img src="assets/thumb/${s.id}.webp" alt="" loading="lazy"><span class="n">${k + 1}</span><span class="t">${s.emoji} ${s.title}</span>` + (dn ? `<span class="s">${'⭐'.repeat(Math.max(1, starsOf(s.id)))}</span>` : '') + (un ? '' : '<span class="lock">🔒</span>');
       b.addEventListener('click', () => { ac(); if (!un) { speak('앞의 그림을 먼저 찾아요!'); return; } startScene(s.id); });
       g.appendChild(b);
     });
@@ -118,13 +132,13 @@
   $('backScenes').addEventListener('click', () => { stopSpeak(); clearTimeout(hintTimer); openLevel(curLevel); });
 
   /* ---------- 놀이 ---------- */
-  let cur = null, found = new Set(), boardRect = { w: 1, h: 1 }, hintTimer = 0, hintBusy = false, ending = false;
+  let cur = null, hintsLeft = 0, hintsUsed = 0, found = new Set(), boardRect = { w: 1, h: 1 }, hintTimer = 0, hintBusy = false, ending = false;
   const imgCache = {};
   function preload(sid) { if (!sid || imgCache[sid]) return; const im = new Image(); im.src = 'assets/scenes/' + sid + '.webp'; imgCache[sid] = im; }
 
   function startScene(sid) {
     cur = SC[sceneIdx(sid)]; curLevel = cur.level; found = new Set(); ending = false; hintBusy = false; clearTimeout(hintTimer);
-    $('btnHint').classList.remove('wait');
+    hintsLeft = LV[cur.level - 1].hints; hintsUsed = 0; updHint();
     $('fx').innerHTML = '';
     const k = levelScenes(cur.level).indexOf(cur) + 1;
     $('playLabel').innerHTML = `${cur.level}단계<br>${k}번`;
@@ -167,7 +181,7 @@
 
   function hitTest(nx, ny) {
     // 화면에서 최소 반지름 40px 보장(아이 손가락용)
-    const minR = 40 / boardRect.h * IH;
+    const minR = 38 / boardRect.h * IH;
     let best = null, bd = 1e9;
     cur.objs.forEach(o => {
       if (found.has(o.id)) return;
@@ -219,6 +233,8 @@
   $('btnHint').addEventListener('click', () => {
     if (!cur || ending || hintBusy) return;
     ac();
+    if (hintsLeft <= 0) { speak('힌트를 다 썼어요. 눈을 크게 뜨고 찾아봐요!'); return; }
+    hintsLeft--; hintsUsed++; updHint();
     const left = cur.objs.filter(o => !found.has(o.id));
     if (!left.length) return;
     hintBusy = true; $('btnHint').classList.add('wait');
@@ -226,7 +242,7 @@
     speak('음… ' + eul(o.name) + ' 찾아볼까?');
     const delay = LV[cur.level - 1].hint;
     hintTimer = setTimeout(() => {
-      if (!cur || found.has(o.id)) { hintBusy = false; $('btnHint').classList.remove('wait'); return; }
+      if (!cur || found.has(o.id)) { hintBusy = false; updHint(); return; }
       // 단계가 높을수록 넓은 영역만 알려 줘요
       const base = Math.max(o.w * boardRect.w, o.h * boardRect.h);
       const grow = [1.5, 1.8, 2.2, 2.6, 3.0][cur.level - 1];
@@ -237,17 +253,23 @@
       g.style.left = (o.x * boardRect.w + Math.cos(a) * off) + 'px'; g.style.top = (o.y * boardRect.h + Math.sin(a) * off) + 'px';
       g.dataset.obj = o.id;
       $('fx').appendChild(g); sndHint();
-      setTimeout(() => { g.remove(); hintBusy = false; $('btnHint').classList.remove('wait'); }, 2700);
+      setTimeout(() => { g.remove(); hintBusy = false; updHint(); }, 2700);
     }, delay);
   });
 
+  function updHint() {
+    const b = $('btnHint'); $('hintCount').textContent = hintsLeft;
+    b.classList.toggle('wait', hintBusy || hintsLeft <= 0);
+  }
   function complete() {
     const i = sceneIdx(cur.id);
     const wasLevelDone = levelDoneCount(cur.level) === 10;
-    save.done[cur.id] = true; persist();
+    const st = Math.max(1, 3 - hintsUsed);
+    save.done[cur.id] = true; save.stars[cur.id] = Math.max(starsOf(cur.id), st); persist();
+    $('doneStars').textContent = '⭐'.repeat(st) + '☆'.repeat(3 - st);
     const levelNow = levelDoneCount(cur.level) === levelScenes(cur.level).length;
     const next = SC[i + 1];
-    let msg = '별을 하나 받았어요!';
+    let msg = st === 3 ? '힌트 없이 찾아서 별 세 개!' : '별 ' + ['', '한', '두', '세'][st] + ' 개를 받았어요!';
     if (levelNow && !wasLevelDone) msg = next ? cur.level + '단계를 다 깼어요! ' + (cur.level + 1) + '단계가 열렸어요!' : '50장을 모두 찾았어요! 최고의 탐정이에요!';
     $('doneTitle').textContent = '다 찾았어요!';
     $('doneText').textContent = msg;
