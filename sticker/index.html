@@ -178,6 +178,14 @@
       flex-shrink: 0;
     }
     .icon-btn:active { transform: scale(.95); }
+    a.icon-btn { color: inherit; text-decoration: none; }
+    .welcome { position: relative; }
+    .launcher-home-fixed {
+      position: absolute;
+      top: calc(var(--safe-t) + 12px);
+      left: calc(var(--safe-l) + 12px);
+      z-index: 5;
+    }
     .icon-btn svg { width: 26px; height: 26px; }
 
     /* Welcome */
@@ -644,6 +652,12 @@
 
   <div id="app">
     <section class="screen welcome" id="screen-welcome">
+      <a class="icon-btn launcher-home-fixed" href="/" aria-label="앱 모음으로">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#3C2A1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 11.5 12 4l8 7.5"/>
+          <path d="M6 10.5V20h12v-9.5"/>
+        </svg>
+      </a>
       <div class="stamp display">
         <svg class="stamp-deco star" viewBox="0 0 64 64"><polygon points="32,4 40,24 62,24 44,38 51,58 32,46 13,58 20,38 2,24 24,24" fill="url(#gStar)"/></svg>
         <svg class="stamp-deco heart" viewBox="0 0 64 64"><path fill="url(#gHeart)" d="M32 56C32 56 6 38 6 24C6 15 13 8 22 8C26.8 8 30.5 10.2 32 14.2C33.5 10.2 37.2 8 42 8C51 8 58 15 58 24C58 38 32 56 32 56Z"/></svg>
@@ -714,6 +728,12 @@
 
     <section class="screen" id="screen-home">
       <div class="topbar">
+        <a class="icon-btn" href="/" aria-label="앱 모음으로">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3C2A1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 11.5 12 4l8 7.5"/>
+            <path d="M6 10.5V20h12v-9.5"/>
+          </svg>
+        </a>
         <div class="titles">
           <h1 class="display">참 잘했어요!</h1>
           <p class="date" id="home-date"></p>
@@ -1930,9 +1950,9 @@
       }
     });
 
-    if ("serviceWorker" in navigator) {
+    if ("serviceWorker" in navigator && /^https?:/.test(location.protocol)) {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js").catch(function () { /* file:// 등에서는 무시 */ });
+        navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" }).catch(function () { /* file:// 등에서는 무시 */ });
       });
     }
 

@@ -33,6 +33,10 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .topbar h1 { font-size: clamp(22px, 4.6vmin, 38px); color: #ffe38a; text-shadow: 0 3px 0 #b9741a, 0 6px 12px rgba(0,0,0,.4); white-space: nowrap; }
 .hint { flex: 1; margin: 0; font-size: clamp(14px, 2.6vmin, 22px); color: #d6e4ff; text-align: center; font-weight: 700; }
 .top-actions { display: flex; gap: 10px; align-items: center; }
+a.home-link {
+  width: 44px; min-width: 44px; min-height: 44px; padding: 0;
+  text-decoration: none; font-size: 22px; flex-shrink: 0;
+}
 .chip {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px;
   background: rgba(255,255,255,.16); border: 2px solid rgba(255,255,255,.35); font-family: "Jua", sans-serif; font-size: clamp(16px, 2.8vmin, 24px); color: #fff;

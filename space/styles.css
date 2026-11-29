@@ -143,6 +143,12 @@ input, textarea { font: inherit; color: inherit; user-select: text; -webkit-user
   text-shadow: 0 2px 0 #3A2A00, 0 0 18px rgba(255, 213, 106, 0.35);
 }
 .top-actions { display: flex; gap: 8px; align-items: center; }
+.top-title { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.top-title h1 { margin: 0; }
+a.home-link {
+  width: 48px; min-width: 48px; min-height: 48px; padding: 0;
+  text-decoration: none; font-size: 22px; flex-shrink: 0;
+}
 .chip {
   display: inline-flex;
   align-items: center;

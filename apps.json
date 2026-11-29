@@ -1,0 +1,49 @@
+{
+  "generated": "2026-11-29T06:45:15Z",
+  "apps": [
+    {
+      "id": "sticker",
+      "name": "참 잘했어요!",
+      "short_name": "참잘했어요",
+      "description": "오늘의 할 일을 하고 별과 하트 스티커를 모아요",
+      "url": "/sticker/",
+      "icon": "/sticker/icons/icon-192.png",
+      "theme_color": "#FFB703",
+      "background_color": "#FFF7E6",
+      "order": 1
+    },
+    {
+      "id": "space",
+      "name": "우리 태양계",
+      "short_name": "태양계",
+      "description": "태양계와 우리은하를 탐험하고, 나만의 행성도 만들어요",
+      "url": "/space/",
+      "icon": "/space/icons/icon-192.png",
+      "theme_color": "#12183A",
+      "background_color": "#070B1C",
+      "order": 2
+    },
+    {
+      "id": "dino",
+      "name": "공룡 탐험",
+      "short_name": "공룡 탐험",
+      "description": "지구에서 공룡 시대로 떠나 공룡 친구들을 만나요",
+      "url": "/dino/",
+      "icon": "/dino/icons/icon-192.png",
+      "theme_color": "#0E1B3D",
+      "background_color": "#0F2152",
+      "order": 3
+    },
+    {
+      "id": "trike",
+      "name": "트리의 공룡 친구 여행",
+      "short_name": "트리 여행",
+      "description": "트리케라톱스 트리가 숲과 들판을 여행하며 공룡 친구들을 만나요",
+      "url": "/trike/",
+      "icon": "/trike/icons/icon-192.png",
+      "theme_color": "#f6c86a",
+      "background_color": "#f6c86a",
+      "order": 4
+    }
+  ]
+}

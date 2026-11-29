@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#FF8A4C">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="우리 아이 앱">
+  <meta name="description" content="집에서 쓰는 아이 앱을 한곳에서 열어요">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <title>우리 아이 앱</title>
+  <style>
+    @font-face {
+      font-family: "Jua";
+      src: url("fonts/Jua.woff") format("woff");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Gothic A1";
+      src: url("fonts/GothicA1-Regular.woff") format("woff");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Gothic A1";
+      src: url("fonts/GothicA1-Bold.woff") format("woff");
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --ink: #3C2A1E;
+      --ink-soft: #7A5C4A;
+      --card: #FFFFFF;
+      --sun: #FFD36A;
+      --safe-t: env(safe-area-inset-top, 0px);
+      --safe-b: env(safe-area-inset-bottom, 0px);
+      --safe-l: env(safe-area-inset-left, 0px);
+      --safe-r: env(safe-area-inset-right, 0px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    body {
+      font-family: "Gothic A1", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 500px at 8% -10%, #FFE7A8 0%, transparent 55%),
+        radial-gradient(700px 480px at 110% 10%, #FFD0C0 0%, transparent 50%),
+        radial-gradient(600px 400px at 50% 120%, #CDE9FF 0%, transparent 55%),
+        #FFF6E8;
+      word-break: keep-all;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    .display { font-family: "Jua", "Gothic A1", sans-serif; font-weight: 400; }
+
+    .sky { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .sun {
+      position: absolute; top: -40px; right: 8%;
+      width: 140px; height: 140px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FFF4C2, var(--sun) 55%, #FFB14A);
+      box-shadow: 0 0 40px rgba(255, 200, 80, .45);
+    }
+    .cloud {
+      position: absolute; background: #fff; border-radius: 40px;
+      opacity: .7; box-shadow: 20px 8px 0 #fff, -18px 10px 0 #fff, 8px 16px 0 #fff;
+    }
+    .cloud.a { width: 90px; height: 28px; top: 12%; left: 8%; }
+    .cloud.b { width: 70px; height: 22px; top: 22%; right: 22%; opacity: .5; }
+
+    #app {
+      position: relative; z-index: 1;
+      height: 100%; height: 100dvh;
+      display: flex; flex-direction: column;
+      padding: calc(var(--safe-t) + 12px) calc(var(--safe-r) + 20px) calc(var(--safe-b) + 12px) calc(var(--safe-l) + 20px);
+    }
+
+    header.hero {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-shrink: 0; min-height: 64px;
+    }
+    .titles h1 {
+      margin: 0;
+      font-size: clamp(28px, 5.2vmin, 46px);
+      color: #C45A1A;
+      text-shadow: 0 2px 0 #FFE7C2;
+      line-height: 1.1;
+    }
+    .titles p {
+      margin: 4px 0 0;
+      font-size: clamp(14px, 2.4vmin, 20px);
+      color: var(--ink-soft);
+      font-weight: 700;
+    }
+    .brand {
+      width: 56px; height: 56px; border-radius: 18px;
+      box-shadow: 0 6px 16px rgba(196, 90, 26, .2);
+      background: #fff;
+      object-fit: cover; flex-shrink: 0;
+    }
+
+    main.board {
+      flex: 1; min-height: 0;
+      display: flex; align-items: center; justify-content: center;
+      padding: 8px 0 4px;
+    }
+
+    #tiles {
+      width: 100%;
+      max-width: 1080px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: clamp(12px, 2vw, 22px);
+      align-items: stretch;
+      justify-items: stretch;
+    }
+    #tiles.count-1 { max-width: 320px; }
+    #tiles.count-2 { max-width: 640px; }
+    #tiles.count-3 { max-width: 900px; }
+
+    .tile {
+      appearance: none; text-decoration: none; color: inherit;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px;
+      min-height: 0;
+      padding: clamp(12px, 2.4vmin, 22px) 14px 14px;
+      background: var(--card);
+      border: 4px solid var(--accent, #FFB703);
+      border-radius: 28px;
+      box-shadow: 0 8px 0 rgba(140, 70, 20, .35), 0 14px 24px rgba(60, 42, 30, .12);
+      transition: transform .12s ease;
+      cursor: pointer;
+    }
+    .tile:active { transform: translateY(5px); box-shadow: 0 3px 0 rgba(140, 70, 20, .35); }
+    .tile .icon-wrap {
+      width: clamp(72px, 14vmin, 112px);
+      height: clamp(72px, 14vmin, 112px);
+      border-radius: 26px;
+      background: var(--wash, #FFF4D6);
+      display: grid; place-items: center;
+      overflow: hidden;
+      box-shadow: inset 0 -6px 0 rgba(0,0,0,.05);
+    }
+    .tile img {
+      width: 86%; height: 86%; object-fit: contain;
+    }
+    .tile h2 {
+      margin: 2px 0 0;
+      font-size: clamp(18px, 3.2vmin, 28px);
+      text-align: center;
+      line-height: 1.2;
+    }
+    .tile .desc {
+      margin: 0;
+      font-size: clamp(12px, 2vmin, 15px);
+      color: var(--ink-soft);
+      text-align: center;
+      line-height: 1.35;
+      font-weight: 700;
+      max-width: 22em;
+    }
+
+    .status {
+      margin: 0;
+      font-family: "Jua", sans-serif;
+      font-size: clamp(20px, 3.4vmin, 28px);
+      color: var(--ink-soft);
+      text-align: center;
+    }
+    .status.error { color: #B4232C; }
+    .retry {
+      margin-top: 14px;
+      font-family: "Jua", sans-serif;
+      font-size: 20px;
+      border: 0; border-radius: 999px;
+      padding: 12px 28px;
+      background: linear-gradient(#FFE27A, #FFB938);
+      color: #5A3300;
+      box-shadow: 0 4px 0 #C47F0A;
+    }
+    .retry:active { transform: translateY(3px); box-shadow: 0 1px 0 #C47F0A; }
+
+    footer.hint {
+      flex-shrink: 0;
+      text-align: center;
+      font-size: clamp(12px, 2vmin, 16px);
+      color: var(--ink-soft);
+      font-weight: 700;
+      padding-top: 4px;
+      min-height: 1.4em;
+    }
+
+    /* Galaxy Tab landscape ~1024x580: one row of big tiles, hide long descriptions */
+    @media (orientation: landscape) and (max-height: 700px) {
+      header.hero { min-height: 52px; }
+      .titles p { margin-top: 2px; }
+      .brand { width: 48px; height: 48px; border-radius: 14px; }
+      .tile .desc { display: none; }
+      .tile { padding: 10px 10px 12px; border-radius: 24px; }
+      #app { padding-top: calc(var(--safe-t) + 8px); padding-bottom: calc(var(--safe-b) + 8px); }
+    }
+
+    @media (orientation: portrait) and (min-height: 800px) {
+      #tiles { grid-template-columns: repeat(2, 1fr); max-width: 560px; }
+      .tile { min-height: 200px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cloud a"></div>
+    <div class="cloud b"></div>
+  </div>
+  <div id="app">
+    <header class="hero">
+      <div class="titles">
+        <h1 class="display">우리 아이 앱</h1>
+        <p>하고 싶은 걸 눌러 봐!</p>
+      </div>
+      <img class="brand" src="icons/icon-192.png" width="56" height="56" alt="">
+    </header>
+    <main class="board">
+      <div id="tiles" hidden></div>
+      <p class="status" id="status">앱을 불러오는 중...</p>
+    </main>
+    <footer class="hint" id="hint">홈 화면에 추가하면 한 번에 열 수 있어요</footer>
+  </div>
+  <script>
+    (function () {
+      const FALLBACK_APPS = [
+        {
+          id: "sticker",
+          name: "참 잘했어요!",
+          short_name: "참잘했어요",
+          description: "오늘의 할 일을 하고 별과 하트 스티커를 모아요",
+          url: "/sticker/",
+          icon: "/sticker/icons/icon-192.png",
+          theme_color: "#FFB703",
+          background_color: "#FFF7E6"
+        },
+        {
+          id: "space",
+          name: "우리 태양계",
+          short_name: "태양계",
+          description: "태양계와 우리은하를 탐험하고, 나만의 행성도 만들어요",
+          url: "/space/",
+          icon: "/space/icons/icon-192.png",
+          theme_color: "#12183A",
+          background_color: "#070B1C"
+        },
+        {
+          id: "dino",
+          name: "공룡 탐험",
+          short_name: "공룡 탐험",
+          description: "지구에서 공룡 시대로 떠나 공룡 친구들을 만나요",
+          url: "/dino/",
+          icon: "/dino/icons/icon-192.png",
+          theme_color: "#0E1B3D",
+          background_color: "#0F2152"
+        },
+        {
+          id: "trike",
+          name: "트리의 공룡 친구 여행",
+          short_name: "트리 여행",
+          description: "트리케라톱스 트리가 숲과 들판을 여행하며 공룡 친구들을 만나요",
+          url: "/trike/",
+          icon: "/trike/icons/icon-192.png",
+          theme_color: "#f6c86a",
+          background_color: "#f6c86a"
+        }
+      ];
+
+      const tilesEl = document.getElementById("tiles");
+      const statusEl = document.getElementById("status");
+
+      function wash(hex) {
+        const h = (hex || "#FFB703").replace("#", "");
+        const full = h.length === 3 ? h.split("").map(function (c) { return c + c; }).join("") : h;
+        const n = parseInt(full.slice(0, 6), 16);
+        if (Number.isNaN(n)) return "#FFF4D6";
+        const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+        return "rgba(" + r + "," + g + "," + b + ",.18)";
+      }
+
+      function render(apps) {
+        const list = (apps || []).filter(function (a) { return a && a.url && a.name; });
+        if (!list.length) {
+          statusEl.hidden = false;
+          statusEl.classList.add("error");
+          statusEl.textContent = "아직 올라온 앱이 없어요";
+          tilesEl.hidden = true;
+          return;
+        }
+        tilesEl.className = "count-" + Math.min(list.length, 4);
+        tilesEl.id = "tiles";
+        tilesEl.replaceChildren();
+        list.forEach(function (app) {
+          const a = document.createElement("a");
+          a.className = "tile";
+          a.href = app.url;
+          a.style.setProperty("--accent", app.theme_color || "#FFB703");
+          a.style.setProperty("--wash", wash(app.theme_color || app.background_color));
+          const wrap = document.createElement("span");
+          wrap.className = "icon-wrap";
+          const img = document.createElement("img");
+          img.src = app.icon || "";
+          img.alt = "";
+          img.width = 112;
+          img.height = 112;
+          wrap.appendChild(img);
+          const h2 = document.createElement("h2");
+          h2.className = "display";
+          h2.textContent = app.name;
+          a.appendChild(wrap);
+          a.appendChild(h2);
+          if (app.description) {
+            const p = document.createElement("p");
+            p.className = "desc";
+            p.textContent = app.description;
+            a.appendChild(p);
+          }
+          tilesEl.appendChild(a);
+        });
+        tilesEl.hidden = false;
+        statusEl.hidden = true;
+        statusEl.classList.remove("error");
+        statusEl.replaceChildren();
+      }
+
+      function showError(useFallback) {
+        if (useFallback) {
+          render(FALLBACK_APPS);
+          return;
+        }
+        tilesEl.hidden = true;
+        statusEl.hidden = false;
+        statusEl.classList.add("error");
+        statusEl.textContent = "앱 목록을 불러오지 못했어요.";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "retry";
+        btn.textContent = "다시 불러오기";
+        btn.addEventListener("click", function () { load(false); });
+        statusEl.appendChild(document.createElement("br"));
+        statusEl.appendChild(btn);
+      }
+
+      function load(allowFallback) {
+        statusEl.hidden = false;
+        statusEl.classList.remove("error");
+        statusEl.textContent = "앱을 불러오는 중...";
+        fetch("./apps.json", { cache: "no-store" })
+          .then(function (res) {
+            if (!res.ok) throw new Error("bad status " + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            const apps = Array.isArray(data) ? data : (data && data.apps) || [];
+            if (!apps.length) throw new Error("empty");
+            render(apps);
+          })
+          .catch(function () {
+            showError(allowFallback);
+          });
+      }
+
+      load(true);
+
+      if ("serviceWorker" in navigator && /^https?:/.test(location.protocol)) {
+        const hadController = !!navigator.serviceWorker.controller;
+        let reloaded = false;
+        navigator.serviceWorker.addEventListener("controllerchange", function () {
+          if (!hadController || reloaded) return;
+          reloaded = true;
+          location.reload();
+        });
+        window.addEventListener("load", function () {
+          navigator.serviceWorker
+            .register("./sw.js", { scope: "./", updateViaCache: "none" })
+            .then(function (reg) { try { reg.update(); } catch (e) { /* ignore */ } })
+            .catch(function () { /* file:// 등에서는 무시 */ });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
