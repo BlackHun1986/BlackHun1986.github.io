@@ -3,7 +3,7 @@
  * - 하위 앱(/sticker/, /space/, /dino/, /trike/ 등) 요청은 가로채지 않습니다.
  * - 런처 파일만 네트워크 우선으로 받고, 하위 앱 파일은 캐시하지 않습니다.
  */
-const CACHE = "kids-launcher-v1";
+const CACHE = "kids-launcher-v2";
 
 const LAUNCHER_ASSETS = [
   "./",
@@ -38,18 +38,17 @@ self.addEventListener("activate", (event) => {
     );
     await Promise.all(stale.map((k) => caches.delete(k)));
     await self.clients.claim();
-    // 예전에 루트에 설치된 스티커 앱이 캐시된 채로 남아 있으면,
-    // 한 번 다시 열어 런처가 보이게 합니다.
-    const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-    await Promise.all(windows.map((client) => {
-      try {
-        const path = new URL(client.url).pathname;
-        if (path === "/" || path === "/index.html") {
-          return client.navigate("/");
-        }
-      } catch (err) { /* ignore */ }
-      return null;
-    }));
+    // navigate()를 waitUntil 안에서 await 하면, 그 이동을 이 워커가
+    // 다시 받아 활성화가 끝나지 못하고 서로 기다릴 수 있습니다.
+    // 활성화가 끝난 뒤에 루트 탭만 한 번 다시 엽니다.
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((windows) => {
+      for (const client of windows) {
+        try {
+          const path = new URL(client.url).pathname;
+          if (path === "/" || path === "/index.html") client.navigate("/");
+        } catch (err) { /* ignore */ }
+      }
+    });
   })());
 });
 
@@ -62,20 +61,16 @@ self.addEventListener("fetch", (event) => {
 
   event.respondWith((async () => {
     try {
-      const res = await fetch(event.request, { cache: "no-store" });
+      // 주소만 다시 요청해서, 이 워커의 fetch 핸들러로 재진입하지 않게 합니다.
+      const res = await fetch(url.href, { cache: "no-store", credentials: "same-origin" });
       if (res.ok) {
-        const copy = res.clone();
         const cache = await caches.open(CACHE);
-        cache.put(event.request, copy);
+        cache.put(url.href, res.clone());
       }
       return res;
     } catch (err) {
-      const cached = await caches.match(event.request);
+      const cached = (await caches.match(event.request)) || (await caches.match(url.href)) || (await caches.match("./index.html"));
       if (cached) return cached;
-      if (event.request.mode === "navigate") {
-        const fallback = await caches.match("./index.html");
-        if (fallback) return fallback;
-      }
       throw err;
     }
   })());
