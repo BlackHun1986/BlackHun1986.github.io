@@ -122,11 +122,15 @@ def main() -> int:
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "apps": apps,
     }
+    if OUT.is_file():
+        try:
+            prev = json.loads(OUT.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            prev = None
+        if isinstance(prev, dict) and prev.get("apps") == apps:
+            print(f"apps.json unchanged ({len(apps)} apps)")
+            return 0
     text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
-    prev = OUT.read_text(encoding="utf-8") if OUT.is_file() else None
-    if prev == text:
-        print(f"apps.json unchanged ({len(apps)} apps)")
-        return 0
     OUT.write_text(text, encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)} ({len(apps)} apps)")
     return 0
