@@ -15,3 +15,8 @@
 - `test.js`, `walkframes.js` – 헤드리스 테스트(`python3 -m http.server 8944` 후 `node test.js`)
 
 배포: GitHub Pages 저장소의 `/trike/` 폴더에 앱 파일만 복사해요.
+
+## 목소리(미리 만든 AI 음성)
+- 대사는 `audio/*.mp3`(모노 32kbps)로 미리 만들어 두고 앱이 그대로 틀어요. 파일이 없거나 재생이 안 되면 기기 목소리(Web Speech)로 읽어요. 🔊 소리 창에서 "트리 목소리 / 기기 목소리"를 고를 수 있어요.
+- 대사(`data.js`)나 목소리 설정(`voice: {name, pitch, rate}`)을 바꾸면: `pip install edge-tts` 후 `python3 tools/build_voices.py` (바뀐 줄만 다시 만들고 `audio/lines.json`을 갱신). 확인용: `python3 tools/check_voices.py`(faster-whisper 받아쓰기로 대사와 비교).
+- 음성 엔진: Microsoft Edge 온라인 신경망 음성(edge-tts, ko-KR-SunHiNeural / InJoonNeural / HyunsuMultilingualNeural).

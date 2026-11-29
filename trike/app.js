@@ -359,6 +359,7 @@
   function setArea(i) {
     areaIdx = i; save.area = area().id; persist();
     backdrop = null; spawnBugs();
+    if (typeof preloadArea === 'function') preloadArea(area().id);
     $('areaIcon').textContent = area().icon; $('areaName').textContent = area().name;
     placeEdges();
   }
@@ -400,7 +401,7 @@
         busy = false;
         if (!(opts && opts.center)) walkTo(side > 0 ? visMin() + 260 : visMax() - 260, hero.y);
         showBanner(area().icon + ' ' + area().name);
-        speak([{ text: area().arrive, pitch: D.hero.pitch, rate: D.hero.rate }]);
+        speak([{ id: 'arrive_' + area().id, text: area().arrive, pitch: D.hero.pitch, rate: D.hero.rate }]);
       }, 200);
     }, 380);
   }
@@ -419,13 +420,13 @@
     app.classList.add('is-talking');
     let newly = false;
     if (!save.met.includes(f.id)) { save.met.push(f.id); persist(); newly = true; updateBook(); }
-    setLine(f.greet, f.pitch, null, f.rate);
+    setLine(f.greet, f.pitch, null, f.rate, f.id + '_greet');
     renderChoices(f, {});
     if (newly) setTimeout(() => { if (talking === f) { showBanner('⭐ ' + f.short + ' 스티커를 받았어요!', 2000); bump($('btnBook')); } }, 600);
   }
-  function setLine(text, pitch, pre, rate) {
+  function setLine(text, pitch, pre, rate, id) {
     $('talkText').textContent = text;
-    talkLine = (pre || []).concat([{ text, pitch, rate }]);
+    talkLine = (pre || []).concat([{ id, text, pitch, rate }]);
     speak(talkLine);
   }
   function renderChoices(f, asked) {
@@ -436,7 +437,7 @@
       b.innerHTML = `<span class="ci">${q.icon}</span><span>${q.label}</span>`;
       b.addEventListener('click', () => {
         asked[i] = true;
-        setLine(q.a, f.pitch, [{ text: q.ask, pitch: D.hero.pitch, rate: D.hero.rate }], f.rate);
+        setLine(q.a, f.pitch, [{ id: f.id + '_ask' + i, text: q.ask, pitch: D.hero.pitch, rate: D.hero.rate }], f.rate, f.id + '_a' + i);
         renderChoices(f, asked);
       });
       box.appendChild(b);
@@ -445,7 +446,7 @@
     bye.className = 'choice bye';
     bye.innerHTML = '<span class="ci">👋</span><span>안녕!</span>';
     bye.addEventListener('click', () => {
-      setLine(f.bye, f.pitch, [{ text: '안녕, ' + f.short + '!', pitch: D.hero.pitch, rate: D.hero.rate }], f.rate);
+      setLine(f.bye, f.pitch, [{ id: f.id + '_byehero', text: D.lines.byehero.replace('{short}', f.short), pitch: D.hero.pitch, rate: D.hero.rate }], f.rate, f.id + '_bye');
       box.innerHTML = '';
       const go = document.createElement('button');
       go.className = 'choice bye';
@@ -479,8 +480,8 @@
       const where = D.areas.find(a => a.id === f.area);
       d.innerHTML = `<img src="${f.img}" alt=""><div class="bn">${met ? f.name : '? ' + where.icon}</div>`;
       d.addEventListener('click', () => {
-        if (met) speak([{ text: f.greet, pitch: f.pitch, rate: f.rate }]);
-        else speak([{ text: where.name + '에 가면 만날 수 있어요!', pitch: D.hero.pitch, rate: D.hero.rate }]);
+        if (met) speak([{ id: f.id + '_greet', text: f.greet, pitch: f.pitch, rate: f.rate }]);
+        else speak([{ id: 'where_' + where.id, text: D.lines.where.replace('{area}', where.name), pitch: D.hero.pitch, rate: D.hero.rate }]);
       });
       list.appendChild(d);
     });
@@ -500,19 +501,19 @@
       list.appendChild(b);
     });
     $('map').classList.remove('hidden');
-    speak([{ text: '어디로 갈까?', pitch: D.hero.pitch, rate: D.hero.rate }]);
+    speak([{ id: 'map', text: D.lines.map, pitch: D.hero.pitch, rate: D.hero.rate }]);
   }
   $('btnMap').addEventListener('click', () => { unlockAudio(); closeTalk(); openMap(); });
   $('btnBook').addEventListener('click', () => {
     unlockAudio(); closeTalk(); updateBook(); $('book').classList.remove('hidden');
-    speak([{ text: `친구 ${D.friends.length}명 중에 ${save.met.length}명을 만났어요!`, pitch: D.hero.pitch, rate: D.hero.rate }]);
+    speak([{ id: 'book', text: D.lines.book, pitch: D.hero.pitch, rate: D.hero.rate }]);
   });
   document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => { $(b.dataset.close).classList.add('hidden'); stopSpeak(); }));
   function showParty() {
     save.party = true; persist();
     $('partyFaces').innerHTML = D.friends.map((f, i) => `<img src="${f.img}" alt="" style="animation-delay:${i * 0.15}s">`).join('');
     $('party').classList.remove('hidden');
-    speak([{ text: D.allDone, pitch: D.hero.pitch, rate: D.hero.rate }]);
+    speak([{ id: 'alldone', text: D.allDone, pitch: D.hero.pitch, rate: D.hero.rate }]);
   }
   $('btnParty').addEventListener('click', () => { $('party').classList.add('hidden'); stopSpeak(); });
 
@@ -555,23 +556,98 @@
     voice = koVoices.find(v => v.voiceURI === saved) || koVoices[0] || null;
   }
   if (synth) { loadVoices(); try { synth.addEventListener('voiceschanged', loadVoices); } catch (e) { } }
-  function stopSpeak() { if (synth) { try { synth.cancel(); } catch (e) { } } }
+  /* 미리 만든 AI 목소리(audio/*.mp3)를 먼저 틀고, 파일이 없으면 기기 목소리로 읽어요. */
+  let voiceFiles = null;
+  let voiceMode = 'ai';
+  try { voiceMode = localStorage.getItem('trike-voicemode') || 'ai'; } catch (e) { }
+  fetch('audio/lines.json').then(r => r.json()).then(j => { voiceFiles = j; preloadArea(area().id); }).catch(() => { });
+  const player = new Audio();
+  player.preload = 'auto';
+  let queue = [], qToken = 0;
+  const audioUrl = (id) => (voiceMode === 'ai' && id && voiceFiles && voiceFiles[id]) ? 'audio/' + voiceFiles[id] : null;
+  const fetched = new Set();
+  function prefetch(id) {
+    const u = voiceFiles && voiceFiles[id] ? 'audio/' + voiceFiles[id] : null;
+    if (!u || fetched.has(u)) return;
+    fetched.add(u);
+    fetch(u).catch(() => fetched.delete(u));
+  }
+  function areaIds(aid) {
+    const ids = ['arrive_' + aid];
+    D.friends.filter(f => f.area === aid).forEach(f => {
+      ids.push(f.id + '_greet', f.id + '_ask0', f.id + '_a0', f.id + '_ask1', f.id + '_a1', f.id + '_byehero', f.id + '_bye');
+    });
+    return ids;
+  }
+  // 지금 있는 곳 먼저, 그다음 양옆 지역
+  function preloadArea(aid) {
+    if (!voiceFiles) return;
+    const i = D.areas.findIndex(a => a.id === aid);
+    areaIds(aid).forEach(prefetch);
+    setTimeout(() => {
+      [D.areas[i - 1], D.areas[i + 1]].forEach(a => a && areaIds(a.id).forEach(prefetch));
+      ['map', 'book', 'soundon', 'alldone'].forEach(prefetch);
+    }, 1500);
+  }
+  // 한 번 열고 나면 나머지 목소리도 천천히 받아 두어 인터넷 없이도 들려요.
+  let cacheAllStarted = false;
+  function cacheAllLater() {
+    if (cacheAllStarted) return; cacheAllStarted = true;
+    setTimeout(async () => {
+      if (!voiceFiles) return;
+      for (const id of Object.keys(voiceFiles)) {
+        const u = 'audio/' + voiceFiles[id];
+        if (fetched.has(u)) continue;
+        fetched.add(u);
+        try { await fetch(u); } catch (e) { fetched.delete(u); }
+        await new Promise(r => setTimeout(r, 150));
+      }
+    }, 15000);
+  }
+  function stopSpeak() {
+    qToken++; queue = [];
+    player.onended = null; player.onerror = null;
+    try { player.pause(); } catch (e) { }
+    if (synth) { try { synth.cancel(); } catch (e) { } }
+  }
   let unlocked = false;
   function unlockAudio() {
-    if (unlocked || !synth) return; unlocked = true;
-    try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch (e) { }
+    if (unlocked) return; unlocked = true;
+    if (synth) { try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch (e) { } }
   }
   function speak(items) {
-    if (!synth || muted) return;
+    if (muted) return;
     stopSpeak();
-    items.forEach(it => {
-      const t = stripForSpeech(it.text);
-      if (!t) return;
-      const u = new SpeechSynthesisUtterance(t);
-      u.lang = 'ko-KR'; if (voice) u.voice = voice;
-      u.rate = it.rate || 0.9; u.pitch = Math.max(0.9, Math.min(1.8, it.pitch || 1.2)); u.volume = 0.95;
-      synth.speak(u);
-    });
+    const tok = qToken;
+    queue = items.slice();
+    playNext(tok);
+  }
+  function playNext(tok) {
+    if (tok !== qToken) return;
+    const it = queue.shift();
+    if (!it) return;
+    const url = audioUrl(it.id);
+    if (url) {
+      player.onended = () => playNext(tok);
+      player.onerror = () => deviceSay(it, tok);
+      player.src = url;
+      window.__lastAudio = url;
+      (window.__audioLog = window.__audioLog || []).push(url);
+      const p = player.play();
+      if (p && p.catch) p.catch((e) => { if (e && e.name === 'AbortError') return; deviceSay(it, tok); });
+    } else deviceSay(it, tok);
+  }
+  function deviceSay(it, tok) {
+    if (tok !== qToken) return;
+    player.onended = null; player.onerror = null;
+    const t = stripForSpeech(it.text);
+    if (!synth || !t) { playNext(tok); return; }
+    (window.__deviceLog = window.__deviceLog || []).push(it.id || t);
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'ko-KR'; if (voice) u.voice = voice;
+    u.rate = it.rate || 0.9; u.pitch = Math.max(0.9, Math.min(1.8, it.pitch || 1.2)); u.volume = 0.95;
+    u.onend = () => playNext(tok); u.onerror = () => playNext(tok);
+    synth.speak(u);
   }
   function setMuted(m) {
     muted = m;
@@ -584,26 +660,28 @@
     loadVoices();
     setMuted(muted);
     const list = $('voiceList'); list.innerHTML = '';
-    if (!koVoices.length) {
-      list.innerHTML = '<div class="choice done"><span class="ci">🙂</span><span>기본 목소리</span></div>';
-    }
-    koVoices.forEach((v, i) => {
+    const modes = [
+      { m: 'ai', icon: '🌸', label: '트리 목소리 (추천)' },
+      { m: 'device', icon: '📱', label: '기기 목소리' }
+    ];
+    modes.forEach(o => {
       const b = document.createElement('button');
-      b.className = 'choice' + (voice === v ? ' on' : '');
-      b.innerHTML = `<span class="ci">${i === 0 ? '🌸' : '🎵'}</span><span>목소리 ${i + 1}${i === 0 ? ' (추천)' : ''}</span><span class="vn"></span>`;
-      b.querySelector('.vn').textContent = v.name;
+      b.className = 'choice' + (voiceMode === o.m ? ' on' : '');
+      b.dataset.mode = o.m;
+      b.innerHTML = `<span class="ci">${o.icon}</span><span>${o.label}</span><span class="vn"></span>`;
+      if (o.m === 'device') b.querySelector('.vn').textContent = voice ? voice.name : '';
       b.addEventListener('click', () => {
-        voice = v; try { localStorage.setItem(VOICE_KEY, v.voiceURI); } catch (e) { }
+        voiceMode = o.m; try { localStorage.setItem('trike-voicemode', o.m); } catch (e) { }
         list.querySelectorAll('.choice').forEach(x => x.classList.toggle('on', x === b));
         if (muted) setMuted(false);
-        speak([{ text: '안녕! 나는 트리야. 이 목소리 어때?', pitch: D.hero.pitch, rate: D.hero.rate }]);
+        speak([{ id: 'soundon', text: D.lines.soundon, pitch: D.hero.pitch, rate: D.hero.rate }]);
       });
       list.appendChild(b);
     });
     $('sound').classList.remove('hidden');
   }
   $('btnSound').addEventListener('click', () => { unlockAudio(); closeTalk(); openSound(); });
-  $('soundOn').addEventListener('click', () => { setMuted(false); speak([{ text: '소리를 켰어요!', pitch: D.hero.pitch, rate: D.hero.rate }]); });
+  $('soundOn').addEventListener('click', () => { setMuted(false); speak([{ id: 'soundon', text: D.lines.soundon, pitch: D.hero.pitch, rate: D.hero.rate }]); });
   $('soundOff').addEventListener('click', () => setMuted(true));
   setMuted(muted);
 
@@ -614,7 +692,8 @@
     started = true;
     $('hint').classList.remove('hidden');
     showBanner(area().icon + ' ' + area().name);
-    speak([{ text: D.intro, pitch: D.hero.pitch, rate: D.hero.rate }]);
+    cacheAllLater();
+    speak([{ id: 'intro', text: D.intro, pitch: D.hero.pitch, rate: D.hero.rate }]);
   });
 
   window.addEventListener('resize', layout);
