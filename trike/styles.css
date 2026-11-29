@@ -129,3 +129,17 @@ button { font-family: inherit; color: inherit; border: 0; cursor: pointer; touch
 }
 @keyframes down { from { transform: translateY(-40%); opacity: 0; } }
 @media (orientation: landscape) { #app.is-talking .banner { top: auto; bottom: 6%; } }
+
+/* 처음(앱 모음) 버튼과 지역 이름 */
+.hud-left { display: flex; align-items: center; gap: 10px; }
+a.round { text-decoration: none; color: inherit; }
+.round.home { width: 64px; height: 64px; }
+@media (max-height: 640px) { .round.home { width: 58px; height: 58px; } }
+/* 소리 설정 */
+.small-panel { width: min(620px, 100%); }
+.sound-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.choice.on { outline: 4px solid #ff9a3c; }
+.sound-title { font-size: 22px; margin: 4px 0 8px; }
+.voice-list { display: flex; flex-direction: column; gap: 8px; }
+.voice-list .choice { justify-content: flex-start; width: 100%; }
+.voice-list .vn { font-size: 14px; color: #8a6a40; margin-left: auto; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

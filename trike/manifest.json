@@ -1,6 +1,7 @@
 {
-  "name": "트리의 공룡 친구 여행",
-  "short_name": "트리 여행",
+  "name": "트리의 모험",
+  "short_name": "트리의 모험",
+  "description": "아기 트리케라톱스 트리와 함께 숲과 들판, 바닷가를 여행하며 공룡 친구들을 만나요",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

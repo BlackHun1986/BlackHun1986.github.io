@@ -400,7 +400,7 @@
         busy = false;
         if (!(opts && opts.center)) walkTo(side > 0 ? visMin() + 260 : visMax() - 260, hero.y);
         showBanner(area().icon + ' ' + area().name);
-        speak([{ text: area().arrive, pitch: D.hero.pitch }]);
+        speak([{ text: area().arrive, pitch: D.hero.pitch, rate: D.hero.rate }]);
       }, 200);
     }, 380);
   }
@@ -436,7 +436,7 @@
       b.innerHTML = `<span class="ci">${q.icon}</span><span>${q.label}</span>`;
       b.addEventListener('click', () => {
         asked[i] = true;
-        setLine(q.a, f.pitch, [{ text: q.ask, pitch: D.hero.pitch }], f.rate);
+        setLine(q.a, f.pitch, [{ text: q.ask, pitch: D.hero.pitch, rate: D.hero.rate }], f.rate);
         renderChoices(f, asked);
       });
       box.appendChild(b);
@@ -445,7 +445,7 @@
     bye.className = 'choice bye';
     bye.innerHTML = '<span class="ci">👋</span><span>안녕!</span>';
     bye.addEventListener('click', () => {
-      setLine(f.bye, f.pitch, [{ text: '안녕, ' + f.short + '!', pitch: D.hero.pitch }], f.rate);
+      setLine(f.bye, f.pitch, [{ text: '안녕, ' + f.short + '!', pitch: D.hero.pitch, rate: D.hero.rate }], f.rate);
       box.innerHTML = '';
       const go = document.createElement('button');
       go.className = 'choice bye';
@@ -480,7 +480,7 @@
       d.innerHTML = `<img src="${f.img}" alt=""><div class="bn">${met ? f.name : '? ' + where.icon}</div>`;
       d.addEventListener('click', () => {
         if (met) speak([{ text: f.greet, pitch: f.pitch, rate: f.rate }]);
-        else speak([{ text: where.name + '에 가면 만날 수 있어요!', pitch: D.hero.pitch }]);
+        else speak([{ text: where.name + '에 가면 만날 수 있어요!', pitch: D.hero.pitch, rate: D.hero.rate }]);
       });
       list.appendChild(d);
     });
@@ -500,19 +500,19 @@
       list.appendChild(b);
     });
     $('map').classList.remove('hidden');
-    speak([{ text: '어디로 갈까?', pitch: D.hero.pitch }]);
+    speak([{ text: '어디로 갈까?', pitch: D.hero.pitch, rate: D.hero.rate }]);
   }
   $('btnMap').addEventListener('click', () => { unlockAudio(); closeTalk(); openMap(); });
   $('btnBook').addEventListener('click', () => {
     unlockAudio(); closeTalk(); updateBook(); $('book').classList.remove('hidden');
-    speak([{ text: `친구 ${D.friends.length}명 중에 ${save.met.length}명을 만났어요!`, pitch: D.hero.pitch }]);
+    speak([{ text: `친구 ${D.friends.length}명 중에 ${save.met.length}명을 만났어요!`, pitch: D.hero.pitch, rate: D.hero.rate }]);
   });
   document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => { $(b.dataset.close).classList.add('hidden'); stopSpeak(); }));
   function showParty() {
     save.party = true; persist();
     $('partyFaces').innerHTML = D.friends.map((f, i) => `<img src="${f.img}" alt="" style="animation-delay:${i * 0.15}s">`).join('');
     $('party').classList.remove('hidden');
-    speak([{ text: D.allDone, pitch: D.hero.pitch }]);
+    speak([{ text: D.allDone, pitch: D.hero.pitch, rate: D.hero.rate }]);
   }
   $('btnParty').addEventListener('click', () => { $('party').classList.add('hidden'); stopSpeak(); });
 
@@ -530,13 +530,31 @@
       .replace(/\s+/g, ' ').trim();
   }
   const synth = window.speechSynthesis;
-  let muted = false, voice = null;
-  function pickVoice() {
-    if (!synth) return null;
-    const v = synth.getVoices();
-    return v.find(x => x.lang === 'ko-KR') || v.find(x => /^ko/i.test(x.lang)) || null;
+  const VOICE_KEY = 'trike-voice';
+  let muted = false, voice = null, koVoices = [];
+  try { muted = localStorage.getItem('trike-muted') === '1'; } catch (e) { }
+  // 아이에게 부드러운 한국어 여성 목소리를 먼저 골라요.
+  function voiceScore(v) {
+    const n = (v.name + ' ' + (v.voiceURI || '')).toLowerCase();
+    let s = 0;
+    if (v.lang === 'ko-KR' || v.lang === 'ko_KR') s += 2;
+    if (/female|여성|woman|girl/.test(n)) s += 6;
+    if (/yuna|유나|heami|해미|sunhi|선희|jimin|지민|seoyeon|서연|sora|소라|nara|나라/.test(n)) s += 5;
+    if (/google/.test(n)) s += 3; // 구글 한국어 기본 목소리는 여성이에요
+    if (/samsung|삼성/.test(n)) s += 3;
+    if (/natural|neural|online|enhanced|premium|wavenet/.test(n)) s += 2;
+    if (/(^|[^e])male|남성|minsu|민수|injoon|인준|hyunsu|현수|bongjin|gookmin|jinho/.test(n)) s -= 8;
+    if (v.localService) s += 1;
+    return s;
   }
-  if (synth) { voice = pickVoice(); try { synth.addEventListener('voiceschanged', () => { voice = pickVoice(); }); } catch (e) { } }
+  function loadVoices() {
+    if (!synth) return;
+    const all = synth.getVoices();
+    koVoices = all.filter(x => /^ko/i.test(x.lang)).sort((a, b) => voiceScore(b) - voiceScore(a));
+    let saved = null; try { saved = localStorage.getItem(VOICE_KEY); } catch (e) { }
+    voice = koVoices.find(v => v.voiceURI === saved) || koVoices[0] || null;
+  }
+  if (synth) { loadVoices(); try { synth.addEventListener('voiceschanged', loadVoices); } catch (e) { } }
   function stopSpeak() { if (synth) { try { synth.cancel(); } catch (e) { } } }
   let unlocked = false;
   function unlockAudio() {
@@ -551,15 +569,43 @@
       if (!t) return;
       const u = new SpeechSynthesisUtterance(t);
       u.lang = 'ko-KR'; if (voice) u.voice = voice;
-      u.rate = it.rate || 0.95; u.pitch = Math.max(0.1, Math.min(2, it.pitch || 1));
+      u.rate = it.rate || 0.9; u.pitch = Math.max(0.9, Math.min(1.8, it.pitch || 1.2)); u.volume = 0.95;
       synth.speak(u);
     });
   }
-  $('btnSound').addEventListener('click', () => {
-    muted = !muted;
+  function setMuted(m) {
+    muted = m;
+    try { localStorage.setItem('trike-muted', m ? '1' : '0'); } catch (e) { }
     $('soundIcon').textContent = muted ? '🔇' : '🔊';
-    if (muted) stopSpeak(); else speak([{ text: '소리를 켰어요!', pitch: D.hero.pitch }]);
-  });
+    $('soundOn').classList.toggle('on', !muted); $('soundOff').classList.toggle('on', muted);
+    if (muted) stopSpeak();
+  }
+  function openSound() {
+    loadVoices();
+    setMuted(muted);
+    const list = $('voiceList'); list.innerHTML = '';
+    if (!koVoices.length) {
+      list.innerHTML = '<div class="choice done"><span class="ci">🙂</span><span>기본 목소리</span></div>';
+    }
+    koVoices.forEach((v, i) => {
+      const b = document.createElement('button');
+      b.className = 'choice' + (voice === v ? ' on' : '');
+      b.innerHTML = `<span class="ci">${i === 0 ? '🌸' : '🎵'}</span><span>목소리 ${i + 1}${i === 0 ? ' (추천)' : ''}</span><span class="vn"></span>`;
+      b.querySelector('.vn').textContent = v.name;
+      b.addEventListener('click', () => {
+        voice = v; try { localStorage.setItem(VOICE_KEY, v.voiceURI); } catch (e) { }
+        list.querySelectorAll('.choice').forEach(x => x.classList.toggle('on', x === b));
+        if (muted) setMuted(false);
+        speak([{ text: '안녕! 나는 트리야. 이 목소리 어때?', pitch: D.hero.pitch, rate: D.hero.rate }]);
+      });
+      list.appendChild(b);
+    });
+    $('sound').classList.remove('hidden');
+  }
+  $('btnSound').addEventListener('click', () => { unlockAudio(); closeTalk(); openSound(); });
+  $('soundOn').addEventListener('click', () => { setMuted(false); speak([{ text: '소리를 켰어요!', pitch: D.hero.pitch, rate: D.hero.rate }]); });
+  $('soundOff').addEventListener('click', () => setMuted(true));
+  setMuted(muted);
 
   /* ---------- 시작 ---------- */
   $('btnStart').addEventListener('click', () => {
@@ -568,7 +614,7 @@
     started = true;
     $('hint').classList.remove('hidden');
     showBanner(area().icon + ' ' + area().name);
-    speak([{ text: D.intro, pitch: D.hero.pitch }]);
+    speak([{ text: D.intro, pitch: D.hero.pitch, rate: D.hero.rate }]);
   });
 
   window.addEventListener('resize', layout);
@@ -584,7 +630,7 @@
   requestAnimationFrame(loop);
 
   // 테스트용 상태 보기
-  window.__trike = { hero, layout,  get area() { return area().id; }, get talking() { return talking && talking.id; }, get met() { return save.met.slice(); }, toScreen, get busy() { return busy; } };
+  window.__trike = { hero, layout, get voices() { return koVoices.map(v => v.name); },  get area() { return area().id; }, get talking() { return talking && talking.id; }, get met() { return save.met.slice(); }, toScreen, get busy() { return busy; } };
 
   /* ---------- 오프라인(서비스 워커) ---------- */
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {

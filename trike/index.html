@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f6c86a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>트리의 공룡 친구 여행</title>
+<title>트리의 모험</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -18,7 +18,10 @@
   <canvas id="world" aria-label="공룡 세계"></canvas>
 
   <div id="hud">
-    <div id="areaChip" class="chip"><span id="areaIcon"></span><span id="areaName"></span></div>
+    <div class="hud-left">
+      <a id="btnHome" class="round home" href="/" aria-label="앱 모음으로"><span>🏠</span><small>처음</small></a>
+      <div id="areaChip" class="chip"><span id="areaIcon"></span><span id="areaName"></span></div>
+    </div>
     <div class="hud-right">
       <button id="btnMap" class="round" aria-label="지도"><span>🗺️</span><small>지도</small></button>
       <button id="btnBook" class="round" aria-label="친구 수첩"><span>📒</span><small id="bookCount">0/14</small></button>
@@ -65,11 +68,24 @@
     </div>
   </div>
 
+  <!-- 소리 설정 -->
+  <div id="sound" class="overlay hidden" role="dialog" aria-label="소리">
+    <div class="panel small-panel">
+      <div class="panel-head"><h2>🔊 소리</h2><button class="round small close" data-close="sound"><span>✕</span><small>닫기</small></button></div>
+      <div class="sound-row">
+        <button id="soundOn" class="choice"><span class="ci">🔊</span><span>소리 켜기</span></button>
+        <button id="soundOff" class="choice"><span class="ci">🔇</span><span>소리 끄기</span></button>
+      </div>
+      <div class="sound-title">목소리 고르기</div>
+      <div id="voiceList" class="voice-list"></div>
+    </div>
+  </div>
+
   <!-- 시작 -->
   <div id="intro" class="overlay">
     <div class="intro-box">
       <img src="assets/chars/hero.webp" alt="트리" class="intro-hero">
-      <h1>트리의 공룡 친구 여행</h1>
+      <h1>트리의 모험</h1>
       <button id="btnStart" class="start">▶ 출발!</button>
     </div>
   </div>
