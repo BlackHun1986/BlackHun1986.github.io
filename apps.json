@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T12:06:13Z",
+  "generated": "2026-11-29T12:35:00Z",
   "apps": [
     {
       "id": "sticker",
@@ -57,14 +57,14 @@
       "id": "hidden",
       "name": "숨은그림찾기",
       "short_name": "숨은그림찾기",
-      "description": "북적북적한 큰 그림 25장 속에서 물건을 찾아요 (5단계 50판)",
+      "description": "물건이 빽빽한 그림 20장 속에서 작은 물건을 찾아요 (4단계 40판, 새 단계가 계속 추가돼요)",
       "url": "/hidden/",
       "icon": "/hidden/icons/icon-192.png",
       "theme_color": "#ffcf6b",
       "background_color": "#fff3d6",
       "order": 106,
-      "version": "28320c61d99f4752297e7d9cd48e9fab91ee16cd",
-      "updatedAt": "2026-11-29T12:06:04Z"
+      "version": "12a07eb146395a5099d69118b0760e760c387e78",
+      "updatedAt": "2026-11-29T12:34:52Z"
     }
   ]
 }
