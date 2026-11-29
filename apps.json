@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T11:26:11Z",
+  "generated": "2026-11-29T12:06:13Z",
   "apps": [
     {
       "id": "sticker",
@@ -11,8 +11,8 @@
       "theme_color": "#FFB703",
       "background_color": "#FFF7E6",
       "order": 1,
-      "version": "b546319b0db9a77017ff91ed291da5da774dbfae",
-      "updatedAt": "2026-11-29T06:51:16Z"
+      "version": "28320c61d99f4752297e7d9cd48e9fab91ee16cd",
+      "updatedAt": "2026-11-29T12:06:04Z"
     },
     {
       "id": "space",
@@ -63,8 +63,8 @@
       "theme_color": "#ffcf6b",
       "background_color": "#fff3d6",
       "order": 106,
-      "version": "4788ca577972b0978e1d36dcef4559dcb33e7227",
-      "updatedAt": "2026-11-29T11:25:58Z"
+      "version": "28320c61d99f4752297e7d9cd48e9fab91ee16cd",
+      "updatedAt": "2026-11-29T12:06:04Z"
     }
   ]
 }
