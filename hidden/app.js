@@ -10,14 +10,14 @@
     { n: 4, name: '베테랑 탐정', color: 'linear-gradient(160deg,#ff8a5c,#e8552f)', hint: 1500, hints: 2 },
     { n: 5, name: '명탐정', color: 'linear-gradient(160deg,#c78bff,#8a4fe0)', hint: 1800, hints: 2 },
   ];
-  const KEY = 'hidden-game-v3';
-  // v2: 난이도를 올리면서 별 기록은 새로 시작. 예전에 열어 둔 단계는 그대로 열어 둬요.
+  const KEY = 'hidden-game-v4';
+  // v4: 그림이 통째로 바뀌어서 별 기록은 새로 시작. 예전에 열어 둔 단계는 그대로 열어 둬요.
   let save = { done: {}, stars: {}, open: 1, muted: false };
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (s && s.done) save = Object.assign(save, s);
     else {
-      const v2 = JSON.parse(localStorage.getItem('hidden-game-v2') || 'null');
+      const v2 = JSON.parse(localStorage.getItem('hidden-game-v3') || 'null') || JSON.parse(localStorage.getItem('hidden-game-v2') || 'null');
       const old = v2 || JSON.parse(localStorage.getItem('hidden-game-v1') || 'null');
       if (old && old.done) {
         let open = Math.max(1, (v2 && v2.open) || 1);
@@ -124,7 +124,7 @@
       if (un && !dn && !nextMarked) { b.classList.add('next'); nextMarked = true; }
       b.dataset.scene = s.id;
       b.setAttribute('aria-label', (k + 1) + '번 ' + s.title + (un ? '' : ' 잠김'));
-      b.innerHTML = `<img src="assets/thumb/${s.id}.webp" alt="" loading="lazy"><span class="n">${k + 1}</span><span class="t">${s.emoji} ${s.title}</span>` + (dn ? `<span class="s">${'⭐'.repeat(Math.max(1, starsOf(s.id)))}</span>` : '') + (un ? '' : '<span class="lock">🔒</span>');
+      b.innerHTML = `<img src="assets/thumb/${s.img || s.id}.webp" alt="" loading="lazy"><span class="n">${k + 1}</span><span class="t">${s.emoji} ${s.title}</span>` + (dn ? `<span class="s">${'⭐'.repeat(Math.max(1, starsOf(s.id)))}</span>` : '') + (un ? '' : '<span class="lock">🔒</span>');
       b.addEventListener('click', () => { ac(); if (!un) { speak('앞의 그림을 먼저 찾아요!'); return; } startScene(s.id); });
       g.appendChild(b);
     });
@@ -136,7 +136,8 @@
   /* ---------- 놀이 ---------- */
   let cur = null, hintsLeft = 0, hintsUsed = 0, found = new Set(), boardRect = { w: 1, h: 1 }, hintTimer = 0, hintBusy = false, ending = false;
   const imgCache = {};
-  function preload(sid) { if (!sid || imgCache[sid]) return; const im = new Image(); im.src = 'assets/scenes/' + sid + '.webp'; imgCache[sid] = im; }
+  const srcOf = (sid) => { const s = SC[sceneIdx(sid)]; return 'assets/scenes/' + ((s && s.img) || sid) + '.webp'; };
+  function preload(sid) { if (!sid || imgCache[sid]) return; const im = new Image(); im.src = srcOf(sid); imgCache[sid] = im; }
 
   function startScene(sid) {
     cur = SC[sceneIdx(sid)]; curLevel = cur.level; found = new Set(); ending = false; hintBusy = false; clearTimeout(hintTimer);
@@ -156,7 +157,7 @@
     $('loading').classList.remove('hidden');
     img.onload = () => { $('loading').classList.add('hidden'); const nx = SC[sceneIdx(sid) + 1]; if (nx) setTimeout(() => preload(nx.id), 800); };
     img.onerror = () => { $('loading').textContent = '그림을 못 불러왔어요. 다시 눌러 주세요.'; };
-    img.src = 'assets/scenes/' + sid + '.webp';
+    img.src = srcOf(sid);
     show('play'); layout();
     setTimeout(() => speak(cur.title + '에서 ' + cur.objs.length + '개를 찾아봐요!'), 250);
   }
@@ -183,14 +184,15 @@
   window.addEventListener('orientationchange', () => setTimeout(layout, 250));
 
   function hitTest(nx, ny) {
-    // 화면에서 최소 반지름 40px 보장(아이 손가락용)
-    const minR = 36 / boardRect.h * IH;
+    // 그림 속 물건의 상자 안을 눌러야 해요. 작은 물건은 화면에서 최소 44px(반폭 22px)까지 넓혀 줘요.
+    const k = IH / boardRect.h, minH = 22 * k, tol = 6 * k;
+    const px = nx * IW, py = ny * IH;
     let best = null, bd = 1e9;
     cur.objs.forEach(o => {
       if (found.has(o.id)) return;
-      const dx = (nx - o.x) * IW, dy = (ny - o.y) * IH, d = Math.hypot(dx, dy);
-      const r = Math.max(o.r * IH, minR);
-      if (d <= r && d < bd) { bd = d; best = o; }
+      const hx = Math.max(o.w * IW / 2 + tol, minH), hy = Math.max(o.h * IH / 2 + tol, minH);
+      const dx = Math.abs(px - o.x * IW) / hx, dy = Math.abs(py - o.y * IH) / hy;
+      if (dx <= 1 && dy <= 1) { const d = Math.max(dx, dy); if (d < bd) { bd = d; best = o; } }
     });
     return best;
   }
