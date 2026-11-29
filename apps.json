@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T11:09:45Z",
+  "generated": "2026-11-29T11:26:11Z",
   "apps": [
     {
       "id": "sticker",
@@ -57,14 +57,14 @@
       "id": "hidden",
       "name": "숨은그림찾기",
       "short_name": "숨은그림찾기",
-      "description": "공룡·우주·바다·집 그림 속에 숨은 물건을 찾아요 (5단계 50장)",
+      "description": "북적북적한 큰 그림 25장 속에서 물건을 찾아요 (5단계 50판)",
       "url": "/hidden/",
       "icon": "/hidden/icons/icon-192.png",
       "theme_color": "#ffcf6b",
       "background_color": "#fff3d6",
       "order": 106,
-      "version": "ed39a02189d7b7082c2012c6a0b3ad7942eb08d9",
-      "updatedAt": "2026-11-29T10:43:34Z"
+      "version": "4788ca577972b0978e1d36dcef4559dcb33e7227",
+      "updatedAt": "2026-11-29T11:25:58Z"
     }
   ]
 }
