@@ -2,7 +2,7 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #fff3d6; }
 body { font-family: Jua, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #4a3218; user-select: none; -webkit-user-select: none; touch-action: manipulation; overscroll-behavior: none; }
-#app { position: fixed; inset: 0; height: 100dvh; }
+#app { position: fixed; left: 0; top: 0; width: 100%; height: 100%; height: 100dvh; height: var(--app-h, 100dvh); overflow: hidden; }
 .hidden { display: none !important; }
 .screen { position: absolute; inset: 0; display: flex; flex-direction: column; }
 #levels, #scenes { background: radial-gradient(ellipse at 50% 0%, #fff8e6 0%, #ffe3a8 60%, #ffd08a 100%); }
@@ -120,3 +120,18 @@ body { font-family: Jua, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; col
 #play.portrait .ti { width: 84px; height: 96px; }
 .side .rbtn { width: 56px; height: 56px; font-size: 24px; }
 #play.portrait #tray { flex-wrap: nowrap; height: 100%; padding: 0 4px; }
+
+/* v4.1: 브라우저 아래 메뉴/내비 막대에 찾기 줄이 가리지 않게 — 실제 보이는 높이(--app-h)에 맞추고 아래 여백(안전 영역 + 8px) */
+:root { --sb: calc(env(safe-area-inset-bottom, 0px) + 8px); }
+#trayBar { height: calc(104px + var(--sb)); padding-bottom: calc(6px + var(--sb)); }
+#play.portrait #trayBar { height: calc(120px + var(--sb)); }
+.level-list, .scene-grid { padding-bottom: calc(10px + var(--sb)); }
+@media (max-height: 520px) and (orientation: landscape) {
+  #trayBar { height: calc(90px + var(--sb)); padding-top: 5px; }
+  .ti { width: 68px; height: 76px; }
+  .ti img { width: 46px; height: 46px; }
+  .ti .tn { font-size: 12px; max-width: 64px; }
+  .counter { height: 48px; min-width: 66px; font-size: 22px; }
+  #trayBar .rbtn.big { width: 62px; height: 62px; }
+  .side .rbtn { width: 50px; height: 50px; font-size: 22px; }
+}

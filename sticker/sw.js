@@ -1,4 +1,4 @@
-const CACHE = "chamjal-v5";
+const CACHE = "chamjal-v6";
 const ASSETS = [
   "./",
   "./index.html",

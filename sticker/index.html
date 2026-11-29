@@ -70,6 +70,7 @@
       background: var(--bg1);
       min-height: 100%;
       min-height: 100dvh;
+      min-height: var(--app-h, 100dvh);
       overflow: hidden;
       word-break: keep-all;
       user-select: none;
@@ -100,9 +101,10 @@
     #app {
       height: 100%;
       height: 100dvh;
+      height: var(--app-h, 100dvh);
       display: flex;
       flex-direction: column;
-      padding: var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
+      padding: var(--safe-t) var(--safe-r) calc(var(--safe-b) + 6px) var(--safe-l);
     }
 
     .screen {
@@ -633,6 +635,17 @@
       .guide-circle { width: min(200px, 42vh); height: min(200px, 42vh); }
     }
   </style>
+<script>
+  /* 실제로 보이는 높이(브라우저 아래 메뉴·내비 막대 제외)를 --app-h로 */
+  (function () {
+    function setH() { var vv = window.visualViewport; var h = Math.round(vv ? Math.min(vv.height, window.innerHeight || vv.height) : window.innerHeight); if (h > 0) document.documentElement.style.setProperty("--app-h", h + "px"); }
+    setH();
+    window.addEventListener("resize", setH);
+    window.addEventListener("orientationchange", function () { setH(); setTimeout(setH, 300); });
+    window.addEventListener("pageshow", setH);
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", setH);
+  })();
+</script>
 </head>
 <body>
   <svg class="svg-defs" aria-hidden="true">

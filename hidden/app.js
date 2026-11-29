@@ -162,7 +162,15 @@
     setTimeout(() => speak(cur.title + '에서 ' + cur.objs.length + '개를 찾아봐요!'), 250);
   }
 
+  // 실제로 보이는 높이(브라우저 아래 메뉴·내비 막대 제외)를 CSS 변수로
+  function setAppH() {
+    const vv = window.visualViewport;
+    const h = Math.round(vv ? Math.min(vv.height, window.innerHeight || vv.height) : window.innerHeight);
+    if (h > 0) document.documentElement.style.setProperty('--app-h', h + 'px');
+  }
+  setAppH();
   function layout() {
+    setAppH();
     const play = $('play');
     const vw = window.innerWidth, vh = (window.visualViewport ? window.visualViewport.height : window.innerHeight);
     const portrait = vh > vw * 1.05;
@@ -181,7 +189,8 @@
   }
   window.addEventListener('resize', layout);
   if (window.visualViewport) window.visualViewport.addEventListener('resize', layout);
-  window.addEventListener('orientationchange', () => setTimeout(layout, 250));
+  window.addEventListener('orientationchange', () => { setAppH(); setTimeout(layout, 250); setTimeout(layout, 700); });
+  window.addEventListener('pageshow', layout);
 
   function hitTest(nx, ny) {
     // 그림 속 물건의 상자 안을 눌러야 해요. 작은 물건은 화면에서 최소 44px(반폭 22px)까지 넓혀 줘요.
