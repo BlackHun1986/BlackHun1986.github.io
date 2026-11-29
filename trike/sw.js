@@ -1,11 +1,12 @@
-const CACHE = "trike-travel-v1";
+const CACHE = "trike-travel-v2";
 const ASSETS = [
   "./", "./index.html", "./styles.css", "./app.js", "./data.js", "./manifest.json",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png",
   "./fonts/Jua.woff",
   "./assets/chars/hero.webp", "./assets/chars/korea.webp", "./assets/chars/parasaur.webp", "./assets/chars/stego.webp",
   "./assets/chars/babyrex.webp", "./assets/chars/brachio.webp", "./assets/chars/ptera.webp", "./assets/chars/ankylo.webp",
-  "./assets/chars/pachy.webp",
+  "./assets/chars/pachy.webp", "./assets/chars/plesio.webp", "./assets/chars/proto.webp", "./assets/chars/maia.webp",
+  "./assets/chars/ovi.webp", "./assets/chars/spino.webp", "./assets/chars/edmonto.webp",
   "./assets/bg/beach.webp", "./assets/bg/field.webp", "./assets/bg/forest.webp", "./assets/bg/lake.webp", "./assets/bg/volcano.webp"
 ];
 

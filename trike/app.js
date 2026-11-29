@@ -10,6 +10,7 @@
   const SAVE_KEY = 'trike-travel-v1';
   let save = { met: [], area: 'field', party: false };
   try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')); } catch (e) { }
+  if (save.met.length < D.friends.length) save.party = false;
   const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { } };
 
   /* ---------- 이미지 ---------- */
@@ -213,7 +214,10 @@
     st.flip += (want - st.flip) * 0.08;
     const f = Math.abs(st.flip) < 0.08 ? (st.flip < 0 ? -0.08 : 0.08) : st.flip;
     let lift = 0, rot = 0;
-    if (fd.fly) {
+    if (fd.swim) {
+      lift = Math.sin(time * 1.2 + st.seed) * 4 * k;
+      rot = Math.sin(time * 0.9 + st.seed) * 0.015;
+    } else if (fd.fly) {
       lift = fd.fly * s * k + Math.sin(time * 1.4 + st.seed) * 12 * k;
       rot = Math.sin(time * 1.1 + st.seed) * 0.05;
       drawShadow(sx, sy, scr * 0.5, 0.12);
@@ -323,7 +327,7 @@
   function goMeet(f) {
     const side = hero.x < f.x ? -1 : 1;
     const s = depth(f.y);
-    let gap = f.fly ? 160 : (f.worldW * 0.5 + D.hero.worldW * 0.5) * s * 1.05;
+    let gap = f.swim ? 140 : f.fly ? 160 : (f.worldW * 0.5 + D.hero.worldW * 0.5) * s * 1.05;
     let x = f.x + side * gap;
     if (x < visMin() + 60 || x > visMax() - 60) x = f.x - side * gap; // 화면 밖이면 반대쪽으로
     walkTo(x, f.y + 12, () => { hero.dir = f.x > hero.x ? 1 : -1; openTalk(f); });
@@ -360,12 +364,19 @@
   }
   // 친구들과 겹치지 않는 빈자리 찾기
   function freeSpot() {
-    let best = [800, 800], bestD = -1;
-    for (let x = 300; x <= 1300; x += 50) for (const y of [720, 800, 850]) {
-      let d = 1e9;
-      friendsHere().forEach(f => { if (!f.fly) d = Math.min(d, Math.abs(f.x - x) / (f.worldW * 0.5 + D.hero.worldW * 0.5) + Math.abs(f.y - y) / 400); });
-      d -= Math.abs(x - 800) / 3000;
-      if (d > bestD) { bestD = d; best = [x, y]; }
+    // 친구들과 가장 덜 겹치는 자리(겹침 점수가 가장 큰 곳), 비슷하면 가운데 가까운 곳
+    const ar = area();
+    let best = [800, 760], bestScore = -1e9;
+    for (let x = 260; x <= 1340; x += 20) for (let y = ar.yMin + 20; y <= ar.yMax; y += 20) {
+      let sc = 9;
+      friendsHere().forEach(f => {
+        if (f.fly || f.swim) return;
+        const s = (depth(f.y) + depth(y)) / 2;
+        const need = (f.worldW * 0.5 + D.hero.worldW * 0.5) * s;
+        sc = Math.min(sc, Math.max(Math.abs(f.x - x) / need, Math.abs(f.y - y) / 260));
+      });
+      sc = Math.min(sc, 1.15) - (Math.abs(x - 800) + Math.abs(y - 760)) / 4000;
+      if (sc > bestScore) { bestScore = sc; best = [x, y]; }
     }
     return best;
   }
@@ -408,13 +419,13 @@
     app.classList.add('is-talking');
     let newly = false;
     if (!save.met.includes(f.id)) { save.met.push(f.id); persist(); newly = true; updateBook(); }
-    setLine(f.greet, f.pitch);
+    setLine(f.greet, f.pitch, null, f.rate);
     renderChoices(f, {});
     if (newly) setTimeout(() => { if (talking === f) { showBanner('⭐ ' + f.short + ' 스티커를 받았어요!', 2000); bump($('btnBook')); } }, 600);
   }
-  function setLine(text, pitch, pre) {
+  function setLine(text, pitch, pre, rate) {
     $('talkText').textContent = text;
-    talkLine = (pre || []).concat([{ text, pitch }]);
+    talkLine = (pre || []).concat([{ text, pitch, rate }]);
     speak(talkLine);
   }
   function renderChoices(f, asked) {
@@ -425,7 +436,7 @@
       b.innerHTML = `<span class="ci">${q.icon}</span><span>${q.label}</span>`;
       b.addEventListener('click', () => {
         asked[i] = true;
-        setLine(q.a, f.pitch, [{ text: q.ask, pitch: D.hero.pitch }]);
+        setLine(q.a, f.pitch, [{ text: q.ask, pitch: D.hero.pitch }], f.rate);
         renderChoices(f, asked);
       });
       box.appendChild(b);
@@ -434,7 +445,7 @@
     bye.className = 'choice bye';
     bye.innerHTML = '<span class="ci">👋</span><span>안녕!</span>';
     bye.addEventListener('click', () => {
-      setLine(f.bye, f.pitch, [{ text: '안녕, ' + f.short + '!', pitch: D.hero.pitch }]);
+      setLine(f.bye, f.pitch, [{ text: '안녕, ' + f.short + '!', pitch: D.hero.pitch }], f.rate);
       box.innerHTML = '';
       const go = document.createElement('button');
       go.className = 'choice bye';
@@ -468,7 +479,7 @@
       const where = D.areas.find(a => a.id === f.area);
       d.innerHTML = `<img src="${f.img}" alt=""><div class="bn">${met ? f.name : '? ' + where.icon}</div>`;
       d.addEventListener('click', () => {
-        if (met) speak([{ text: f.name + '! ' + f.greet, pitch: f.pitch }]);
+        if (met) speak([{ text: f.greet, pitch: f.pitch, rate: f.rate }]);
         else speak([{ text: where.name + '에 가면 만날 수 있어요!', pitch: D.hero.pitch }]);
       });
       list.appendChild(d);
@@ -540,7 +551,7 @@
       if (!t) return;
       const u = new SpeechSynthesisUtterance(t);
       u.lang = 'ko-KR'; if (voice) u.voice = voice;
-      u.rate = 0.95; u.pitch = Math.max(0.1, Math.min(2, it.pitch || 1));
+      u.rate = it.rate || 0.95; u.pitch = Math.max(0.1, Math.min(2, it.pitch || 1));
       synth.speak(u);
     });
   }
@@ -567,6 +578,7 @@
   Object.values(imgs).forEach(im => im.addEventListener('load', () => { backdrop = null; }));
 
   setArea(areaIdx);
+  { const p = freeSpot(); hero.x = hero.tx = p[0]; hero.y = hero.ty = p[1]; }
   updateBook();
   layout();
   requestAnimationFrame(loop);

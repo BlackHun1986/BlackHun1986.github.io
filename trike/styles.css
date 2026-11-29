@@ -65,13 +65,14 @@ button { font-family: inherit; color: inherit; border: 0; cursor: pointer; touch
 .map-item { position: relative; border-radius: 20px; overflow: hidden; background: #ddd center/cover no-repeat; aspect-ratio: 3 / 4; display: flex; flex-direction: column; justify-content: flex-end; box-shadow: 0 5px 0 rgba(120,80,30,.3); }
 .map-item .mn { background: rgba(255,250,238,.92); font-size: 22px; padding: 6px 4px; text-align: center; }
 .map-item .mf { position: absolute; top: 6px; left: 6px; right: 6px; display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
-.map-item .mf img { width: 46px; height: 34px; object-fit: contain; background: rgba(255,250,238,.85); border-radius: 10px; padding: 2px; }
+.map-item .mf img { width: 42px; height: 32px; object-fit: contain; background: rgba(255,250,238,.85); border-radius: 10px; padding: 2px; }
 .map-item .mf img.unmet { filter: brightness(0) opacity(.45); }
 .map-item.here { outline: 5px solid #ff9a3c; }
 .map-item.here::after { content: "지금 여기"; position: absolute; top: 46%; left: 50%; transform: translate(-50%, -50%); background: #ff9a3c; color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 18px; }
-.book-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.book-list { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
 .book-item { background: radial-gradient(circle at 50% 65%, #fff3cf, #ffe2a0); border-radius: 22px; padding: 8px; text-align: center; box-shadow: 0 4px 0 #e2b04a; }
-.book-item img { width: 100%; height: 100px; object-fit: contain; }
+.book-item img { width: 100%; height: 84px; object-fit: contain; }
+.book-item .bn { word-break: keep-all; line-height: 1.15; }
 .book-item .bn { font-size: 18px; margin-top: 4px; }
 .book-item.unmet { background: #ece4d4; box-shadow: 0 4px 0 #cdbf9f; }
 .book-item.unmet img { filter: brightness(0) opacity(.35); }
@@ -104,7 +105,10 @@ button { font-family: inherit; color: inherit; border: 0; cursor: pointer; touch
   .choice { min-height: 52px; font-size: 18px; }
   .choice .ci { font-size: 26px; }
   .map-item { aspect-ratio: 4 / 4.2; }
-  .book-item img { height: 74px; }
+  .book-item img { height: 62px; }
+  .book-item .bn { font-size: 15px; }
+  .panel { padding: 10px 14px 14px; }
+  .panel-head h2 { font-size: 26px; }
   .intro-box h1 { font-size: 38px; margin-bottom: 12px; }
   .banner { font-size: 34px; }
 }
@@ -112,7 +116,7 @@ button { font-family: inherit; color: inherit; border: 0; cursor: pointer; touch
 @media (orientation: portrait) {
   .map-list { grid-template-columns: repeat(2, 1fr); }
   .map-item { aspect-ratio: 16 / 10; }
-  .book-list { grid-template-columns: repeat(2, 1fr); }
+  .book-list { grid-template-columns: repeat(3, 1fr); }
   .talk-card { flex-wrap: wrap; }
   .talk-face { width: 110px; flex-basis: 110px; height: 110px; }
   .talk-body { flex-basis: calc(100% - 200px); }
