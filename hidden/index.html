@@ -45,13 +45,18 @@
       </div>
       <div class="side left">
         <button class="rbtn" id="backScenes" aria-label="그림 고르기로"><span>◀</span></button>
+        <a class="rbtn" href="/" aria-label="앱 모음으로"><span>🏠</span></a>
         <div id="playLabel" class="chip"></div>
       </div>
       <div class="side right">
-        <button class="rbtn big" id="btnHint" aria-label="힌트"><span>💡</span><small>힌트</small><b id="hintCount" class="badge">3</b></button>
+        <button class="rbtn" id="btnSound2" aria-label="소리"><span id="soundIcon2">🔊</span></button>
       </div>
     </div>
-    <div id="tray"></div>
+    <div id="trayBar">
+      <div id="counter" class="counter"><b id="foundN">0</b>/<span id="totalN">10</span></div>
+      <div id="tray"></div>
+      <button class="rbtn big" id="btnHint" aria-label="힌트"><span>🔍</span><small>힌트</small><b id="hintCount" class="badge">3</b></button>
+    </div>
   </section>
 
   <!-- 축하 -->

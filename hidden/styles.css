@@ -101,3 +101,22 @@ body { font-family: Jua, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; col
 .ti { flex: 0 1 88px; height: auto; max-height: 100%; min-width: 0; padding: 4px; border-radius: 14px; }
 #play.portrait .ti { flex: 0 1 100px; width: auto; height: auto; }
 .stile .s { font-size: 20px; letter-spacing: -3px; }
+
+/* v3: 아래 찾기 줄(가로 스크롤) + 개수 + 돋보기 힌트 */
+#trayBar { flex: none; display: flex; align-items: center; gap: 8px; padding: 6px 10px max(6px, env(safe-area-inset-bottom)); background: linear-gradient(#5b3a1c, #3e2810); border-top: 4px solid #c88a3a; height: 104px; }
+#tray { flex: 1; height: 100%; min-width: 0; display: flex; align-items: center; justify-content: flex-start; gap: 8px; padding: 0 4px; background: none; border: 0; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+#tray::-webkit-scrollbar { display: none; }
+.ti { flex: 0 0 auto; width: 76px; height: 88px; max-height: none; aspect-ratio: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px 3px 3px; border-radius: 14px; background: #fff8e8; box-shadow: 0 3px 0 #c88a3a; transition: transform .3s, opacity .35s, width .35s .1s, margin .35s .1s, padding .35s .1s; scroll-snap-align: center; overflow: visible; }
+.ti img { width: 56px; height: 56px; object-fit: contain; max-width: none; max-height: none; }
+.ti .tn { font-size: 13px; line-height: 1.1; color: #6b3d0f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 72px; margin-top: 2px; }
+.ti.got { background: #d9f7c4; }
+.ti.gone { opacity: 0; width: 0; padding: 0; margin: 0 -4px; transform: scale(.3) translateY(-30px); }
+.ti.hinted { box-shadow: 0 0 0 4px #ffe14d, 0 3px 0 #c88a3a; transform: scale(1.08); }
+.counter { flex: none; min-width: 74px; height: 56px; border-radius: 28px; background: #fff; color: #6b3d0f; font-size: 26px; display: flex; align-items: center; justify-content: center; padding: 0 12px; box-shadow: 0 3px 0 #c88a3a; }
+.counter b { color: #3cb043; font-weight: normal; }
+.counter.bump { animation: pop .45s ease; }
+#trayBar .rbtn.big { width: 72px; height: 72px; flex: none; }
+#play.portrait #trayBar { height: 120px; }
+#play.portrait .ti { width: 84px; height: 96px; }
+.side .rbtn { width: 56px; height: 56px; font-size: 24px; }
+#play.portrait #tray { flex-wrap: nowrap; height: 100%; padding: 0 4px; }

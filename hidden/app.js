@@ -4,23 +4,24 @@
   const SC = window.SCENES || [];
   const IW = 1280, IH = 720;
   const LV = [
-    { n: 1, name: '꼬마 탐정', color: 'linear-gradient(160deg,#7ed957,#3fae3a)', hint: 1500, hints: 3 },
-    { n: 2, name: '초보 탐정', color: 'linear-gradient(160deg,#5cc8ff,#2a8fe0)', hint: 2000, hints: 3 },
-    { n: 3, name: '척척 탐정', color: 'linear-gradient(160deg,#ffcd3c,#f29a12)', hint: 2500, hints: 2 },
-    { n: 4, name: '베테랑 탐정', color: 'linear-gradient(160deg,#ff8a5c,#e8552f)', hint: 3000, hints: 2 },
-    { n: 5, name: '명탐정', color: 'linear-gradient(160deg,#c78bff,#8a4fe0)', hint: 3500, hints: 1 },
+    { n: 1, name: '꼬마 탐정', color: 'linear-gradient(160deg,#7ed957,#3fae3a)', hint: 800, hints: 3 },
+    { n: 2, name: '초보 탐정', color: 'linear-gradient(160deg,#5cc8ff,#2a8fe0)', hint: 1000, hints: 3 },
+    { n: 3, name: '척척 탐정', color: 'linear-gradient(160deg,#ffcd3c,#f29a12)', hint: 1200, hints: 3 },
+    { n: 4, name: '베테랑 탐정', color: 'linear-gradient(160deg,#ff8a5c,#e8552f)', hint: 1500, hints: 2 },
+    { n: 5, name: '명탐정', color: 'linear-gradient(160deg,#c78bff,#8a4fe0)', hint: 1800, hints: 2 },
   ];
-  const KEY = 'hidden-game-v2';
+  const KEY = 'hidden-game-v3';
   // v2: 난이도를 올리면서 별 기록은 새로 시작. 예전에 열어 둔 단계는 그대로 열어 둬요.
   let save = { done: {}, stars: {}, open: 1, muted: false };
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (s && s.done) save = Object.assign(save, s);
     else {
-      const old = JSON.parse(localStorage.getItem('hidden-game-v1') || 'null');
+      const v2 = JSON.parse(localStorage.getItem('hidden-game-v2') || 'null');
+      const old = v2 || JSON.parse(localStorage.getItem('hidden-game-v1') || 'null');
       if (old && old.done) {
-        let open = 1;
-        for (let n = 1; n < 5; n++) { if (SC.filter(x => x.level === n).every(x => old.done[x.id])) open = n + 1; else break; }
+        let open = Math.max(1, (v2 && v2.open) || 1);
+        for (let n = 1; n < 5; n++) { if (SC.filter(x => x.level === n).every(x => old.done[x.id])) open = Math.max(open, n + 1); else break; }
         save.open = open; save.muted = !!old.muted;
       }
     }
@@ -84,7 +85,8 @@
   const jong = (w) => { const c = w.charCodeAt(w.length - 1); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0; };
   const eul = (w) => w + (jong(w) ? '을' : '를');
 
-  function setSoundIcon() { $('soundIcon').textContent = save.muted ? '🔇' : '🔊'; }
+  function setSoundIcon() { $('soundIcon').textContent = $('soundIcon2').textContent = save.muted ? '🔇' : '🔊'; }
+  $('btnSound2').addEventListener('click', () => $('btnSound').click());
   $('btnSound').addEventListener('click', () => { save.muted = !save.muted; persist(); setSoundIcon(); if (save.muted) stopSpeak(); else speak('소리를 켰어요!'); });
   setSoundIcon();
 
@@ -142,10 +144,11 @@
     $('fx').innerHTML = '';
     const k = levelScenes(cur.level).indexOf(cur) + 1;
     $('playLabel').innerHTML = `${cur.level}단계<br>${k}번`;
+    $('foundN').textContent = '0'; $('totalN').textContent = cur.objs.length;
     const tray = $('tray'); tray.innerHTML = '';
     cur.objs.forEach(o => {
       const d = document.createElement('div'); d.className = 'ti'; d.dataset.obj = o.id;
-      d.innerHTML = `<img src="assets/icon/${o.id}.webp" alt="${o.name}">`;
+      d.innerHTML = `<img src="assets/icon/${o.id}.webp" alt="${o.name}"><span class="tn">${o.name}</span>`;
       d.addEventListener('click', () => { if (!found.has(o.id)) speak(o.name + ' 어디 있을까?'); else speak(o.name + ' 찾았어요!'); });
       tray.appendChild(d);
     });
@@ -165,7 +168,7 @@
     play.classList.toggle('portrait', portrait);
     if (play.classList.contains('hidden')) return;
     const st = $('stage').getBoundingClientRect();
-    let padX = portrait ? 8 : 92, padTop = portrait ? 86 : 8, padBot = 8;
+    let padX = portrait ? 8 : 78, padTop = portrait ? 86 : 8, padBot = 8;
     let aw = st.width - padX * 2, ah = st.height - padTop - padBot;
     let w = aw, h = w * IH / IW;
     if (h > ah) { h = ah; w = h * IW / IH; }
@@ -181,7 +184,7 @@
 
   function hitTest(nx, ny) {
     // 화면에서 최소 반지름 40px 보장(아이 손가락용)
-    const minR = 38 / boardRect.h * IH;
+    const minR = 36 / boardRect.h * IH;
     let best = null, bd = 1e9;
     cur.objs.forEach(o => {
       if (found.has(o.id)) return;
@@ -224,7 +227,9 @@
       fx.appendChild(sp); setTimeout(() => sp.remove(), 950);
     });
     const ti = document.querySelector(`.ti[data-obj="${o.id}"]`);
-    if (ti) { ti.classList.add('got', 'pop'); setTimeout(() => ti.classList.remove('pop'), 520); }
+    if (ti) { ti.classList.add('got', 'pop'); setTimeout(() => ti.classList.add('gone'), 700); }
+    $('foundN').textContent = found.size;
+    const ctr = $('counter'); ctr.classList.remove('bump'); void ctr.offsetWidth; ctr.classList.add('bump');
     sndFound();
     if (found.size === cur.objs.length) { ending = true; speak('찾았다! ' + o.name + '!'); setTimeout(complete, 1300); }
     else speak('찾았다! ' + o.name + '!');
@@ -252,6 +257,7 @@
       g.style.width = g.style.height = R + 'px';
       g.style.left = (o.x * boardRect.w + Math.cos(a) * off) + 'px'; g.style.top = (o.y * boardRect.h + Math.sin(a) * off) + 'px';
       g.dataset.obj = o.id;
+      const ti = document.querySelector(`.ti[data-obj="${o.id}"]`); if (ti) { ti.classList.add('hinted'); ti.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); setTimeout(() => ti.classList.remove('hinted'), 2700); }
       $('fx').appendChild(g); sndHint();
       setTimeout(() => { g.remove(); hintBusy = false; updHint(); }, 2700);
     }, delay);
@@ -269,6 +275,7 @@
     $('doneStars').textContent = '⭐'.repeat(st) + '☆'.repeat(3 - st);
     const levelNow = levelDoneCount(cur.level) === levelScenes(cur.level).length;
     const next = SC[i + 1];
+    if (false) {}
     let msg = st === 3 ? '힌트 없이 찾아서 별 세 개!' : '별 ' + ['', '한', '두', '세'][st] + ' 개를 받았어요!';
     if (levelNow && !wasLevelDone) msg = next ? cur.level + '단계를 다 깼어요! ' + (cur.level + 1) + '단계가 열렸어요!' : '50장을 모두 찾았어요! 최고의 탐정이에요!';
     $('doneTitle').textContent = '다 찾았어요!';
