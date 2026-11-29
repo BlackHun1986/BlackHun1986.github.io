@@ -1,7 +1,7 @@
-const CACHE = "dino-explore-v3";
+const CACHE = "dino-explore-v4";
 const ASSETS = [
   "./", "./index.html", "./styles.css", "./app.js", "./data.js", "./art.js", "./scenes.js", "./manifest.json",
-  "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png",
+  "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png", "./icons/favicon-48.png",
   "./fonts/Jua.woff", "./fonts/GothicA1-Regular.woff", "./fonts/GothicA1-Bold.woff",
   "./assets/dinos/coelophysis.webp",
   "./assets/dinos/plateosaurus.webp",

@@ -1,7 +1,7 @@
 {
-  "name": "공룡 탐험",
-  "short_name": "공룡 탐험",
-  "description": "6살을 위한 공룡 시대 탐험! 지구에서 공룡 시대로 떠나요.",
+  "name": "공룡 친구들",
+  "short_name": "공룡 친구들",
+  "description": "6살을 위한 공룡 친구들! 지구에서 공룡 시대로 떠나요.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

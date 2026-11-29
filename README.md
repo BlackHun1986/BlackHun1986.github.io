@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | `sticker/` | 참 잘했어요! | [/sticker/](https://blackhun1986.github.io/sticker/) |
 | `space/` | 우리 태양계 | [/space/](https://blackhun1986.github.io/space/) |
-| `dino/` | 공룡 탐험 | [/dino/](https://blackhun1986.github.io/dino/) |
+| `dino/` | 공룡 친구들 | [/dino/](https://blackhun1986.github.io/dino/) |
 | `trike/` | 트리의 공룡 친구 여행 | [/trike/](https://blackhun1986.github.io/trike/) |
 
 새 앱을 올리면 런처 화면에 자동으로 타일이 추가됩니다.

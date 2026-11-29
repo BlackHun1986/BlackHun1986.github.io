@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T07:52:52Z",
+  "generated": "2026-11-29T10:31:50Z",
   "apps": [
     {
       "id": "sticker",
@@ -25,8 +25,8 @@
     },
     {
       "id": "dino",
-      "name": "공룡 탐험",
-      "short_name": "공룡 탐험",
+      "name": "공룡 친구들",
+      "short_name": "공룡 친구들",
       "description": "지구에서 공룡 시대로 떠나 공룡 친구들을 만나요",
       "url": "/dino/",
       "icon": "/dino/icons/icon-192.png",
