@@ -144,14 +144,48 @@
       cursor: pointer;
     }
     .tile:active { transform: translateY(5px); box-shadow: 0 3px 0 rgba(140, 70, 20, .35); }
-    .tile .icon-wrap {
+    .tile .icon-box {
+      position: relative;
       width: clamp(72px, 14vmin, 112px);
       height: clamp(72px, 14vmin, 112px);
+      flex-shrink: 0;
+    }
+    .tile .icon-wrap {
+      width: 100%;
+      height: 100%;
       border-radius: 26px;
       background: var(--wash, #FFF4D6);
       display: grid; place-items: center;
       overflow: hidden;
       box-shadow: inset 0 -6px 0 rgba(0,0,0,.05);
+    }
+    .tile .badge {
+      position: absolute;
+      top: -8px;
+      right: -14px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 22px;
+      padding: 3px 8px 4px;
+      border-radius: 999px;
+      background: linear-gradient(#FF8A4C, #E23A2F);
+      color: #fff;
+      font-family: "Jua", sans-serif;
+      font-size: clamp(11px, 2vmin, 14px);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      border: 2px solid #fff;
+      box-shadow: 0 3px 0 #B4221A, 0 5px 10px rgba(180, 34, 26, .28);
+      transform: rotate(8deg);
+      animation: badge-pulse 1.6s ease-in-out infinite;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    @keyframes badge-pulse {
+      0%, 100% { transform: rotate(8deg) scale(1); }
+      50% { transform: rotate(8deg) scale(1.1); }
     }
     .tile img {
       width: 86%; height: 86%; object-fit: contain;
@@ -209,6 +243,7 @@
       .brand { width: 48px; height: 48px; border-radius: 14px; }
       .tile .desc { display: none; }
       .tile { padding: 10px 10px 12px; border-radius: 24px; }
+      .tile .badge { font-size: 12px; padding: 3px 7px 3px; right: -12px; }
       #app { padding-top: calc(var(--safe-t) + 8px); padding-bottom: calc(var(--safe-b) + 8px); }
     }
 
@@ -285,6 +320,37 @@
 
       const tilesEl = document.getElementById("tiles");
       const statusEl = document.getElementById("status");
+      const SEEN_KEY = "kids-launcher-seen-v1";
+      const FRESH_MS = 3 * 24 * 60 * 60 * 1000;
+
+      function loadSeen() {
+        try {
+          const raw = localStorage.getItem(SEEN_KEY);
+          const data = raw ? JSON.parse(raw) : {};
+          return data && typeof data === "object" ? data : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function markSeen(app) {
+        if (!app || !app.id || !app.version) return;
+        const seen = loadSeen();
+        seen[app.id] = app.version;
+        try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (err) { /* ignore */ }
+      }
+
+      function isUpdated(app, seen) {
+        if (!app || !app.version) return false;
+        const prev = seen[app.id];
+        if (prev === undefined || prev === null || prev === "") {
+          if (!app.updatedAt) return false;
+          const t = Date.parse(app.updatedAt);
+          if (!t) return false;
+          return (Date.now() - t) <= FRESH_MS;
+        }
+        return String(prev) !== String(app.version);
+      }
 
       function wash(hex) {
         const h = (hex || "#FFB703").replace("#", "");
@@ -307,12 +373,15 @@
         tilesEl.className = "count-" + Math.min(list.length, 4);
         tilesEl.id = "tiles";
         tilesEl.replaceChildren();
+        const seen = loadSeen();
         list.forEach(function (app) {
           const a = document.createElement("a");
           a.className = "tile";
           a.href = app.url;
           a.style.setProperty("--accent", app.theme_color || "#FFB703");
           a.style.setProperty("--wash", wash(app.theme_color || app.background_color));
+          const box = document.createElement("span");
+          box.className = "icon-box";
           const wrap = document.createElement("span");
           wrap.className = "icon-wrap";
           const img = document.createElement("img");
@@ -321,10 +390,19 @@
           img.width = 112;
           img.height = 112;
           wrap.appendChild(img);
+          box.appendChild(wrap);
+          if (isUpdated(app, seen)) {
+            const badge = document.createElement("span");
+            badge.className = "badge";
+            badge.setAttribute("aria-label", "업데이트됨");
+            badge.textContent = "업데이트";
+            box.appendChild(badge);
+          }
+          a.addEventListener("click", function () { markSeen(app); });
           const h2 = document.createElement("h2");
           h2.className = "display";
           h2.textContent = app.name;
-          a.appendChild(wrap);
+          a.appendChild(box);
           a.appendChild(h2);
           if (app.description) {
             const p = document.createElement("p");

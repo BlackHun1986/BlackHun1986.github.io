@@ -3,11 +3,6 @@ name: Build apps.json
 on:
   push:
     branches: [main]
-    paths:
-      - "**/manifest.json"
-      - "**/app.json"
-      - "scripts/build-apps-json.py"
-      - ".github/workflows/build-apps-json.yml"
   workflow_dispatch:
 
 permissions:

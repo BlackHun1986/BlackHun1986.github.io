@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T10:31:50Z",
+  "generated": "2026-11-29T11:09:45Z",
   "apps": [
     {
       "id": "sticker",
@@ -10,7 +10,9 @@
       "icon": "/sticker/icons/icon-192.png",
       "theme_color": "#FFB703",
       "background_color": "#FFF7E6",
-      "order": 1
+      "order": 1,
+      "version": "b546319b0db9a77017ff91ed291da5da774dbfae",
+      "updatedAt": "2026-11-29T06:51:16Z"
     },
     {
       "id": "space",
@@ -21,7 +23,9 @@
       "icon": "/space/icons/icon-192.png",
       "theme_color": "#12183A",
       "background_color": "#070B1C",
-      "order": 2
+      "order": 2,
+      "version": "b546319b0db9a77017ff91ed291da5da774dbfae",
+      "updatedAt": "2026-11-29T06:51:16Z"
     },
     {
       "id": "dino",
@@ -32,7 +36,9 @@
       "icon": "/dino/icons/icon-192.png",
       "theme_color": "#0E1B3D",
       "background_color": "#0F2152",
-      "order": 3
+      "order": 3,
+      "version": "5db0e3249eca1837b616954e4e9f018c9f5549f5",
+      "updatedAt": "2026-11-29T10:32:34Z"
     },
     {
       "id": "trike",
@@ -43,7 +49,9 @@
       "icon": "/trike/icons/icon-192.png",
       "theme_color": "#f6c86a",
       "background_color": "#f6c86a",
-      "order": 4
+      "order": 4,
+      "version": "f8521497050c379b8f94aa147283164d00337c49",
+      "updatedAt": "2026-11-29T09:05:12Z"
     },
     {
       "id": "hidden",
@@ -54,7 +62,9 @@
       "icon": "/hidden/icons/icon-192.png",
       "theme_color": "#ffcf6b",
       "background_color": "#fff3d6",
-      "order": 106
+      "order": 106,
+      "version": "ed39a02189d7b7082c2012c6a0b3ad7942eb08d9",
+      "updatedAt": "2026-11-29T10:43:34Z"
     }
   ]
 }

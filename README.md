@@ -36,7 +36,7 @@
 python3 scripts/build-apps-json.py
 ```
 
-런처는 `apps.json`을 캐시 없이 불러와 큰 타일로 보여 줍니다. `fonts/`, `icons/`, `scripts/`처럼 앱이 아닌 폴더는 목록에 넣지 않습니다.
+런처는 `apps.json`을 캐시 없이 불러와 큰 타일로 보여 줍니다. 최근에 바뀐 앱은 아이콘에 업데이트 표시가 뜨고, 그 앱을 열면 표시가 사라집니다. `fonts/`, `icons/`, `scripts/`처럼 앱이 아닌 폴더는 목록에 넣지 않습니다.
 
 ## 예전 스티커 앱 주소
 
