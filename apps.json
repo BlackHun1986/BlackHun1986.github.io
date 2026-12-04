@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T19:13:07Z",
+  "generated": "2026-12-04T05:04:17Z",
   "apps": [
     {
       "id": "sticker",
@@ -65,6 +65,19 @@
       "order": 106,
       "version": "0fc5fb8e866232c773b42686374ca9fa329d13d0",
       "updatedAt": "2026-12-02T19:06:17Z"
+    },
+    {
+      "id": "fairytale",
+      "name": "그림 동화책",
+      "short_name": "동화책",
+      "description": "책장을 넘기며 한글·영어 동화를 들어요 (6권, 새 책이 계속 추가돼요)",
+      "url": "/fairytale/",
+      "icon": "/fairytale/icons/icon-192.png",
+      "theme_color": "#f3c27a",
+      "background_color": "#f6deb0",
+      "order": 109,
+      "version": "085cf074da8fa621961e0af178f6f9da1d49c6a2",
+      "updatedAt": "2026-12-04T05:04:02Z"
     }
   ]
 }
