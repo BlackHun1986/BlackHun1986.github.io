@@ -1,0 +1,71 @@
+{
+ "books": [
+  {
+   "id": "little-red-hen",
+   "title": {
+    "ko": "작은 빨간 암탉",
+    "en": "The Little Red Hen"
+   },
+   "cover": "stories/little-red-hen/img/cover-sm.webp",
+   "pages": 8,
+   "added": "2026-12-04",
+   "order": 1
+  },
+  {
+   "id": "tortoise-and-hare",
+   "title": {
+    "ko": "토끼와 거북이",
+    "en": "The Tortoise and the Hare"
+   },
+   "cover": "stories/tortoise-and-hare/img/cover-sm.webp",
+   "pages": 8,
+   "added": "2026-12-04",
+   "order": 2
+  },
+  {
+   "id": "lion-and-mouse",
+   "title": {
+    "ko": "사자와 생쥐",
+    "en": "The Lion and the Mouse"
+   },
+   "cover": "stories/lion-and-mouse/img/cover-sm.webp",
+   "pages": 8,
+   "added": "2026-12-04",
+   "order": 3
+  },
+  {
+   "id": "ugly-duckling",
+   "title": {
+    "ko": "미운 아기 오리",
+    "en": "The Ugly Duckling"
+   },
+   "cover": "stories/ugly-duckling/img/cover-sm.webp",
+   "pages": 8,
+   "added": "2026-12-04",
+   "order": 4
+  },
+  {
+   "id": "three-bears",
+   "title": {
+    "ko": "골디락스와 곰 세 마리",
+    "en": "Goldilocks and the Three Bears"
+   },
+   "cover": "stories/three-bears/img/cover-sm.webp",
+   "pages": 8,
+   "added": "2026-12-04",
+   "order": 5
+  },
+  {
+   "id": "elves-and-shoemaker",
+   "title": {
+    "ko": "꼬마 요정과 구두장이",
+    "en": "The Elves and the Shoemaker"
+   },
+   "cover": "stories/elves-and-shoemaker/img/cover-sm.webp",
+   "pages": 8,
+   "added": "2026-12-04",
+   "order": 6
+  }
+ ],
+ "updated": "2026-12-04T05:02:14Z"
+}

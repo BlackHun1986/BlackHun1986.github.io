@@ -1,0 +1,973 @@
+{
+ "id": "lion-and-mouse",
+ "title": {
+  "ko": "사자와 생쥐",
+  "en": "The Lion and the Mouse"
+ },
+ "source": "이솝 우화 (퍼블릭 도메인) 쉽게 다시 씀",
+ "cover": "img/cover-sm.webp",
+ "voices": {
+  "ko": "ko-KR-SunHiNeural",
+  "en": "en-US-AvaNeural"
+ },
+ "spreads": [
+  {
+   "img": "img/cover.webp",
+   "ko": [
+    "사자와 생쥐"
+   ],
+   "en": [
+    "The Lion and the Mouse"
+   ],
+   "title": true,
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-00-f2a976d3.mp3",
+     "normal": "audio/ko-normal-00-d832b97d.mp3",
+     "fast": "audio/ko-fast-00-d53eef04.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-00-5289f991.mp3",
+     "normal": "audio/en-normal-00-232a0901.mp3",
+     "fast": "audio/en-fast-00-f7670675.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       1.672
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.451
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.286
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       1.875
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.633
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.441
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p1.webp",
+   "ko": [
+    "커다란 사자가 따뜻한 햇볕 아래에서 낮잠을 자고 있었어요.",
+    "쿨쿨, 드르렁."
+   ],
+   "en": [
+    "A big lion was sleeping in the warm sun.",
+    "Snore, snore."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-01-59933924.mp3",
+     "normal": "audio/ko-normal-01-29564396.mp3",
+     "fast": "audio/ko-fast-01-75741e81.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-01-663e5469.mp3",
+     "normal": "audio/en-normal-01-50979835.mp3",
+     "fast": "audio/en-fast-01-96391a3f.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.053
+      ],
+      [
+       5.803,
+       7.786
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.32
+      ],
+      [
+       4.87,
+       6.552
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.789
+      ],
+      [
+       4.169,
+       5.625
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.152
+      ],
+      [
+       3.902,
+       5.121
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.71
+      ],
+      [
+       3.26,
+       4.292
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.381
+      ],
+      [
+       2.761,
+       3.654
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p2.webp",
+   "ko": [
+    "작은 생쥐가 사자 머리 위를 쪼르르 지나갔어요.",
+    "간질간질!",
+    "사자가 한쪽 눈을 번쩍 떴어요."
+   ],
+   "en": [
+    "A little mouse ran right over the lion's head.",
+    "Tickle, tickle!",
+    "The lion opened one eye."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-02-9cb84891.mp3",
+     "normal": "audio/ko-normal-02-22c6c897.mp3",
+     "fast": "audio/ko-fast-02-1a001b9c.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-02-bb099097.mp3",
+     "normal": "audio/en-normal-02-899325e2.mp3",
+     "fast": "audio/en-fast-02-d392c98b.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.284
+      ],
+      [
+       5.034,
+       6.324
+      ],
+      [
+       7.074,
+       9.902
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.67
+      ],
+      [
+       4.22,
+       5.317
+      ],
+      [
+       5.867,
+       8.265
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.222
+      ],
+      [
+       3.602,
+       4.55
+      ],
+      [
+       4.93,
+       7.017
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.254
+      ],
+      [
+       4.004,
+       5.149
+      ],
+      [
+       5.899,
+       7.679
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.797
+      ],
+      [
+       3.347,
+       4.318
+      ],
+      [
+       4.868,
+       6.37
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.46
+      ],
+      [
+       2.84,
+       3.683
+      ],
+      [
+       4.063,
+       5.366
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p3.webp",
+   "ko": [
+    "사자는 커다란 앞발로 생쥐를 살짝 붙잡았어요.",
+    "\"제발 보내 주세요.\" 생쥐가 말했어요.",
+    "\"언젠가 저도 사자님을 꼭 도와드릴게요.\""
+   ],
+   "en": [
+    "The lion put his big paw down, and caught the mouse.",
+    "\"Please let me go,\" said the mouse.",
+    "\"One day, I will help you too.\""
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-03-a5267b54.mp3",
+     "normal": "audio/ko-normal-03-69e55ccb.mp3",
+     "fast": "audio/ko-fast-03-0a26c40e.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-03-f0fec32e.mp3",
+     "normal": "audio/en-normal-03-31692e60.mp3",
+     "fast": "audio/en-fast-03-03358c5a.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.331
+      ],
+      [
+       5.081,
+       8.174
+      ],
+      [
+       8.924,
+       12.132
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.705
+      ],
+      [
+       4.255,
+       6.873
+      ],
+      [
+       7.423,
+       10.136
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.257
+      ],
+      [
+       3.637,
+       5.916
+      ],
+      [
+       6.296,
+       8.661
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.732
+      ],
+      [
+       4.482,
+       6.418
+      ],
+      [
+       7.168,
+       9.224
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.205
+      ],
+      [
+       3.755,
+       5.389
+      ],
+      [
+       5.939,
+       7.683
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.81
+      ],
+      [
+       3.19,
+       4.61
+      ],
+      [
+       4.99,
+       6.492
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p4.webp",
+   "ko": [
+    "\"하하, 이렇게 작은 네가 나를 돕는다고?\"",
+    "사자는 껄껄 웃었지만, 마음이 착했어요.",
+    "앞발을 들어 생쥐를 보내 주었지요."
+   ],
+   "en": [
+    "\"Ha ha! How can a tiny mouse help me?\" laughed the lion.",
+    "But the lion was kind.",
+    "He lifted his paw, and let the mouse go."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-04-1a0b2001.mp3",
+     "normal": "audio/ko-normal-04-b6a20de0.mp3",
+     "fast": "audio/ko-fast-04-14c720d5.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-04-7e68b18e.mp3",
+     "normal": "audio/en-normal-04-0253fd13.mp3",
+     "fast": "audio/en-fast-04-2e4c0834.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.108
+      ],
+      [
+       4.858,
+       8.809
+      ],
+      [
+       9.558,
+       12.123
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.517
+      ],
+      [
+       4.067,
+       7.417
+      ],
+      [
+       7.967,
+       10.143
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.088
+      ],
+      [
+       3.468,
+       6.376
+      ],
+      [
+       6.756,
+       8.635
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.77
+      ],
+      [
+       5.52,
+       7.109
+      ],
+      [
+       7.859,
+       10.878
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.08
+      ],
+      [
+       4.63,
+       5.981
+      ],
+      [
+       6.531,
+       9.09
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.58
+      ],
+      [
+       3.96,
+       5.118
+      ],
+      [
+       5.498,
+       7.716
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p5.webp",
+   "ko": [
+    "며칠 뒤, 사자가 커다란 밧줄 그물에 걸렸어요.",
+    "아무리 애써도 빠져나올 수가 없었어요.",
+    "\"누가 좀 도와줘!\""
+   ],
+   "en": [
+    "A few days later, the lion was caught in a big rope net.",
+    "He pulled and pulled, but he could not get out.",
+    "\"Help! Somebody, help!\""
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-05-6423fe37.mp3",
+     "normal": "audio/ko-normal-05-318f8319.mp3",
+     "fast": "audio/ko-fast-05-4d8dfdb6.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-05-44c4dcef.mp3",
+     "normal": "audio/en-normal-05-b9f5b8c7.mp3",
+     "fast": "audio/en-fast-05-950d3a32.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.675
+      ],
+      [
+       5.425,
+       8.517
+      ],
+      [
+       9.267,
+       10.699
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.995
+      ],
+      [
+       4.545,
+       7.16
+      ],
+      [
+       7.71,
+       8.918
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.508
+      ],
+      [
+       3.888,
+       6.164
+      ],
+      [
+       6.544,
+       7.587
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.391
+      ],
+      [
+       5.141,
+       8.555
+      ],
+      [
+       9.305,
+       11.472
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.767
+      ],
+      [
+       4.317,
+       7.204
+      ],
+      [
+       7.754,
+       9.592
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.293
+      ],
+      [
+       3.673,
+       6.18
+      ],
+      [
+       6.56,
+       8.151
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p6.webp",
+   "ko": [
+    "작은 생쥐가 그 소리를 들었어요.",
+    "\"내가 갈게요!\"",
+    "생쥐는 있는 힘껏 쪼르르 달려갔어요."
+   ],
+   "en": [
+    "The little mouse heard him.",
+    "\"I'm coming!\" she called.",
+    "She ran as fast as her little legs could go."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-06-5ea1e77a.mp3",
+     "normal": "audio/ko-normal-06-ff58f258.mp3",
+     "fast": "audio/ko-fast-06-bf0610e4.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-06-6a4760af.mp3",
+     "normal": "audio/en-normal-06-45c7995f.mp3",
+     "fast": "audio/en-fast-06-f4c4f3eb.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       2.976
+      ],
+      [
+       3.726,
+       4.821
+      ],
+      [
+       5.571,
+       8.699
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.557
+      ],
+      [
+       3.107,
+       4.032
+      ],
+      [
+       4.582,
+       7.236
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.259
+      ],
+      [
+       2.639,
+       3.445
+      ],
+      [
+       3.825,
+       6.133
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       2.003
+      ],
+      [
+       2.753,
+       4.367
+      ],
+      [
+       5.117,
+       8.439
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.737
+      ],
+      [
+       2.287,
+       3.657
+      ],
+      [
+       4.207,
+       7.022
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.533
+      ],
+      [
+       1.913,
+       3.086
+      ],
+      [
+       3.466,
+       5.907
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p7.webp",
+   "ko": [
+    "생쥐는 작은 이로 밧줄을 갉았어요.",
+    "오독오독, 오독오독, 툭!",
+    "밧줄이 하나씩 끊어졌어요."
+   ],
+   "en": [
+    "The mouse nibbled the ropes with her tiny teeth.",
+    "Nibble, nibble, snap!",
+    "One by one, the ropes broke."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-07-e170c51d.mp3",
+     "normal": "audio/ko-normal-07-05544d1f.mp3",
+     "fast": "audio/ko-fast-07-161111c8.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-07-7bf25044.mp3",
+     "normal": "audio/en-normal-07-735077a2.mp3",
+     "fast": "audio/en-fast-07-44b98f33.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.39
+      ],
+      [
+       4.14,
+       6.684
+      ],
+      [
+       7.434,
+       9.602
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.909
+      ],
+      [
+       3.459,
+       5.613
+      ],
+      [
+       6.163,
+       8.002
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.561
+      ],
+      [
+       2.941,
+       4.809
+      ],
+      [
+       5.189,
+       6.786
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.053
+      ],
+      [
+       3.803,
+       5.509
+      ],
+      [
+       6.259,
+       8.643
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.631
+      ],
+      [
+       3.181,
+       4.626
+      ],
+      [
+       5.176,
+       7.205
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.303
+      ],
+      [
+       2.683,
+       3.938
+      ],
+      [
+       4.318,
+       6.076
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p8.webp",
+   "ko": [
+    "사자가 그물에서 빠져나왔어요!",
+    "\"고마워, 작은 친구야.\"",
+    "작은 친구도 큰 도움이 될 수 있어요. 둘은 단짝 친구가 되었답니다."
+   ],
+   "en": [
+    "The lion was free!",
+    "\"Thank you, little friend,\" he said.",
+    "Even a small friend can be a big help. And the two became best friends."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-08-1e92ae5e.mp3",
+     "normal": "audio/ko-normal-08-d443bb61.mp3",
+     "fast": "audio/ko-fast-08-147760c6.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-08-bdd0bcba.mp3",
+     "normal": "audio/en-normal-08-f665154a.mp3",
+     "fast": "audio/en-fast-08-65549c64.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       2.699
+      ],
+      [
+       3.449,
+       5.742
+      ],
+      [
+       6.492,
+       13.442
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.321
+      ],
+      [
+       2.871,
+       4.814
+      ],
+      [
+       5.364,
+       11.258
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.049
+      ],
+      [
+       2.429,
+       4.12
+      ],
+      [
+       4.5,
+       9.609
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       1.621
+      ],
+      [
+       2.371,
+       4.364
+      ],
+      [
+       5.114,
+       10.545
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.416
+      ],
+      [
+       1.966,
+       3.653
+      ],
+      [
+       4.203,
+       8.817
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.257
+      ],
+      [
+       1.637,
+       3.102
+      ],
+      [
+       3.482,
+       7.47
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

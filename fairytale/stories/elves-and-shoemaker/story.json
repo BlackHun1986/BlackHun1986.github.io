@@ -1,0 +1,999 @@
+{
+ "id": "elves-and-shoemaker",
+ "title": {
+  "ko": "꼬마 요정과 구두장이",
+  "en": "The Elves and the Shoemaker"
+ },
+ "source": "그림 형제 동화 (퍼블릭 도메인) 쉽게 다시 씀",
+ "cover": "img/cover-sm.webp",
+ "voices": {
+  "ko": "ko-KR-SunHiNeural",
+  "en": "en-US-AvaNeural"
+ },
+ "spreads": [
+  {
+   "img": "img/cover.webp",
+   "ko": [
+    "꼬마 요정과 구두장이"
+   ],
+   "en": [
+    "The Elves and the Shoemaker"
+   ],
+   "title": true,
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-00-d54f173d.mp3",
+     "normal": "audio/ko-normal-00-a05eb9ea.mp3",
+     "fast": "audio/ko-fast-00-f907872d.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-00-aef4bf41.mp3",
+     "normal": "audio/en-normal-00-ed2842da.mp3",
+     "fast": "audio/en-fast-00-b0bbe915.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       2.114
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.831
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.618
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       2.232
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.931
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.704
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p1.webp",
+   "ko": [
+    "옛날에 마음씨 착한 구두장이 할아버지와 할머니가 살았어요.",
+    "가죽이 딱 한 켤레 만들 만큼만 남아 있었어요.",
+    "할아버지는 가죽을 잘라 두고 잠자리에 들었어요."
+   ],
+   "en": [
+    "Once upon a time, there lived a kind old shoemaker and his wife.",
+    "They had only enough leather for one pair of shoes.",
+    "The shoemaker cut the leather and went to bed."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-01-23e504ae.mp3",
+     "normal": "audio/ko-normal-01-3d7c3c3b.mp3",
+     "fast": "audio/ko-fast-01-63b3c8f9.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-01-d0241ff4.mp3",
+     "normal": "audio/en-normal-01-b5b82134.mp3",
+     "fast": "audio/en-fast-01-e9f1ff5d.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.126
+      ],
+      [
+       5.876,
+       9.666
+      ],
+      [
+       10.416,
+       14.556
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.38
+      ],
+      [
+       4.93,
+       8.136
+      ],
+      [
+       8.686,
+       12.195
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.837
+      ],
+      [
+       4.217,
+       6.998
+      ],
+      [
+       7.378,
+       10.418
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.585
+      ],
+      [
+       6.335,
+       9.385
+      ],
+      [
+       10.135,
+       12.98
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.774
+      ],
+      [
+       5.324,
+       7.916
+      ],
+      [
+       8.466,
+       10.887
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.175
+      ],
+      [
+       4.555,
+       6.795
+      ],
+      [
+       7.175,
+       9.266
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p2.webp",
+   "ko": [
+    "다음 날 아침, 할아버지와 할머니는 깜짝 놀랐어요.",
+    "작업대 위에 예쁜 빨간 구두 한 켤레가 놓여 있었어요.",
+    "바느질 한 땀 한 땀이 정말 고왔지요."
+   ],
+   "en": [
+    "The next morning, they were so surprised!",
+    "On the table was a beautiful pair of red shoes.",
+    "Every tiny stitch was perfect."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-02-cf6f0043.mp3",
+     "normal": "audio/ko-normal-02-50715f57.mp3",
+     "fast": "audio/ko-fast-02-bd093018.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-02-f7d97bcf.mp3",
+     "normal": "audio/en-normal-02-d5e78c58.mp3",
+     "fast": "audio/en-fast-02-6891f1fd.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.869
+      ],
+      [
+       5.619,
+       10.258
+      ],
+      [
+       11.008,
+       13.989
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.163
+      ],
+      [
+       4.713,
+       8.641
+      ],
+      [
+       9.191,
+       11.714
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.648
+      ],
+      [
+       4.028,
+       7.433
+      ],
+      [
+       7.813,
+       10.003
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.197
+      ],
+      [
+       3.947,
+       7.085
+      ],
+      [
+       7.835,
+       10.095
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.742
+      ],
+      [
+       3.292,
+       5.946
+      ],
+      [
+       6.496,
+       8.416
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.41
+      ],
+      [
+       2.79,
+       5.095
+      ],
+      [
+       5.475,
+       7.126
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p3.webp",
+   "ko": [
+    "한 아이가 가게에 와서 구두를 보고 활짝 웃었어요.",
+    "\"이 구두 주세요!\"",
+    "할아버지는 그 돈으로 가죽을 더 살 수 있었어요."
+   ],
+   "en": [
+    "A little girl came into the shop and smiled.",
+    "\"I would love these shoes!\" she said.",
+    "With the money, the shoemaker bought more leather."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-03-64fc7c4e.mp3",
+     "normal": "audio/ko-normal-03-29401701.mp3",
+     "fast": "audio/ko-fast-03-7926b0cd.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-03-3e131a67.mp3",
+     "normal": "audio/en-normal-03-7c28184e.mp3",
+     "fast": "audio/en-fast-03-5510e67f.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.425
+      ],
+      [
+       5.175,
+       6.389
+      ],
+      [
+       7.139,
+       11.37
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.785
+      ],
+      [
+       4.335,
+       5.356
+      ],
+      [
+       5.906,
+       9.488
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.321
+      ],
+      [
+       3.701,
+       4.586
+      ],
+      [
+       4.966,
+       8.081
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.584
+      ],
+      [
+       4.334,
+       6.716
+      ],
+      [
+       7.466,
+       10.793
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.075
+      ],
+      [
+       3.625,
+       5.627
+      ],
+      [
+       6.177,
+       8.998
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.693
+      ],
+      [
+       3.073,
+       4.803
+      ],
+      [
+       5.183,
+       7.622
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p4.webp",
+   "ko": [
+    "밤마다 구두가 저절로 생겼어요.",
+    "\"도대체 누가 만들어 줄까?\"",
+    "할아버지와 할머니가 커튼 뒤에 숨어서 보니, 꼬마 요정 둘이 바느질을 하고 있었어요!"
+   ],
+   "en": [
+    "Every night, more shoes appeared.",
+    "\"Who is making them?\" they wondered.",
+    "So they hid behind the curtain, and saw two tiny elves sewing away!"
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-04-321f8f4a.mp3",
+     "normal": "audio/ko-normal-04-5bd7ea37.mp3",
+     "fast": "audio/ko-fast-04-94985e8d.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-04-f9a0ff87.mp3",
+     "normal": "audio/en-normal-04-083fdb60.mp3",
+     "fast": "audio/en-fast-04-786dc837.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       2.95
+      ],
+      [
+       3.7,
+       5.729
+      ],
+      [
+       6.479,
+       13.034
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.542
+      ],
+      [
+       3.092,
+       4.804
+      ],
+      [
+       5.354,
+       10.911
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.239
+      ],
+      [
+       2.619,
+       4.12
+      ],
+      [
+       4.5,
+       9.321
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       2.371
+      ],
+      [
+       3.121,
+       5.297
+      ],
+      [
+       6.047,
+       10.822
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.053
+      ],
+      [
+       2.603,
+       4.436
+      ],
+      [
+       4.986,
+       9.043
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.805
+      ],
+      [
+       2.185,
+       3.775
+      ],
+      [
+       4.155,
+       7.67
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p5.webp",
+   "ko": [
+    "\"요정들 옷이 다 해졌네.\" 할머니가 말했어요.",
+    "할머니는 작은 옷과 모자를 뜨개질했어요.",
+    "할아버지는 아주 작은 구두를 만들었지요."
+   ],
+   "en": [
+    "\"Their clothes are old and torn,\" said the wife.",
+    "So she made two tiny jackets and two little hats.",
+    "And the shoemaker made two pairs of tiny shoes."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-05-2c247c25.mp3",
+     "normal": "audio/ko-normal-05-dae9107b.mp3",
+     "fast": "audio/ko-fast-05-395f4bf9.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-05-a3aa155d.mp3",
+     "normal": "audio/en-normal-05-53bb4481.mp3",
+     "fast": "audio/en-fast-05-0c6ccd0d.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.052
+      ],
+      [
+       4.802,
+       8.48
+      ],
+      [
+       9.23,
+       12.728
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.472
+      ],
+      [
+       4.022,
+       7.141
+      ],
+      [
+       7.691,
+       10.658
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.042
+      ],
+      [
+       3.422,
+       6.117
+      ],
+      [
+       6.497,
+       9.066
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.379
+      ],
+      [
+       4.129,
+       7.915
+      ],
+      [
+       8.665,
+       12.123
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.901
+      ],
+      [
+       3.451,
+       6.656
+      ],
+      [
+       7.206,
+       10.139
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.55
+      ],
+      [
+       2.93,
+       5.704
+      ],
+      [
+       6.084,
+       8.622
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p6.webp",
+   "ko": [
+    "그날 밤, 꼬마 요정들이 선물을 발견했어요.",
+    "\"우와, 우리 거야?\"",
+    "요정들은 눈을 반짝이며 새 옷을 입어 보았어요."
+   ],
+   "en": [
+    "That night, the elves found the presents.",
+    "\"Are these for us?\" they gasped.",
+    "Their eyes sparkled as they tried on their new clothes."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-06-859dabc9.mp3",
+     "normal": "audio/ko-normal-06-6f61da91.mp3",
+     "fast": "audio/ko-fast-06-7fa65edb.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-06-544ab677.mp3",
+     "normal": "audio/en-normal-06-f32aa155.mp3",
+     "fast": "audio/en-fast-06-bf9fc8e8.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.161
+      ],
+      [
+       4.911,
+       6.663
+      ],
+      [
+       7.413,
+       11.421
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.568
+      ],
+      [
+       4.118,
+       5.595
+      ],
+      [
+       6.145,
+       9.537
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.124
+      ],
+      [
+       3.504,
+       4.789
+      ],
+      [
+       5.169,
+       8.114
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.114
+      ],
+      [
+       3.864,
+       6.002
+      ],
+      [
+       6.752,
+       10.167
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.672
+      ],
+      [
+       3.222,
+       5.036
+      ],
+      [
+       5.586,
+       8.493
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.354
+      ],
+      [
+       2.734,
+       4.302
+      ],
+      [
+       4.682,
+       7.189
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p7.webp",
+   "ko": [
+    "꼬마 요정들은 손을 잡고 빙글빙글 춤을 추었어요.",
+    "\"이렇게 멋진 옷이라니!\"",
+    "그리고 별빛 속으로 폴짝폴짝 뛰어갔어요."
+   ],
+   "en": [
+    "The elves held hands and danced round and round.",
+    "\"What fine clothes we have!\" they sang.",
+    "Then they skipped away into the starry night."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-07-f7154bd8.mp3",
+     "normal": "audio/ko-normal-07-d8845cb4.mp3",
+     "fast": "audio/ko-fast-07-4c3053b2.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-07-dc3b35a7.mp3",
+     "normal": "audio/en-normal-07-8780d088.mp3",
+     "fast": "audio/en-fast-07-60abcd77.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.793
+      ],
+      [
+       5.543,
+       7.198
+      ],
+      [
+       7.948,
+       11.762
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.097
+      ],
+      [
+       4.647,
+       6.048
+      ],
+      [
+       6.598,
+       9.828
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.59
+      ],
+      [
+       3.97,
+       5.184
+      ],
+      [
+       5.564,
+       8.373
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.692
+      ],
+      [
+       4.442,
+       7.07
+      ],
+      [
+       7.82,
+       10.18
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.17
+      ],
+      [
+       3.72,
+       5.944
+      ],
+      [
+       6.494,
+       8.496
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.762
+      ],
+      [
+       3.142,
+       5.068
+      ],
+      [
+       5.448,
+       7.185
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p8.webp",
+   "ko": [
+    "다음 날 아침, 작업대에는 작은 발자국과 나뭇잎 하나가 남아 있었어요.",
+    "할아버지와 할머니는 서로 보며 빙그레 웃었어요.",
+    "착한 마음은 또 다른 착한 마음을 불러온답니다."
+   ],
+   "en": [
+    "The next morning, there were tiny footprints and a little leaf on the table.",
+    "The shoemaker and his wife smiled at each other.",
+    "Kindness always brings more kindness."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-08-26dcd1eb.mp3",
+     "normal": "audio/ko-normal-08-3880e4bb.mp3",
+     "fast": "audio/ko-fast-08-2d138cb1.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-08-f5dd1c24.mp3",
+     "normal": "audio/en-normal-08-a814144a.mp3",
+     "fast": "audio/en-fast-08-738dca38.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       6.53
+      ],
+      [
+       7.28,
+       11.451
+      ],
+      [
+       12.201,
+       16.064
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.573
+      ],
+      [
+       6.123,
+       9.652
+      ],
+      [
+       10.202,
+       13.483
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.874
+      ],
+      [
+       5.254,
+       8.323
+      ],
+      [
+       8.703,
+       11.544
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.196
+      ],
+      [
+       5.946,
+       9.35
+      ],
+      [
+       10.1,
+       13.236
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.443
+      ],
+      [
+       4.993,
+       7.878
+      ],
+      [
+       8.428,
+       11.084
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.889
+      ],
+      [
+       4.269,
+       6.77
+      ],
+      [
+       7.15,
+       9.452
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

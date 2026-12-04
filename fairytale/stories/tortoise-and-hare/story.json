@@ -1,0 +1,973 @@
+{
+ "id": "tortoise-and-hare",
+ "title": {
+  "ko": "토끼와 거북이",
+  "en": "The Tortoise and the Hare"
+ },
+ "source": "이솝 우화 (퍼블릭 도메인) 쉽게 다시 씀",
+ "cover": "img/cover-sm.webp",
+ "voices": {
+  "ko": "ko-KR-SunHiNeural",
+  "en": "en-US-AvaNeural"
+ },
+ "spreads": [
+  {
+   "img": "img/cover.webp",
+   "ko": [
+    "토끼와 거북이"
+   ],
+   "en": [
+    "The Tortoise and the Hare"
+   ],
+   "title": true,
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-00-49a9a6ad.mp3",
+     "normal": "audio/ko-normal-00-0b5fd60a.mp3",
+     "fast": "audio/ko-fast-00-4c09cd2a.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-00-79a1d76e.mp3",
+     "normal": "audio/en-normal-00-a76608fd.mp3",
+     "fast": "audio/en-fast-00-0e4280f5.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       1.681
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.464
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.308
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       1.742
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.515
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.344
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p1.webp",
+   "ko": [
+    "초록 풀밭에 발 빠른 토끼와 느릿느릿 거북이가 살았어요.",
+    "\"거북아, 너는 정말 느리구나!\" 토끼가 깔깔 웃었어요.",
+    "거북이는 빙그레 웃었어요. \"그럼 우리 달리기 시합 할래?\""
+   ],
+   "en": [
+    "In a green meadow lived a fast hare and a slow tortoise.",
+    "\"You are so slow!\" laughed the hare.",
+    "The tortoise just smiled. \"Then let's have a race.\""
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-01-1bd0f44c.mp3",
+     "normal": "audio/ko-normal-01-45411b68.mp3",
+     "fast": "audio/ko-fast-01-1933bab2.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-01-ebed4527.mp3",
+     "normal": "audio/en-normal-01-98633252.mp3",
+     "fast": "audio/en-fast-01-8002612a.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.125
+      ],
+      [
+       5.875,
+       10.932
+      ],
+      [
+       11.682,
+       17.405
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.385
+      ],
+      [
+       4.934,
+       9.216
+      ],
+      [
+       9.766,
+       14.616
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.844
+      ],
+      [
+       4.224,
+       7.945
+      ],
+      [
+       8.325,
+       12.539
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.542
+      ],
+      [
+       5.292,
+       7.988
+      ],
+      [
+       8.738,
+       12.601
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.885
+      ],
+      [
+       4.435,
+       6.719
+      ],
+      [
+       7.269,
+       10.513
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.399
+      ],
+      [
+       3.779,
+       5.761
+      ],
+      [
+       6.141,
+       8.944
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p2.webp",
+   "ko": [
+    "숲속 친구들이 모두 구경하러 왔어요.",
+    "부엉이가 날개를 번쩍 들었어요.",
+    "\"준비, 시작!\""
+   ],
+   "en": [
+    "All the animals came to watch.",
+    "The owl lifted his wing.",
+    "\"Ready, set, go!\""
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-02-9651044b.mp3",
+     "normal": "audio/ko-normal-02-3897b82f.mp3",
+     "fast": "audio/ko-fast-02-0d1df34b.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-02-68c95b13.mp3",
+     "normal": "audio/en-normal-02-3a3b9150.mp3",
+     "fast": "audio/en-fast-02-1e3906f8.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.522
+      ],
+      [
+       4.272,
+       6.986
+      ],
+      [
+       7.736,
+       9.376
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.018
+      ],
+      [
+       3.568,
+       5.869
+      ],
+      [
+       6.419,
+       7.817
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.659
+      ],
+      [
+       3.039,
+       5.033
+      ],
+      [
+       5.413,
+       6.619
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       2.267
+      ],
+      [
+       3.017,
+       4.668
+      ],
+      [
+       5.418,
+       6.921
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.965
+      ],
+      [
+       2.515,
+       3.916
+      ],
+      [
+       4.466,
+       5.718
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.72
+      ],
+      [
+       2.099,
+       3.305
+      ],
+      [
+       3.685,
+       4.771
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p3.webp",
+   "ko": [
+    "토끼는 휙휙 바람처럼 달려 나갔어요.",
+    "거북이는 저 멀리, 아주 멀리 뒤에 있었지요."
+   ],
+   "en": [
+    "The hare ran fast, fast, fast, like the wind!",
+    "The tortoise was far, far behind."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-03-f7e9583c.mp3",
+     "normal": "audio/ko-normal-03-346ac30f.mp3",
+     "fast": "audio/ko-fast-03-46913d79.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-03-ab7aaef4.mp3",
+     "normal": "audio/en-normal-03-e915161d.mp3",
+     "fast": "audio/en-fast-03-8c763369.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.519
+      ],
+      [
+       4.269,
+       8.191
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.02
+      ],
+      [
+       3.57,
+       6.891
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.66
+      ],
+      [
+       3.04,
+       5.924
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.944
+      ],
+      [
+       4.694,
+       7.306
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.38
+      ],
+      [
+       3.93,
+       6.139
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.963
+      ],
+      [
+       3.343,
+       5.258
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p4.webp",
+   "ko": [
+    "\"시간은 아주 많아.\" 토끼가 말했어요.",
+    "\"이 나무 그늘에서 잠깐만 쉬어야지.\"",
+    "토끼는 금세 쿨쿨 잠이 들었어요."
+   ],
+   "en": [
+    "\"I have lots of time,\" said the hare.",
+    "\"I will rest under this tree, just for a little while.\"",
+    "Soon, he was fast asleep."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-04-e61895ac.mp3",
+     "normal": "audio/ko-normal-04-878bb656.mp3",
+     "fast": "audio/ko-fast-04-93509672.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-04-fe3b93ff.mp3",
+     "normal": "audio/en-normal-04-30e6a86e.mp3",
+     "fast": "audio/en-fast-04-cfb52f04.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.308
+      ],
+      [
+       4.058,
+       7.048
+      ],
+      [
+       7.798,
+       10.719
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.834
+      ],
+      [
+       3.384,
+       5.921
+      ],
+      [
+       6.471,
+       8.948
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.496
+      ],
+      [
+       2.876,
+       5.076
+      ],
+      [
+       5.456,
+       7.608
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       2.346
+      ],
+      [
+       3.096,
+       6.54
+      ],
+      [
+       7.29,
+       9.619
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.03
+      ],
+      [
+       2.58,
+       5.497
+      ],
+      [
+       6.047,
+       8.015
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.784
+      ],
+      [
+       2.164,
+       4.69
+      ],
+      [
+       5.07,
+       6.777
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p5.webp",
+   "ko": [
+    "거북이는 쉬지 않았어요.",
+    "한 걸음, 또 한 걸음.",
+    "천천히, 하지만 꾸준히 걸어갔지요."
+   ],
+   "en": [
+    "The tortoise did not stop.",
+    "Step by step, he kept going.",
+    "Slow and steady, slow and steady."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-05-2449de21.mp3",
+     "normal": "audio/ko-normal-05-5323fe6c.mp3",
+     "fast": "audio/ko-fast-05-9dc68998.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-05-aaffae1b.mp3",
+     "normal": "audio/en-normal-05-cf686dcf.mp3",
+     "fast": "audio/en-fast-05-49dbc282.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       2.308
+      ],
+      [
+       3.058,
+       5.059
+      ],
+      [
+       5.809,
+       9.19
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.997
+      ],
+      [
+       2.547,
+       4.243
+      ],
+      [
+       4.793,
+       7.658
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.77
+      ],
+      [
+       2.15,
+       3.626
+      ],
+      [
+       4.006,
+       6.486
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       2.018
+      ],
+      [
+       2.768,
+       5.169
+      ],
+      [
+       5.919,
+       9.06
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.654
+      ],
+      [
+       2.204,
+       4.239
+      ],
+      [
+       4.789,
+       7.452
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.552
+      ],
+      [
+       1.932,
+       3.69
+      ],
+      [
+       4.07,
+       6.378
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p6.webp",
+   "ko": [
+    "거북이는 쿨쿨 자는 토끼 옆을 지나갔어요.",
+    "\"쉿, 조용히.\"",
+    "거북이는 살금살금 계속 걸어갔어요."
+   ],
+   "en": [
+    "The tortoise walked right past the sleeping hare.",
+    "\"Shh, quietly now.\"",
+    "And on he went."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-06-62c2a873.mp3",
+     "normal": "audio/ko-normal-06-192969d6.mp3",
+     "fast": "audio/ko-fast-06-eef0a509.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-06-f888d8bb.mp3",
+     "normal": "audio/en-normal-06-e7e48b7a.mp3",
+     "fast": "audio/en-fast-06-4e942f8e.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.005
+      ],
+      [
+       4.755,
+       6.318
+      ],
+      [
+       7.068,
+       10.628
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.434
+      ],
+      [
+       3.984,
+       5.31
+      ],
+      [
+       5.86,
+       8.877
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.013
+      ],
+      [
+       3.393,
+       4.546
+      ],
+      [
+       4.926,
+       7.54
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.582
+      ],
+      [
+       4.332,
+       5.967
+      ],
+      [
+       6.717,
+       7.842
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.031
+      ],
+      [
+       3.581,
+       4.966
+      ],
+      [
+       5.516,
+       6.469
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.662
+      ],
+      [
+       3.042,
+       4.238
+      ],
+      [
+       4.618,
+       5.433
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p7.webp",
+   "ko": [
+    "토끼가 깜짝 놀라 잠에서 깼어요.",
+    "있는 힘껏 달렸지만, 거북이가 벌써 결승선에 도착해 있었어요!",
+    "친구들이 모두 손뼉을 쳤어요."
+   ],
+   "en": [
+    "The hare woke up with a jump.",
+    "He ran as fast as he could, but the tortoise was already at the finish line!",
+    "All the animals cheered."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-07-98552fb4.mp3",
+     "normal": "audio/ko-normal-07-0970d64b.mp3",
+     "fast": "audio/ko-fast-07-89784d64.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-07-ac1c7006.mp3",
+     "normal": "audio/en-normal-07-0f4a8953.mp3",
+     "fast": "audio/en-fast-07-a9495535.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.066
+      ],
+      [
+       3.816,
+       9.3
+      ],
+      [
+       10.05,
+       12.72
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.63
+      ],
+      [
+       3.18,
+       7.833
+      ],
+      [
+       8.383,
+       10.647
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.323
+      ],
+      [
+       2.703,
+       6.735
+      ],
+      [
+       7.115,
+       9.079
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       2.05
+      ],
+      [
+       2.8,
+       8.549
+      ],
+      [
+       9.299,
+       10.9
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.774
+      ],
+      [
+       2.324,
+       7.193
+      ],
+      [
+       7.743,
+       9.092
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.571
+      ],
+      [
+       1.951,
+       6.176
+      ],
+      [
+       6.556,
+       7.718
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p8.webp",
+   "ko": [
+    "\"거북아, 정말 잘했어.\" 토끼가 말했어요.",
+    "천천히라도 꾸준히 하면 끝까지 해낼 수 있어요.",
+    "그날부터 둘은 사이좋은 친구가 되었답니다."
+   ],
+   "en": [
+    "\"Well done, Tortoise,\" said the hare.",
+    "Slow and steady can win the race.",
+    "And from that day on, they were the best of friends."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-08-86ad5039.mp3",
+     "normal": "audio/ko-normal-08-208e8cf1.mp3",
+     "fast": "audio/ko-fast-08-2d6fa1cd.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-08-a87f3d56.mp3",
+     "normal": "audio/en-normal-08-d0af99c7.mp3",
+     "fast": "audio/en-fast-08-b8edac9d.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.19
+      ],
+      [
+       4.94,
+       8.811
+      ],
+      [
+       9.561,
+       13.112
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.593
+      ],
+      [
+       4.143,
+       7.429
+      ],
+      [
+       7.979,
+       10.982
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.155
+      ],
+      [
+       3.535,
+       6.38
+      ],
+      [
+       6.76,
+       9.366
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       2.633
+      ],
+      [
+       3.383,
+       5.834
+      ],
+      [
+       6.584,
+       10.423
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.268
+      ],
+      [
+       2.818,
+       4.9
+      ],
+      [
+       5.45,
+       8.695
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.002
+      ],
+      [
+       2.382,
+       4.176
+      ],
+      [
+       4.556,
+       7.375
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

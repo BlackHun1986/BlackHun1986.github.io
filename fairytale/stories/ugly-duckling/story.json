@@ -1,0 +1,999 @@
+{
+ "id": "ugly-duckling",
+ "title": {
+  "ko": "미운 아기 오리",
+  "en": "The Ugly Duckling"
+ },
+ "source": "안데르센 동화 (퍼블릭 도메인) 쉽게 다시 씀",
+ "cover": "img/cover-sm.webp",
+ "voices": {
+  "ko": "ko-KR-SunHiNeural",
+  "en": "en-US-AvaNeural"
+ },
+ "spreads": [
+  {
+   "img": "img/cover.webp",
+   "ko": [
+    "미운 아기 오리"
+   ],
+   "en": [
+    "The Ugly Duckling"
+   ],
+   "title": true,
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-00-300a0635.mp3",
+     "normal": "audio/ko-normal-00-b71fdcd0.mp3",
+     "fast": "audio/ko-fast-00-47bd7a33.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-00-b1cef9a4.mp3",
+     "normal": "audio/en-normal-00-32748f4c.mp3",
+     "fast": "audio/en-fast-00-7089a82c.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       1.495
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.307
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.172
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       1.648
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.438
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.276
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p1.webp",
+   "ko": [
+    "봄날 연못가에서 엄마 오리의 알들이 하나씩 깨어났어요.",
+    "톡, 톡! 노란 아기 오리들이 나왔어요.",
+    "그런데 제일 큰 알에서는 회색 아기 오리가 나왔지요."
+   ],
+   "en": [
+    "One spring day, Mother Duck's eggs began to hatch.",
+    "Tap, tap! Out came the little yellow ducklings.",
+    "But from the biggest egg came a little grey duckling."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-01-caf597b6.mp3",
+     "normal": "audio/ko-normal-01-9f82a0f4.mp3",
+     "fast": "audio/ko-fast-01-45dbc1b4.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-01-86454772.mp3",
+     "normal": "audio/en-normal-01-1ff73d29.mp3",
+     "fast": "audio/en-fast-01-456299df.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.066
+      ],
+      [
+       5.816,
+       10.363
+      ],
+      [
+       11.113,
+       15.295
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.328
+      ],
+      [
+       4.878,
+       8.732
+      ],
+      [
+       9.282,
+       12.836
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.791
+      ],
+      [
+       4.171,
+       7.517
+      ],
+      [
+       7.897,
+       10.978
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.816
+      ],
+      [
+       4.566,
+       8.292
+      ],
+      [
+       9.042,
+       12.435
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.273
+      ],
+      [
+       3.823,
+       6.987
+      ],
+      [
+       7.537,
+       10.414
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.871
+      ],
+      [
+       3.251,
+       5.974
+      ],
+      [
+       6.354,
+       8.847
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p2.webp",
+   "ko": [
+    "\"쟤는 왜 저렇게 크고 회색이야?\"",
+    "\"발도 엄청 크다!\" 다른 친구들이 킥킥 웃었어요.",
+    "회색 아기 오리는 마음이 슬펐어요."
+   ],
+   "en": [
+    "\"Why is he so big and grey?\" said the others.",
+    "\"Look at his big feet!\" they giggled.",
+    "The grey duckling felt sad."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-02-92f056cd.mp3",
+     "normal": "audio/ko-normal-02-49615d7a.mp3",
+     "fast": "audio/ko-fast-02-aaf47af1.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-02-af9b7427.mp3",
+     "normal": "audio/en-normal-02-281fe80c.mp3",
+     "fast": "audio/en-fast-02-d196da41.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.013
+      ],
+      [
+       3.763,
+       8.198
+      ],
+      [
+       8.948,
+       11.744
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.596
+      ],
+      [
+       3.146,
+       6.906
+      ],
+      [
+       7.456,
+       9.83
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.285
+      ],
+      [
+       2.665,
+       5.934
+      ],
+      [
+       6.314,
+       8.371
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.732
+      ],
+      [
+       4.482,
+       6.839
+      ],
+      [
+       7.589,
+       9.598
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.196
+      ],
+      [
+       3.746,
+       5.744
+      ],
+      [
+       6.294,
+       7.997
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.799
+      ],
+      [
+       3.179,
+       4.914
+      ],
+      [
+       5.294,
+       6.766
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p3.webp",
+   "ko": [
+    "회색 아기 오리는 혼자 길을 떠났어요.",
+    "갈대숲을 지나고, 들판을 지나, 멀리멀리 걸어갔어요.",
+    "나뭇잎이 노랗게 물들어 떨어졌지요."
+   ],
+   "en": [
+    "So the grey duckling went away by himself.",
+    "He walked past the reeds and over the fields, far, far away.",
+    "The leaves turned gold and fell from the trees."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-03-bf2ce4ec.mp3",
+     "normal": "audio/ko-normal-03-3cad92eb.mp3",
+     "fast": "audio/ko-fast-03-08245714.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-03-f6eb8e0c.mp3",
+     "normal": "audio/en-normal-03-524fc1a6.mp3",
+     "fast": "audio/en-fast-03-2f681c33.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.305
+      ],
+      [
+       4.055,
+       9.393
+      ],
+      [
+       10.143,
+       12.871
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.83
+      ],
+      [
+       3.38,
+       7.907
+      ],
+      [
+       8.457,
+       10.771
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.49
+      ],
+      [
+       2.87,
+       6.8
+      ],
+      [
+       7.18,
+       9.187
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.256
+      ],
+      [
+       4.006,
+       8.758
+      ],
+      [
+       9.508,
+       12.978
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.807
+      ],
+      [
+       3.357,
+       7.385
+      ],
+      [
+       7.935,
+       10.884
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.47
+      ],
+      [
+       2.85,
+       6.341
+      ],
+      [
+       6.721,
+       9.272
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p4.webp",
+   "ko": [
+    "추운 겨울이 왔어요. 하얀 눈이 소복소복 내렸어요.",
+    "아기 오리는 통나무 아래 포근한 갈대 둥지에 숨었어요.",
+    "다정한 토끼와 작은 새가 곁을 지켜 주었지요."
+   ],
+   "en": [
+    "Then cold winter came, and soft snow fell.",
+    "The duckling hid in a cozy nest of reeds under a log.",
+    "A kind rabbit and a little robin kept him company."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-04-5386ba30.mp3",
+     "normal": "audio/ko-normal-04-4c64fb9a.mp3",
+     "fast": "audio/ko-fast-04-2e56879e.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-04-7b7c1367.mp3",
+     "normal": "audio/en-normal-04-bc5d78c0.mp3",
+     "fast": "audio/en-fast-04-ac032938.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.917
+      ],
+      [
+       6.667,
+       11.285
+      ],
+      [
+       12.035,
+       15.659
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.048
+      ],
+      [
+       5.598,
+       9.523
+      ],
+      [
+       10.073,
+       13.141
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.413
+      ],
+      [
+       4.793,
+       8.194
+      ],
+      [
+       8.574,
+       11.236
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.843
+      ],
+      [
+       4.593,
+       8.387
+      ],
+      [
+       9.137,
+       12.866
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.246
+      ],
+      [
+       3.796,
+       7.017
+      ],
+      [
+       7.567,
+       10.727
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.851
+      ],
+      [
+       3.231,
+       6.021
+      ],
+      [
+       6.401,
+       9.143
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p5.webp",
+   "ko": [
+    "드디어 따뜻한 봄이 왔어요.",
+    "연못에 하얗고 아름다운 새들이 떠 있었어요.",
+    "\"와, 정말 예쁘다. 나도 저렇게 되고 싶어.\""
+   ],
+   "en": [
+    "At last, warm spring came again.",
+    "On the pond, there were beautiful white birds.",
+    "\"Oh, how lovely they are,\" said the duckling. \"I wish I could be like them.\""
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-05-a15b0fbb.mp3",
+     "normal": "audio/ko-normal-05-44500510.mp3",
+     "fast": "audio/ko-fast-05-ad60f0a0.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-05-9d35e9bd.mp3",
+     "normal": "audio/en-normal-05-bbeb5448.mp3",
+     "fast": "audio/en-fast-05-ee3794a4.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       2.613
+      ],
+      [
+       3.363,
+       6.827
+      ],
+      [
+       7.577,
+       12.992
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.254
+      ],
+      [
+       2.804,
+       5.742
+      ],
+      [
+       6.292,
+       10.885
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.99
+      ],
+      [
+       2.37,
+       4.924
+      ],
+      [
+       5.304,
+       9.283
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.388
+      ],
+      [
+       4.138,
+       7.559
+      ],
+      [
+       8.309,
+       13.791
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.912
+      ],
+      [
+       3.462,
+       6.362
+      ],
+      [
+       6.912,
+       11.555
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.557
+      ],
+      [
+       2.937,
+       5.444
+      ],
+      [
+       5.824,
+       9.857
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p6.webp",
+   "ko": [
+    "아기 오리는 고개를 숙여 물을 들여다보았어요.",
+    "그런데 물속에 비친 모습은 회색 아기 오리가 아니었어요.",
+    "길고 하얀 목을 가진 멋진 백조였어요!"
+   ],
+   "en": [
+    "The duckling looked down into the water.",
+    "But he did not see a grey duckling anymore.",
+    "He saw a beautiful white swan with a long neck!"
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-06-7bd0439f.mp3",
+     "normal": "audio/ko-normal-06-6ee936aa.mp3",
+     "fast": "audio/ko-fast-06-b8d920f6.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-06-6acfc82e.mp3",
+     "normal": "audio/en-normal-06-d0bb1bb1.mp3",
+     "fast": "audio/en-fast-06-3445785b.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.907
+      ],
+      [
+       4.657,
+       9.142
+      ],
+      [
+       9.892,
+       13.051
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.336
+      ],
+      [
+       3.886,
+       7.69
+      ],
+      [
+       8.24,
+       10.918
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.934
+      ],
+      [
+       3.314,
+       6.614
+      ],
+      [
+       6.994,
+       9.318
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       2.635
+      ],
+      [
+       3.385,
+       6.119
+      ],
+      [
+       6.869,
+       10.228
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.272
+      ],
+      [
+       2.822,
+       5.144
+      ],
+      [
+       5.694,
+       8.532
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.005
+      ],
+      [
+       2.385,
+       4.394
+      ],
+      [
+       4.774,
+       7.233
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p7.webp",
+   "ko": [
+    "백조들이 다가와 고개를 숙여 인사했어요.",
+    "\"안녕, 우리 친구야. 어서 와.\"",
+    "아기 백조의 마음이 따뜻해졌어요."
+   ],
+   "en": [
+    "The swans swam over and bowed their heads.",
+    "\"Hello, friend. Welcome home,\" they said.",
+    "The young swan's heart felt warm."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-07-e280ed1a.mp3",
+     "normal": "audio/ko-normal-07-eaf45665.mp3",
+     "fast": "audio/ko-fast-07-9e230500.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-07-fafc6352.mp3",
+     "normal": "audio/en-normal-07-d2b64cb4.mp3",
+     "fast": "audio/en-fast-07-a38d4989.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.681
+      ],
+      [
+       4.431,
+       8.687
+      ],
+      [
+       9.437,
+       12.219
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.155
+      ],
+      [
+       3.705,
+       7.308
+      ],
+      [
+       7.858,
+       10.221
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.769
+      ],
+      [
+       3.149,
+       6.279
+      ],
+      [
+       6.659,
+       8.707
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.676
+      ],
+      [
+       4.426,
+       7.474
+      ],
+      [
+       8.224,
+       10.624
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.162
+      ],
+      [
+       3.712,
+       6.298
+      ],
+      [
+       6.848,
+       8.883
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.762
+      ],
+      [
+       3.142,
+       5.381
+      ],
+      [
+       5.761,
+       7.526
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p8.webp",
+   "ko": [
+    "아기 백조는 새 친구들과 함께 노을 진 연못을 헤엄쳤어요.",
+    "모두 다르게 생겼어도, 누구나 소중해요.",
+    "아기 백조는 이제 정말 행복했답니다."
+   ],
+   "en": [
+    "The young swan swam with his new friends in the golden sunset.",
+    "We may all look different, and that's okay.",
+    "And the young swan was happy at last."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-08-268f0ff8.mp3",
+     "normal": "audio/ko-normal-08-1482d9e3.mp3",
+     "fast": "audio/ko-fast-08-1a529922.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-08-b9414429.mp3",
+     "normal": "audio/en-normal-08-70ea27fc.mp3",
+     "fast": "audio/en-fast-08-254e75de.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.203
+      ],
+      [
+       5.953,
+       9.368
+      ],
+      [
+       10.118,
+       13.535
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.444
+      ],
+      [
+       4.994,
+       7.887
+      ],
+      [
+       8.437,
+       11.344
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.895
+      ],
+      [
+       4.275,
+       6.793
+      ],
+      [
+       7.173,
+       9.69
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.718
+      ],
+      [
+       5.468,
+       8.303
+      ],
+      [
+       9.053,
+       11.547
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.038
+      ],
+      [
+       4.588,
+       6.994
+      ],
+      [
+       7.544,
+       9.651
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.539
+      ],
+      [
+       3.919,
+       6.007
+      ],
+      [
+       6.387,
+       8.215
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

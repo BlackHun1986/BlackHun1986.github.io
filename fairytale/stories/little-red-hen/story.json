@@ -1,0 +1,973 @@
+{
+ "id": "little-red-hen",
+ "title": {
+  "ko": "작은 빨간 암탉",
+  "en": "The Little Red Hen"
+ },
+ "source": "영국 옛이야기 (퍼블릭 도메인) 쉽게 다시 씀",
+ "cover": "img/cover-sm.webp",
+ "voices": {
+  "ko": "ko-KR-SunHiNeural",
+  "en": "en-US-AvaNeural"
+ },
+ "spreads": [
+  {
+   "img": "img/cover.webp",
+   "ko": [
+    "작은 빨간 암탉"
+   ],
+   "en": [
+    "The Little Red Hen"
+   ],
+   "title": true,
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-00-7dba9742.mp3",
+     "normal": "audio/ko-normal-00-e5ec0879.mp3",
+     "fast": "audio/ko-fast-00-d8ef33b1.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-00-8b5cff5b.mp3",
+     "normal": "audio/en-normal-00-745912bc.mp3",
+     "fast": "audio/en-fast-00-a23d53eb.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       1.831
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.591
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.422
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       1.523
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.327
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.182
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p1.webp",
+   "ko": [
+    "옛날 옛날 어느 농장에 작은 빨간 암탉이 살았어요.",
+    "암탉에게는 잠꾸러기 고양이, 게으른 강아지, 장난꾸러기 오리 친구가 있었지요."
+   ],
+   "en": [
+    "Once upon a time, a little red hen lived on a farm.",
+    "Her friends were a sleepy cat, a lazy dog, and a silly duck."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-01-4b204bc3.mp3",
+     "normal": "audio/ko-normal-01-986e54ac.mp3",
+     "fast": "audio/ko-fast-01-5c7e4117.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-01-5748f20b.mp3",
+     "normal": "audio/en-normal-01-41b21a37.mp3",
+     "fast": "audio/en-fast-01-3ee25667.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.746
+      ],
+      [
+       5.496,
+       12.831
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.06
+      ],
+      [
+       4.61,
+       10.822
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.554
+      ],
+      [
+       3.934,
+       9.332
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.785
+      ],
+      [
+       5.535,
+       10.755
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.096
+      ],
+      [
+       4.646,
+       9.065
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.586
+      ],
+      [
+       3.966,
+       7.799
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p2.webp",
+   "ko": [
+    "어느 날, 암탉이 밀 씨앗을 찾았어요.",
+    "\"이 씨앗 심는 거 누가 도와줄래?\"",
+    "\"난 싫어.\" 고양이도, 강아지도, 오리도 고개를 저었어요."
+   ],
+   "en": [
+    "One day, the hen found some wheat seeds.",
+    "\"Who will help me plant these seeds?\" she asked.",
+    "\"Not I,\" said the cat, the dog, and the duck."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-02-e69c202c.mp3",
+     "normal": "audio/ko-normal-02-4281767b.mp3",
+     "fast": "audio/ko-fast-02-63c40a0d.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-02-65496112.mp3",
+     "normal": "audio/en-normal-02-df48c1ac.mp3",
+     "fast": "audio/en-fast-02-c0cd8840.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.785
+      ],
+      [
+       4.535,
+       7.013
+      ],
+      [
+       7.763,
+       13.166
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.244
+      ],
+      [
+       3.794,
+       5.893
+      ],
+      [
+       6.443,
+       11.018
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.851
+      ],
+      [
+       3.231,
+       5.063
+      ],
+      [
+       5.443,
+       9.418
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.197
+      ],
+      [
+       3.947,
+       6.878
+      ],
+      [
+       7.628,
+       11.246
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.745
+      ],
+      [
+       3.295,
+       5.773
+      ],
+      [
+       6.323,
+       9.392
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.418
+      ],
+      [
+       2.798,
+       4.951
+      ],
+      [
+       5.331,
+       7.996
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p3.webp",
+   "ko": [
+    "\"그럼 나 혼자 할게.\"",
+    "암탉은 혼자서 씨앗을 심었어요.",
+    "그리고 날마다 물을 듬뿍 주었지요."
+   ],
+   "en": [
+    "\"Then I will do it myself,\" said the little red hen.",
+    "And she planted the seeds all by herself.",
+    "Every day, she gave them water."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-03-398638e6.mp3",
+     "normal": "audio/ko-normal-03-1e8b3890.mp3",
+     "fast": "audio/ko-fast-03-7ffdf75f.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-03-4a60d98f.mp3",
+     "normal": "audio/en-normal-03-3fa5a9c5.mp3",
+     "fast": "audio/en-fast-03-41c85d0a.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       2.031
+      ],
+      [
+       2.781,
+       5.57
+      ],
+      [
+       6.32,
+       9.293
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.758
+      ],
+      [
+       2.308,
+       4.661
+      ],
+      [
+       5.211,
+       7.742
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.565
+      ],
+      [
+       1.945,
+       3.996
+      ],
+      [
+       4.376,
+       6.568
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.391
+      ],
+      [
+       4.141,
+       7.21
+      ],
+      [
+       7.96,
+       10.251
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.911
+      ],
+      [
+       3.461,
+       6.061
+      ],
+      [
+       6.611,
+       8.553
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.559
+      ],
+      [
+       2.939,
+       5.196
+      ],
+      [
+       5.576,
+       7.255
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p4.webp",
+   "ko": [
+    "밀이 쑥쑥 자라서 노랗게 익었어요.",
+    "\"밀 베는 거 누가 도와줄래?\"",
+    "\"난 싫어.\" 친구들은 낮잠만 잤어요."
+   ],
+   "en": [
+    "The wheat grew tall and golden.",
+    "\"Who will help me cut the wheat?\" asked the hen.",
+    "\"Not I,\" said her friends, and they took a nap."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-04-04c972f3.mp3",
+     "normal": "audio/ko-normal-04-e9ff1bd6.mp3",
+     "fast": "audio/ko-fast-04-564c3fba.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-04-541b1775.mp3",
+     "normal": "audio/en-normal-04-0069a0c3.mp3",
+     "fast": "audio/en-fast-04-0a96c7a8.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.146
+      ],
+      [
+       3.896,
+       6.179
+      ],
+      [
+       6.929,
+       9.847
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.709
+      ],
+      [
+       3.259,
+       5.183
+      ],
+      [
+       5.733,
+       8.207
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.38
+      ],
+      [
+       2.76,
+       4.435
+      ],
+      [
+       4.815,
+       6.966
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       2.546
+      ],
+      [
+       3.296,
+       6.295
+      ],
+      [
+       7.045,
+       10.383
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.194
+      ],
+      [
+       2.744,
+       5.29
+      ],
+      [
+       5.84,
+       8.669
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.944
+      ],
+      [
+       2.324,
+       4.525
+      ],
+      [
+       4.905,
+       7.355
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p5.webp",
+   "ko": [
+    "그래서 암탉은 혼자 밀을 베었어요.",
+    "수레에 싣고 영차영차 방앗간까지 끌고 갔지요.",
+    "밀은 고운 밀가루가 되었어요."
+   ],
+   "en": [
+    "So the hen cut the wheat by herself.",
+    "She pulled it all the way to the mill.",
+    "There, the wheat became soft white flour."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-05-9297faf7.mp3",
+     "normal": "audio/ko-normal-05-30dfed63.mp3",
+     "fast": "audio/ko-fast-05-59f0daeb.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-05-8a7b68d7.mp3",
+     "normal": "audio/en-normal-05-827e95c7.mp3",
+     "fast": "audio/en-fast-05-f823d922.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.193
+      ],
+      [
+       3.943,
+       8.081
+      ],
+      [
+       8.831,
+       11.427
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.746
+      ],
+      [
+       3.296,
+       6.797
+      ],
+      [
+       7.347,
+       9.548
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.414
+      ],
+      [
+       2.794,
+       5.835
+      ],
+      [
+       6.215,
+       8.122
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       2.74
+      ],
+      [
+       3.49,
+       5.53
+      ],
+      [
+       6.28,
+       9.309
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.355
+      ],
+      [
+       2.905,
+       4.638
+      ],
+      [
+       5.188,
+       7.758
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.077
+      ],
+      [
+       2.457,
+       3.957
+      ],
+      [
+       4.337,
+       6.561
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p6.webp",
+   "ko": [
+    "\"빵 굽는 거 누가 도와줄래?\"",
+    "\"난 싫어.\" 이번에도 아무도 오지 않았어요.",
+    "암탉은 혼자 반죽을 조물조물 만들어 빵을 구웠어요."
+   ],
+   "en": [
+    "\"Who will help me bake the bread?\" asked the hen.",
+    "\"Not I,\" said her friends, again.",
+    "So she mixed the dough and baked the bread all by herself."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-06-77b17996.mp3",
+     "normal": "audio/ko-normal-06-82ce42c8.mp3",
+     "fast": "audio/ko-fast-06-a43b0337.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-06-559ab7cd.mp3",
+     "normal": "audio/en-normal-06-14121ffa.mp3",
+     "fast": "audio/en-fast-06-aecfc64e.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       2.511
+      ],
+      [
+       3.261,
+       6.472
+      ],
+      [
+       7.222,
+       11.514
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.168
+      ],
+      [
+       2.718,
+       5.431
+      ],
+      [
+       5.981,
+       9.609
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.913
+      ],
+      [
+       2.293,
+       4.654
+      ],
+      [
+       5.034,
+       8.193
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.303
+      ],
+      [
+       4.053,
+       6.678
+      ],
+      [
+       7.428,
+       11.583
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.837
+      ],
+      [
+       3.387,
+       5.614
+      ],
+      [
+       6.164,
+       9.688
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.485
+      ],
+      [
+       2.865,
+       4.792
+      ],
+      [
+       5.172,
+       8.221
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p7.webp",
+   "ko": [
+    "곧 농장 가득 고소한 빵 냄새가 퍼졌어요.",
+    "\"이 빵 먹는 거 누가 도와줄래?\"",
+    "\"나! 나! 나!\" 고양이도, 강아지도, 오리도 달려왔어요."
+   ],
+   "en": [
+    "Soon, a warm, yummy smell filled the farm.",
+    "\"Who will help me eat the bread?\" asked the hen.",
+    "\"I will! I will! I will!\" cried the cat, the dog, and the duck."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-07-74770fd1.mp3",
+     "normal": "audio/ko-normal-07-4c9b15f1.mp3",
+     "fast": "audio/ko-fast-07-07930b83.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-07-cc19360c.mp3",
+     "normal": "audio/en-normal-07-f2a70c48.mp3",
+     "fast": "audio/en-fast-07-95183a0b.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.004
+      ],
+      [
+       4.754,
+       7.249
+      ],
+      [
+       7.999,
+       16.262
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.432
+      ],
+      [
+       3.982,
+       6.098
+      ],
+      [
+       6.648,
+       13.643
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.014
+      ],
+      [
+       3.394,
+       5.23
+      ],
+      [
+       5.61,
+       11.68
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.5
+      ],
+      [
+       5.25,
+       8.174
+      ],
+      [
+       8.924,
+       15.313
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.852
+      ],
+      [
+       4.402,
+       6.879
+      ],
+      [
+       7.429,
+       12.838
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.373
+      ],
+      [
+       3.753,
+       5.894
+      ],
+      [
+       6.274,
+       10.968
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p8.webp",
+   "ko": [
+    "\"너희는 하나도 안 도와줬잖아.\" 암탉이 말했어요.",
+    "친구들은 미안해서 얼굴이 빨개졌어요.",
+    "그다음부터는 다 함께 일하고, 다 함께 맛있게 나눠 먹었답니다."
+   ],
+   "en": [
+    "\"But you did not help me,\" said the hen.",
+    "Her friends felt sorry.",
+    "From then on, they all worked together, and they all shared the bread."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-08-0fe29c79.mp3",
+     "normal": "audio/ko-normal-08-2f842ebb.mp3",
+     "fast": "audio/ko-fast-08-6b4d69e2.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-08-b5ced03d.mp3",
+     "normal": "audio/en-normal-08-2e4f7019.mp3",
+     "fast": "audio/en-fast-08-8d2fcbc5.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.132
+      ],
+      [
+       4.882,
+       8.282
+      ],
+      [
+       9.032,
+       14.476
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.537
+      ],
+      [
+       4.087,
+       6.971
+      ],
+      [
+       7.521,
+       12.142
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.098
+      ],
+      [
+       3.478,
+       5.98
+      ],
+      [
+       6.36,
+       10.367
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       2.338
+      ],
+      [
+       3.088,
+       4.874
+      ],
+      [
+       5.624,
+       10.565
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.019
+      ],
+      [
+       2.569,
+       4.084
+      ],
+      [
+       4.634,
+       8.821
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.785
+      ],
+      [
+       2.165,
+       3.477
+      ],
+      [
+       3.857,
+       7.487
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

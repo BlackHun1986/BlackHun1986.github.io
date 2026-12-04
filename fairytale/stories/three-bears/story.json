@@ -1,0 +1,999 @@
+{
+ "id": "three-bears",
+ "title": {
+  "ko": "골디락스와 곰 세 마리",
+  "en": "Goldilocks and the Three Bears"
+ },
+ "source": "영국 옛이야기 (퍼블릭 도메인) 쉽게 다시 씀, 다정한 결말",
+ "cover": "img/cover-sm.webp",
+ "voices": {
+  "ko": "ko-KR-SunHiNeural",
+  "en": "en-US-AvaNeural"
+ },
+ "spreads": [
+  {
+   "img": "img/cover.webp",
+   "ko": [
+    "골디락스와 곰 세 마리"
+   ],
+   "en": [
+    "Goldilocks and the Three Bears"
+   ],
+   "title": true,
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-00-eec5b5af.mp3",
+     "normal": "audio/ko-normal-00-5675bf28.mp3",
+     "fast": "audio/ko-fast-00-2d322bfe.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-00-46c69ed6.mp3",
+     "normal": "audio/en-normal-00-4ef0e2e5.mp3",
+     "fast": "audio/en-fast-00-16adb3b5.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       2.438
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.101
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.851
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       2.604
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.25
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.974
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p1.webp",
+   "ko": [
+    "숲속 작은 집에 곰 세 마리가 살았어요.",
+    "아빠 곰, 엄마 곰, 그리고 아기 곰이에요.",
+    "\"죽이 식을 동안 산책 다녀오자.\" 곰들은 모자를 쓰고 나갔어요."
+   ],
+   "en": [
+    "In a little house in the woods lived three bears.",
+    "There was Papa Bear, Mama Bear, and Baby Bear.",
+    "\"Let's take a walk while our porridge cools,\" they said."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-01-32d7bc7b.mp3",
+     "normal": "audio/ko-normal-01-e7e8e249.mp3",
+     "fast": "audio/ko-fast-01-af9b23be.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-01-1fd48f7f.mp3",
+     "normal": "audio/en-normal-01-a9c544b0.mp3",
+     "fast": "audio/en-fast-01-7e27aa6f.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.677
+      ],
+      [
+       4.427,
+       9.079
+      ],
+      [
+       9.829,
+       15.218
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.153
+      ],
+      [
+       3.703,
+       7.635
+      ],
+      [
+       8.185,
+       12.756
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.773
+      ],
+      [
+       3.153,
+       6.57
+      ],
+      [
+       6.95,
+       10.921
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.456
+      ],
+      [
+       4.206,
+       7.874
+      ],
+      [
+       8.624,
+       11.666
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.966
+      ],
+      [
+       3.516,
+       6.627
+      ],
+      [
+       7.178,
+       9.756
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.602
+      ],
+      [
+       2.982,
+       5.678
+      ],
+      [
+       6.058,
+       8.288
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p2.webp",
+   "ko": [
+    "그때 골디락스라는 여자아이가 작은 집을 발견했어요.",
+    "식탁 위에 죽 세 그릇이 있었어요.",
+    "\"앗 뜨거! 앗 차가워! 이건 딱 좋아!\" 골디락스는 작은 그릇을 다 먹어 버렸어요."
+   ],
+   "en": [
+    "Just then, a girl named Goldilocks found the little house.",
+    "On the table were three bowls of porridge.",
+    "\"Too hot! Too cold! This one is just right!\" And she ate it all up."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-02-2b26de16.mp3",
+     "normal": "audio/ko-normal-02-34adb2c9.mp3",
+     "fast": "audio/ko-fast-02-f7427fee.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-02-79f49237.mp3",
+     "normal": "audio/en-normal-02-70271582.mp3",
+     "fast": "audio/en-fast-02-84161ea5.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.838
+      ],
+      [
+       5.588,
+       8.452
+      ],
+      [
+       9.202,
+       19.01
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.135
+      ],
+      [
+       4.685,
+       7.111
+      ],
+      [
+       7.661,
+       15.973
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.627
+      ],
+      [
+       4.007,
+       6.12
+      ],
+      [
+       6.5,
+       13.71
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.896
+      ],
+      [
+       5.646,
+       8.538
+      ],
+      [
+       9.288,
+       15.628
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.196
+      ],
+      [
+       4.746,
+       7.204
+      ],
+      [
+       7.754,
+       13.131
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.656
+      ],
+      [
+       4.036,
+       6.162
+      ],
+      [
+       6.542,
+       11.199
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p3.webp",
+   "ko": [
+    "거실에는 의자 세 개가 있었어요.",
+    "골디락스는 제일 작은 의자에 앉았어요.",
+    "그런데 우지끈! 의자 다리가 빠져 버렸어요. \"어머나!\""
+   ],
+   "en": [
+    "In the living room were three chairs.",
+    "Goldilocks sat in the smallest chair.",
+    "But crack! A leg came off. \"Oops!\""
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-03-b4dd627c.mp3",
+     "normal": "audio/ko-normal-03-e9864250.mp3",
+     "fast": "audio/ko-fast-03-19f31612.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-03-ca00d814.mp3",
+     "normal": "audio/en-normal-03-885db3de.mp3",
+     "fast": "audio/en-fast-03-79124a24.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.027
+      ],
+      [
+       3.777,
+       7.407
+      ],
+      [
+       8.157,
+       14.976
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.602
+      ],
+      [
+       3.152,
+       6.225
+      ],
+      [
+       6.775,
+       12.55
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.297
+      ],
+      [
+       2.677,
+       5.335
+      ],
+      [
+       5.715,
+       10.727
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       2.746
+      ],
+      [
+       3.496,
+       6.385
+      ],
+      [
+       7.135,
+       10.807
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.369
+      ],
+      [
+       2.919,
+       5.371
+      ],
+      [
+       5.921,
+       9.038
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.081
+      ],
+      [
+       2.461,
+       4.58
+      ],
+      [
+       4.96,
+       7.65
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p4.webp",
+   "ko": [
+    "골디락스는 너무 졸려서 위층으로 올라갔어요.",
+    "침대 세 개 중에 제일 작은 침대가 딱 좋았어요.",
+    "골디락스는 새근새근 잠이 들었어요."
+   ],
+   "en": [
+    "Goldilocks felt very sleepy, so she went upstairs.",
+    "Of the three beds, the smallest bed was just right.",
+    "Soon, she was fast asleep."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-04-f59dfd76.mp3",
+     "normal": "audio/ko-normal-04-d2d53412.mp3",
+     "fast": "audio/ko-fast-04-1d49409d.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-04-e3edf52a.mp3",
+     "normal": "audio/en-normal-04-38319a58.mp3",
+     "fast": "audio/en-fast-04-26333980.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.052
+      ],
+      [
+       4.802,
+       9.006
+      ],
+      [
+       9.756,
+       12.987
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.462
+      ],
+      [
+       4.012,
+       7.572
+      ],
+      [
+       8.122,
+       10.864
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.044
+      ],
+      [
+       3.424,
+       6.517
+      ],
+      [
+       6.897,
+       9.272
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.607
+      ],
+      [
+       5.357,
+       9.338
+      ],
+      [
+       10.088,
+       12.864
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.936
+      ],
+      [
+       4.486,
+       7.864
+      ],
+      [
+       8.414,
+       10.763
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.453
+      ],
+      [
+       3.833,
+       6.761
+      ],
+      [
+       7.141,
+       9.179
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p5.webp",
+   "ko": [
+    "곰 세 마리가 산책에서 돌아왔어요.",
+    "\"누가 내 죽을 먹었지?\" 아빠 곰이 말했어요.",
+    "\"누가 내 죽을 다 먹어 버렸어요!\" 아기 곰이 눈을 동그랗게 떴어요."
+   ],
+   "en": [
+    "The three bears came home from their walk.",
+    "\"Someone has been eating my porridge,\" said Papa Bear.",
+    "\"Someone ate all of mine!\" said Baby Bear, with big round eyes."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-05-f41653db.mp3",
+     "normal": "audio/ko-normal-05-9f836059.mp3",
+     "fast": "audio/ko-fast-05-511d24ce.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-05-d6566338.mp3",
+     "normal": "audio/en-normal-05-e790cbaf.mp3",
+     "fast": "audio/en-fast-05-8b3058e3.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.241
+      ],
+      [
+       3.991,
+       7.731
+      ],
+      [
+       8.481,
+       13.955
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.793
+      ],
+      [
+       3.343,
+       6.508
+      ],
+      [
+       7.058,
+       11.698
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.45
+      ],
+      [
+       2.83,
+       5.588
+      ],
+      [
+       5.968,
+       9.996
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       2.884
+      ],
+      [
+       3.634,
+       7.063
+      ],
+      [
+       7.813,
+       12.829
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.489
+      ],
+      [
+       3.039,
+       5.944
+      ],
+      [
+       6.494,
+       10.751
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.182
+      ],
+      [
+       2.562,
+       5.08
+      ],
+      [
+       5.46,
+       9.145
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p6.webp",
+   "ko": [
+    "곰들은 살금살금 위층으로 올라갔어요.",
+    "\"누가 내 침대에서 자고 있어요!\" 아기 곰이 말했어요.",
+    "골디락스가 눈을 번쩍 떴어요."
+   ],
+   "en": [
+    "The bears tiptoed upstairs.",
+    "\"Someone is sleeping in my bed!\" said Baby Bear.",
+    "Goldilocks opened her eyes."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-06-3351f2f7.mp3",
+     "normal": "audio/ko-normal-06-c46db8a9.mp3",
+     "fast": "audio/ko-fast-06-7a9f945d.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-06-21d1d201.mp3",
+     "normal": "audio/en-normal-06-8c252ded.mp3",
+     "fast": "audio/en-fast-06-e1a433e2.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.759
+      ],
+      [
+       4.509,
+       8.936
+      ],
+      [
+       9.686,
+       12.452
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.232
+      ],
+      [
+       3.782,
+       7.533
+      ],
+      [
+       8.083,
+       10.43
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.833
+      ],
+      [
+       3.213,
+       6.467
+      ],
+      [
+       6.847,
+       8.877
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       2.202
+      ],
+      [
+       2.952,
+       6.491
+      ],
+      [
+       7.241,
+       9.335
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.908
+      ],
+      [
+       2.458,
+       5.463
+      ],
+      [
+       6.013,
+       7.791
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.682
+      ],
+      [
+       2.062,
+       4.668
+      ],
+      [
+       5.048,
+       6.583
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p7.webp",
+   "ko": [
+    "\"정말 미안해요.\" 골디락스가 말했어요.",
+    "\"마음대로 들어와서 죽도 먹고, 의자도 망가뜨렸어요.\"",
+    "골디락스는 아기 곰과 함께 의자를 고쳤어요."
+   ],
+   "en": [
+    "\"I'm so sorry,\" said Goldilocks.",
+    "\"I came in without asking, ate your porridge, and broke your chair.\"",
+    "Then she helped Baby Bear fix his little chair."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-07-96307285.mp3",
+     "normal": "audio/ko-normal-07-498cfecf.mp3",
+     "fast": "audio/ko-fast-07-f875c575.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-07-170339c7.mp3",
+     "normal": "audio/en-normal-07-ca4711fb.mp3",
+     "fast": "audio/en-fast-07-cb130e74.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.81
+      ],
+      [
+       4.56,
+       9.398
+      ],
+      [
+       10.148,
+       14.313
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.269
+      ],
+      [
+       3.819,
+       7.908
+      ],
+      [
+       8.458,
+       11.986
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.876
+      ],
+      [
+       3.256,
+       6.806
+      ],
+      [
+       7.186,
+       10.25
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       2.807
+      ],
+      [
+       3.557,
+       8.173
+      ],
+      [
+       8.923,
+       12.13
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.424
+      ],
+      [
+       2.974,
+       6.888
+      ],
+      [
+       7.438,
+       10.159
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.139
+      ],
+      [
+       2.519,
+       5.907
+      ],
+      [
+       6.287,
+       8.64
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p8.webp",
+   "ko": [
+    "엄마 곰이 따뜻한 죽을 새로 끓여 주었어요.",
+    "다 함께 둘러앉아 맛있게 먹었지요.",
+    "그날부터 골디락스와 아기 곰은 좋은 친구가 되었답니다."
+   ],
+   "en": [
+    "Mama Bear made a new pot of warm porridge.",
+    "They all sat down and ate together.",
+    "And from that day on, Goldilocks and Baby Bear were good friends."
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-08-3b645b3c.mp3",
+     "normal": "audio/ko-normal-08-92243687.mp3",
+     "fast": "audio/ko-fast-08-2779d5ad.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-08-8d1225da.mp3",
+     "normal": "audio/en-normal-08-5fdc2821.mp3",
+     "fast": "audio/en-fast-08-70e60cb2.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.68
+      ],
+      [
+       4.43,
+       7.283
+      ],
+      [
+       8.033,
+       12.894
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.15
+      ],
+      [
+       3.7,
+       6.115
+      ],
+      [
+       6.665,
+       10.779
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.773
+      ],
+      [
+       3.153,
+       5.253
+      ],
+      [
+       5.633,
+       9.199
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.559
+      ],
+      [
+       4.309,
+       6.609
+      ],
+      [
+       7.359,
+       12.966
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.057
+      ],
+      [
+       3.607,
+       5.557
+      ],
+      [
+       6.107,
+       10.856
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.677
+      ],
+      [
+       3.057,
+       4.745
+      ],
+      [
+       5.125,
+       9.245
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

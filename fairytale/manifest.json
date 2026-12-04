@@ -1,0 +1,17 @@
+{
+  "name": "그림 동화책",
+  "short_name": "동화책",
+  "description": "책장을 넘기며 한글·영어 동화를 들어요 (6권, 새 책이 계속 추가돼요)",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#f6deb0",
+  "theme_color": "#f3c27a",
+  "lang": "ko",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
