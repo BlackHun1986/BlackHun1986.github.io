@@ -7,8 +7,20 @@
  "source": "이솝 우화 (퍼블릭 도메인) 쉽게 다시 씀",
  "cover": "img/cover-sm.webp",
  "voices": {
-  "ko": "ko-KR-SunHiNeural",
-  "en": "en-US-AvaNeural"
+  "narrator": {
+   "ko": "ko-KR-SunHiNeural",
+   "en": "en-US-AvaNeural"
+  },
+  "roles": {
+   "lion": {
+    "ko": "ko-KR-HyunsuMultilingualNeural",
+    "en": "en-US-AndrewNeural"
+   },
+   "mouse": {
+    "ko": "ko-KR-SunHiNeural",
+    "en": "en-US-MichelleNeural"
+   }
+  }
  },
  "spreads": [
   {
@@ -84,6 +96,10 @@
    "en": [
     "A big lion was sleeping in the warm sun.",
     "Snore, snore."
+   ],
+   "speakers": [
+    [],
+    []
    ],
    "audio": {
     "ko": {
@@ -175,6 +191,11 @@
     "A little mouse ran right over the lion's head.",
     "Tickle, tickle!",
     "The lion opened one eye."
+   ],
+   "speakers": [
+    [],
+    [],
+    []
    ],
    "audio": {
     "ko": {
@@ -291,16 +312,25 @@
     "\"Please let me go,\" said the mouse.",
     "\"One day, I will help you too.\""
    ],
+   "speakers": [
+    [],
+    [
+     "mouse"
+    ],
+    [
+     "mouse"
+    ]
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-03-a5267b54.mp3",
-     "normal": "audio/ko-normal-03-69e55ccb.mp3",
-     "fast": "audio/ko-fast-03-0a26c40e.mp3"
+     "slow": "audio/ko-slow-03-b9ab2fd5.mp3",
+     "normal": "audio/ko-normal-03-900d1dd7.mp3",
+     "fast": "audio/ko-fast-03-4867610d.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-03-f0fec32e.mp3",
-     "normal": "audio/en-normal-03-31692e60.mp3",
-     "fast": "audio/en-fast-03-03358c5a.mp3"
+     "slow": "audio/en-slow-03-e6608382.mp3",
+     "normal": "audio/en-normal-03-921bd6c8.mp3",
+     "fast": "audio/en-fast-03-f31dbe21.mp3"
     }
    },
    "times": {
@@ -308,43 +338,43 @@
      "slow": [
       [
        0.25,
-       4.331
+       4.33
       ],
       [
-       5.081,
-       8.174
+       5.08,
+       8.161
       ],
       [
-       8.924,
-       12.132
+       8.911,
+       12.117
       ]
      ],
      "normal": [
       [
        0.25,
-       3.705
+       3.704
       ],
       [
-       4.255,
-       6.873
+       4.254,
+       6.839
       ],
       [
-       7.423,
-       10.136
+       7.389,
+       10.102
       ]
      ],
      "fast": [
       [
        0.25,
-       3.257
+       3.256
       ],
       [
-       3.637,
-       5.916
+       3.636,
+       5.861
       ],
       [
-       6.296,
-       8.661
+       6.241,
+       8.605
       ]
      ]
     },
@@ -352,43 +382,43 @@
      "slow": [
       [
        0.25,
-       3.732
+       3.731
       ],
       [
-       4.482,
-       6.418
+       4.481,
+       6.899
       ],
       [
-       7.168,
-       9.224
+       7.649,
+       9.875
       ]
      ],
      "normal": [
       [
        0.25,
-       3.205
+       3.204
       ],
       [
-       3.755,
-       5.389
+       3.754,
+       5.779
       ],
       [
-       5.939,
-       7.683
+       6.329,
+       8.218
       ]
      ],
      "fast": [
       [
        0.25,
-       2.81
+       2.809
       ],
       [
-       3.19,
-       4.61
+       3.189,
+       4.9
       ],
       [
-       4.99,
-       6.492
+       5.28,
+       6.91
       ]
      ]
     }
@@ -406,16 +436,23 @@
     "But the lion was kind.",
     "He lifted his paw, and let the mouse go."
    ],
+   "speakers": [
+    [
+     "lion"
+    ],
+    [],
+    []
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-04-1a0b2001.mp3",
-     "normal": "audio/ko-normal-04-b6a20de0.mp3",
-     "fast": "audio/ko-fast-04-14c720d5.mp3"
+     "slow": "audio/ko-slow-04-69c0dd97.mp3",
+     "normal": "audio/ko-normal-04-3c013aa5.mp3",
+     "fast": "audio/ko-fast-04-07921bf5.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-04-7e68b18e.mp3",
-     "normal": "audio/en-normal-04-0253fd13.mp3",
-     "fast": "audio/en-fast-04-2e4c0834.mp3"
+     "slow": "audio/en-slow-04-d1dda1de.mp3",
+     "normal": "audio/en-normal-04-89025581.mp3",
+     "fast": "audio/en-fast-04-8563938c.mp3"
     }
    },
    "times": {
@@ -423,43 +460,43 @@
      "slow": [
       [
        0.25,
-       4.108
+       4.448
       ],
       [
-       4.858,
-       8.809
+       5.198,
+       9.148
       ],
       [
-       9.558,
-       12.123
+       9.898,
+       12.462
       ]
      ],
      "normal": [
       [
        0.25,
-       3.517
+       3.811
       ],
       [
-       4.067,
-       7.417
+       4.361,
+       7.71
       ],
       [
-       7.967,
-       10.143
+       8.26,
+       10.436
       ]
      ],
      "fast": [
       [
        0.25,
-       3.088
+       3.339
       ],
       [
-       3.468,
-       6.376
+       3.719,
+       6.626
       ],
       [
-       6.756,
-       8.635
+       7.006,
+       8.884
       ]
      ]
     },
@@ -467,43 +504,43 @@
      "slow": [
       [
        0.25,
-       4.77
+       4.307
       ],
       [
-       5.52,
-       7.109
+       5.057,
+       6.644
       ],
       [
-       7.859,
-       10.878
+       7.394,
+       10.413
       ]
      ],
      "normal": [
       [
        0.25,
-       4.08
+       3.658
       ],
       [
-       4.63,
-       5.981
+       4.208,
+       5.558
       ],
       [
-       6.531,
-       9.09
+       6.108,
+       8.667
       ]
      ],
      "fast": [
       [
        0.25,
-       3.58
+       3.189
       ],
       [
-       3.96,
-       5.118
+       3.569,
+       4.725
       ],
       [
-       5.498,
-       7.716
+       5.105,
+       7.323
       ]
      ]
     }
@@ -521,16 +558,23 @@
     "He pulled and pulled, but he could not get out.",
     "\"Help! Somebody, help!\""
    ],
+   "speakers": [
+    [],
+    [],
+    [
+     "lion"
+    ]
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-05-6423fe37.mp3",
-     "normal": "audio/ko-normal-05-318f8319.mp3",
-     "fast": "audio/ko-fast-05-4d8dfdb6.mp3"
+     "slow": "audio/ko-slow-05-c75d8a5d.mp3",
+     "normal": "audio/ko-normal-05-516b7992.mp3",
+     "fast": "audio/ko-fast-05-a18667af.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-05-44c4dcef.mp3",
-     "normal": "audio/en-normal-05-b9f5b8c7.mp3",
-     "fast": "audio/en-fast-05-950d3a32.mp3"
+     "slow": "audio/en-slow-05-9d35e724.mp3",
+     "normal": "audio/en-normal-05-c54ddc7a.mp3",
+     "fast": "audio/en-fast-05-d6df99ad.mp3"
     }
    },
    "times": {
@@ -538,29 +582,29 @@
      "slow": [
       [
        0.25,
-       4.675
+       4.674
       ],
       [
-       5.425,
-       8.517
+       5.424,
+       8.515
       ],
       [
-       9.267,
-       10.699
+       9.265,
+       10.873
       ]
      ],
      "normal": [
       [
        0.25,
-       3.995
+       3.994
       ],
       [
-       4.545,
-       7.16
+       4.544,
+       7.159
       ],
       [
-       7.71,
-       8.918
+       7.709,
+       9.074
       ]
      ],
      "fast": [
@@ -570,11 +614,11 @@
       ],
       [
        3.888,
-       6.164
+       6.163
       ],
       [
-       6.544,
-       7.587
+       6.543,
+       7.725
       ]
      ]
     },
@@ -582,43 +626,43 @@
      "slow": [
       [
        0.25,
-       4.391
+       4.39
       ],
       [
-       5.141,
-       8.555
+       5.14,
+       8.554
       ],
       [
-       9.305,
-       11.472
+       9.304,
+       11.382
       ]
      ],
      "normal": [
       [
        0.25,
-       3.767
+       3.766
       ],
       [
-       4.317,
-       7.204
+       4.316,
+       7.203
       ],
       [
-       7.754,
-       9.592
+       7.753,
+       9.516
       ]
      ],
      "fast": [
       [
        0.25,
-       3.293
+       3.292
       ],
       [
-       3.673,
-       6.18
+       3.672,
+       6.178
       ],
       [
-       6.56,
-       8.151
+       6.558,
+       8.091
       ]
      ]
     }
@@ -636,16 +680,23 @@
     "\"I'm coming!\" she called.",
     "She ran as fast as her little legs could go."
    ],
+   "speakers": [
+    [],
+    [
+     "mouse"
+    ],
+    []
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-06-5ea1e77a.mp3",
-     "normal": "audio/ko-normal-06-ff58f258.mp3",
-     "fast": "audio/ko-fast-06-bf0610e4.mp3"
+     "slow": "audio/ko-slow-06-e3e200df.mp3",
+     "normal": "audio/ko-normal-06-07e36049.mp3",
+     "fast": "audio/ko-fast-06-dc0d5dd1.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-06-6a4760af.mp3",
-     "normal": "audio/en-normal-06-45c7995f.mp3",
-     "fast": "audio/en-fast-06-f4c4f3eb.mp3"
+     "slow": "audio/en-slow-06-1dfa8ec8.mp3",
+     "normal": "audio/en-normal-06-f440db23.mp3",
+     "fast": "audio/en-fast-06-d0d94824.mp3"
     }
    },
    "times": {
@@ -657,25 +708,25 @@
       ],
       [
        3.726,
-       4.821
+       4.819
       ],
       [
-       5.571,
-       8.699
+       5.569,
+       8.697
       ]
      ],
      "normal": [
       [
        0.25,
-       2.557
+       2.556
       ],
       [
-       3.107,
-       4.032
+       3.106,
+       4.031
       ],
       [
-       4.582,
-       7.236
+       4.581,
+       7.234
       ]
      ],
      "fast": [
@@ -685,11 +736,11 @@
       ],
       [
        2.639,
-       3.445
+       3.443
       ],
       [
-       3.825,
-       6.133
+       3.823,
+       6.13
       ]
      ]
     },
@@ -697,29 +748,29 @@
      "slow": [
       [
        0.25,
-       2.003
+       2.002
       ],
       [
-       2.753,
-       4.367
+       2.752,
+       4.573
       ],
       [
-       5.117,
-       8.439
+       5.323,
+       8.645
       ]
      ],
      "normal": [
       [
        0.25,
-       1.737
+       1.736
       ],
       [
-       2.287,
-       3.657
+       2.286,
+       3.803
       ],
       [
-       4.207,
-       7.022
+       4.353,
+       7.168
       ]
      ],
      "fast": [
@@ -729,11 +780,11 @@
       ],
       [
        1.913,
-       3.086
+       3.198
       ],
       [
-       3.466,
-       5.907
+       3.578,
+       6.018
       ]
      ]
     }
@@ -750,6 +801,11 @@
     "The mouse nibbled the ropes with her tiny teeth.",
     "Nibble, nibble, snap!",
     "One by one, the ropes broke."
+   ],
+   "speakers": [
+    [],
+    [],
+    []
    ],
    "audio": {
     "ko": {
@@ -866,16 +922,23 @@
     "\"Thank you, little friend,\" he said.",
     "Even a small friend can be a big help. And the two became best friends."
    ],
+   "speakers": [
+    [],
+    [
+     "lion"
+    ],
+    []
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-08-1e92ae5e.mp3",
-     "normal": "audio/ko-normal-08-d443bb61.mp3",
-     "fast": "audio/ko-fast-08-147760c6.mp3"
+     "slow": "audio/ko-slow-08-d4d7eed1.mp3",
+     "normal": "audio/ko-normal-08-2a718af6.mp3",
+     "fast": "audio/ko-fast-08-1be651ee.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-08-bdd0bcba.mp3",
-     "normal": "audio/en-normal-08-f665154a.mp3",
-     "fast": "audio/en-fast-08-65549c64.mp3"
+     "slow": "audio/en-slow-08-4256d7eb.mp3",
+     "normal": "audio/en-normal-08-c579a0e3.mp3",
+     "fast": "audio/en-fast-08-991127d1.mp3"
     }
    },
    "times": {
@@ -883,15 +946,15 @@
      "slow": [
       [
        0.25,
-       2.699
+       2.698
       ],
       [
-       3.449,
-       5.742
+       3.448,
+       6.221
       ],
       [
-       6.492,
-       13.442
+       6.971,
+       13.921
       ]
      ],
      "normal": [
@@ -901,25 +964,25 @@
       ],
       [
        2.871,
-       4.814
+       5.228
       ],
       [
-       5.364,
-       11.258
+       5.778,
+       11.671
       ]
      ],
      "fast": [
       [
        0.25,
-       2.049
+       2.048
       ],
       [
-       2.429,
-       4.12
+       2.428,
+       4.467
       ],
       [
-       4.5,
-       9.609
+       4.847,
+       9.956
       ]
      ]
     },
@@ -931,39 +994,39 @@
       ],
       [
        2.371,
-       4.364
+       5.002
       ],
       [
-       5.114,
-       10.545
+       5.752,
+       11.181
       ]
      ],
      "normal": [
       [
        0.25,
-       1.416
+       1.415
       ],
       [
-       1.966,
-       3.653
+       1.965,
+       4.164
       ],
       [
-       4.203,
-       8.817
+       4.714,
+       9.328
       ]
      ],
      "fast": [
       [
        0.25,
-       1.257
+       1.256
       ],
       [
-       1.637,
-       3.102
+       1.636,
+       3.52
       ],
       [
-       3.482,
-       7.47
+       3.9,
+       7.888
       ]
      ]
     }

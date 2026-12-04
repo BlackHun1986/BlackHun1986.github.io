@@ -7,8 +7,24 @@
  "source": "이솝 우화 (퍼블릭 도메인) 쉽게 다시 씀",
  "cover": "img/cover-sm.webp",
  "voices": {
-  "ko": "ko-KR-SunHiNeural",
-  "en": "en-US-AvaNeural"
+  "narrator": {
+   "ko": "ko-KR-SunHiNeural",
+   "en": "en-US-AvaNeural"
+  },
+  "roles": {
+   "hare": {
+    "ko": "ko-KR-InJoonNeural",
+    "en": "en-US-GuyNeural"
+   },
+   "owl": {
+    "ko": "ko-KR-HyunsuMultilingualNeural",
+    "en": "en-GB-RyanNeural"
+   },
+   "tortoise": {
+    "ko": "ko-KR-HyunsuMultilingualNeural",
+    "en": "en-GB-ThomasNeural"
+   }
+  }
  },
  "spreads": [
   {
@@ -87,16 +103,25 @@
     "\"You are so slow!\" laughed the hare.",
     "The tortoise just smiled. \"Then let's have a race.\""
    ],
+   "speakers": [
+    [],
+    [
+     "hare"
+    ],
+    [
+     "tortoise"
+    ]
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-01-1bd0f44c.mp3",
-     "normal": "audio/ko-normal-01-45411b68.mp3",
-     "fast": "audio/ko-fast-01-1933bab2.mp3"
+     "slow": "audio/ko-slow-01-cd193933.mp3",
+     "normal": "audio/ko-normal-01-c3bd53a0.mp3",
+     "fast": "audio/ko-fast-01-66ddafdd.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-01-ebed4527.mp3",
-     "normal": "audio/en-normal-01-98633252.mp3",
-     "fast": "audio/en-fast-01-8002612a.mp3"
+     "slow": "audio/en-slow-01-4c410af9.mp3",
+     "normal": "audio/en-normal-01-ed4524a8.mp3",
+     "fast": "audio/en-fast-01-5e5492c8.mp3"
     }
    },
    "times": {
@@ -104,43 +129,43 @@
      "slow": [
       [
        0.25,
-       5.125
+       5.124
       ],
       [
-       5.875,
-       10.932
+       5.874,
+       11.081
       ],
       [
-       11.682,
-       17.405
+       11.831,
+       17.029
       ]
      ],
      "normal": [
       [
        0.25,
-       4.385
+       4.384
       ],
       [
        4.934,
-       9.216
+       9.319
       ],
       [
-       9.766,
-       14.616
+       9.869,
+       14.249
       ]
      ],
      "fast": [
       [
        0.25,
-       3.844
+       3.843
       ],
       [
-       4.224,
-       7.945
+       4.223,
+       7.988
       ],
       [
-       8.325,
-       12.539
+       8.368,
+       12.143
       ]
      ]
     },
@@ -148,43 +173,43 @@
      "slow": [
       [
        0.25,
-       4.542
+       4.541
       ],
       [
-       5.292,
-       7.988
+       5.291,
+       7.817
       ],
       [
-       8.738,
-       12.601
+       8.567,
+       11.992
       ]
      ],
      "normal": [
       [
        0.25,
-       3.885
+       3.884
       ],
       [
-       4.435,
-       6.719
+       4.434,
+       6.547
       ],
       [
-       7.269,
-       10.513
+       7.097,
+       9.932
       ]
      ],
      "fast": [
       [
        0.25,
-       3.399
+       3.398
       ],
       [
-       3.779,
-       5.761
+       3.778,
+       5.568
       ],
       [
-       6.141,
-       8.944
+       5.948,
+       8.388
       ]
      ]
     }
@@ -202,16 +227,23 @@
     "The owl lifted his wing.",
     "\"Ready, set, go!\""
    ],
+   "speakers": [
+    [],
+    [],
+    [
+     "owl"
+    ]
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-02-9651044b.mp3",
-     "normal": "audio/ko-normal-02-3897b82f.mp3",
-     "fast": "audio/ko-fast-02-0d1df34b.mp3"
+     "slow": "audio/ko-slow-02-4e08e780.mp3",
+     "normal": "audio/ko-normal-02-eef98d52.mp3",
+     "fast": "audio/ko-fast-02-489b4a52.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-02-68c95b13.mp3",
-     "normal": "audio/en-normal-02-3a3b9150.mp3",
-     "fast": "audio/en-fast-02-1e3906f8.mp3"
+     "slow": "audio/en-slow-02-40314c1b.mp3",
+     "normal": "audio/en-normal-02-01466f55.mp3",
+     "fast": "audio/en-fast-02-66faf97f.mp3"
     }
    },
    "times": {
@@ -219,43 +251,43 @@
      "slow": [
       [
        0.25,
-       3.522
+       3.521
       ],
       [
-       4.272,
-       6.986
+       4.271,
+       6.985
       ],
       [
-       7.736,
-       9.376
+       7.735,
+       9.775
       ]
      ],
      "normal": [
       [
        0.25,
-       3.018
+       3.017
       ],
       [
-       3.568,
-       5.869
+       3.567,
+       5.867
       ],
       [
-       6.419,
-       7.817
+       6.417,
+       8.148
       ]
      ],
      "fast": [
       [
        0.25,
-       2.659
+       2.658
       ],
       [
-       3.039,
-       5.033
+       3.038,
+       5.032
       ],
       [
-       5.413,
-       6.619
+       5.412,
+       6.912
       ]
      ]
     },
@@ -263,43 +295,43 @@
      "slow": [
       [
        0.25,
-       2.267
+       2.266
       ],
       [
-       3.017,
-       4.668
+       3.016,
+       4.667
       ],
       [
-       5.418,
-       6.921
+       5.417,
+       7.273
       ]
      ],
      "normal": [
       [
        0.25,
-       1.965
+       1.964
       ],
       [
-       2.515,
-       3.916
+       2.514,
+       3.914
       ],
       [
-       4.466,
-       5.718
+       4.464,
+       6.038
       ]
      ],
      "fast": [
       [
        0.25,
-       1.72
+       1.719
       ],
       [
        2.099,
-       3.305
+       3.304
       ],
       [
-       3.685,
-       4.771
+       3.684,
+       5.049
       ]
      ]
     }
@@ -314,6 +346,10 @@
    "en": [
     "The hare ran fast, fast, fast, like the wind!",
     "The tortoise was far, far behind."
+   ],
+   "speakers": [
+    [],
+    []
    ],
    "audio": {
     "ko": {
@@ -406,16 +442,25 @@
     "\"I will rest under this tree, just for a little while.\"",
     "Soon, he was fast asleep."
    ],
+   "speakers": [
+    [
+     "hare"
+    ],
+    [
+     "hare"
+    ],
+    []
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-04-e61895ac.mp3",
-     "normal": "audio/ko-normal-04-878bb656.mp3",
-     "fast": "audio/ko-fast-04-93509672.mp3"
+     "slow": "audio/ko-slow-04-8f5a8994.mp3",
+     "normal": "audio/ko-normal-04-c5640a69.mp3",
+     "fast": "audio/ko-fast-04-d3cf0037.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-04-fe3b93ff.mp3",
-     "normal": "audio/en-normal-04-30e6a86e.mp3",
-     "fast": "audio/en-fast-04-cfb52f04.mp3"
+     "slow": "audio/en-slow-04-975bad24.mp3",
+     "normal": "audio/en-normal-04-bd3a6899.mp3",
+     "fast": "audio/en-fast-04-6ce3e344.mp3"
     }
    },
    "times": {
@@ -423,43 +468,43 @@
      "slow": [
       [
        0.25,
-       3.308
+       3.39
       ],
       [
-       4.058,
-       7.048
+       4.14,
+       7.091
       ],
       [
-       7.798,
-       10.719
+       7.841,
+       10.762
       ]
      ],
      "normal": [
       [
        0.25,
-       2.834
+       2.875
       ],
       [
-       3.384,
-       5.921
+       3.425,
+       5.926
       ],
       [
-       6.471,
-       8.948
+       6.476,
+       8.953
       ]
      ],
      "fast": [
       [
        0.25,
-       2.496
+       2.502
       ],
       [
-       2.876,
-       5.076
+       2.882,
+       5.04
       ],
       [
-       5.456,
-       7.608
+       5.42,
+       7.572
       ]
      ]
     },
@@ -467,43 +512,43 @@
      "slow": [
       [
        0.25,
-       2.346
+       2.828
       ],
       [
-       3.096,
-       6.54
+       3.578,
+       6.803
       ],
       [
-       7.29,
-       9.619
+       7.553,
+       9.881
       ]
      ],
      "normal": [
       [
        0.25,
-       2.03
+       2.394
       ],
       [
-       2.58,
-       5.497
+       2.944,
+       5.676
       ],
       [
-       6.047,
-       8.015
+       6.226,
+       8.192
       ]
      ],
      "fast": [
       [
        0.25,
-       1.784
+       2.08
       ],
       [
-       2.164,
-       4.69
+       2.46,
+       4.82
       ],
       [
-       5.07,
-       6.777
+       5.2,
+       6.907
       ]
      ]
     }
@@ -520,6 +565,11 @@
     "The tortoise did not stop.",
     "Step by step, he kept going.",
     "Slow and steady, slow and steady."
+   ],
+   "speakers": [
+    [],
+    [],
+    []
    ],
    "audio": {
     "ko": {
@@ -636,16 +686,23 @@
     "\"Shh, quietly now.\"",
     "And on he went."
    ],
+   "speakers": [
+    [],
+    [
+     "tortoise"
+    ],
+    []
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-06-62c2a873.mp3",
-     "normal": "audio/ko-normal-06-192969d6.mp3",
-     "fast": "audio/ko-fast-06-eef0a509.mp3"
+     "slow": "audio/ko-slow-06-af9802e8.mp3",
+     "normal": "audio/ko-normal-06-b233cc45.mp3",
+     "fast": "audio/ko-fast-06-05c86f46.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-06-f888d8bb.mp3",
-     "normal": "audio/en-normal-06-e7e48b7a.mp3",
-     "fast": "audio/en-fast-06-4e942f8e.mp3"
+     "slow": "audio/en-slow-06-baf32b41.mp3",
+     "normal": "audio/en-normal-06-0ec86dab.mp3",
+     "fast": "audio/en-fast-06-bca14656.mp3"
     }
    },
    "times": {
@@ -657,25 +714,25 @@
       ],
       [
        4.755,
-       6.318
+       6.887
       ],
       [
-       7.068,
-       10.628
+       7.637,
+       11.196
       ]
      ],
      "normal": [
       [
        0.25,
-       3.434
+       3.433
       ],
       [
-       3.984,
-       5.31
+       3.983,
+       5.792
       ],
       [
-       5.86,
-       8.877
+       6.342,
+       9.359
       ]
      ],
      "fast": [
@@ -685,11 +742,11 @@
       ],
       [
        3.393,
-       4.546
+       4.961
       ],
       [
-       4.926,
-       7.54
+       5.341,
+       7.954
       ]
      ]
     },
@@ -701,39 +758,39 @@
       ],
       [
        4.332,
-       5.967
+       6.033
       ],
       [
-       6.717,
-       7.842
+       6.783,
+       7.907
       ]
      ],
      "normal": [
       [
        0.25,
-       3.031
+       3.03
       ],
       [
-       3.581,
-       4.966
+       3.58,
+       5.029
       ],
       [
-       5.516,
-       6.469
+       5.579,
+       6.535
       ]
      ],
      "fast": [
       [
        0.25,
-       2.662
+       2.661
       ],
       [
-       3.042,
-       4.238
+       3.041,
+       4.289
       ],
       [
-       4.618,
-       5.433
+       4.669,
+       5.484
       ]
      ]
     }
@@ -750,6 +807,11 @@
     "The hare woke up with a jump.",
     "He ran as fast as he could, but the tortoise was already at the finish line!",
     "All the animals cheered."
+   ],
+   "speakers": [
+    [],
+    [],
+    []
    ],
    "audio": {
     "ko": {
@@ -866,16 +928,23 @@
     "Slow and steady can win the race.",
     "And from that day on, they were the best of friends."
    ],
+   "speakers": [
+    [
+     "hare"
+    ],
+    [],
+    []
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-08-86ad5039.mp3",
-     "normal": "audio/ko-normal-08-208e8cf1.mp3",
-     "fast": "audio/ko-fast-08-2d6fa1cd.mp3"
+     "slow": "audio/ko-slow-08-48fd1033.mp3",
+     "normal": "audio/ko-normal-08-3f4507f7.mp3",
+     "fast": "audio/ko-fast-08-7e6e0178.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-08-a87f3d56.mp3",
-     "normal": "audio/en-normal-08-d0af99c7.mp3",
-     "fast": "audio/en-fast-08-b8edac9d.mp3"
+     "slow": "audio/en-slow-08-4dcac6bd.mp3",
+     "normal": "audio/en-normal-08-5d41c511.mp3",
+     "fast": "audio/en-fast-08-2713b51a.mp3"
     }
    },
    "times": {
@@ -883,43 +952,43 @@
      "slow": [
       [
        0.25,
-       4.19
+       4.53
       ],
       [
-       4.94,
-       8.811
+       5.28,
+       9.15
       ],
       [
-       9.561,
-       13.112
+       9.9,
+       13.451
       ]
      ],
      "normal": [
       [
        0.25,
-       3.593
+       3.837
       ],
       [
-       4.143,
-       7.429
+       4.387,
+       7.673
       ],
       [
-       7.979,
-       10.982
+       8.223,
+       11.225
       ]
      ],
      "fast": [
       [
        0.25,
-       3.155
+       3.353
       ],
       [
-       3.535,
-       6.38
+       3.733,
+       6.576
       ],
       [
-       6.76,
-       9.366
+       6.956,
+       9.562
       ]
      ]
     },
@@ -927,43 +996,43 @@
      "slow": [
       [
        0.25,
-       2.633
+       2.986
       ],
       [
-       3.383,
-       5.834
+       3.736,
+       6.186
       ],
       [
-       6.584,
-       10.423
+       6.936,
+       10.774
       ]
      ],
      "normal": [
       [
        0.25,
-       2.268
+       2.54
       ],
       [
-       2.818,
-       4.9
+       3.09,
+       5.171
       ],
       [
-       5.45,
-       8.695
+       5.721,
+       8.966
       ]
      ],
      "fast": [
       [
        0.25,
-       2.002
+       2.204
       ],
       [
-       2.382,
-       4.176
+       2.584,
+       4.378
       ],
       [
-       4.556,
-       7.375
+       4.758,
+       7.576
       ]
      ]
     }

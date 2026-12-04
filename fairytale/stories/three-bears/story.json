@@ -7,8 +7,28 @@
  "source": "영국 옛이야기 (퍼블릭 도메인) 쉽게 다시 씀, 다정한 결말",
  "cover": "img/cover-sm.webp",
  "voices": {
-  "ko": "ko-KR-SunHiNeural",
-  "en": "en-US-AvaNeural"
+  "narrator": {
+   "ko": "ko-KR-SunHiNeural",
+   "en": "en-US-AvaNeural"
+  },
+  "roles": {
+   "baby": {
+    "ko": "ko-KR-InJoonNeural",
+    "en": "en-US-BrianNeural"
+   },
+   "bears": {
+    "ko": "ko-KR-HyunsuMultilingualNeural",
+    "en": "en-US-AndrewNeural"
+   },
+   "goldilocks": {
+    "ko": "ko-KR-SunHiNeural",
+    "en": "en-US-JennyNeural"
+   },
+   "papa": {
+    "ko": "ko-KR-HyunsuMultilingualNeural",
+    "en": "en-US-AndrewNeural"
+   }
+  }
  },
  "spreads": [
   {
@@ -87,16 +107,23 @@
     "There was Papa Bear, Mama Bear, and Baby Bear.",
     "\"Let's take a walk while our porridge cools,\" they said."
    ],
+   "speakers": [
+    [],
+    [],
+    [
+     "bears"
+    ]
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-01-32d7bc7b.mp3",
-     "normal": "audio/ko-normal-01-e7e8e249.mp3",
-     "fast": "audio/ko-fast-01-af9b23be.mp3"
+     "slow": "audio/ko-slow-01-7b50adfa.mp3",
+     "normal": "audio/ko-normal-01-ba2c35fa.mp3",
+     "fast": "audio/ko-fast-01-437683c0.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-01-1fd48f7f.mp3",
-     "normal": "audio/en-normal-01-a9c544b0.mp3",
-     "fast": "audio/en-fast-01-7e27aa6f.mp3"
+     "slow": "audio/en-slow-01-20fe91e6.mp3",
+     "normal": "audio/en-normal-01-e9ffa603.mp3",
+     "fast": "audio/en-fast-01-482ed5ae.mp3"
     }
    },
    "times": {
@@ -104,43 +131,43 @@
      "slow": [
       [
        0.25,
-       3.677
+       3.676
       ],
       [
-       4.427,
-       9.079
+       4.426,
+       9.077
       ],
       [
-       9.829,
-       15.218
+       9.827,
+       15.393
       ]
      ],
      "normal": [
       [
        0.25,
-       3.153
+       3.152
       ],
       [
-       3.703,
-       7.635
+       3.702,
+       7.634
       ],
       [
-       8.185,
-       12.756
+       8.184,
+       12.873
       ]
      ],
      "fast": [
       [
        0.25,
-       2.773
+       2.772
       ],
       [
-       3.153,
-       6.57
+       3.152,
+       6.568
       ],
       [
-       6.95,
-       10.921
+       6.948,
+       10.992
       ]
      ]
     },
@@ -148,43 +175,43 @@
      "slow": [
       [
        0.25,
-       3.456
+       3.455
       ],
       [
-       4.206,
-       7.874
+       4.205,
+       7.872
       ],
       [
-       8.624,
-       11.666
+       8.622,
+       11.771
       ]
      ],
      "normal": [
       [
        0.25,
-       2.966
+       2.965
       ],
       [
-       3.516,
-       6.627
+       3.515,
+       6.626
       ],
       [
-       7.178,
-       9.756
+       7.176,
+       9.815
       ]
      ],
      "fast": [
       [
        0.25,
-       2.602
+       2.601
       ],
       [
-       2.982,
-       5.678
+       2.981,
+       5.677
       ],
       [
-       6.058,
-       8.288
+       6.057,
+       8.326
       ]
      ]
     }
@@ -202,16 +229,23 @@
     "On the table were three bowls of porridge.",
     "\"Too hot! Too cold! This one is just right!\" And she ate it all up."
    ],
+   "speakers": [
+    [],
+    [],
+    [
+     "goldilocks"
+    ]
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-02-2b26de16.mp3",
-     "normal": "audio/ko-normal-02-34adb2c9.mp3",
-     "fast": "audio/ko-fast-02-f7427fee.mp3"
+     "slow": "audio/ko-slow-02-9ddedd6a.mp3",
+     "normal": "audio/ko-normal-02-b686d242.mp3",
+     "fast": "audio/ko-fast-02-f9b8b347.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-02-79f49237.mp3",
-     "normal": "audio/en-normal-02-70271582.mp3",
-     "fast": "audio/en-fast-02-84161ea5.mp3"
+     "slow": "audio/en-slow-02-62880c93.mp3",
+     "normal": "audio/en-normal-02-f45fa7dd.mp3",
+     "fast": "audio/en-fast-02-e083d936.mp3"
     }
    },
    "times": {
@@ -223,25 +257,25 @@
       ],
       [
        5.588,
-       8.452
+       8.451
       ],
       [
-       9.202,
-       19.01
+       9.201,
+       18.951
       ]
      ],
      "normal": [
       [
        0.25,
-       4.135
+       4.134
       ],
       [
-       4.685,
-       7.111
+       4.684,
+       7.109
       ],
       [
-       7.661,
-       15.973
+       7.659,
+       15.891
       ]
      ],
      "fast": [
@@ -251,11 +285,11 @@
       ],
       [
        4.007,
-       6.12
+       6.118
       ],
       [
-       6.5,
-       13.71
+       6.498,
+       13.612
       ]
      ]
     },
@@ -263,15 +297,15 @@
      "slow": [
       [
        0.25,
-       4.896
+       4.895
       ],
       [
-       5.646,
-       8.538
+       5.645,
+       8.536
       ],
       [
-       9.288,
-       15.628
+       9.286,
+       16.542
       ]
      ],
      "normal": [
@@ -280,26 +314,26 @@
        4.196
       ],
       [
-       4.746,
-       7.204
+       4.745,
+       7.202
       ],
       [
-       7.754,
-       13.131
+       7.752,
+       13.868
       ]
      ],
      "fast": [
       [
        0.25,
-       3.656
+       3.655
       ],
       [
-       4.036,
-       6.162
+       4.035,
+       6.16
       ],
       [
-       6.542,
-       11.199
+       6.54,
+       11.812
       ]
      ]
     }
@@ -317,16 +351,23 @@
     "Goldilocks sat in the smallest chair.",
     "But crack! A leg came off. \"Oops!\""
    ],
+   "speakers": [
+    [],
+    [],
+    [
+     "goldilocks"
+    ]
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-03-b4dd627c.mp3",
-     "normal": "audio/ko-normal-03-e9864250.mp3",
-     "fast": "audio/ko-fast-03-19f31612.mp3"
+     "slow": "audio/ko-slow-03-8534df6e.mp3",
+     "normal": "audio/ko-normal-03-5bab09b6.mp3",
+     "fast": "audio/ko-fast-03-1f2335bf.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-03-ca00d814.mp3",
-     "normal": "audio/en-normal-03-885db3de.mp3",
-     "fast": "audio/en-fast-03-79124a24.mp3"
+     "slow": "audio/en-slow-03-de72ec1a.mp3",
+     "normal": "audio/en-normal-03-3e65d656.mp3",
+     "fast": "audio/en-fast-03-f2ca4d12.mp3"
     }
    },
    "times": {
@@ -334,15 +375,15 @@
      "slow": [
       [
        0.25,
-       3.027
+       3.026
       ],
       [
-       3.777,
-       7.407
+       3.776,
+       7.406
       ],
       [
-       8.157,
-       14.976
+       8.156,
+       13.906
       ]
      ],
      "normal": [
@@ -352,25 +393,25 @@
       ],
       [
        3.152,
-       6.225
+       6.224
       ],
       [
-       6.775,
-       12.55
+       6.774,
+       11.615
       ]
      ],
      "fast": [
       [
        0.25,
-       2.297
+       2.296
       ],
       [
-       2.677,
-       5.335
+       2.676,
+       5.333
       ],
       [
-       5.715,
-       10.727
+       5.713,
+       9.893
       ]
      ]
     },
@@ -378,43 +419,43 @@
      "slow": [
       [
        0.25,
-       2.746
+       2.745
       ],
       [
-       3.496,
-       6.385
+       3.495,
+       6.383
       ],
       [
-       7.135,
-       10.807
+       7.133,
+       10.415
       ]
      ],
      "normal": [
       [
        0.25,
-       2.369
+       2.368
       ],
       [
-       2.919,
-       5.371
+       2.918,
+       5.37
       ],
       [
-       5.921,
-       9.038
+       5.92,
+       8.675
       ]
      ],
      "fast": [
       [
        0.25,
-       2.081
+       2.08
       ],
       [
-       2.461,
-       4.58
+       2.46,
+       4.578
       ],
       [
-       4.96,
-       7.65
+       4.958,
+       7.321
       ]
      ]
     }
@@ -431,6 +472,11 @@
     "Goldilocks felt very sleepy, so she went upstairs.",
     "Of the three beds, the smallest bed was just right.",
     "Soon, she was fast asleep."
+   ],
+   "speakers": [
+    [],
+    [],
+    []
    ],
    "audio": {
     "ko": {
@@ -547,16 +593,25 @@
     "\"Someone has been eating my porridge,\" said Papa Bear.",
     "\"Someone ate all of mine!\" said Baby Bear, with big round eyes."
    ],
+   "speakers": [
+    [],
+    [
+     "papa"
+    ],
+    [
+     "baby"
+    ]
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-05-f41653db.mp3",
-     "normal": "audio/ko-normal-05-9f836059.mp3",
-     "fast": "audio/ko-fast-05-511d24ce.mp3"
+     "slow": "audio/ko-slow-05-b2e9db30.mp3",
+     "normal": "audio/ko-normal-05-1dee23fd.mp3",
+     "fast": "audio/ko-fast-05-824d4005.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-05-d6566338.mp3",
-     "normal": "audio/en-normal-05-e790cbaf.mp3",
-     "fast": "audio/en-fast-05-8b3058e3.mp3"
+     "slow": "audio/en-slow-05-1916664a.mp3",
+     "normal": "audio/en-normal-05-03522dc5.mp3",
+     "fast": "audio/en-fast-05-0a614952.mp3"
     }
    },
    "times": {
@@ -564,29 +619,29 @@
      "slow": [
       [
        0.25,
-       3.241
+       3.24
       ],
       [
-       3.991,
-       7.731
+       3.99,
+       8.201
       ],
       [
-       8.481,
-       13.955
+       8.951,
+       14.32
       ]
      ],
      "normal": [
       [
        0.25,
-       2.793
+       2.792
       ],
       [
-       3.343,
-       6.508
+       3.342,
+       6.875
       ],
       [
-       7.058,
-       11.698
+       7.425,
+       11.954
       ]
      ],
      "fast": [
@@ -595,12 +650,12 @@
        2.45
       ],
       [
-       2.83,
-       5.588
+       2.829,
+       5.879
       ],
       [
-       5.968,
-       9.996
+       6.259,
+       10.147
       ]
      ]
     },
@@ -608,29 +663,29 @@
      "slow": [
       [
        0.25,
-       2.884
+       2.883
       ],
       [
-       3.634,
-       7.063
+       3.633,
+       7.047
       ],
       [
-       7.813,
-       12.829
+       7.797,
+       12.65
       ]
      ],
      "normal": [
       [
        0.25,
-       2.489
+       2.488
       ],
       [
-       3.039,
-       5.944
+       3.038,
+       5.898
       ],
       [
-       6.494,
-       10.751
+       6.448,
+       10.547
       ]
      ],
      "fast": [
@@ -640,11 +695,11 @@
       ],
       [
        2.562,
-       5.08
+       5.013
       ],
       [
-       5.46,
-       9.145
+       5.393,
+       8.915
       ]
      ]
     }
@@ -662,16 +717,23 @@
     "\"Someone is sleeping in my bed!\" said Baby Bear.",
     "Goldilocks opened her eyes."
    ],
+   "speakers": [
+    [],
+    [
+     "baby"
+    ],
+    []
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-06-3351f2f7.mp3",
-     "normal": "audio/ko-normal-06-c46db8a9.mp3",
-     "fast": "audio/ko-fast-06-7a9f945d.mp3"
+     "slow": "audio/ko-slow-06-cc656578.mp3",
+     "normal": "audio/ko-normal-06-96deecc9.mp3",
+     "fast": "audio/ko-fast-06-e10f1d20.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-06-21d1d201.mp3",
-     "normal": "audio/en-normal-06-8c252ded.mp3",
-     "fast": "audio/en-fast-06-e1a433e2.mp3"
+     "slow": "audio/en-slow-06-aa77c3fa.mp3",
+     "normal": "audio/en-normal-06-2570b253.mp3",
+     "fast": "audio/en-fast-06-98345ed3.mp3"
     }
    },
    "times": {
@@ -683,39 +745,39 @@
       ],
       [
        4.509,
-       8.936
+       8.778
       ],
       [
-       9.686,
-       12.452
+       9.528,
+       12.294
       ]
      ],
      "normal": [
       [
        0.25,
-       3.232
+       3.231
       ],
       [
-       3.782,
-       7.533
+       3.781,
+       7.377
       ],
       [
-       8.083,
-       10.43
+       7.927,
+       10.273
       ]
      ],
      "fast": [
       [
        0.25,
-       2.833
+       2.832
       ],
       [
-       3.213,
-       6.467
+       3.212,
+       6.299
       ],
       [
-       6.847,
-       8.877
+       6.679,
+       8.708
       ]
      ]
     },
@@ -727,11 +789,11 @@
       ],
       [
        2.952,
-       6.491
+       6.034
       ],
       [
-       7.241,
-       9.335
+       6.784,
+       8.877
       ]
      ],
      "normal": [
@@ -741,25 +803,25 @@
       ],
       [
        2.458,
-       5.463
+       5.04
       ],
       [
-       6.013,
-       7.791
+       5.59,
+       7.366
       ]
      ],
      "fast": [
       [
        0.25,
-       1.682
+       1.683
       ],
       [
-       2.062,
-       4.668
+       2.063,
+       4.284
       ],
       [
-       5.048,
-       6.583
+       4.664,
+       6.198
       ]
      ]
     }
@@ -777,16 +839,25 @@
     "\"I came in without asking, ate your porridge, and broke your chair.\"",
     "Then she helped Baby Bear fix his little chair."
    ],
+   "speakers": [
+    [
+     "goldilocks"
+    ],
+    [
+     "goldilocks"
+    ],
+    []
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-07-96307285.mp3",
-     "normal": "audio/ko-normal-07-498cfecf.mp3",
-     "fast": "audio/ko-fast-07-f875c575.mp3"
+     "slow": "audio/ko-slow-07-7cf7d5e0.mp3",
+     "normal": "audio/ko-normal-07-bb4ff50f.mp3",
+     "fast": "audio/ko-fast-07-1867e55b.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-07-170339c7.mp3",
-     "normal": "audio/en-normal-07-ca4711fb.mp3",
-     "fast": "audio/en-fast-07-cb130e74.mp3"
+     "slow": "audio/en-slow-07-6e39a066.mp3",
+     "normal": "audio/en-normal-07-67b0f4d3.mp3",
+     "fast": "audio/en-fast-07-91e8e267.mp3"
     }
    },
    "times": {
@@ -794,43 +865,43 @@
      "slow": [
       [
        0.25,
-       3.81
+       3.656
       ],
       [
-       4.56,
-       9.398
+       4.406,
+       9.243
       ],
       [
-       10.148,
-       14.313
+       9.993,
+       14.157
       ]
      ],
      "normal": [
       [
        0.25,
-       3.269
+       3.104
       ],
       [
-       3.819,
-       7.908
+       3.654,
+       7.742
       ],
       [
-       8.458,
-       11.986
+       8.292,
+       11.819
       ]
      ],
      "fast": [
       [
        0.25,
-       2.876
+       2.708
       ],
       [
-       3.256,
-       6.806
+       3.088,
+       6.638
       ],
       [
-       7.186,
-       10.25
+       7.018,
+       10.081
       ]
      ]
     },
@@ -838,43 +909,43 @@
      "slow": [
       [
        0.25,
-       2.807
+       3.004
       ],
       [
-       3.557,
-       8.173
+       3.754,
+       8.093
       ],
       [
-       8.923,
-       12.13
+       8.843,
+       12.05
       ]
      ],
      "normal": [
       [
        0.25,
-       2.424
+       2.56
       ],
       [
-       2.974,
-       6.888
+       3.11,
+       6.788
       ],
       [
-       7.438,
-       10.159
+       7.338,
+       10.058
       ]
      ],
      "fast": [
       [
        0.25,
-       2.139
+       2.23
       ],
       [
-       2.519,
-       5.907
+       2.61,
+       5.797
       ],
       [
-       6.287,
-       8.64
+       6.177,
+       8.529
       ]
      ]
     }
@@ -891,6 +962,11 @@
     "Mama Bear made a new pot of warm porridge.",
     "They all sat down and ate together.",
     "And from that day on, Goldilocks and Baby Bear were good friends."
+   ],
+   "speakers": [
+    [],
+    [],
+    []
    ],
    "audio": {
     "ko": {

@@ -24,14 +24,29 @@
     const h = Math.round(vv ? vv.height : window.innerHeight);
     if (h > 0) document.documentElement.style.setProperty('--app-h', h + 'px');
   }
+  const mqStack = window.matchMedia('(max-width: 700px) and (orientation: portrait)');
+  const mqCompact = window.matchMedia('(max-height: 500px) and (orientation: landscape)');
   function layout() {
     setAppH();
+    st.stacked = mqStack.matches;
+    $('app').classList.toggle('stk', st.stacked);
+    $('app').classList.toggle('cmp', !st.stacked && mqCompact.matches);
     const stage = $('stage'); if (!stage || $('reader').classList.contains('hidden')) return;
-    const w = stage.clientWidth - 28, h = stage.clientHeight - 18;
-    const s = Math.max(200, Math.floor(Math.min(h, w / 2)));
-    document.documentElement.style.setProperty('--bw', (s * 2) + 'px');
-    document.documentElement.style.setProperty('--bh', s + 'px');
-    st.pageSize = s;
+    const root = document.documentElement.style;
+    if (st.stacked) {
+      /* 휴대폰 세로: 그림이 위, 글이 아래 */
+      const w = stage.clientWidth - 16, h = stage.clientHeight - 10;
+      const bh = Math.max(300, h), ph = Math.min(Math.round(w * 0.86), Math.round(bh * (bh < 480 ? 0.4 : 0.46)));
+      root.setProperty('--bw', w + 'px'); root.setProperty('--bh', bh + 'px'); root.setProperty('--ph', ph + 'px');
+      st.pageSize = Math.round(Math.min(w, bh - ph) * 1.02);
+      st.fsMin = 15;
+    } else {
+      const pad = mqCompact.matches ? 8 : 18;
+      const w = stage.clientWidth - 28, h = stage.clientHeight - pad;
+      const s = Math.max(200, Math.floor(Math.min(h, w / 2)));
+      root.setProperty('--bw', (s * 2) + 'px'); root.setProperty('--bh', s + 'px');
+      st.pageSize = s; st.fsMin = 14;
+    }
     if (st.book) fitText($('textR'));
   }
   window.addEventListener('resize', layout);
@@ -141,7 +156,7 @@
     let fs = Math.round(s * (st.lang === 'en' ? 0.07 : 0.072));
     el.style.setProperty('--fs', fs + 'px');
     let guard = 0;
-    while (el.scrollHeight > el.clientHeight + 1 && fs > 14 && guard++ < 30) { fs -= 1; el.style.setProperty('--fs', fs + 'px'); }
+    while (el.scrollHeight > el.clientHeight + 1 && fs > (st.fsMin || 14) && guard++ < 30) { fs -= 1; el.style.setProperty('--fs', fs + 'px'); }
   }
   function placeText(container, i) {
     container.innerHTML = '';
@@ -176,6 +191,22 @@
     st.reading = continueReading;
     st.turning = true;
     const book = $('book');
+    if (st.stacked) {
+      /* 휴대폰 세로: 종이 넘김 대신 부드럽게 밀어서 바꿔요 */
+      const d = dir > 0 ? 1 : -1;
+      const out = book.animate([{ transform: 'translateX(0)', opacity: 1 }, { transform: `translateX(${-d * 36}px)`, opacity: 0 }], { duration: 200, easing: 'ease-in' });
+      let moved = false;
+      const swap = () => {
+        if (moved) return; moved = true;
+        renderSpread(to); preload(to + 1);
+        const inn = book.animate([{ transform: `translateX(${d * 36}px)`, opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }], { duration: 220, easing: 'ease-out' });
+        let fin = false;
+        const done = () => { if (fin) return; fin = true; st.turning = false; if (st.reading) setTimeout(() => { if (st.reading && !st.turning) playPage(); }, 150); };
+        inn.onfinish = done; setTimeout(done, 520);
+      };
+      out.onfinish = swap; setTimeout(swap, 600);
+      return;
+    }
     const leaf = document.createElement('div'); leaf.className = 'leaf ' + (dir > 0 ? 'fwd' : 'back');
     const f = document.createElement('div'); f.className = 'face f';
     const b = document.createElement('div'); b.className = 'face b';
@@ -224,7 +255,7 @@
   bookEl.addEventListener('pointerup', e => {
     if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y; const dt = Date.now() - down.t; down = null;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { turn(dx < 0 ? 1 : -1); return; }
-    if (Math.abs(dx) < 12 && Math.abs(dy) < 12 && dt < 600) {
+    if (!st.stacked && Math.abs(dx) < 12 && Math.abs(dy) < 12 && dt < 600) {
       const r = bookEl.getBoundingClientRect();
       turn(e.clientX > r.left + r.width / 2 ? 1 : -1);
     }
@@ -333,7 +364,7 @@
   }
 
   document.addEventListener('contextmenu', e => e.preventDefault());
-  syncControls(); setAppH(); loadShelf();
+  syncControls(); setAppH(); layout(); loadShelf();
   window.__fairytale = { st, openBook, turn, playPage, setLang, setSpeed, closeBook, renderSpread };
 
   /* ---------- 오프라인(서비스 워커) ---------- */

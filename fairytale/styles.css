@@ -97,3 +97,57 @@ button { font: inherit; color: inherit; }
   .books { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-height: 520px) { .rbar { height: calc(70px + var(--sb)); } .nav { height: 56px; } .rbtn.big { width: 60px; height: 60px; } }
+
+/* ===== 휴대폰 ===== (태블릿 1024x580 레이아웃은 위 규칙 그대로예요) */
+/* 세로: 그림 위 · 글 아래 */
+.stk .rtop { flex-wrap: wrap; gap: 6px 8px; padding: max(6px, env(safe-area-inset-top)) 10px 2px; justify-content: space-between; }
+.stk .rtop .rbtn.sm { width: 46px; height: 46px; font-size: 21px; }
+.stk .seg button { height: 40px; padding: 0 14px; font-size: 18px; }
+.stk .seg.speed { order: 5; flex: 1 1 100%; }
+.stk .seg.speed button { flex: 1; padding: 0 4px; font-size: 17px; }
+.stk .tog { height: 46px; font-size: 16px; padding: 0 12px 0 6px; }
+.stk .tog .box { width: 28px; height: 28px; font-size: 18px; }
+.stk #book { flex-direction: column; }
+.stk .page { width: 100%; }
+.stk .page.left { height: var(--ph, 280px); flex: none; border-radius: 12px 12px 0 0; box-shadow: 0 -4px 14px rgba(0,0,0,.25); }
+.stk .page.right { flex: 1; height: auto; min-height: 0; border-radius: 0 0 12px 12px; background: #fffaf0; box-shadow: 0 8px 18px rgba(0,0,0,.35); }
+.stk .page.left::after, .stk .spine, .stk #book::before { display: none; }
+.stk .text { padding: 10px 16px; gap: .4em; line-height: 1.38; }
+.stk .text .title { font-size: 1.45em; }
+.stk .rbar { height: calc(78px + var(--sb)); padding: 4px 12px var(--sb); gap: 8px; }
+.stk .nav { width: 84px; height: 58px; }
+.stk .pnum { font-size: 20px; min-width: 64px; }
+.stk .rbtn.big { width: 64px; height: 64px; }
+.stk .rbtn.stop { width: 50px; height: 50px; }
+.stk .playgroup { gap: 10px; }
+.stk .toast { top: 70px; }
+/* 책장(목록) */
+.stk .top { padding: max(8px, env(safe-area-inset-top)) 10px 4px; gap: 8px; }
+.stk .top h1 { font-size: clamp(18px, 6.2vw, 24px); white-space: nowrap; }
+.stk .top .seg.lang button { padding: 0 9px; font-size: 15px; height: 38px; }
+.stk .books { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; padding: 10px 12px calc(14px + var(--sb)); grid-auto-rows: max-content; align-content: start; }
+.stk .bk { display: block; width: 100%; }
+.stk .bk .tt { margin-top: 8px; }
+.stk .bk .cv { width: 100%; height: calc((100vw - 36px) / 2); max-height: none; min-height: 0; aspect-ratio: auto; }
+.stk .bk .tt { text-align: center; }
+.stk .bk .t1 { font-size: 19px; }
+.stk .bk .t2 { font-size: 13px; }
+.stk .bk .new { left: -4px; top: -6px; font-size: 15px; }
+
+/* 가로로 낮은 화면(휴대폰 가로) */
+.cmp .rtop { padding: max(4px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 2px max(10px, env(safe-area-inset-left)); gap: 8px; }
+.cmp .rtop .rbtn.sm { width: 42px; height: 42px; font-size: 19px; }
+.cmp .seg button { height: 36px; padding: 0 12px; font-size: 16px; }
+.cmp .seg { padding: 3px; }
+.cmp .tog { height: 42px; font-size: 15px; }
+.cmp .tog .box { width: 26px; height: 26px; font-size: 16px; }
+.cmp .rbar { height: calc(58px + var(--sb)); padding: 2px max(14px, env(safe-area-inset-right)) var(--sb) max(14px, env(safe-area-inset-left)); }
+.cmp .nav { height: 48px; width: 90px; font-size: 26px; }
+.cmp .rbtn.big { width: 54px; height: 54px; font-size: 24px; }
+.cmp .rbtn.stop { width: 44px; height: 44px; font-size: 18px; }
+.cmp .pnum { font-size: 20px; }
+.cmp .top { padding-top: max(4px, env(safe-area-inset-top)); }
+.cmp .top h1 { font-size: 24px; }
+.cmp .books { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px 16px; }
+.cmp .bk .cv { min-height: 0; max-height: 120px; height: 120px; }
+.cmp .bk .t1 { font-size: 18px; } .cmp .bk .t2 { font-size: 13px; }

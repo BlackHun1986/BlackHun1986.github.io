@@ -7,8 +7,24 @@
  "source": "안데르센 동화 (퍼블릭 도메인) 쉽게 다시 씀",
  "cover": "img/cover-sm.webp",
  "voices": {
-  "ko": "ko-KR-SunHiNeural",
-  "en": "en-US-AvaNeural"
+  "narrator": {
+   "ko": "ko-KR-SunHiNeural",
+   "en": "en-US-AvaNeural"
+  },
+  "roles": {
+   "duckling": {
+    "ko": "ko-KR-InJoonNeural",
+    "en": "en-US-BrianNeural"
+   },
+   "ducklings": {
+    "ko": "ko-KR-SunHiNeural",
+    "en": "en-US-MichelleNeural"
+   },
+   "swans": {
+    "ko": "ko-KR-SunHiNeural",
+    "en": "en-GB-SoniaNeural"
+   }
+  }
  },
  "spreads": [
   {
@@ -86,6 +102,11 @@
     "One spring day, Mother Duck's eggs began to hatch.",
     "Tap, tap! Out came the little yellow ducklings.",
     "But from the biggest egg came a little grey duckling."
+   ],
+   "speakers": [
+    [],
+    [],
+    []
    ],
    "audio": {
     "ko": {
@@ -202,16 +223,25 @@
     "\"Look at his big feet!\" they giggled.",
     "The grey duckling felt sad."
    ],
+   "speakers": [
+    [
+     "ducklings"
+    ],
+    [
+     "ducklings"
+    ],
+    []
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-02-92f056cd.mp3",
-     "normal": "audio/ko-normal-02-49615d7a.mp3",
-     "fast": "audio/ko-fast-02-aaf47af1.mp3"
+     "slow": "audio/ko-slow-02-64e24b91.mp3",
+     "normal": "audio/ko-normal-02-59860d5a.mp3",
+     "fast": "audio/ko-fast-02-ba3f12a9.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-02-af9b7427.mp3",
-     "normal": "audio/en-normal-02-281fe80c.mp3",
-     "fast": "audio/en-fast-02-d196da41.mp3"
+     "slow": "audio/en-slow-02-18ea8089.mp3",
+     "normal": "audio/en-normal-02-74c994e9.mp3",
+     "fast": "audio/en-fast-02-9d6e3e03.mp3"
     }
    },
    "times": {
@@ -223,39 +253,39 @@
       ],
       [
        3.763,
-       8.198
+       8.241
       ],
       [
-       8.948,
-       11.744
+       8.991,
+       11.787
       ]
      ],
      "normal": [
       [
        0.25,
-       2.596
+       2.595
       ],
       [
-       3.146,
-       6.906
+       3.145,
+       6.918
       ],
       [
-       7.456,
-       9.83
+       7.468,
+       9.842
       ]
      ],
      "fast": [
       [
        0.25,
-       2.285
+       2.284
       ],
       [
-       2.665,
-       5.934
+       2.664,
+       5.911
       ],
       [
-       6.314,
-       8.371
+       6.291,
+       8.348
       ]
      ]
     },
@@ -263,43 +293,43 @@
      "slow": [
       [
        0.25,
-       3.732
+       3.464
       ],
       [
-       4.482,
-       6.839
+       4.214,
+       6.587
       ],
       [
-       7.589,
-       9.598
+       7.337,
+       9.344
       ]
      ],
      "normal": [
       [
        0.25,
-       3.196
+       2.936
       ],
       [
-       3.746,
-       5.744
+       3.486,
+       5.472
       ],
       [
-       6.294,
-       7.997
+       6.022,
+       7.724
       ]
      ],
      "fast": [
       [
        0.25,
-       2.799
+       2.556
       ],
       [
-       3.179,
-       4.914
+       2.936,
+       4.63
       ],
       [
-       5.294,
-       6.766
+       5.01,
+       6.482
       ]
      ]
     }
@@ -316,6 +346,11 @@
     "So the grey duckling went away by himself.",
     "He walked past the reeds and over the fields, far, far away.",
     "The leaves turned gold and fell from the trees."
+   ],
+   "speakers": [
+    [],
+    [],
+    []
    ],
    "audio": {
     "ko": {
@@ -432,6 +467,11 @@
     "The duckling hid in a cozy nest of reeds under a log.",
     "A kind rabbit and a little robin kept him company."
    ],
+   "speakers": [
+    [],
+    [],
+    []
+   ],
    "audio": {
     "ko": {
      "slow": "audio/ko-slow-04-5386ba30.mp3",
@@ -547,16 +587,23 @@
     "On the pond, there were beautiful white birds.",
     "\"Oh, how lovely they are,\" said the duckling. \"I wish I could be like them.\""
    ],
+   "speakers": [
+    [],
+    [],
+    [
+     "duckling"
+    ]
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-05-a15b0fbb.mp3",
-     "normal": "audio/ko-normal-05-44500510.mp3",
-     "fast": "audio/ko-fast-05-ad60f0a0.mp3"
+     "slow": "audio/ko-slow-05-1837b0a4.mp3",
+     "normal": "audio/ko-normal-05-01b55704.mp3",
+     "fast": "audio/ko-fast-05-5082aa70.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-05-9d35e9bd.mp3",
-     "normal": "audio/en-normal-05-bbeb5448.mp3",
-     "fast": "audio/en-fast-05-ee3794a4.mp3"
+     "slow": "audio/en-slow-05-a0149e30.mp3",
+     "normal": "audio/en-normal-05-a0604995.mp3",
+     "fast": "audio/en-fast-05-2eda88c7.mp3"
     }
    },
    "times": {
@@ -564,29 +611,29 @@
      "slow": [
       [
        0.25,
-       2.613
+       2.612
       ],
       [
-       3.363,
-       6.827
+       3.362,
+       6.825
       ],
       [
-       7.577,
-       12.992
+       7.575,
+       13.362
       ]
      ],
      "normal": [
       [
        0.25,
-       2.254
+       2.253
       ],
       [
-       2.804,
-       5.742
+       2.803,
+       5.74
       ],
       [
-       6.292,
-       10.885
+       6.29,
+       11.205
       ]
      ],
      "fast": [
@@ -596,11 +643,11 @@
       ],
       [
        2.37,
-       4.924
+       4.923
       ],
       [
-       5.304,
-       9.283
+       5.303,
+       9.552
       ]
      ]
     },
@@ -612,25 +659,25 @@
       ],
       [
        4.138,
-       7.559
+       7.558
       ],
       [
-       8.309,
-       13.791
+       8.308,
+       12.589
       ]
      ],
      "normal": [
       [
        0.25,
-       2.912
+       2.911
       ],
       [
-       3.462,
-       6.362
+       3.461,
+       6.361
       ],
       [
-       6.912,
-       11.555
+       6.91,
+       10.479
       ]
      ],
      "fast": [
@@ -640,11 +687,11 @@
       ],
       [
        2.937,
-       5.444
+       5.442
       ],
       [
-       5.824,
-       9.857
+       5.822,
+       8.875
       ]
      ]
     }
@@ -661,6 +708,11 @@
     "The duckling looked down into the water.",
     "But he did not see a grey duckling anymore.",
     "He saw a beautiful white swan with a long neck!"
+   ],
+   "speakers": [
+    [],
+    [],
+    []
    ],
    "audio": {
     "ko": {
@@ -777,16 +829,23 @@
     "\"Hello, friend. Welcome home,\" they said.",
     "The young swan's heart felt warm."
    ],
+   "speakers": [
+    [],
+    [
+     "swans"
+    ],
+    []
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-07-e280ed1a.mp3",
-     "normal": "audio/ko-normal-07-eaf45665.mp3",
-     "fast": "audio/ko-fast-07-9e230500.mp3"
+     "slow": "audio/ko-slow-07-41eea669.mp3",
+     "normal": "audio/ko-normal-07-c2c66f09.mp3",
+     "fast": "audio/ko-fast-07-77acce5c.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-07-fafc6352.mp3",
-     "normal": "audio/en-normal-07-d2b64cb4.mp3",
-     "fast": "audio/en-fast-07-a38d4989.mp3"
+     "slow": "audio/en-slow-07-20752705.mp3",
+     "normal": "audio/en-normal-07-41def699.mp3",
+     "fast": "audio/en-fast-07-50a7b92b.mp3"
     }
    },
    "times": {
@@ -794,43 +853,43 @@
      "slow": [
       [
        0.25,
-       3.681
+       3.68
       ],
       [
-       4.431,
-       8.687
+       4.43,
+       8.686
       ],
       [
-       9.437,
-       12.219
+       9.436,
+       12.217
       ]
      ],
      "normal": [
       [
        0.25,
-       3.155
+       3.154
       ],
       [
-       3.705,
-       7.308
+       3.704,
+       7.306
       ],
       [
-       7.858,
-       10.221
+       7.856,
+       10.219
       ]
      ],
      "fast": [
       [
        0.25,
-       2.769
+       2.768
       ],
       [
-       3.149,
-       6.279
+       3.148,
+       6.278
       ],
       [
-       6.659,
-       8.707
+       6.658,
+       8.705
       ]
      ]
     },
@@ -842,25 +901,25 @@
       ],
       [
        4.426,
-       7.474
+       8.735
       ],
       [
-       8.224,
-       10.624
+       9.485,
+       11.885
       ]
      ],
      "normal": [
       [
        0.25,
-       3.162
+       3.161
       ],
       [
-       3.712,
-       6.298
+       3.711,
+       7.331
       ],
       [
-       6.848,
-       8.883
+       7.881,
+       9.916
       ]
      ],
      "fast": [
@@ -870,11 +929,11 @@
       ],
       [
        3.142,
-       5.381
+       6.251
       ],
       [
-       5.761,
-       7.526
+       6.631,
+       8.395
       ]
      ]
     }
@@ -891,6 +950,11 @@
     "The young swan swam with his new friends in the golden sunset.",
     "We may all look different, and that's okay.",
     "And the young swan was happy at last."
+   ],
+   "speakers": [
+    [],
+    [],
+    []
    ],
    "audio": {
     "ko": {

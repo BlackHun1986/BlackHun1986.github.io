@@ -252,6 +252,39 @@
       #tiles { grid-template-columns: repeat(2, 1fr); max-width: 560px; }
       .tile { min-height: 200px; }
     }
+
+    /* ---- 휴대폰 (좁은 가로폭 또는 낮은 화면). 태블릿 1024x580은 여기에 해당하지 않아 그대로예요 ---- */
+    @media (max-width: 700px), (max-height: 500px) {
+      main.board { overflow-y: auto; overflow-x: hidden; align-items: flex-start; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 10px 0 6px; }
+      #tiles { margin-block: auto; }
+      .tile { min-height: 112px; }
+      .tile .desc { display: none; }
+      .tile .badge { right: -10px; }
+    }
+    @media (max-width: 700px) and (orientation: portrait) {
+      #app { padding-left: calc(var(--safe-l) + 14px); padding-right: calc(var(--safe-r) + 14px); padding-bottom: calc(var(--safe-b) + 12px); }
+      header.hero { min-height: 56px; }
+      .titles h1 { font-size: clamp(26px, 8vw, 34px); }
+      .titles p { font-size: 15px; }
+      .brand { width: 48px; height: 48px; border-radius: 14px; }
+      #tiles, #tiles.count-1, #tiles.count-2, #tiles.count-3, #tiles.count-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; gap: 14px; grid-auto-rows: minmax(132px, 1fr); }
+      #tiles.count-1 { grid-template-columns: 1fr; }
+      .tile { min-height: 132px; padding: 12px 8px 12px; border-radius: 24px; gap: 6px; }
+      .tile .icon-box { width: clamp(64px, 20vw, 88px); height: clamp(64px, 20vw, 88px); }
+      .tile h2 { font-size: clamp(17px, 5vw, 22px); }
+      footer.hint { font-size: 13px; }
+    }
+    @media (max-height: 500px) and (orientation: landscape) {
+      header.hero { min-height: 44px; }
+      .titles h1 { font-size: 26px; }
+      .titles p { display: none; }
+      .brand { width: 40px; height: 40px; }
+      .tile { min-height: 104px; padding: 8px 8px 10px; gap: 4px; }
+      .tile .icon-box { width: 64px; height: 64px; }
+      .tile h2 { font-size: 18px; }
+      footer.hint { display: none; }
+      #app { padding-top: calc(var(--safe-t) + 6px); padding-bottom: calc(var(--safe-b) + 8px); }
+    }
   </style>
 <script>
   /* 실제로 보이는 높이(브라우저 아래 메뉴·내비 막대 제외)를 --app-h로 */
@@ -327,6 +360,26 @@
           icon: "/trike/icons/icon-192.png",
           theme_color: "#f6c86a",
           background_color: "#f6c86a"
+        },
+        {
+          id: "hidden",
+          name: "숨은그림찾기",
+          short_name: "숨은그림찾기",
+          description: "비슷하게 생긴 물건들 속에서 딱 그 하나를 찾아요",
+          url: "/hidden/",
+          icon: "/hidden/icons/icon-192.png",
+          theme_color: "#ffcf6b",
+          background_color: "#fff3d6"
+        },
+        {
+          id: "fairytale",
+          name: "그림 동화책",
+          short_name: "동화책",
+          description: "책장을 넘기며 한글·영어 동화를 들어요",
+          url: "/fairytale/",
+          icon: "/fairytale/icons/icon-192.png",
+          theme_color: "#f3c27a",
+          background_color: "#f6deb0"
         }
       ];
 

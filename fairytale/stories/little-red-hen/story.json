@@ -7,8 +7,20 @@
  "source": "영국 옛이야기 (퍼블릭 도메인) 쉽게 다시 씀",
  "cover": "img/cover-sm.webp",
  "voices": {
-  "ko": "ko-KR-SunHiNeural",
-  "en": "en-US-AvaNeural"
+  "narrator": {
+   "ko": "ko-KR-SunHiNeural",
+   "en": "en-US-AvaNeural"
+  },
+  "roles": {
+   "friends": {
+    "ko": "ko-KR-InJoonNeural",
+    "en": "en-US-EricNeural"
+   },
+   "hen": {
+    "ko": "ko-KR-SunHiNeural",
+    "en": "en-US-JennyNeural"
+   }
+  }
  },
  "spreads": [
   {
@@ -84,6 +96,10 @@
    "en": [
     "Once upon a time, a little red hen lived on a farm.",
     "Her friends were a sleepy cat, a lazy dog, and a silly duck."
+   ],
+   "speakers": [
+    [],
+    []
    ],
    "audio": {
     "ko": {
@@ -176,16 +192,25 @@
     "\"Who will help me plant these seeds?\" she asked.",
     "\"Not I,\" said the cat, the dog, and the duck."
    ],
+   "speakers": [
+    [],
+    [
+     "hen"
+    ],
+    [
+     "friends"
+    ]
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-02-e69c202c.mp3",
-     "normal": "audio/ko-normal-02-4281767b.mp3",
-     "fast": "audio/ko-fast-02-63c40a0d.mp3"
+     "slow": "audio/ko-slow-02-021e4023.mp3",
+     "normal": "audio/ko-normal-02-8d9a6ceb.mp3",
+     "fast": "audio/ko-fast-02-def54d10.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-02-65496112.mp3",
-     "normal": "audio/en-normal-02-df48c1ac.mp3",
-     "fast": "audio/en-fast-02-c0cd8840.mp3"
+     "slow": "audio/en-slow-02-237159bf.mp3",
+     "normal": "audio/en-normal-02-abeba7e1.mp3",
+     "fast": "audio/en-fast-02-6ff307fd.mp3"
     }
    },
    "times": {
@@ -193,43 +218,43 @@
      "slow": [
       [
        0.25,
-       3.785
+       3.784
       ],
       [
-       4.535,
-       7.013
+       4.534,
+       7.011
       ],
       [
-       7.763,
-       13.166
+       7.761,
+       13.288
       ]
      ],
      "normal": [
       [
        0.25,
-       3.244
+       3.243
       ],
       [
-       3.794,
-       5.893
+       3.793,
+       5.891
       ],
       [
-       6.443,
-       11.018
+       6.441,
+       11.108
       ]
      ],
      "fast": [
       [
        0.25,
-       2.851
+       2.85
       ],
       [
-       3.231,
-       5.063
+       3.23,
+       5.06
       ],
       [
-       5.443,
-       9.418
+       5.44,
+       9.453
       ]
      ]
     },
@@ -237,15 +262,15 @@
      "slow": [
       [
        0.25,
-       3.197
+       3.196
       ],
       [
-       3.947,
-       6.878
+       3.946,
+       6.91
       ],
       [
-       7.628,
-       11.246
+       7.66,
+       11.581
       ]
      ],
      "normal": [
@@ -259,21 +284,21 @@
       ],
       [
        6.323,
-       9.392
+       9.611
       ]
      ],
      "fast": [
       [
        0.25,
-       2.418
+       2.417
       ],
       [
-       2.798,
-       4.951
+       2.797,
+       4.919
       ],
       [
-       5.331,
-       7.996
+       5.299,
+       8.117
       ]
      ]
     }
@@ -291,16 +316,23 @@
     "And she planted the seeds all by herself.",
     "Every day, she gave them water."
    ],
+   "speakers": [
+    [
+     "hen"
+    ],
+    [],
+    []
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-03-398638e6.mp3",
-     "normal": "audio/ko-normal-03-1e8b3890.mp3",
-     "fast": "audio/ko-fast-03-7ffdf75f.mp3"
+     "slow": "audio/ko-slow-03-77e46d75.mp3",
+     "normal": "audio/ko-normal-03-1217a1a9.mp3",
+     "fast": "audio/ko-fast-03-1efaa274.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-03-4a60d98f.mp3",
-     "normal": "audio/en-normal-03-3fa5a9c5.mp3",
-     "fast": "audio/en-fast-03-41c85d0a.mp3"
+     "slow": "audio/en-slow-03-8998483e.mp3",
+     "normal": "audio/en-normal-03-9bf194ce.mp3",
+     "fast": "audio/en-fast-03-d26bcbfd.mp3"
     }
    },
    "times": {
@@ -308,43 +340,43 @@
      "slow": [
       [
        0.25,
-       2.031
+       2.03
       ],
       [
-       2.781,
-       5.57
+       2.78,
+       5.569
       ],
       [
-       6.32,
-       9.293
+       6.319,
+       9.291
       ]
      ],
      "normal": [
       [
        0.25,
-       1.758
+       1.757
       ],
       [
-       2.308,
-       4.661
+       2.307,
+       4.659
       ],
       [
-       5.211,
-       7.742
+       5.209,
+       7.739
       ]
      ],
      "fast": [
       [
        0.25,
-       1.565
+       1.564
       ],
       [
-       1.945,
-       3.996
+       1.944,
+       3.994
       ],
       [
-       4.376,
-       6.568
+       4.374,
+       6.566
       ]
      ]
     },
@@ -352,43 +384,43 @@
      "slow": [
       [
        0.25,
-       3.391
+       3.612
       ],
       [
-       4.141,
-       7.21
+       4.362,
+       7.431
       ],
       [
-       7.96,
-       10.251
+       8.181,
+       10.471
       ]
      ],
      "normal": [
       [
        0.25,
-       2.911
+       3.076
       ],
       [
-       3.461,
-       6.061
+       3.626,
+       6.225
       ],
       [
-       6.611,
-       8.553
+       6.775,
+       8.717
       ]
      ],
      "fast": [
       [
        0.25,
-       2.559
+       2.66
       ],
       [
-       2.939,
-       5.196
+       3.04,
+       5.296
       ],
       [
-       5.576,
-       7.255
+       5.676,
+       7.354
       ]
      ]
     }
@@ -406,16 +438,25 @@
     "\"Who will help me cut the wheat?\" asked the hen.",
     "\"Not I,\" said her friends, and they took a nap."
    ],
+   "speakers": [
+    [],
+    [
+     "hen"
+    ],
+    [
+     "friends"
+    ]
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-04-04c972f3.mp3",
-     "normal": "audio/ko-normal-04-e9ff1bd6.mp3",
-     "fast": "audio/ko-fast-04-564c3fba.mp3"
+     "slow": "audio/ko-slow-04-81e0fa13.mp3",
+     "normal": "audio/ko-normal-04-34ff264a.mp3",
+     "fast": "audio/ko-fast-04-ecfae082.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-04-541b1775.mp3",
-     "normal": "audio/en-normal-04-0069a0c3.mp3",
-     "fast": "audio/en-fast-04-0a96c7a8.mp3"
+     "slow": "audio/en-slow-04-e3a48c8d.mp3",
+     "normal": "audio/en-normal-04-62a391d7.mp3",
+     "fast": "audio/en-fast-04-3d24c689.mp3"
     }
    },
    "times": {
@@ -423,43 +464,43 @@
      "slow": [
       [
        0.25,
-       3.146
+       3.145
       ],
       [
-       3.896,
-       6.179
+       3.895,
+       6.177
       ],
       [
-       6.929,
-       9.847
+       6.927,
+       10.043
       ]
      ],
      "normal": [
       [
        0.25,
-       2.709
+       2.708
       ],
       [
-       3.259,
-       5.183
+       3.258,
+       5.181
       ],
       [
-       5.733,
-       8.207
+       5.731,
+       8.336
       ]
      ],
      "fast": [
       [
        0.25,
-       2.38
+       2.379
       ],
       [
-       2.76,
-       4.435
+       2.759,
+       4.433
       ],
       [
-       4.815,
-       6.966
+       4.813,
+       7.045
       ]
      ]
     },
@@ -467,15 +508,15 @@
      "slow": [
       [
        0.25,
-       2.546
+       2.545
       ],
       [
-       3.296,
-       6.295
+       3.295,
+       6.043
       ],
       [
-       7.045,
-       10.383
+       6.793,
+       10.398
       ]
      ],
      "normal": [
@@ -485,25 +526,25 @@
       ],
       [
        2.744,
-       5.29
+       5.041
       ],
       [
-       5.84,
-       8.669
+       5.591,
+       8.607
       ]
      ],
      "fast": [
       [
        0.25,
-       1.944
+       1.943
       ],
       [
-       2.324,
-       4.525
+       2.323,
+       4.292
       ],
       [
-       4.905,
-       7.355
+       4.672,
+       7.256
       ]
      ]
     }
@@ -520,6 +561,11 @@
     "So the hen cut the wheat by herself.",
     "She pulled it all the way to the mill.",
     "There, the wheat became soft white flour."
+   ],
+   "speakers": [
+    [],
+    [],
+    []
    ],
    "audio": {
     "ko": {
@@ -636,16 +682,25 @@
     "\"Not I,\" said her friends, again.",
     "So she mixed the dough and baked the bread all by herself."
    ],
+   "speakers": [
+    [
+     "hen"
+    ],
+    [
+     "friends"
+    ],
+    []
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-06-77b17996.mp3",
-     "normal": "audio/ko-normal-06-82ce42c8.mp3",
-     "fast": "audio/ko-fast-06-a43b0337.mp3"
+     "slow": "audio/ko-slow-06-5c903856.mp3",
+     "normal": "audio/ko-normal-06-5e834050.mp3",
+     "fast": "audio/ko-fast-06-9b78f964.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-06-559ab7cd.mp3",
-     "normal": "audio/en-normal-06-14121ffa.mp3",
-     "fast": "audio/en-fast-06-aecfc64e.mp3"
+     "slow": "audio/en-slow-06-fe70a254.mp3",
+     "normal": "audio/en-normal-06-ca9987b0.mp3",
+     "fast": "audio/en-fast-06-15043c15.mp3"
     }
    },
    "times": {
@@ -657,39 +712,39 @@
       ],
       [
        3.261,
-       6.472
+       6.554
       ],
       [
-       7.222,
-       11.514
+       7.304,
+       11.596
       ]
      ],
      "normal": [
       [
        0.25,
-       2.168
+       2.167
       ],
       [
-       2.718,
-       5.431
+       2.717,
+       5.484
       ],
       [
-       5.981,
-       9.609
+       6.034,
+       9.662
       ]
      ],
      "fast": [
       [
        0.25,
-       1.913
+       1.911
       ],
       [
-       2.293,
-       4.654
+       2.291,
+       4.652
       ],
       [
-       5.034,
-       8.193
+       5.032,
+       8.19
       ]
      ]
     },
@@ -697,43 +752,43 @@
      "slow": [
       [
        0.25,
-       3.303
+       3.035
       ],
       [
-       4.053,
-       6.678
+       3.785,
+       6.575
       ],
       [
-       7.428,
-       11.583
+       7.325,
+       11.479
       ]
      ],
      "normal": [
       [
        0.25,
-       2.837
+       2.581
       ],
       [
-       3.387,
-       5.614
+       3.131,
+       5.461
       ],
       [
-       6.164,
-       9.688
+       6.011,
+       9.534
       ]
      ],
      "fast": [
       [
        0.25,
-       2.485
+       2.235
       ],
       [
-       2.865,
-       4.792
+       2.615,
+       4.601
       ],
       [
-       5.172,
-       8.221
+       4.981,
+       8.033
       ]
      ]
     }
@@ -751,16 +806,25 @@
     "\"Who will help me eat the bread?\" asked the hen.",
     "\"I will! I will! I will!\" cried the cat, the dog, and the duck."
    ],
+   "speakers": [
+    [],
+    [
+     "hen"
+    ],
+    [
+     "friends"
+    ]
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-07-74770fd1.mp3",
-     "normal": "audio/ko-normal-07-4c9b15f1.mp3",
-     "fast": "audio/ko-fast-07-07930b83.mp3"
+     "slow": "audio/ko-slow-07-18e8d0a3.mp3",
+     "normal": "audio/ko-normal-07-1d92fcea.mp3",
+     "fast": "audio/ko-fast-07-d6ccba91.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-07-cc19360c.mp3",
-     "normal": "audio/en-normal-07-f2a70c48.mp3",
-     "fast": "audio/en-fast-07-95183a0b.mp3"
+     "slow": "audio/en-slow-07-18e5c2d6.mp3",
+     "normal": "audio/en-normal-07-1ac71a81.mp3",
+     "fast": "audio/en-fast-07-f5e97bb1.mp3"
     }
    },
    "times": {
@@ -768,43 +832,43 @@
      "slow": [
       [
        0.25,
-       4.004
+       4.003
       ],
       [
-       4.754,
-       7.249
+       4.753,
+       7.247
       ],
       [
-       7.999,
-       16.262
+       7.997,
+       16.7
       ]
      ],
      "normal": [
       [
        0.25,
-       3.432
+       3.431
       ],
       [
-       3.982,
-       6.098
+       3.981,
+       6.097
       ],
       [
-       6.648,
-       13.643
+       6.647,
+       13.991
       ]
      ],
      "fast": [
       [
        0.25,
-       3.014
+       3.013
       ],
       [
-       3.394,
-       5.23
+       3.393,
+       5.229
       ],
       [
-       5.61,
-       11.68
+       5.609,
+       11.947
       ]
      ]
     },
@@ -816,39 +880,39 @@
       ],
       [
        5.25,
-       8.174
+       7.925
       ],
       [
-       8.924,
-       15.313
+       8.675,
+       16.712
       ]
      ],
      "normal": [
       [
        0.25,
-       3.852
+       3.851
       ],
       [
-       4.402,
-       6.879
+       4.401,
+       6.632
       ],
       [
-       7.429,
-       12.838
+       7.182,
+       13.959
       ]
      ],
      "fast": [
       [
        0.25,
-       3.373
+       3.372
       ],
       [
-       3.753,
-       5.894
+       3.752,
+       5.661
       ],
       [
-       6.274,
-       10.968
+       6.041,
+       11.904
       ]
      ]
     }
@@ -866,16 +930,23 @@
     "Her friends felt sorry.",
     "From then on, they all worked together, and they all shared the bread."
    ],
+   "speakers": [
+    [
+     "hen"
+    ],
+    [],
+    []
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-08-0fe29c79.mp3",
-     "normal": "audio/ko-normal-08-2f842ebb.mp3",
-     "fast": "audio/ko-fast-08-6b4d69e2.mp3"
+     "slow": "audio/ko-slow-08-066dbf6a.mp3",
+     "normal": "audio/ko-normal-08-05363ed1.mp3",
+     "fast": "audio/ko-fast-08-7ea37422.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-08-b5ced03d.mp3",
-     "normal": "audio/en-normal-08-2e4f7019.mp3",
-     "fast": "audio/en-fast-08-8d2fcbc5.mp3"
+     "slow": "audio/en-slow-08-0e225d09.mp3",
+     "normal": "audio/en-normal-08-b96a2af8.mp3",
+     "fast": "audio/en-fast-08-051b076f.mp3"
     }
    },
    "times": {
@@ -883,43 +954,43 @@
      "slow": [
       [
        0.25,
-       4.132
+       4.42
       ],
       [
-       4.882,
-       8.282
+       5.17,
+       8.569
       ],
       [
-       9.032,
-       14.476
+       9.319,
+       14.761
       ]
      ],
      "normal": [
       [
        0.25,
-       3.537
+       3.753
       ],
       [
-       4.087,
-       6.971
+       4.303,
+       7.187
       ],
       [
-       7.521,
-       12.142
+       7.737,
+       12.357
       ]
      ],
      "fast": [
       [
        0.25,
-       3.098
+       3.279
       ],
       [
-       3.478,
-       5.98
+       3.659,
+       6.16
       ],
       [
-       6.36,
-       10.367
+       6.54,
+       10.547
       ]
      ]
     },
@@ -927,43 +998,43 @@
      "slow": [
       [
        0.25,
-       2.338
+       2.698
       ],
       [
-       3.088,
-       4.874
+       3.448,
+       5.233
       ],
       [
-       5.624,
-       10.565
+       5.983,
+       10.923
       ]
      ],
      "normal": [
       [
        0.25,
-       2.019
+       2.294
       ],
       [
-       2.569,
-       4.084
+       2.844,
+       4.359
       ],
       [
-       4.634,
-       8.821
+       4.909,
+       9.095
       ]
      ],
      "fast": [
       [
        0.25,
-       1.785
+       1.993
       ],
       [
-       2.165,
-       3.477
+       2.373,
+       3.684
       ],
       [
-       3.857,
-       7.487
+       4.064,
+       7.694
       ]
      ]
     }

@@ -7,8 +7,28 @@
  "source": "그림 형제 동화 (퍼블릭 도메인) 쉽게 다시 씀",
  "cover": "img/cover-sm.webp",
  "voices": {
-  "ko": "ko-KR-SunHiNeural",
-  "en": "en-US-AvaNeural"
+  "narrator": {
+   "ko": "ko-KR-SunHiNeural",
+   "en": "en-US-AvaNeural"
+  },
+  "roles": {
+   "couple": {
+    "ko": "ko-KR-SunHiNeural",
+    "en": "en-US-JennyNeural"
+   },
+   "elves": {
+    "ko": "ko-KR-InJoonNeural",
+    "en": "en-GB-RyanNeural"
+   },
+   "girl": {
+    "ko": "ko-KR-SunHiNeural",
+    "en": "en-US-AriaNeural"
+   },
+   "wife": {
+    "ko": "ko-KR-SunHiNeural",
+    "en": "en-US-JennyNeural"
+   }
+  }
  },
  "spreads": [
   {
@@ -86,6 +106,11 @@
     "Once upon a time, there lived a kind old shoemaker and his wife.",
     "They had only enough leather for one pair of shoes.",
     "The shoemaker cut the leather and went to bed."
+   ],
+   "speakers": [
+    [],
+    [],
+    []
    ],
    "audio": {
     "ko": {
@@ -202,6 +227,11 @@
     "On the table was a beautiful pair of red shoes.",
     "Every tiny stitch was perfect."
    ],
+   "speakers": [
+    [],
+    [],
+    []
+   ],
    "audio": {
     "ko": {
      "slow": "audio/ko-slow-02-cf6f0043.mp3",
@@ -317,16 +347,23 @@
     "\"I would love these shoes!\" she said.",
     "With the money, the shoemaker bought more leather."
    ],
+   "speakers": [
+    [],
+    [
+     "girl"
+    ],
+    []
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-03-64fc7c4e.mp3",
-     "normal": "audio/ko-normal-03-29401701.mp3",
-     "fast": "audio/ko-fast-03-7926b0cd.mp3"
+     "slow": "audio/ko-slow-03-e6fa4acb.mp3",
+     "normal": "audio/ko-normal-03-a6515cd7.mp3",
+     "fast": "audio/ko-fast-03-95f3d9fe.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-03-3e131a67.mp3",
-     "normal": "audio/en-normal-03-7c28184e.mp3",
-     "fast": "audio/en-fast-03-5510e67f.mp3"
+     "slow": "audio/en-slow-03-57a93948.mp3",
+     "normal": "audio/en-normal-03-f120a605.mp3",
+     "fast": "audio/en-fast-03-33d83e1d.mp3"
     }
    },
    "times": {
@@ -334,15 +371,15 @@
      "slow": [
       [
        0.25,
-       4.425
+       4.424
       ],
       [
-       5.175,
-       6.389
+       5.174,
+       6.388
       ],
       [
-       7.139,
-       11.37
+       7.138,
+       11.367
       ]
      ],
      "normal": [
@@ -352,11 +389,11 @@
       ],
       [
        4.335,
-       5.356
+       5.355
       ],
       [
-       5.906,
-       9.488
+       5.905,
+       9.486
       ]
      ],
      "fast": [
@@ -365,12 +402,12 @@
        3.321
       ],
       [
-       3.701,
-       4.586
+       3.7,
+       4.585
       ],
       [
-       4.966,
-       8.081
+       4.965,
+       8.078
       ]
      ]
     },
@@ -382,39 +419,39 @@
       ],
       [
        4.334,
-       6.716
+       6.966
       ],
       [
-       7.466,
-       10.793
+       7.716,
+       11.042
       ]
      ],
      "normal": [
       [
        0.25,
-       3.075
+       3.074
       ],
       [
-       3.625,
-       5.627
+       3.624,
+       5.833
       ],
       [
-       6.177,
-       8.998
+       6.383,
+       9.203
       ]
      ],
      "fast": [
       [
        0.25,
-       2.693
+       2.692
       ],
       [
-       3.073,
-       4.803
+       3.072,
+       4.95
       ],
       [
-       5.183,
-       7.622
+       5.33,
+       7.768
       ]
      ]
     }
@@ -432,16 +469,23 @@
     "\"Who is making them?\" they wondered.",
     "So they hid behind the curtain, and saw two tiny elves sewing away!"
    ],
+   "speakers": [
+    [],
+    [
+     "couple"
+    ],
+    []
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-04-321f8f4a.mp3",
-     "normal": "audio/ko-normal-04-5bd7ea37.mp3",
-     "fast": "audio/ko-fast-04-94985e8d.mp3"
+     "slow": "audio/ko-slow-04-c7ab81fa.mp3",
+     "normal": "audio/ko-normal-04-6f84d4db.mp3",
+     "fast": "audio/ko-fast-04-96e57308.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-04-f9a0ff87.mp3",
-     "normal": "audio/en-normal-04-083fdb60.mp3",
-     "fast": "audio/en-fast-04-786dc837.mp3"
+     "slow": "audio/en-slow-04-c55d37b1.mp3",
+     "normal": "audio/en-normal-04-e617181b.mp3",
+     "fast": "audio/en-fast-04-8918f914.mp3"
     }
    },
    "times": {
@@ -449,15 +493,15 @@
      "slow": [
       [
        0.25,
-       2.95
+       2.949
       ],
       [
-       3.7,
-       5.729
+       3.699,
+       5.727
       ],
       [
-       6.479,
-       13.034
+       6.477,
+       13.031
       ]
      ],
      "normal": [
@@ -467,11 +511,11 @@
       ],
       [
        3.092,
-       4.804
+       4.803
       ],
       [
-       5.354,
-       10.911
+       5.353,
+       10.909
       ]
      ],
      "fast": [
@@ -481,11 +525,11 @@
       ],
       [
        2.619,
-       4.12
+       4.112
       ],
       [
-       4.5,
-       9.321
+       4.492,
+       9.312
       ]
      ]
     },
@@ -493,43 +537,43 @@
      "slow": [
       [
        0.25,
-       2.371
+       2.37
       ],
       [
-       3.121,
-       5.297
+       3.12,
+       5.259
       ],
       [
-       6.047,
-       10.822
+       6.009,
+       10.784
       ]
      ],
      "normal": [
       [
        0.25,
-       2.053
+       2.051
       ],
       [
-       2.603,
-       4.436
+       2.601,
+       4.395
       ],
       [
-       4.986,
-       9.043
+       4.945,
+       9.0
       ]
      ],
      "fast": [
       [
        0.25,
-       1.805
+       1.804
       ],
       [
-       2.185,
-       3.775
+       2.184,
+       3.698
       ],
       [
-       4.155,
-       7.67
+       4.078,
+       7.592
       ]
      ]
     }
@@ -547,16 +591,23 @@
     "So she made two tiny jackets and two little hats.",
     "And the shoemaker made two pairs of tiny shoes."
    ],
+   "speakers": [
+    [
+     "wife"
+    ],
+    [],
+    []
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-05-2c247c25.mp3",
-     "normal": "audio/ko-normal-05-dae9107b.mp3",
-     "fast": "audio/ko-fast-05-395f4bf9.mp3"
+     "slow": "audio/ko-slow-05-c3e9316c.mp3",
+     "normal": "audio/ko-normal-05-ad5d603d.mp3",
+     "fast": "audio/ko-fast-05-1456c669.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-05-a3aa155d.mp3",
-     "normal": "audio/en-normal-05-53bb4481.mp3",
-     "fast": "audio/en-fast-05-0c6ccd0d.mp3"
+     "slow": "audio/en-slow-05-1d2730f4.mp3",
+     "normal": "audio/en-normal-05-2b7dc8b2.mp3",
+     "fast": "audio/en-fast-05-7602dd30.mp3"
     }
    },
    "times": {
@@ -564,43 +615,43 @@
      "slow": [
       [
        0.25,
-       4.052
+       4.233
       ],
       [
-       4.802,
-       8.48
+       4.983,
+       8.661
       ],
       [
-       9.23,
-       12.728
+       9.411,
+       12.908
       ]
      ],
      "normal": [
       [
        0.25,
-       3.472
+       3.607
       ],
       [
-       4.022,
-       7.141
+       4.157,
+       7.276
       ],
       [
-       7.691,
-       10.658
+       7.826,
+       10.792
       ]
      ],
      "fast": [
       [
        0.25,
-       3.042
+       3.142
       ],
       [
-       3.422,
-       6.117
+       3.522,
+       6.217
       ],
       [
-       6.497,
-       9.066
+       6.597,
+       9.165
       ]
      ]
     },
@@ -608,43 +659,43 @@
      "slow": [
       [
        0.25,
-       3.379
+       3.246
       ],
       [
-       4.129,
-       7.915
+       3.996,
+       7.781
       ],
       [
-       8.665,
-       12.123
+       8.531,
+       11.989
       ]
      ],
      "normal": [
       [
        0.25,
-       2.901
+       2.763
       ],
       [
-       3.451,
-       6.656
+       3.313,
+       6.518
       ],
       [
-       7.206,
-       10.139
+       7.068,
+       10.0
       ]
      ],
      "fast": [
       [
        0.25,
-       2.55
+       2.395
       ],
       [
-       2.93,
-       5.704
+       2.775,
+       5.548
       ],
       [
-       6.084,
-       8.622
+       5.928,
+       8.465
       ]
      ]
     }
@@ -662,16 +713,23 @@
     "\"Are these for us?\" they gasped.",
     "Their eyes sparkled as they tried on their new clothes."
    ],
+   "speakers": [
+    [],
+    [
+     "elves"
+    ],
+    []
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-06-859dabc9.mp3",
-     "normal": "audio/ko-normal-06-6f61da91.mp3",
-     "fast": "audio/ko-fast-06-7fa65edb.mp3"
+     "slow": "audio/ko-slow-06-b07a70bb.mp3",
+     "normal": "audio/ko-normal-06-b4541922.mp3",
+     "fast": "audio/ko-fast-06-aa7a9f41.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-06-544ab677.mp3",
-     "normal": "audio/en-normal-06-f32aa155.mp3",
-     "fast": "audio/en-fast-06-bf9fc8e8.mp3"
+     "slow": "audio/en-slow-06-1df763c8.mp3",
+     "normal": "audio/en-normal-06-f9be8b2e.mp3",
+     "fast": "audio/en-fast-06-9ef6f26a.mp3"
     }
    },
    "times": {
@@ -679,43 +737,43 @@
      "slow": [
       [
        0.25,
-       4.161
+       4.16
       ],
       [
-       4.911,
-       6.663
+       4.91,
+       6.619
       ],
       [
-       7.413,
-       11.421
+       7.369,
+       11.376
       ]
      ],
      "normal": [
       [
        0.25,
-       3.568
+       3.567
       ],
       [
-       4.118,
-       5.595
+       4.117,
+       5.567
       ],
       [
-       6.145,
-       9.537
+       6.117,
+       9.508
       ]
      ],
      "fast": [
       [
        0.25,
-       3.124
+       3.123
       ],
       [
-       3.504,
-       4.789
+       3.503,
+       4.759
       ],
       [
-       5.169,
-       8.114
+       5.139,
+       8.083
       ]
      ]
     },
@@ -727,39 +785,39 @@
       ],
       [
        3.864,
-       6.002
+       5.993
       ],
       [
-       6.752,
-       10.167
+       6.743,
+       10.157
       ]
      ],
      "normal": [
       [
        0.25,
-       2.672
+       2.671
       ],
       [
-       3.222,
-       5.036
+       3.221,
+       4.999
       ],
       [
-       5.586,
-       8.493
+       5.549,
+       8.455
       ]
      ],
      "fast": [
       [
        0.25,
-       2.354
+       2.353
       ],
       [
-       2.734,
-       4.302
+       2.733,
+       4.234
       ],
       [
-       4.682,
-       7.189
+       4.614,
+       7.12
       ]
      ]
     }
@@ -777,16 +835,23 @@
     "\"What fine clothes we have!\" they sang.",
     "Then they skipped away into the starry night."
    ],
+   "speakers": [
+    [],
+    [
+     "elves"
+    ],
+    []
+   ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-07-f7154bd8.mp3",
-     "normal": "audio/ko-normal-07-d8845cb4.mp3",
-     "fast": "audio/ko-fast-07-4c3053b2.mp3"
+     "slow": "audio/ko-slow-07-018a86ba.mp3",
+     "normal": "audio/ko-normal-07-4d48c2a8.mp3",
+     "fast": "audio/ko-fast-07-2855a0d9.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-07-dc3b35a7.mp3",
-     "normal": "audio/en-normal-07-8780d088.mp3",
-     "fast": "audio/en-fast-07-60abcd77.mp3"
+     "slow": "audio/en-slow-07-bc4fe1fa.mp3",
+     "normal": "audio/en-normal-07-6aa4be7c.mp3",
+     "fast": "audio/en-fast-07-e10b72cc.mp3"
     }
    },
    "times": {
@@ -794,43 +859,43 @@
      "slow": [
       [
        0.25,
-       4.793
+       4.792
       ],
       [
-       5.543,
-       7.198
+       5.542,
+       7.27
       ],
       [
-       7.948,
-       11.762
+       8.02,
+       11.833
       ]
      ],
      "normal": [
       [
        0.25,
-       4.097
+       4.096
       ],
       [
-       4.647,
-       6.048
+       4.646,
+       6.113
       ],
       [
-       6.598,
-       9.828
+       6.663,
+       9.893
       ]
      ],
      "fast": [
       [
        0.25,
-       3.59
+       3.589
       ],
       [
-       3.97,
-       5.184
+       3.969,
+       5.231
       ],
       [
-       5.564,
-       8.373
+       5.611,
+       8.42
       ]
      ]
     },
@@ -838,29 +903,29 @@
      "slow": [
       [
        0.25,
-       3.692
+       3.691
       ],
       [
-       4.442,
-       7.07
+       4.441,
+       7.319
       ],
       [
-       7.82,
-       10.18
+       8.069,
+       10.428
       ]
      ],
      "normal": [
       [
        0.25,
-       3.17
+       3.169
       ],
       [
-       3.72,
-       5.944
+       3.719,
+       6.13
       ],
       [
-       6.494,
-       8.496
+       6.68,
+       8.681
       ]
      ],
      "fast": [
@@ -870,11 +935,11 @@
       ],
       [
        3.142,
-       5.068
+       5.205
       ],
       [
-       5.448,
-       7.185
+       5.585,
+       7.321
       ]
      ]
     }
@@ -891,6 +956,11 @@
     "The next morning, there were tiny footprints and a little leaf on the table.",
     "The shoemaker and his wife smiled at each other.",
     "Kindness always brings more kindness."
+   ],
+   "speakers": [
+    [],
+    [],
+    []
    ],
    "audio": {
     "ko": {
