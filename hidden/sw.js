@@ -1,4 +1,4 @@
-const CACHE = "hidden-game-v13";
+const CACHE = "hidden-game-v14";
 const SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./data.js", "./manifest.json", "./fonts/Jua.woff",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 

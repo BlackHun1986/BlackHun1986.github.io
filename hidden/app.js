@@ -202,6 +202,13 @@
     const k = IH / boardRect.h, minH = 22 * k, tol = 6 * k;
     const px = nx * IW, py = ny * IH;
     let best = null, bd = 1e9;
+    // 먼저 실제 물건 상자 안을 누른 것을 우선(작은 물건끼리 넓힌 상자가 겹쳐도 맞는 물건이 잡히게)
+    cur.objs.forEach(o => {
+      if (found.has(o.id)) return;
+      const d = Math.max(Math.abs(px - o.x * IW) / (o.w * IW / 2), Math.abs(py - o.y * IH) / (o.h * IH / 2));
+      if (d <= 1 && d < bd) { bd = d; best = o; }
+    });
+    if (best) return best;
     cur.objs.forEach(o => {
       if (found.has(o.id)) return;
       const hx = Math.max(o.w * IW / 2 + tol, minH), hy = Math.max(o.h * IH / 2 + tol, minH);
