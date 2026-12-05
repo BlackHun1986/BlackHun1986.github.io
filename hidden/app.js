@@ -162,8 +162,8 @@
     const tray = $('tray'); tray.innerHTML = '';
     cur.objs.forEach(o => {
       const d = document.createElement('div'); d.className = 'ti'; d.dataset.obj = o.id;
-      d.innerHTML = `<img src="assets/icon/${o.id}.webp" alt="${o.name}"><span class="tn">${o.name}</span>`;
-      d.addEventListener('click', () => { if (!found.has(o.id)) speak(o.name + ' 어디 있을까?'); else speak(o.name + ' 찾았어요!'); });
+      d.innerHTML = `<img src="assets/icon/${o.id}.webp" alt="" draggable="false">`;
+      d.addEventListener('click', () => { if (!found.has(o.id)) speak('이 그림, 어디 있을까?'); else speak('이미 찾았어요!'); });
       tray.appendChild(d);
     });
     const img = $('sceneImg');
@@ -255,8 +255,8 @@
     $('foundN').textContent = found.size;
     const ctr = $('counter'); ctr.classList.remove('bump'); void ctr.offsetWidth; ctr.classList.add('bump');
     sndFound();
-    if (found.size === cur.objs.length) { ending = true; speak('찾았다! ' + o.name + '!'); setTimeout(complete, 1300); }
-    else speak('찾았다! ' + o.name + '!');
+    if (found.size === cur.objs.length) { ending = true; speak('찾았다!'); setTimeout(complete, 1300); }
+    else speak('찾았다!');
   }
 
   $('btnHint').addEventListener('click', () => {
@@ -268,7 +268,7 @@
     if (!left.length) return;
     hintBusy = true; $('btnHint').classList.add('wait');
     const o = left[Math.floor(Math.random() * left.length)];
-    speak('음… ' + eul(o.name) + ' 찾아볼까?');
+    speak('음… 이 그림을 찾아볼까?');
     const delay = LV[cur.level - 1].hint;
     hintTimer = setTimeout(() => {
       if (!cur || found.has(o.id)) { hintBusy = false; updHint(); return; }
