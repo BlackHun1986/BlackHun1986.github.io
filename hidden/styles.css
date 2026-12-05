@@ -152,3 +152,28 @@ body { font-family: Jua, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; col
 @media (max-width: 480px) { #play.portrait .ti { width: 78px; height: 78px; } }
 /* v9: 가로 스크롤 줄에서 칸이 찌그러지지 않게(세로 화면) */
 .ti, #play.portrait .ti { flex: 0 0 auto; }
+
+/* v10 (2026-12-05): 새 그림 + 참고 화면 느낌 — 하얀 둥근 카드 줄, 왼쪽 0/N, 그림 오른쪽 아래 둥근 돋보기 힌트, 폰 세로는 그림을 옆으로 밀어 봐요 */
+#play { background: #2a2350 radial-gradient(ellipse at 50% 35%, #3b3272, #1d1838); }
+#board { background: #2a2350; touch-action: auto; }
+#scroller { position: absolute; inset: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-x; }
+#scroller::-webkit-scrollbar { display: none; }
+#pan { position: relative; }
+#pan #sceneImg { width: 100%; height: 100%; }
+.hintbtn { position: absolute; right: 10px; bottom: 10px; z-index: 4; width: 64px; height: 64px; border-radius: 50%; border: 4px solid #fff; background: radial-gradient(circle at 35% 30%, #7ee06a, #2f9e3a); color: #fff; font-size: 30px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,.35); cursor: pointer; padding: 0; }
+.hintbtn:active { transform: scale(.94); }
+.hintbtn.wait { opacity: .55; }
+.hintbtn .badge { top: -6px; right: -6px; }
+#trayBar { background: linear-gradient(#3b3272, #2a2350); border-top: 3px solid #5b4fa0; }
+.counter { background: transparent; color: #fff; box-shadow: none; min-width: 64px; font-size: 26px; padding: 0 6px; }
+.counter b { color: #ffe14d; }
+.ti, #play.portrait .ti { background: #fff; border-radius: 16px; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+.ti.got { background: #e9e6f5; transform: none; }
+.ti.got img { opacity: .35; }
+.ti.got::after { right: -2px; top: -4px; width: 28px; height: 28px; font-size: 19px; }
+.ti.hinted { box-shadow: 0 0 0 4px #ffe14d, 0 3px 0 rgba(0,0,0,.25); }
+.found-ring { border-color: #7ee06a; box-shadow: 0 0 0 3px rgba(255,255,255,.85), 0 0 18px #7ee06a; }
+#play.portrait .side { top: 6px; }
+@media (max-height: 520px) and (orientation: landscape) { .hintbtn { width: 56px; height: 56px; font-size: 26px; } }
+.level-list.few { grid-template-columns: repeat(auto-fit, minmax(0, 240px)); justify-content: center; }
+.level-list.few .level { min-height: 220px; }

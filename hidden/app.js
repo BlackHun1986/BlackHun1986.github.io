@@ -11,27 +11,13 @@
     const d = (window.LEVELS || []).find(l => l.n === n) || {};
     LV.push({ n, name: d.name || (n + '단계 탐정'), color: d.color || COLORS[(n - 1) % COLORS.length], hint: d.hint || Math.min(800 + 250 * (n - 1), 2500), hints: d.hints || (n <= 3 ? 3 : 2) });
   }
-  const KEY = 'hidden-game-v5';
-  // v5: 그림이 통째로 바뀌어서(빽빽한 그림) 별 기록은 새로 시작. 예전에 열어 둔 단계는 그대로 열어 둬요.
-  // 이후 새 묶음(단계)이 추가돼도 판 id(s01..)는 안 바뀌어서 기록이 그대로 이어져요.
+  // v10(2026-12-05): 그림을 전부 새로 바꿨어요(판 id n01..). 예전 기록(s01.. 판)은 지워요.
+  const KEY = 'hidden-game-v10';
+  ['hidden-game-v1', 'hidden-game-v2', 'hidden-game-v3', 'hidden-game-v4', 'hidden-game-v5'].forEach(k => { try { localStorage.removeItem(k); } catch (e) { } });
   let save = { done: {}, stars: {}, open: 1, muted: false };
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (s && s.done) save = Object.assign(save, s);
-    else if (localStorage.getItem('hidden-game-v4')) {
-      const o = JSON.parse(localStorage.getItem('hidden-game-v4')) || {};
-      let open = Math.max(1, o.open || 1);
-      for (let n = 1; n <= 5; n++) { let all = true; for (let k = 1; k <= 10; k++) if (!(o.done || {})['s' + String((n - 1) * 10 + k).padStart(2, '0')]) all = false; if (all) open = Math.max(open, n + 1); else break; }
-      save.open = open; save.muted = !!o.muted;
-    } else {
-      const v2 = JSON.parse(localStorage.getItem('hidden-game-v3') || 'null') || JSON.parse(localStorage.getItem('hidden-game-v2') || 'null');
-      const old = v2 || JSON.parse(localStorage.getItem('hidden-game-v1') || 'null');
-      if (old && old.done) {
-        let open = Math.max(1, (v2 && v2.open) || 1);
-        for (let n = 1; n < 5; n++) { if (SC.filter(x => x.level === n).every(x => old.done[x.id])) open = Math.max(open, n + 1); else break; }
-        save.open = open; save.muted = !!old.muted;
-      }
-    }
   } catch (e) { }
   save.open = Math.min(save.open || 1, Math.max(1, SC.reduce((a, s) => Math.max(a, s.level), 0)));
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { } };
@@ -119,6 +105,7 @@
       box.appendChild(b);
     });
     box.classList.toggle('many', LV.length > 5);
+    box.classList.toggle('few', LV.length < 3);
     // 단계가 많으면(새 묶음 추가) 지금 할 차례인 단계가 보이게 스크롤
     const curN = LV.filter(l => levelUnlocked(l.n)).pop();
     const el = curN && box.querySelector(`[data-level="${curN.n}"]`);
@@ -154,7 +141,7 @@
 
   function startScene(sid) {
     cur = SC[sceneIdx(sid)]; curLevel = cur.level; found = new Set(); ending = false; hintBusy = false; clearTimeout(hintTimer);
-    hintsLeft = LV[cur.level - 1].hints; hintsUsed = 0; updHint();
+    hintsLeft = LV[cur.level - 1].hints; hintsUsed = 0; updHint(); boardRect = { w: 1, h: 1 };
     $('fx').innerHTML = '';
     const k = levelScenes(cur.level).indexOf(cur) + 1;
     $('playLabel').innerHTML = `${cur.level}단계<br>${k}번`;
@@ -190,14 +177,19 @@
     play.classList.toggle('portrait', portrait);
     if (play.classList.contains('hidden')) return;
     const st = $('stage').getBoundingClientRect();
-    let padX = portrait ? 8 : 78, padTop = portrait ? 86 : 8, padBot = 8;
+    let padX = portrait ? 6 : 78, padTop = portrait ? 76 : 8, padBot = portrait ? 6 : 8;
     let aw = st.width - padX * 2, ah = st.height - padTop - padBot;
-    let w = aw, h = w * IH / IW;
-    if (h > ah) { h = ah; w = h * IW / IH; }
-    const b = $('board');
-    b.style.width = w + 'px'; b.style.height = h + 'px';
-    b.style.left = (st.width - w) / 2 + 'px';
-    b.style.top = (portrait ? padTop + (ah - h) / 2 : padTop + (ah - h) / 2) + 'px';
+    // 그림(pan) 크기: 가로 화면은 통째로, 세로 화면(폰)은 높이를 채워 크게 보고 옆으로 밀어서 봐요(그림 폭은 보이는 폭의 최대 3배)
+    let w, h;
+    if (portrait) { h = Math.min(ah, aw * 3 * IH / IW); w = h * IW / IH; }
+    else { w = aw; h = w * IH / IW; if (h > ah) { h = ah; w = h * IW / IH; } }
+    const bw = Math.min(w, aw), b = $('board'), pan = $('pan');
+    b.style.width = bw + 'px'; b.style.height = h + 'px';
+    b.style.left = (st.width - bw) / 2 + 'px';
+    b.style.top = padTop + (ah - h) / 2 + 'px';
+    pan.style.width = w + 'px'; pan.style.height = h + 'px';
+    const sc = $('scroller'), prevW = boardRect.w;
+    if (Math.abs(prevW - w) > 1) sc.scrollLeft = Math.max(0, (w - bw) / 2);
     boardRect = { w, h };
   }
   window.addEventListener('resize', layout);
@@ -220,10 +212,11 @@
   }
 
   let lastWrong = 0;
-  $('board').addEventListener('pointerdown', (e) => {
+  // click: 세로 화면에서 그림을 옆으로 미는 동작은 누름으로 치지 않아요
+  $('scroller').addEventListener('click', (e) => {
     if (!cur || ending) return;
     ac();
-    const r = $('board').getBoundingClientRect();
+    const r = $('pan').getBoundingClientRect();
     const px = e.clientX - r.left, py = e.clientY - r.top;
     const o = hitTest(px / r.width, py / r.height);
     if (o) foundObj(o);
@@ -251,7 +244,8 @@
       fx.appendChild(sp); setTimeout(() => sp.remove(), 950);
     });
     const ti = document.querySelector(`.ti[data-obj="${o.id}"]`);
-    if (ti) { ti.classList.add('got', 'pop'); setTimeout(() => ti.classList.add('gone'), 700); }
+    // 찾은 카드는 흐리게 + ✓ 표시하고 줄 맨 뒤로 보내요(남은 카드가 앞에 보이게)
+    if (ti) { ti.classList.add('got', 'pop'); setTimeout(() => { if (ti.parentNode) ti.parentNode.appendChild(ti); $('tray').scrollTo({ left: 0, behavior: 'smooth' }); }, 750); }
     $('foundN').textContent = found.size;
     const ctr = $('counter'); ctr.classList.remove('bump'); void ctr.offsetWidth; ctr.classList.add('bump');
     sndFound();
@@ -281,6 +275,7 @@
       g.style.width = g.style.height = R + 'px';
       g.style.left = (o.x * boardRect.w + Math.cos(a) * off) + 'px'; g.style.top = (o.y * boardRect.h + Math.sin(a) * off) + 'px';
       g.dataset.obj = o.id;
+      const scr = $('scroller'); if (scr.scrollWidth > scr.clientWidth + 2) scr.scrollTo({ left: Math.max(0, o.x * boardRect.w - scr.clientWidth / 2), behavior: 'smooth' });
       const ti = document.querySelector(`.ti[data-obj="${o.id}"]`); if (ti) { ti.classList.add('hinted'); ti.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); setTimeout(() => ti.classList.remove('hinted'), 2700); }
       $('fx').appendChild(g); sndHint();
       setTimeout(() => { g.remove(); hintBusy = false; updHint(); }, 2700);
