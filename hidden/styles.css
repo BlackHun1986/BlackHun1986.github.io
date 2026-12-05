@@ -150,3 +150,5 @@ body { font-family: Jua, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; col
 #play.portrait .ti { width: 92px; height: 92px; }
 @media (max-height: 520px) and (orientation: landscape) { .ti { width: 72px; height: 72px; padding: 4px; } }
 @media (max-width: 480px) { #play.portrait .ti { width: 78px; height: 78px; } }
+/* v9: 가로 스크롤 줄에서 칸이 찌그러지지 않게(세로 화면) */
+.ti, #play.portrait .ti { flex: 0 0 auto; }
