@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T02:31:21Z",
+  "generated": "2026-12-05T05:55:52Z",
   "apps": [
     {
       "id": "sticker",
@@ -52,19 +52,6 @@
       "order": 4,
       "version": "f8521497050c379b8f94aa147283164d00337c49",
       "updatedAt": "2026-11-29T09:05:12Z"
-    },
-    {
-      "id": "hidden",
-      "name": "숨은그림찾기",
-      "short_name": "숨은그림찾기",
-      "description": "비슷하게 생긴 물건들 속에서 딱 그 하나를 찾아요 (그림 20장, 4단계 40판, 새 단계가 계속 추가돼요)",
-      "url": "/hidden/",
-      "icon": "/hidden/icons/icon-192.png",
-      "theme_color": "#ffcf6b",
-      "background_color": "#fff3d6",
-      "order": 106,
-      "version": "cca983dc0e9c8b546b0b3f0123daa958e462adf8",
-      "updatedAt": "2026-12-05T02:31:08Z"
     },
     {
       "id": "fairytale",
