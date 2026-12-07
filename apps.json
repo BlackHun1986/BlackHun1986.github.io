@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T05:55:52Z",
+  "generated": "2026-12-07T08:03:25Z",
   "apps": [
     {
       "id": "sticker",
@@ -52,6 +52,19 @@
       "order": 4,
       "version": "f8521497050c379b8f94aa147283164d00337c49",
       "updatedAt": "2026-11-29T09:05:12Z"
+    },
+    {
+      "id": "gym",
+      "name": "우리집체육관",
+      "short_name": "우리집체육관",
+      "description": "카메라 앞에서 몸을 움직여 풍선을 터뜨려요 (혼자 또는 둘이)",
+      "url": "/gym/",
+      "icon": "/gym/icons/icon-192.png",
+      "theme_color": "#ff6b6b",
+      "background_color": "#1d2b4f",
+      "order": 103,
+      "version": "1b764e0eaa52c1fab6884ec7ed560e2b19ceb496",
+      "updatedAt": "2026-12-07T08:03:09Z"
     },
     {
       "id": "fairytale",
