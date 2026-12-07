@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T12:21:27Z",
+  "generated": "2026-12-07T12:30:31Z",
   "apps": [
     {
       "id": "sticker",
@@ -57,14 +57,14 @@
       "id": "gym",
       "name": "우리집체육관",
       "short_name": "우리집체육관",
-      "description": "카메라 앞에서 몸으로 하는 놀이 7가지: 풍선·따라하기·공룡 점프·두더지·얼음땡·점프 세기·그림 (혼자 또는 둘이)",
+      "description": "카메라 앞에서 몸으로 하는 놀이 8가지: 풍선·따라하기·공룡 점프·두더지·얼음땡·점프 세기·그림·요리사 (혼자 또는 둘이)",
       "url": "/gym/",
       "icon": "/gym/icons/icon-192.png",
       "theme_color": "#ff6b6b",
       "background_color": "#1d2b4f",
       "order": 103,
-      "version": "9fa7811a829545e245db5610faaf74ac284deace",
-      "updatedAt": "2026-12-07T12:21:17Z"
+      "version": "edc46fa6014ec662195ae9f44c91f23b507c8373",
+      "updatedAt": "2026-12-07T12:30:18Z"
     },
     {
       "id": "fairytale",
