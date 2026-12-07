@@ -65,6 +65,12 @@ export const sfx = {
   bonk() { tone(420, 0, 0.12, "square", 0.12, 140); noise(0, 0.06, 1500, 0.25); tone(880, 0.05, 0.12, "sine", 0.12); },
   whistle() { tone(2200, 0, 0.18, "square", 0.07, 2000); tone(2200, 0.22, 0.4, "square", 0.07, 1900); },
   count(n) { const f = 523 * 2 ** (((n - 1) % 12) / 12); tone(f, 0, 0.14, "triangle", 0.2); tone(f * 1.5, 0.06, 0.14, "sine", 0.12); },
+  chop() { noise(0, 0.09, 3200, 0.45); tone(260, 0, 0.09, "square", 0.08, 90); tone(1200, 0.02, 0.06, "sine", 0.06); },
+  flip() { tone(380, 0, 0.28, "sine", 0.16, 950); noise(0.25, 0.35, 5000, 0.12); },
+  sizzle() { noise(0, 0.3, 6000, 0.1); },
+  fireOff() { noise(0, 0.25, 900, 0.25); tone(700, 0.05, 0.12, "triangle", 0.15); tone(1050, 0.15, 0.18, "triangle", 0.15); },
+  warn() { tone(880, 0, 0.08, "square", 0.06); },
+  oops() { tone(300, 0, 0.25, "sawtooth", 0.08, 150); },
   tick() { tone(1200, 0, 0.05, "sine", 0.05); },
   fanfare() {
     [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.12, 0.3, "triangle", 0.18));

@@ -13,8 +13,9 @@ import mole from "./games/mole.js";
 import freeze from "./games/freeze.js";
 import count from "./games/count.js";
 import paint from "./games/paint.js";
+import chef from "./games/chef.js";
 
-const GAMES = { balloon, mimic, dino, mole, freeze, count, paint };
+const GAMES = { balloon, mimic, dino, mole, freeze, count, paint, chef };
 // 새 게임: games/xxx.js 를 만들고 여기와 index.html 카드, sw.js 목록에 추가해요.
 
 const params = new URLSearchParams(location.search);
