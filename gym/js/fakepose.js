@@ -163,3 +163,14 @@ export function drawSkeleton(g, P, color, width = 8) {
   }
   g.restore();
 }
+
+// 상체(0~22번 점)를 엉덩이 가운데 기준으로 기울이기. deg > 0 이면 어깨가 화면 오른쪽으로 (허리 옆으로 굽히기 흉내)
+export function tiltPose(P, deg) {
+  const a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
+  const hx = (P[23].x + P[24].x) / 2, hy = (P[23].y + P[24].y) / 2;
+  for (let i = 0; i <= 22; i++) {
+    const dx = P[i].x - hx, dy = P[i].y - hy;
+    P[i] = { ...P[i], x: hx + dx * c - dy * s, y: hy + dx * s + dy * c };
+  }
+  return P;
+}

@@ -143,3 +143,9 @@ export const music = {
     }
   },
 };
+
+// 게임이 직접 음악을 짤 때 쓰는 소리 도구 (start = 지금부터 몇 초 뒤)
+export const synth = {
+  tone: (f, start, dur, type, vol, end) => tone(f, start, dur, type, vol, end),
+  noise: (start, dur, freq, vol) => noise(start, dur, freq, vol),
+};

@@ -3,7 +3,7 @@ import { unlockAudio } from "./audio.js";
 import { startCamera, stopCamera, CAMERA_MESSAGES } from "./camera.js";
 import { PoseTracker, Players, makeMapper, BONES } from "./pose.js";
 import { Session } from "./session.js";
-import { makePose } from "./fakepose.js";
+import { makePose, tiltPose } from "./fakepose.js";
 import { guideLayout } from "./guide.js";
 import { setLayer, clearLayer, bindButton, setHud, setPrompt } from "./ui.js";
 import balloon from "./games/balloon.js";
@@ -15,8 +15,9 @@ import count from "./games/count.js";
 import paint from "./games/paint.js";
 import chef from "./games/chef.js";
 import volley from "./games/volley.js";
+import aerobic from "./games/aerobic.js";
 
-const GAMES = { balloon, mimic, dino, mole, freeze, count, paint, chef, volley };
+const GAMES = { balloon, mimic, dino, mole, freeze, count, paint, chef, volley, aerobic };
 // 새 게임: games/xxx.js 를 만들고 여기와 index.html 카드, sw.js 목록에 추가해요.
 
 const params = new URLSearchParams(location.search);
@@ -145,7 +146,7 @@ window.__gym = {
     players.fake[slot] = makePose(spec, place);
   },
   fakeFn: (slot, fn) => { players.fake[slot] = fn; },
-  makePose, guideLayout,
+  makePose, tiltPose, guideLayout,
   game: () => session.game,
 };
 
