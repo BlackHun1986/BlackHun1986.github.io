@@ -6,12 +6,14 @@ export function rr(g, x, y, w, h, r) {
 }
 export function bubble(g, x, y, text, color, H) {
   g.save();
-  let fs = Math.round(H * 0.045);
+  const CW = g.canvas.width / (g.getTransform().a || 1);
+  let fs = Math.round(Math.min(H * 0.045, CW * 0.055));
   g.font = `${fs}px Jua, sans-serif`;
-  const maxW = (g.canvas.width / (g.getTransform().a || 1)) * 0.94;
+  const maxW = CW * 0.94;
   let w = g.measureText(text).width + 40;
   if (w > maxW) { fs = Math.floor(fs * (maxW - 40) / (w - 40)); g.font = `${fs}px Jua, sans-serif`; w = maxW; }
-  g.fillStyle = color; rr(g, x - w / 2, y - H * 0.04, w, H * 0.08, H * 0.04); g.fill();
+  x = Math.max(w / 2 + 4, Math.min(CW - w / 2 - 4, x)); // 화면 밖으로 안 나가게
+  g.fillStyle = color; const bh = Math.min(H * 0.08, fs * 1.9); rr(g, x - w / 2, y - bh / 2, w, bh, bh / 2); g.fill();
   g.fillStyle = "#2b2240"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, x, y + 1);
   g.restore();
 }

@@ -63,6 +63,7 @@ export const sfx = {
   ready() { tone(784, 0, 0.15, "sine", 0.2); tone(1047, 0.13, 0.25, "sine", 0.2); },
   select() { tone(523, 0, 0.1, "triangle", 0.2); tone(784, 0.08, 0.18, "triangle", 0.2); },
   bonk() { tone(420, 0, 0.12, "square", 0.12, 140); noise(0, 0.06, 1500, 0.25); tone(880, 0.05, 0.12, "sine", 0.12); },
+  whistle() { tone(2200, 0, 0.18, "square", 0.07, 2000); tone(2200, 0.22, 0.4, "square", 0.07, 1900); },
   tick() { tone(1200, 0, 0.05, "sine", 0.05); },
   fanfare() {
     [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.12, 0.3, "triangle", 0.18));
@@ -102,3 +103,35 @@ export function say(text, { force = false, gap = 3500 } = {}) {
     speechSynthesis.speak(u);
   } catch (e) { /* ignore */ }
 }
+
+// 신나는 반복 음악 (얼음땡 등): music.start(bpm), music.stop(). 화면이 숨겨지면 자동으로 쉬어요.
+const MELODY = [72, 76, 79, 76, 77, 81, 79, 0, 76, 79, 84, 79, 77, 74, 72, 0,
+  74, 77, 81, 77, 76, 79, 76, 72, 74, 77, 79, 74, 72, 76, 72, 0];
+const BASS = [48, 48, 53, 53, 55, 55, 48, 48];
+export const music = {
+  on: false, bpm: 120, step: 0, next: 0, timer: null,
+  start(bpm = 120) {
+    if (!ac) return;
+    this.bpm = bpm;
+    if (this.on) return;
+    this.on = true; this.step = 0; this.next = ac.currentTime + 0.05;
+    this.timer = setInterval(() => this._tick(), 30);
+  },
+  stop() {
+    this.on = false;
+    if (this.timer) { clearInterval(this.timer); this.timer = null; }
+  },
+  _tick() {
+    if (!ac || !this.on) return;
+    if (document.hidden) { this.next = ac.currentTime + 0.05; return; }
+    const spb = 60 / this.bpm / 2; // 8분음표
+    while (this.next < ac.currentTime + 0.12) {
+      const st = this.next - ac.currentTime;
+      const m = MELODY[this.step % MELODY.length];
+      if (m) tone(440 * 2 ** ((m - 69) / 12), st, spb * 0.9, "triangle", 0.12);
+      if (this.step % 2 === 0) tone(440 * 2 ** ((BASS[(this.step / 2) % BASS.length] - 69) / 12), st, spb * 1.6, "sine", 0.16);
+      if (this.step % 4 === 2) noise(st, 0.05, 6000, 0.12);
+      this.step++; this.next += spb;
+    }
+  },
+};

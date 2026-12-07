@@ -40,6 +40,7 @@ export class Session {
 
   // ---------- 단계 전환 ----------
   _go(stage) {
+    if (stage !== "play" && this.stage === "play" && this.game && this.game.leavePlay) this.game.leavePlay();
     this.stage = stage;
     this.stageT = 0;
     this.alignT = 0;
