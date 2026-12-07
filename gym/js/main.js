@@ -8,8 +8,9 @@ import { guideLayout } from "./guide.js";
 import { setLayer, clearLayer, bindButton, setHud, setPrompt } from "./ui.js";
 import balloon from "./games/balloon.js";
 import mimic from "./games/mimic.js";
+import dino from "./games/dino.js";
 
-const GAMES = { balloon, mimic };
+const GAMES = { balloon, mimic, dino };
 // 새 게임: games/xxx.js 를 만들고 여기와 index.html 카드, sw.js 목록에 추가해요.
 
 const params = new URLSearchParams(location.search);

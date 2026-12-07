@@ -458,7 +458,7 @@ export class Session {
         break;
       }
     }
-    if (this.stage !== "idle") this.drawHands(g);
+    if (this.stage !== "idle" && !(this.stage === "play" && this.game.hideHands)) this.drawHands(g);
   }
 
   _drawGuideWithHint(g, gd, hint, W, H, idColor) {
