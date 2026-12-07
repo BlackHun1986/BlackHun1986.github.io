@@ -3,6 +3,7 @@
 // 마지막에 내 그림을 보여 주고 저장할 수 있어요.
 import { sfx, say } from "../audio.js";
 import { rr, floatText } from "../draw.js";
+import { Colorer, shuffledPictures } from "./colorbook.js";
 
 const RAINBOW = ["#ff595e", "#ff924c", "#ffca3a", "#8ac926", "#1982c4", "#6a4c93", "#ff6fb5"];
 // 점 잇기 모양 (u,v: -1..1, 순서대로 이어요. 마지막 점은 처음 점으로 돌아와요)
@@ -14,17 +15,7 @@ const DOTS = [
   { name: "별", emoji: "⭐", pts: star },
   { name: "하트", emoji: "❤️", pts: [[0, 0.85], [-0.9, -0.05], [-0.5, -0.8], [0, -0.35], [0.5, -0.8], [0.9, -0.05]] },
 ];
-// 색칠하기 모양 (다각형)
-const heartPoly = Array.from({ length: 40 }, (_, i) => { const t = (i / 40) * Math.PI * 2; return [16 * Math.sin(t) ** 3 / 17, -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 17 - 0.05]; });
-const circlePoly = Array.from({ length: 36 }, (_, i) => { const t = (i / 36) * Math.PI * 2; return [Math.cos(t) * 0.85, Math.sin(t) * 0.85]; });
-const fishPoly = [[-0.95, 0], [-0.55, -0.55], [0.1, -0.6], [0.5, -0.25], [0.95, -0.7], [0.85, 0], [0.95, 0.7], [0.5, 0.25], [0.1, 0.6], [-0.55, 0.55]];
-const PAINT = [
-  { name: "하트", emoji: "❤️", poly: heartPoly },
-  { name: "해님", emoji: "☀️", poly: circlePoly },
-  { name: "물고기", emoji: "🐟", poly: fishPoly },
-];
-const inPoly = (x, y, P) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; };
-const GRID = 12;
+
 
 const game = {
   id: "paint",
@@ -34,7 +25,7 @@ const game = {
     { name: "색칠하기", sec: 45, kind: "paint" },
     { name: "자유 그리기", sec: 35, kind: "free" },
   ],
-  stat: (n, r) => (r === 0 ? `⭐ 점 ${n}개 이었어요` : r === 1 ? `🎨 ${n}칸 칠했어요` : `🌈 멋진 그림!`),
+  stat: (n, r) => (r === 0 ? `⭐ 점 ${n}개 이었어요` : r === 1 ? `🎨 그림 ${n}장 다 칠했어요` : `🌈 멋진 그림!`),
   praise: (t) => (t >= 600 ? "꼬마 화가! 🏆" : t >= 300 ? "정말 예뻐요! 🌟" : "잘했어요! 💪"),
 
   // 손이 닿는 그림판: 가이드(몸) 둘레, 가슴 높이 중심
@@ -58,21 +49,12 @@ const game = {
     for (let s = 0; s < n; s++) {
       const me = { fx: [], shape: 0, next: 0, done: 0, doneT: 0, cells: null, strokes: [], cur: [null, null], ink: 0, inkPts: 0 };
       this.p.push(me);
-      if (kind === "paint") this._makeCells(me);
+      if (kind === "paint") { me.pics = shuffledPictures(); me.col = new Colorer(me.pics[0]); me.paid = 0; me.measT = 0; }
     }
     say(kind === "dots" ? "손으로 번호 순서대로 콕콕! 점을 이어요." : kind === "paint" ? "손으로 쓱쓱! 모양 안을 색칠해요." : "두 손이 무지개 붓이에요! 마음껏 그려요!", { force: true });
   },
   leavePlay() {
     if (this.kind === "free" && this.ctx) this.art = this._snapshot(this.ctx);
-  },
-
-  _makeCells(me) {
-    const sh = PAINT[me.shape % PAINT.length];
-    me.cells = [];
-    for (let i = 0; i < GRID; i++) for (let j = 0; j < GRID; j++) {
-      const u = -1 + (i + 0.5) * (2 / GRID), v = -1 + (j + 0.5) * (2 / GRID);
-      if (inPoly(u, v, sh.poly)) me.cells.push({ u, v, on: false, c: RAINBOW[(i + j) % RAINBOW.length] });
-    }
   },
 
   update(dt, ctx) {
@@ -100,34 +82,38 @@ const game = {
             ctx.addScore(s, 50, 0);
             me.done++; me.doneT = 1.4;
             sfx.gold();
-            me.fx.push({ text: `${sh.emoji} ${sh.name} 완성! +50`, x: B.cx, y: B.cy, t: 0, life: 1.4, color: "#ffd23f" });
+            me.fx.push({ text: ctx.mode === 2 ? `${sh.emoji} +50` : `${sh.emoji} ${sh.name} 완성! +50`, x: B.cx, y: B.cy, t: 0, life: 1.4, color: "#ffd23f" });
             if (ctx.mode === 1) say(`${sh.name} 완성!`, { force: true });
           }
         }
       } else if (this.kind === "paint") {
-        const br = (Math.max(18, B.rx * 0.16) + handR * 0.5);
-        let got = 0;
-        for (const h of mine) {
-          for (const c of me.cells) {
-            if (c.on) continue;
-            const cx = B.cx + c.u * B.rx, cy = B.cy + c.v * B.ry;
-            if ((h.x - cx) ** 2 + (h.y - cy) ** 2 < br * br) { c.on = true; got++; }
+        // 고운 붓 색칠: 손이 지나간 자리가 매끈하게 칠해져요
+        const col = me.col, S = this.picS(B);
+        col.ensure(S, Math.min(2, window.devicePixelRatio || 1));
+        const br = Math.max(16, S * 0.15) + handR * 0.4;
+        const pl = ctx.players.list[s];
+        const hs = (pl.present ? pl.hands : []).concat(pl.ptrHands || []);
+        for (let k = 0; k < 2; k++) {
+          const h = hs[k];
+          if (!h || Math.abs(h.x - B.cx) > S * 1.3 || Math.abs(h.y - B.cy) > S * 1.3) { col.lift(k); continue; }
+          col.brush(k, h.x - B.cx, h.y - B.cy, br);
+        }
+        me.measT -= dt;
+        if (me.measT <= 0) {
+          me.measT = 0.15;
+          const f = col.measure();
+          me.pct = f;
+          const want = Math.round(f * 100); // 다 칠하면 100점
+          if (want > me.paid) { ctx.addScore(s, want - me.paid, 0); if (Math.random() < 0.6) sfx.tick(); me.paid = want; }
+          if (f >= 0.85) {
+            col.fillAll();
+            if (me.paid < 100) ctx.addScore(s, 100 - me.paid, 0);
+            ctx.addScore(s, 50, 1);
+            me.done++; me.doneT = 1.6;
+            sfx.gold();
+            me.fx.push({ text: ctx.mode === 2 ? `${col.pic.emoji} +50` : `${col.pic.emoji} ${col.pic.name} 다 칠했어요! +50`, x: B.cx, y: B.cy - S * 0.5, t: 0, life: 1.6, color: "#ffd23f" });
+            if (ctx.mode === 1) say(`${col.pic.name} 다 칠했어요! 예쁘다!`, { force: true });
           }
-        }
-        if (got) {
-          ctx.addScore(s, got * 2, got);
-          if (Math.random() < 0.5) sfx.tick();
-        }
-        const on = me.cells.filter((c) => c.on).length;
-        me.pct = on / me.cells.length;
-        if (me.pct >= 0.9) {
-          const sh = PAINT[me.shape % PAINT.length];
-          for (const c of me.cells) c.on = true;
-          ctx.addScore(s, 50, 0);
-          me.done++; me.doneT = 1.4;
-          sfx.gold();
-          me.fx.push({ text: `${sh.emoji} ${sh.name} 다 칠했어요! +50`, x: B.cx, y: B.cy, t: 0, life: 1.4, color: "#ffd23f" });
-          if (ctx.mode === 1) say(`${sh.name} 다 칠했어요!`, { force: true });
         }
       } else {
         // 자유 그리기: 손마다 선. 손이 갑자기 멀리 튀면 새 선
@@ -156,10 +142,11 @@ const game = {
     });
   },
 
+  picS(B) { return Math.min(B.rx, B.ry * 1.08); },
   _dots(me) { return DOTS[me.shape % DOTS.length].pts; },
   _nextShape(me, ctx) {
     me.shape++; me.next = 0;
-    if (this.kind === "paint") this._makeCells(me);
+    if (this.kind === "paint") { me.col = new Colorer(me.pics[me.shape % me.pics.length]); me.paid = 0; me.pct = 0; }
   },
 
   draw(g, ctx) {
@@ -206,17 +193,13 @@ const game = {
         });
         this._label(g, ctx, B, `${sh.emoji} ${sh.name} 잇기`);
       } else if (this.kind === "paint") {
-        const sh = PAINT[me.shape % PAINT.length];
-        const cw = (2 / GRID) * B.rx, ch = (2 / GRID) * B.ry;
-        for (const c of me.cells) {
-          if (!c.on) continue;
-          g.fillStyle = c.c;
-          g.fillRect(X(c.u) - cw / 2 - 0.5, Y(c.v) - ch / 2 - 0.5, cw + 1, ch + 1);
-        }
-        g.strokeStyle = "#fff"; g.lineWidth = 5; g.setLineDash([12, 8]);
-        g.beginPath(); sh.poly.forEach(([u, v], i) => (i ? g.lineTo(X(u), Y(v)) : g.moveTo(X(u), Y(v)))); g.closePath(); g.stroke();
-        g.setLineDash([]);
-        this._label(g, ctx, B, `${sh.emoji} ${sh.name} ${Math.round((me.pct || 0) * 100)}%`);
+        const col = me.col;
+        col.ensure(this.picS(B), Math.min(2, window.devicePixelRatio || 1));
+        const pop = me.doneT > 0 ? 1 + Math.sin(Math.min(1, (1.6 - me.doneT) / 0.4) * Math.PI) * 0.06 : 1;
+        g.save(); g.translate(B.cx, B.cy); g.scale(pop, pop); g.translate(-B.cx, -B.cy);
+        col.draw(g, B.cx, B.cy);
+        g.restore();
+        this._label(g, ctx, B, `${col.pic.emoji} ${col.pic.name} ${Math.round((me.pct || 0) * 100)}%`);
       } else {
         this._strokes(g, me, Math.max(10, B.rx * 0.08));
         this._label(g, ctx, B, "🌈 마음껏 그려요!");
