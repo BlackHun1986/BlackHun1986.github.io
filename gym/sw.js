@@ -2,11 +2,11 @@
  * - 화면 파일(html/js/css/json): 네트워크 먼저, 안 되면 캐시
  * - 몸 인식 모델/엔진, 아이콘, 글꼴: 캐시 먼저 (크고 잘 안 바뀜)
  */
-const CACHE = "home-gym-v5";
+const CACHE = "home-gym-v6";
 const SHELL = [
   "./", "./index.html", "./styles.css", "./manifest.json",
   "./js/main.js", "./js/audio.js", "./js/camera.js", "./js/pose.js", "./js/guide.js", "./js/ui.js", "./js/session.js",
-  "./js/games/balloon.js", "./js/games/mimic.js", "./js/fakepose.js", "./js/draw.js", "./js/motion.js", "./js/games/dino.js", "./js/games/mole.js", "./js/games/freeze.js",
+  "./js/games/balloon.js", "./js/games/mimic.js", "./js/fakepose.js", "./js/draw.js", "./js/motion.js", "./js/games/dino.js", "./js/games/mole.js", "./js/games/freeze.js", "./js/games/count.js",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png",
   "./fonts/Jua.woff",
 ];
