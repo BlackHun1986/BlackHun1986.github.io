@@ -71,6 +71,7 @@ export const sfx = {
   fireOff() { noise(0, 0.25, 900, 0.25); tone(700, 0.05, 0.12, "triangle", 0.15); tone(1050, 0.15, 0.18, "triangle", 0.15); },
   warn() { tone(880, 0, 0.08, "square", 0.06); },
   oops() { tone(300, 0, 0.25, "sawtooth", 0.08, 150); },
+  bump() { tone(300, 0, 0.14, "sine", 0.22, 120); noise(0, 0.05, 1200, 0.2); tone(700, 0.04, 0.1, "triangle", 0.1); },
   tick() { tone(1200, 0, 0.05, "sine", 0.05); },
   fanfare() {
     [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.12, 0.3, "triangle", 0.18));
