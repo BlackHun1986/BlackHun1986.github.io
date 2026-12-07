@@ -1,0 +1,17 @@
+{
+  "name": "우리집체육관",
+  "short_name": "우리집체육관",
+  "description": "카메라 앞에서 몸을 움직여 풍선을 터뜨려요 (혼자 또는 둘이)",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#1d2b4f",
+  "theme_color": "#ff6b6b",
+  "lang": "ko",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

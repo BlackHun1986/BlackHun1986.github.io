@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#ff6b6b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>우리집체육관</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<div id="stage">
+  <video id="cam" playsinline muted autoplay></video>
+  <canvas id="fx"></canvas>
+  <div id="hud" class="hidden"></div>
+  <div id="prompt" class="hidden"></div>
+  <div id="layer"></div>
+  <div id="debug" class="hidden"></div>
+</div>
+
+<!-- 첫 화면: 체육관 -->
+<section id="hub" class="screen">
+  <a class="home" href="/" aria-label="우리 아이 앱으로">🏠</a>
+  <h1>우리집체육관</h1>
+  <p class="sub">카메라 앞에서 몸으로 하는 놀이</p>
+  <div class="cards">
+    <button class="card play" data-game="balloon">
+      <span class="emoji">🎈</span>
+      <span class="name">풍선 터뜨리기</span>
+      <span class="desc">떨어지는 풍선을 손으로 팡!</span>
+    </button>
+    <div class="card soon" aria-disabled="true">
+      <span class="emoji">🧍</span>
+      <span class="name">나처럼 해봐라</span>
+      <span class="desc">곧 나와요!</span>
+      <span class="badge">곧 나와요</span>
+    </div>
+  </div>
+  <p class="tip">📱 태블릿을 가로로 세워 두고, 2걸음(약 2m) 뒤에 서요</p>
+</section>
+
+<script type="module" src="js/main.js?v=1"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>
