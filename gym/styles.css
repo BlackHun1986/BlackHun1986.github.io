@@ -19,21 +19,22 @@ body.playing #cam { opacity: .6; }
 #hub { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: 16px; background: linear-gradient(160deg, #ffcf6b 0%, #ff8f8f 50%, #8f7dff 100%); text-align: center; }
 #hub h1 { margin: 0; font-size: clamp(40px, 8vh, 64px); font-weight: normal; text-shadow: 0 4px 0 rgba(0,0,0,.18); letter-spacing: 2px; }
-#hub .sub { margin: 4px 0 18px; font-size: clamp(16px, 3vh, 22px); opacity: .95; }
+#hub { overflow-y: auto; justify-content: safe center; }
+#hub .sub { margin: 4px 0 12px; font-size: clamp(16px, 3vh, 22px); opacity: .95; }
 #hub .home { position: absolute; left: 14px; top: 12px; font-size: 34px; text-decoration: none; background: rgba(255,255,255,.3);
   width: 58px; height: 58px; border-radius: 18px; display: flex; align-items: center; justify-content: center; }
-.cards { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
-.card { position: relative; width: clamp(200px, 30vw, 280px); min-height: clamp(170px, 42vh, 250px); border: none; border-radius: 28px;
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; width: min(96vw, 900px); }
+.card { position: relative; min-height: clamp(120px, 27vh, 200px); border: none; border-radius: 28px;
   background: #fff; color: #3a2c5a; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
   box-shadow: 0 8px 0 rgba(0,0,0,.15), 0 14px 30px rgba(0,0,0,.18); padding: 14px; }
 .card.play { cursor: pointer; animation: bob 2.4s ease-in-out infinite; }
 .card.play:active { transform: scale(.96); }
-.card .emoji { font-size: clamp(54px, 12vh, 84px); line-height: 1; }
-.card .name { font-size: clamp(22px, 4.4vh, 30px); }
-.card .desc { font-size: clamp(14px, 2.6vh, 18px); color: #7a6a9a; }
+.card .emoji { font-size: clamp(38px, 8.5vh, 64px); line-height: 1; }
+.card .name { font-size: clamp(17px, 3.6vh, 24px); }
+.card .desc { font-size: clamp(12px, 2.3vh, 16px); color: #7a6a9a; }
 .card.soon { opacity: .7; filter: grayscale(.5); }
-.card .badge { position: absolute; top: 10px; right: 10px; background: #8f7dff; color: #fff; font-size: 14px; padding: 4px 10px; border-radius: 12px; }
-.tip { margin-top: 18px; font-size: clamp(14px, 2.6vh, 18px); background: rgba(255,255,255,.25); padding: 8px 16px; border-radius: 16px; }
+.card .badge { position: absolute; top: 6px; right: 6px; background: #8f7dff; color: #fff; font-size: 12px; padding: 3px 8px; border-radius: 10px; }
+.tip { margin-top: 12px; font-size: clamp(14px, 2.6vh, 18px); background: rgba(255,255,255,.25); padding: 8px 16px; border-radius: 16px; }
 @keyframes bob { 50% { transform: translateY(-6px); } }
 
 /* ---------- 안내 말풍선 ---------- */
@@ -115,8 +116,8 @@ body.playing #cam { opacity: .6; }
 
 /* 세로 휴대폰 */
 @media (orientation: portrait) {
-  .cards { flex-direction: column; align-items: center; }
-  .card { min-height: 150px; width: 78vw; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card { min-height: 130px; }
   #prompt { font-size: 20px; padding: 6px 18px 6px 10px; }
   .guide-title { white-space: normal; width: 90vw; }
   .tbl th, .tbl td { padding: 3px 8px; }

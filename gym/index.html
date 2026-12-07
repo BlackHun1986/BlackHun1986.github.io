@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=1">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 <div id="stage">
@@ -28,22 +28,18 @@
   <h1>우리집체육관</h1>
   <p class="sub">카메라 앞에서 몸으로 하는 놀이</p>
   <div class="cards">
-    <button class="card play" data-game="balloon">
-      <span class="emoji">🎈</span>
-      <span class="name">풍선 터뜨리기</span>
-      <span class="desc">떨어지는 풍선을 손으로 팡!</span>
-    </button>
-    <div class="card soon" aria-disabled="true">
-      <span class="emoji">🧍</span>
-      <span class="name">나처럼 해봐라</span>
-      <span class="desc">곧 나와요!</span>
-      <span class="badge">곧 나와요</span>
-    </div>
+    <button class="card play" data-game="balloon"><span class="emoji">🎈</span><span class="name">풍선 터뜨리기</span><span class="desc">떨어지는 풍선을 손으로 팡!</span></button>
+    <button class="card play" data-game="mimic"><span class="emoji">🧍</span><span class="name">나처럼 해봐라</span><span class="desc">인형 포즈를 똑같이!</span></button>
+    <div class="card soon" aria-disabled="true"><span class="emoji">🦖</span><span class="name">공룡 점프</span><span class="desc">점프! 쭈그려!</span><span class="badge">곧 나와요</span></div>
+    <div class="card soon" aria-disabled="true"><span class="emoji">🐹</span><span class="name">두더지 잡기</span><span class="desc">뿅! 나오면 콩!</span><span class="badge">곧 나와요</span></div>
+    <div class="card soon" aria-disabled="true"><span class="emoji">🧊</span><span class="name">얼음땡</span><span class="desc">춤추다가 멈춰!</span><span class="badge">곧 나와요</span></div>
+    <div class="card soon" aria-disabled="true"><span class="emoji">🙌</span><span class="name">점프·만세 세기</span><span class="desc">30초 동안 몇 번?</span><span class="badge">곧 나와요</span></div>
+    <div class="card soon" aria-disabled="true"><span class="emoji">🎨</span><span class="name">몸으로 그림 그리기</span><span class="desc">손가락이 붓이 돼요</span><span class="badge">곧 나와요</span></div>
   </div>
   <p class="tip">📱 태블릿을 가로로 세워 두고, 2걸음(약 2m) 뒤에 서요</p>
 </section>
 
-<script type="module" src="js/main.js?v=1"></script>
+<script type="module" src="js/main.js?v=2"></script>
 <script>
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {

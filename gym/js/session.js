@@ -1,6 +1,9 @@
 // 모든 게임이 같이 쓰는 진행 흐름:
 // 시작 가이드(1P 실루엣) → 레디! → 혼자/둘이 고르기 → (둘이면 2P 가이드 → 레디!) → 3-2-1 → 라운드들 → 라운드 결과 → 최종 결과
-// 게임 모듈은 { id, title, rounds:[...], roundSec, startRound(ctx), update(dt, ctx), draw(g, ctx) } 만 만들면 돼요.
+// 게임 모듈은 { id, title, rounds:[...], startRound(ctx), update(dt, ctx), draw(g, ctx) } 만 만들면 돼요.
+// 선택 항목: variants2:[{id,label,emoji}] (둘이 할 때 방식 고르기), stat(n) (결과 줄 문구), unit, praise(total),
+//   timeInfo(ctx) → {left,total,label} (HUD 시간 막대), endRound(ctx) → true면 라운드 끝, free:true (점수/라운드 없음),
+//   finalExtra(gs, totals, mode) → 최종 화면에 붙일 HTML (게임별 기록), rounds[i].name (라운드 이름)
 
 import { guideLayout, unitFor, drawGuide, drawArrow, checkAlign, HINTS } from "./guide.js";
 import { setLayer, clearLayer, bindButton, updateHandButtons, setPrompt, setHud } from "./ui.js";
@@ -79,7 +82,7 @@ export class Session {
         <span class="e">👫</span><span>둘이 하기</span></button>
       <div class="hold-tip">✋ 손을 버튼에 올리고 기다려요</div>
       <div class="parent-btns"><button class="pbtn" id="exit">🏠 나가기</button></div>`);
-    bindButton(el.querySelector("#m1"), () => { sfx.select(); this.players.setMode(1); this.startGame(); });
+    bindButton(el.querySelector("#m1"), () => { sfx.select(); this.players.setMode(1); this.variant = null; this.startGame(); });
     bindButton(el.querySelector("#m2"), () => { sfx.select(); this.toGuide2(); });
     bindButton(el.querySelector("#exit"), () => this.exit());
   }
@@ -97,7 +100,7 @@ export class Session {
         <button class="pbtn" id="solo">🙋 혼자 하기로</button>
         <button class="pbtn" id="skip">그냥 시작 ▶</button>
       </div>`);
-    bindButton(el.querySelector("#solo"), () => { this.players.setMode(1); this.startGame(); });
+    bindButton(el.querySelector("#solo"), () => { this.players.setMode(1); this.variant = null; this.startGame(); });
     bindButton(el.querySelector("#skip"), () => this.toReady2());
     say("둘이 나란히 사람 모양 안에 서 볼까요? 조금 더 뒤로 가요.", { force: true });
   }
@@ -110,7 +113,29 @@ export class Session {
     setLayer(`<div class="ready-badge">레디!</div>`);
   }
 
+  // 둘이 할 때 방식 고르기 (예: 나처럼 해봐라 → 같이 따라하기 / 대장 따라하기)
+  toVariant() {
+    const vs = this.game.variants2;
+    if (!vs || !vs.length) { this.variant = null; this.startGame(); return; }
+    this._go("variant");
+    const { W, H } = this._size();
+    const g = guideLayout(1, W, H)[0];
+    const bw = Math.min(W * 0.3, Math.max(150, g.h * 0.34));
+    const bh = Math.max(110, g.h * 0.27);
+    const top = Math.max(8, g.top + g.h * 0.2 - bh / 2);
+    const xs = [W / 2 - bw * 1.1, W / 2 + bw * 0.1];
+    const el = setLayer(`
+      <div class="guide-title">어떻게 할까요?</div>
+      ${vs.map((v, i) => `<button class="hbtn mode ${i ? "two" : ""}" data-v="${v.id}" style="left:${xs[i]}px;top:${top}px;width:${bw}px;height:${bh}px">
+        <span class="e">${v.emoji}</span><span>${v.label}</span></button>`).join("")}
+      <div class="hold-tip">✋ 손을 버튼에 올리고 기다려요</div>`);
+    el.querySelectorAll("[data-v]").forEach((b) => bindButton(b, () => { sfx.select(); this.variant = b.dataset.v; this.startGame(); }));
+    say(vs.map((v) => v.label).join("? ") + "?", { force: true });
+  }
+
   startGame() {
+    if (this.mode === 1) this.variant = null;
+    if (this.game.init) this.game.init(this._ctx());
     this.round = 0;
     this.scores = this.game.rounds.map(() => [0, 0]);
     this.pops = this.game.rounds.map(() => [0, 0]);
@@ -121,7 +146,8 @@ export class Session {
     this._go("countdown");
     setPrompt(null);
     this.cdShown = -1;
-    setLayer(`<div class="round-tag">라운드 ${this.round + 1}</div><div class="count" id="cd"></div>`);
+    const rn = this.game.rounds[this.round].name;
+    setLayer(`<div class="round-tag">${this.game.free ? this.game.title : `라운드 ${this.round + 1}${rn ? " · " + rn : ""}`}</div><div class="count" id="cd"></div>`);
     setHud(null);
   }
 
@@ -133,8 +159,9 @@ export class Session {
     this.timeLeft = this.roundSec;
     this.absentT = 0;
     this.paused = false;
+    if (this.game.free) this.roundSec = this.timeLeft = Infinity;
     this.game.startRound(this._ctx());
-    this._buildHud();
+    if (!this.game.free) this._buildHud();
   }
 
   toRoundResult() {
@@ -148,19 +175,20 @@ export class Session {
     let body;
     if (this.mode === 1) {
       body = `<div class="big-score" style="--c:${SOLO_STYLE.color}">⭐ ${sc[0]}<small>점</small></div>
-        <div class="sub-line">🎈 ${this.pops[r][0]}개 터뜨렸어요!</div>`;
+        <div class="sub-line">${this._stat(this.pops[r][0], r)}</div>`;
     } else {
       body = `<div class="duo">${[0, 1].map((i) => `
         <div class="duo-card" style="--c:${PLAYER_STYLE[i].color}">
           <div class="who">${PLAYER_STYLE[i].emoji} ${PLAYER_STYLE[i].name}</div>
           <div class="pts">${sc[i]}<small>점</small></div>
-          <div class="n">🎈 ${this.pops[r][i]}개</div>
+          <div class="n">${this._stat(this.pops[r][i], r)}</div>
         </div>`).join("")}</div>`;
     }
     const praise = ["잘했어요! 👏", "멋져요! 🌟", "최고예요! 🎉"][Math.min(2, r)];
+    const rn = this.game.rounds[r].name ? ` · ${this.game.rounds[r].name}` : "";
     const el = setLayer(`
       <div class="panel result">
-        <div class="ptitle">라운드 ${r + 1} 끝! ${praise}</div>
+        <div class="ptitle">라운드 ${r + 1}${rn} 끝! ${praise}</div>
         ${body}
         <button class="hbtn next" id="next">${last ? "결과 보기 🏆" : "다음 라운드 ▶"}</button>
         <div class="auto" id="auto"></div>
@@ -195,24 +223,26 @@ export class Session {
     let table, headline;
     if (this.mode === 1) {
       table = `<table class="tbl"><tr><th></th><th>${SOLO_STYLE.emoji} 점수</th></tr>
-        ${this.scores.map((s, i) => `<tr><td>라운드 ${i + 1}</td><td>${s[0]}</td></tr>`).join("")}
+        ${this.scores.map((s, i) => `<tr><td>${this._rname(i)}</td><td>${s[0]}</td></tr>`).join("")}
         <tr class="sum"><td>합계</td><td>${tot[0]}</td></tr></table>`;
-      headline = tot[0] >= 600 ? "와! 풍선 대장! 🏆" : tot[0] >= 300 ? "정말 잘했어요! 🌟" : "잘했어요! 다음엔 더 많이! 💪";
+      headline = this.game.praise ? this.game.praise(tot[0]) : tot[0] >= 600 ? "와! 풍선 대장! 🏆" : tot[0] >= 300 ? "정말 잘했어요! 🌟" : "잘했어요! 다음엔 더 많이! 💪";
     } else {
       const win = tot[0] === tot[1] ? -1 : tot[0] > tot[1] ? 0 : 1;
       const crown = (i) => (win === i || win === -1 ? " 👑" : "");
       table = `<table class="tbl duo-t"><tr><th></th>${[0, 1].map((i) => `<th style="color:${PLAYER_STYLE[i].color}">${PLAYER_STYLE[i].emoji} ${PLAYER_STYLE[i].name}${crown(i)}</th>`).join("")}</tr>
-        ${this.scores.map((s, i) => `<tr><td>라운드 ${i + 1}</td><td>${s[0]}</td><td>${s[1]}</td></tr>`).join("")}
+        ${this.scores.map((s, i) => `<tr><td>${this._rname(i)}</td><td>${s[0]}</td><td>${s[1]}</td></tr>`).join("")}
         <tr class="sum"><td>합계</td><td>${tot[0]}</td><td>${tot[1]}</td></tr></table>`;
       headline = win === -1
         ? "똑같아요! 둘 다 최고! 🎉"
         : `${PLAYER_STYLE[win].emoji} ${PLAYER_STYLE[win].name} 친구 승리! ${PLAYER_STYLE[1 - win].emoji} ${PLAYER_STYLE[1 - win].name} 친구도 정말 잘했어요!`;
     }
+    const extra = this.game.finalExtra ? this.game.finalExtra(gs, tot, this.mode, this) : "";
+    saveStore(store);
     const el = setLayer(`
       <div class="panel final">
         <div class="ptitle">${headline}</div>
         ${newRecord ? `<div class="record">🎊 새 최고 기록! ${top}점</div>` : `<div class="best">최고 기록 ${best}점</div>`}
-        ${table}
+        ${table}${extra}
         <div class="final-btns">
           <button class="hbtn again" id="again">🔁 다시 하기</button>
         </div>
@@ -226,6 +256,14 @@ export class Session {
     bindButton(el.querySelector("#exit"), () => this.exit());
     say(this.mode === 1 ? `모두 ${tot[0]}점! ${headline.replace(/[^\uAC00-\uD7A3\s!]/g, "")}` : headline.replace(/[^\uAC00-\uD7A3\s!]/g, ""), { force: true });
     this.finalTotals = tot;
+  }
+
+  _stat(n, r) {
+    return this.game.stat ? this.game.stat(n, r) : `🎈 ${n}개`;
+  }
+  _rname(i) {
+    const n = this.game.rounds[i].name;
+    return n ? `${i + 1}. ${n}` : `라운드 ${i + 1}`;
   }
 
   exit() {
@@ -254,11 +292,15 @@ export class Session {
       t: this.t,
       timeLeft: this.timeLeft,
       debug: this.debug,
+      variant: this.variant,
+      dt: 0,
       style: (slot) => this.players.style(slot),
-      addScore(slot, pts) {
+      addScore(slot, pts, count = 1) {
         self.scores[self.round][slot] += pts;
-        self.pops[self.round][slot] += 1;
+        self.pops[self.round][slot] += count;
       },
+      exit: () => self.exit(),
+      toGuide: () => self.toGuide1(),
     };
   }
 
@@ -279,18 +321,20 @@ export class Session {
     this.hudEls = { tb: document.getElementById("tb"), tt: document.getElementById("tt"), s0: document.getElementById("s0"), s1: document.getElementById("s1") };
     this.hudCache = "";
   }
-  _updateHud() {
+  _updateHud(ctx) {
     const sc = this.scores[this.round];
-    const secs = Math.ceil(this.timeLeft);
-    const key = `${sc[0]}|${sc[1]}|${secs}|${Math.round((this.timeLeft / this.roundSec) * 200)}`;
+    let left = this.timeLeft, total = this.roundSec, label = null;
+    if (this.game.timeInfo) { const ti = this.game.timeInfo(ctx); if (ti) ({ left, total, label = null } = ti); }
+    const secs = Math.ceil(left);
+    const key = `${sc[0]}|${sc[1]}|${secs}|${label}|${Math.round((left / total) * 200)}`;
     if (key === this.hudCache || !this.hudEls) return;
     this.hudCache = key;
     const e = this.hudEls;
     if (e.tb) {
-      e.tb.style.width = `${(this.timeLeft / this.roundSec) * 100}%`;
-      e.tb.classList.toggle("low", this.timeLeft < 6);
+      e.tb.style.width = `${Math.max(0, Math.min(1, left / total)) * 100}%`;
+      e.tb.classList.toggle("low", left < Math.min(6, total * 0.25));
     }
-    if (e.tt) e.tt.textContent = `${secs}초`;
+    if (e.tt) e.tt.textContent = label || `${secs}초`;
     if (e.s0) e.s0.textContent = sc[0];
     if (e.s1) e.s1.textContent = sc[1];
   }
@@ -356,7 +400,12 @@ export class Session {
       }
       case "ready2": {
         guideLayout(2, W, H).forEach((gd) => drawGuide(g, gd, W, H, COLORS.ok, this.t));
-        if (this.stageT > 1.3) this.startGame();
+        if (this.stageT > 1.3) this.toVariant();
+        break;
+      }
+      case "variant": {
+        guideLayout(2, W, H).forEach((gd) => drawGuide(g, gd, W, H, COLORS.ok, this.t));
+        updateHandButtons(hands, dt, () => sfx.tick());
         break;
       }
       case "countdown": {
@@ -382,14 +431,18 @@ export class Session {
           if (!wasPaused) say("어디 갔어요? 화면 안으로 돌아와요!", { force: true });
         } else if (wasPaused) setPrompt(null);
         const ctx = this._ctx();
+        ctx.dt = dt;
+        ctx.paused = this.paused;
         if (!this.paused) {
           this.timeLeft = Math.max(0, this.timeLeft - dt);
           ctx.timeLeft = this.timeLeft;
           this.game.update(dt, ctx);
         }
+        if (this.stage !== "play") break; // 게임이 스스로 나간 경우
         this.game.draw(g, ctx);
-        this._updateHud();
-        if (this.timeLeft <= 0) this.toRoundResult();
+        updateHandButtons(hands, dt, () => sfx.tick());
+        if (!this.game.free) this._updateHud(ctx);
+        if (this.timeLeft <= 0 || (this.game.endRound && this.game.endRound(ctx))) this.toRoundResult();
         break;
       }
       case "roundResult": {

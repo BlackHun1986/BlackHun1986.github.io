@@ -3,11 +3,14 @@ import { unlockAudio } from "./audio.js";
 import { startCamera, stopCamera, CAMERA_MESSAGES } from "./camera.js";
 import { PoseTracker, Players, makeMapper, BONES } from "./pose.js";
 import { Session } from "./session.js";
+import { makePose } from "./fakepose.js";
+import { guideLayout } from "./guide.js";
 import { setLayer, clearLayer, bindButton, setHud, setPrompt } from "./ui.js";
 import balloon from "./games/balloon.js";
+import mimic from "./games/mimic.js";
 
-const GAMES = { balloon };
-// 다음 게임 "나처럼 해봐라"는 games/mimic.js 로 만들고 여기에 추가하면 돼요.
+const GAMES = { balloon, mimic };
+// 새 게임: games/xxx.js 를 만들고 여기와 index.html 카드, sw.js 목록에 추가해요.
 
 const params = new URLSearchParams(location.search);
 const DEBUG = params.get("debug") === "1";
@@ -125,6 +128,18 @@ window.__gym = {
   loadModel,
   spawn: (opts) => balloon.spawn(session._ctx(), opts),
   pointer: (x, y) => { players.debugPointer = x == null ? null : { x, y }; },
+  // 가짜 자세: spec = { sl:[윗팔,아랫팔], sr, ll, lr, jump }, null 이면 끄기. 위치는 가이드에 맞춰요.
+  fake: (slot, spec, opts = {}) => {
+    if (!spec) { players.fake[slot] = null; return; }
+    const W = innerWidth, H = innerHeight;
+    const mode = opts.mode || (players.track === 2 ? 2 : 1);
+    const gd = guideLayout(mode, W, H)[mode === 2 ? slot : 0];
+    const place = { cx: opts.cx ?? gd.cx, footY: gd.top + gd.h * 0.97, h: gd.h * (opts.scale || 0.95), jump: spec.jump || 0 };
+    players.fake[slot] = makePose(spec, place);
+  },
+  fakeFn: (slot, fn) => { players.fake[slot] = fn; },
+  makePose, guideLayout,
+  game: () => session.game,
 };
 
 let last = performance.now();

@@ -128,6 +128,7 @@ export class Players {
     this.W = 1;
     this.H = 1;
     this.debugPointer = null; // 디버그: 마우스/터치가 손 역할
+    this.fake = [null, null]; // 디버그/테스트: 가짜 자세(화면 좌표 33점) — 카메라 대신 사용
   }
   _blank(slot) {
     return { slot, present: false, lastSeen: -1e9, pts: null, hands: [], hitPts: [] };
@@ -176,6 +177,16 @@ export class Players {
         pl.lastSeen = now;
         this._hands(pl);
       }
+    }
+    // 가짜 자세 (테스트용)
+    for (let s = 0; s < 2; s++) {
+      const f = this.fake[s];
+      if (!f) continue;
+      const pl = this.list[s];
+      pl.pts = typeof f === "function" ? f(now) : f;
+      pl.present = true;
+      pl.lastSeen = now;
+      this._hands(pl);
     }
     for (const pl of this.list) if (now - pl.lastSeen > 600) pl.present = false;
     // 디버그 포인터를 손으로 추가
