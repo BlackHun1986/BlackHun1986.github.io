@@ -7,8 +7,9 @@ import { fx } from "./draw.js";
 import saber from "./games/saber.js";
 import water from "./games/water.js";
 import fly from "./games/fly.js";
+import car from "./games/car.js";
 
-const GAMES = [saber, water, fly];
+const GAMES = [saber, water, fly, car];
 
 const $ = (id) => document.getElementById(id);
 const qs = new URLSearchParams(location.search);
