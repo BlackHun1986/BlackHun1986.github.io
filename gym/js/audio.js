@@ -147,5 +147,21 @@ export const music = {
 // 게임이 직접 음악을 짤 때 쓰는 소리 도구 (start = 지금부터 몇 초 뒤)
 export const synth = {
   tone: (f, start, dur, type, vol, end) => tone(f, start, dur, type, vol, end),
+  // 박수 소리: 밴드패스 노이즈를 짧게 여러 번 (손뼉 여러 개가 살짝 어긋나는 느낌), 빠르게 사라져요
+  clap: (start = 0, vol = 0.3) => {
+    if (!ac || !noiseBuf) return;
+    for (const [d, v, f] of [[0, 1, 1500], [0.011, 0.7, 1900], [0.024, 0.5, 1200], [0.04, 0.3, 1600]]) {
+      const t = ac.currentTime + start + d;
+      const src = ac.createBufferSource(); src.buffer = noiseBuf;
+      const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = f; bp.Q.value = 1.4;
+      const hp = ac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 700;
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol * v), t + 0.003);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
+      src.connect(bp).connect(hp).connect(g).connect(ac.destination);
+      src.start(t); src.stop(t + 0.13);
+    }
+  },
   noise: (start, dur, freq, vol) => noise(start, dur, freq, vol),
 };

@@ -76,8 +76,8 @@ const game = {
   title: "신난다 에어로빅",
   rounds: [
     { name: "천천히 쉬운 동작", sec: 42, bpm: 100, ivl: 4, pool: SIMPLE, wide: 0.65 },
-    { name: "조금 빨리, 동작 더", sec: 44, bpm: 112, ivl: 3, pool: MID, wide: 0.65 },
-    { name: "신나게 섞어서!", sec: 46, bpm: 120, ivl: 2, pool: ALL, wide: 0.5 },
+    { name: "조금 빨리, 동작 더", sec: 44, bpm: 104, ivl: 4, pool: MID, wide: 0.65 },
+    { name: "신나게 섞어서!", sec: 46, bpm: 108, ivl: 4, pool: ALL, wide: 0.5 },
   ],
   MOVES,
   PERFECT: 0.2, GREAT: 0.4, PRE: 0.4, SUSTAIN: 0.1,
@@ -141,14 +141,18 @@ const game = {
         synth.tone(mf(ROOT[bar]), o, stepDur * 1.7, "sine", 0.17);
         synth.tone(150, o, 0.16, "sine", 0.3, 45); // 쿵
       } else synth.noise(o, 0.03, 9000, 0.07);  // 챙
-      if (k === 2 || k === 6) synth.noise(o, 0.09, 2500, 0.22); // 짝
+      // 짝! 박수 소리 (매 박자) — 동작 카드가 선에 닿는 박자는 조금 더 크게
+      if (k % 2 === 0) {
+        const beat = st / 2;
+        const card = this.events && this.events.some((ev) => Math.abs(ev.beat - beat) < 0.01);
+        synth.clap(o, card ? 0.42 : 0.26);
+      }
       if (st / 2 < 4 && k % 2 === 0) { /* 카운트인 */ }
     }
     // 카운트인 + 음성 예고
     const bp = T / this.spb;
     if (bp >= 0 && bp < 4.0 && Math.floor(bp) !== Math.floor(bp - dt / this.spb) && ctx.mode >= 1) this.fx.push({ text: String(Math.floor(bp) + 1), x: ctx.W / 2, y: ctx.H * 0.45, t: 0, life: this.spb * 0.9, color: "#fff", big: true });
     for (const ev of this.events) {
-      if (!ev.said && T >= ev.tb - this.spb * 1.2) { ev.said = true; say(MOVES[ev.move].say, { force: true }); }
     }
     // 사람 움직임 읽기 + 판정
     this.p.forEach((me, s) => {

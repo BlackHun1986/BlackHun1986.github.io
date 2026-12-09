@@ -2,7 +2,7 @@
  * - 화면 파일(html/js/css/json): 네트워크 먼저, 안 되면 캐시
  * - 몸 인식 모델/엔진, 아이콘, 글꼴: 캐시 먼저 (크고 잘 안 바뀜)
  */
-const CACHE = "home-gym-v11";
+const CACHE = "home-gym-v12";
 const SHELL = [
   "./", "./index.html", "./styles.css", "./manifest.json",
   "./js/main.js", "./js/audio.js", "./js/camera.js", "./js/pose.js", "./js/guide.js", "./js/ui.js", "./js/session.js",
