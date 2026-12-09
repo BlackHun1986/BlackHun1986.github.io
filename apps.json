@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09T07:40:09Z",
+  "generated": "2026-12-09T07:44:03Z",
   "apps": [
     {
       "id": "sticker",
@@ -70,14 +70,14 @@
       "id": "phonectl",
       "name": "흔들흔들 놀이터",
       "short_name": "흔들흔들",
-      "description": "핸드폰이 컨트롤러! 휘두르고 조준하고 기울여요: 광선검 베기·물방울 쏘기·하늘 날기 (혼자 또는 둘이)",
+      "description": "핸드폰이 컨트롤러! 휘두르고 조준하고 기울여요: 광선검 베기·물방울 쏘기·하늘 날기·자동차 운전 (혼자 또는 둘이)",
       "url": "/phonectl/",
       "icon": "/phonectl/icons/icon-192.png",
       "theme_color": "#5cc8ff",
       "background_color": "#2a2f6b",
       "order": 108,
-      "version": "e5d8eb09f91da2376fb4bdb362ce333c4507f774",
-      "updatedAt": "2026-12-09T07:40:00Z"
+      "version": "77557c6e068e47f7b7b7403c69d40f8bcba35163",
+      "updatedAt": "2026-12-09T07:43:52Z"
     },
     {
       "id": "fairytale",
