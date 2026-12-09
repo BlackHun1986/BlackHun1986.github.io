@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09T07:44:03Z",
+  "generated": "2026-12-09T08:08:26Z",
   "apps": [
     {
       "id": "sticker",
@@ -76,8 +76,8 @@
       "theme_color": "#5cc8ff",
       "background_color": "#2a2f6b",
       "order": 108,
-      "version": "77557c6e068e47f7b7b7403c69d40f8bcba35163",
-      "updatedAt": "2026-12-09T07:43:52Z"
+      "version": "6ae71c55aa7591affe4c49319fcca8d3254891b6",
+      "updatedAt": "2026-12-09T08:08:15Z"
     },
     {
       "id": "fairytale",
