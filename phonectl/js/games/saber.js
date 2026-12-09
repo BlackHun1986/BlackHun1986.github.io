@@ -14,11 +14,12 @@ export default {
   cal: "aim", calTip: "📱 핸드폰으로 화면 가운데를 가리켜요", range: { x: 32, y: 24 }, song: "bright", bpm: 128,
   rounds: [
     { title: "과일 베기", emoji: "🍎", hint: "날아오는 과일을 휙! 베어요", say: "과일이 날아오면 핸드폰을 휙 휘둘러요", secs: 35, rate: 1.0, balloons: 0, clouds: 0, gold: 0, speed: 1 },
-    { title: "풍선과 심술 구름", emoji: "🎈", hint: "풍선도 베어요. 심술 구름은 피해요!", say: "풍선도 베어요. 심술 구름은 피해요", secs: 35, rate: 1.2, balloons: 0.3, clouds: 0.14, gold: 0, speed: 1.1 },
-    { title: "빨리빨리!", emoji: "⚡", hint: "반짝 황금 별은 30점!", say: "빨리빨리! 황금 별은 30점이에요", secs: 35, rate: 1.6, balloons: 0.22, clouds: 0.18, gold: 0.08, speed: 1.22 },
+    { title: "풍선과 심술 구름", emoji: "🎈", hint: "풍선도 베어요. 심술 구름은 피해요!", say: "풍선도 베어요. 심술 구름은 피해요", secs: 35, rate: 1.1, balloons: 0.3, clouds: 0.08, gold: 0, speed: 1.05 },
+    { title: "황금 별!", emoji: "⚡", hint: "반짝 황금 별은 30점!", say: "반짝 황금 별은 30점이에요", secs: 35, rate: 1.22, balloons: 0.22, clouds: 0.1, gold: 0.08, speed: 1.1 },
   ],
   create(A) {
     const cfg = A.cfg, ri = A.round, two = A.players.length > 1;
+    const k = A.speed || 1, sizeUp = k < 0.6 ? 1.2 : k < 0.9 ? 1.1 : 1; // 속도 고르기
     const items = [], halves = [], rain = [];
     let spawnT = 0.3, time = 0, shake = 0;
     const blades = new Map();
@@ -34,16 +35,16 @@ export default {
       else if (u < cfg.clouds + cfg.gold + cfg.balloons) kind = "balloon";
       const it = { kind, t: 0, rot: rand(-0.5, 0.5), vr: rand(-2, 2), dead: false };
       if (kind === "balloon") {
-        Object.assign(it, { x: rand(W * 0.12, W * 0.88), y: H + base * 1.5, vx: rand(-20, 20), vy: -rand(H * 0.2, H * 0.3) * cfg.speed, r: base * rand(0.85, 1.1), col: pick(BALLOON_COLS), g: 0, pts: 10 });
+        Object.assign(it, { x: rand(W * 0.12, W * 0.88), y: H + base * 1.5, vx: rand(-20, 20), vy: -rand(H * 0.2, H * 0.3) * cfg.speed * k, r: base * rand(0.85, 1.1) * sizeUp, col: pick(BALLOON_COLS), g: 0, pts: 10 });
       } else {
-        const G = H * 1.05 * cfg.speed * cfg.speed;
+        const G = H * 1.05 * cfg.speed * cfg.speed * k * k; // 느릴수록 천천히 떠올랐다 떨어짐 (높이 그대로)
         const x = rand(W * 0.15, W * 0.85), peak = rand(H * 0.16, H * 0.45);
         const vy = -Math.sqrt(2 * G * (H + base - peak));
         const flight = (-vy / G) * 2;
         const tx = rand(W * 0.25, W * 0.75);
         Object.assign(it, { x, y: H + base, vx: (tx - x) / flight, vy, g: G });
-        if (kind === "fruit") { const f = pick(FRUITS); Object.assign(it, { ch: f.ch, pts: f.pts, r: base * f.r }); }
-        else if (kind === "gold") Object.assign(it, { pts: 30, r: base * 0.95 });
+        if (kind === "fruit") { const f = pick(FRUITS); Object.assign(it, { ch: f.ch, pts: f.pts, r: base * f.r * sizeUp }); }
+        else if (kind === "gold") Object.assign(it, { pts: 30, r: base * 0.95 * sizeUp });
         else Object.assign(it, { r: base * 1.15, vr: 0, rot: 0 });
       }
       items.push(it);
@@ -87,7 +88,7 @@ export default {
           spawnT -= dt;
           if (spawnT <= 0) {
             spawn(); if (two && Math.random() < 0.45) spawn();
-            spawnT = rand(0.7, 1.25) / cfg.rate;
+            spawnT = rand(0.7, 1.25) / cfg.rate / k;
           }
         }
         for (const it of items) {

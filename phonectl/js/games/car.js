@@ -29,20 +29,21 @@ export default {
   cal: "wheel", calTip: "📱 핸드폰을 운전대처럼 가로로 잡아요", song: "drive", bpm: 132,
   rounds: [
     { title: "쭉 뻗은 길", emoji: "🛣️", hint: "동전을 모아요! 버튼을 꾹 누르면 부릉!", say: "핸드폰을 운전대처럼 잡고 돌려요. 버튼을 꾹 누르면 빨리 가요", secs: 40, curve: 0.35, cones: 0, puddles: 0, stars: 0, vmax: 1 },
-    { title: "꼬불꼬불 길", emoji: "🌀", hint: "꼬깔은 피해요! 깃발을 지나면 20점", say: "꼬불꼬불 길이에요. 꼬깔은 피해요", secs: 40, curve: 1, cones: 0.5, puddles: 0.3, stars: 0, vmax: 1.08 },
-    { title: "무지개 길", emoji: "🌈", hint: "반짝 별은 30점! 신나게 달려요", say: "무지개 길이에요. 별은 30점!", secs: 40, curve: 1.2, cones: 0.6, puddles: 0.2, stars: 0.35, vmax: 1.2 },
+    { title: "꼬불꼬불 길", emoji: "🌀", hint: "꼬깔은 피해요! 깃발을 지나면 20점", say: "꼬불꼬불 길이에요. 꼬깔은 피해요", secs: 40, curve: 0.75, cones: 0.35, puddles: 0.2, stars: 0, vmax: 1.04 },
+    { title: "무지개 길", emoji: "🌈", hint: "반짝 별은 30점! 신나게 달려요", say: "무지개 길이에요. 별은 30점!", secs: 40, curve: 0.95, cones: 0.45, puddles: 0.15, stars: 0.35, vmax: 1.08 },
   ],
   create(A) {
     const cfg = A.cfg, ri = A.round, n = A.players.length;
+    const k = A.speed || 1, steerK = A.speedId === "slow" ? 0.6 : A.speedId === "normal" ? 0.78 : 1;
     const seed = Math.random() * 1000;
     // 둘 다 같은 길·같은 물건 (공평한 경주)
     const track = [];
     const H0 = A.H;
     for (let d = H0 * 1.2; d < 200000; d += rand(H0 * 0.22, H0 * 0.4)) {
       const u = Math.random();
-      if (u < cfg.cones * 0.35) track.push({ d, off: rand(-0.7, 0.7), kind: "cone" });
-      else if (u < (cfg.cones + cfg.puddles) * 0.35) track.push({ d, off: rand(-0.6, 0.6), kind: "puddle" });
-      else if (u < (cfg.cones + cfg.puddles) * 0.35 + cfg.stars * 0.25) track.push({ d, off: rand(-0.6, 0.6), kind: "star" });
+      if (u < cfg.cones * 0.25) track.push({ d, off: rand(-0.7, 0.7), kind: "cone" });
+      else if (u < (cfg.cones + cfg.puddles) * 0.25) track.push({ d, off: rand(-0.6, 0.6), kind: "puddle" });
+      else if (u < (cfg.cones + cfg.puddles) * 0.25 + cfg.stars * 0.25) track.push({ d, off: rand(-0.6, 0.6), kind: "star" });
       else { const o = rand(-0.6, 0.6); for (let k = 0; k < 3; k++) track.push({ d: d + k * 46, off: o, kind: "coin" }); }
     }
     const FLAG = H0 * 3.2;
@@ -62,15 +63,15 @@ export default {
           const s = st.get(p), v = view(s.i), rw = roadW(v);
           p.takeFire();
           const play = A.phase === "play";
-          const vmin = H * 0.42 * cfg.vmax, vmax = H * 1.15 * cfg.vmax;
+          const vmin = H * 0.42 * cfg.vmax * k, vmax = H * 1.15 * cfg.vmax * k;
           const roadC = center(v, s.dist);
           const off = Math.abs(v.x0 + v.w / 2 + s.lx - roadC) > rw + 6;
           let target = play ? (p.gas ? vmax : vmin) : 0;
-          if (off) target = Math.min(target, H * 0.35);
+          if (off) target = Math.min(target, H * 0.35 * k);
           if (s.slow > 0) target *= 0.35;
           s.v += (target - s.v) * Math.min(1, dt * (target > s.v ? 1.6 : 3));
           s.spin = Math.max(0, s.spin - dt); s.slow = Math.max(0, s.slow - dt);
-          const steer = s.spin > 0 ? 0 : p.steer;
+          const steer = s.spin > 0 ? 0 : p.steer * steerK;
           s.ang += (steer * 0.45 - s.ang) * Math.min(1, dt * 8);
           s.lx += steer * v.w * 0.75 * (0.45 + 0.55 * Math.min(1, s.v / (H * 0.8))) * dt;
           s.lx = Math.max(-v.w / 2 + 30, Math.min(v.w / 2 - 30, s.lx));

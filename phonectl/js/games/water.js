@@ -24,11 +24,12 @@ export default {
   cal: "aim", calTip: "📱 핸드폰으로 화면 가운데를 가리켜요", range: { x: 26, y: 18 }, song: "bouncy", bpm: 116,
   rounds: [
     { title: "풍선 맞히기", emoji: "🎈", hint: "둥실둥실 풍선에 물방울을 쏴요", say: "핸드폰으로 풍선을 가리키고 버튼을 눌러요", secs: 35, balloons: 1, ducks: 0, stars: 0, rate: 1, speed: 1 },
-    { title: "오리 연못", emoji: "🦆", hint: "헤엄치는 오리는 15점!", say: "헤엄치는 오리를 맞히면 15점이에요", secs: 35, balloons: 0.45, ducks: 0.55, stars: 0, rate: 1.15, speed: 1.1 },
-    { title: "반짝 별 사냥", emoji: "⭐", hint: "날쌘 별은 25점!", say: "반짝 별은 25점이에요. 빨리 맞혀요", secs: 35, balloons: 0.35, ducks: 0.3, stars: 0.35, rate: 1.35, speed: 1.2 },
+    { title: "오리 연못", emoji: "🦆", hint: "헤엄치는 오리는 15점!", say: "헤엄치는 오리를 맞히면 15점이에요", secs: 35, balloons: 0.45, ducks: 0.55, stars: 0, rate: 1.07, speed: 1.05 },
+    { title: "반짝 별 사냥", emoji: "⭐", hint: "날쌘 별은 25점!", say: "반짝 별은 25점이에요. 빨리 맞혀요", secs: 35, balloons: 0.35, ducks: 0.3, stars: 0.35, rate: 1.15, speed: 1.1 },
   ],
   create(A) {
     const cfg = A.cfg, ri = A.round;
+    const k = A.speed || 1, sizeUp = 1.25 * (k < 0.6 ? 1.1 : 1); // 표적은 조금 크게
     const targets = [], shots = [], splashes = [];
     let spawnT = 0.2, time = 0;
     const guns = new Map();
@@ -39,13 +40,13 @@ export default {
       const { W, H } = A, base = Math.min(W, H) * 0.075;
       const u = Math.random() * (cfg.balloons + cfg.ducks + cfg.stars);
       if (u < cfg.balloons) {
-        targets.push({ kind: "balloon", x: rand(W * 0.08, W * 0.92), y: H + base * 2, vx: 0, vy: -rand(H * 0.11, H * 0.17) * cfg.speed, r: base * rand(0.9, 1.15), col: pick(BALLOON_COLS), t: rand(0, 6), pts: 10 });
+        targets.push({ kind: "balloon", x: rand(W * 0.08, W * 0.92), y: H + base * 2, vx: 0, vy: -rand(H * 0.11, H * 0.17) * cfg.speed * k, r: base * rand(0.9, 1.15) * sizeUp, col: pick(BALLOON_COLS), t: rand(0, 6), pts: 10 });
       } else if (u < cfg.balloons + cfg.ducks) {
         const dir = Math.random() < 0.5 ? 1 : -1, lane = Math.random() < 0.5 ? 0 : 1;
-        targets.push({ kind: "duck", x: dir > 0 ? -60 : W + 60, y: pondY() + 30 + lane * H * 0.1, vx: dir * rand(W * 0.1, W * 0.15) * cfg.speed, vy: 0, r: base * 0.95, s: base / 36, t: rand(0, 6), pts: 15, wet: 0, hit: false });
+        targets.push({ kind: "duck", x: dir > 0 ? -60 : W + 60, y: pondY() + 30 + lane * H * 0.1, vx: dir * rand(W * 0.1, W * 0.15) * cfg.speed * k, vy: 0, r: base * 0.95 * sizeUp, s: base / 36 * sizeUp, t: rand(0, 6), pts: 15, wet: 0, hit: false });
       } else {
         const dir = Math.random() < 0.5 ? 1 : -1;
-        targets.push({ kind: "star", x: dir > 0 ? -40 : W + 40, y: rand(H * 0.18, H * 0.55), y0: 0, vx: dir * rand(W * 0.16, W * 0.22) * cfg.speed, vy: 0, r: base * 0.7, t: rand(0, 6), pts: 25, amp: rand(30, 70) });
+        targets.push({ kind: "star", x: dir > 0 ? -40 : W + 40, y: rand(H * 0.18, H * 0.55), y0: 0, vx: dir * rand(W * 0.16, W * 0.22) * cfg.speed * k, vy: 0, r: base * 0.7 * sizeUp, t: rand(0, 6), pts: 25, amp: rand(30, 70) });
       }
     }
     function gunPos(p) {
@@ -86,12 +87,12 @@ export default {
         if (A.phase === "play") {
           spawnT -= dt;
           const cap = 7 + A.players.length * 3;
-          if (spawnT <= 0 && targets.length < cap) { spawn(); spawnT = rand(0.55, 1.0) / cfg.rate / (A.players.length > 1 ? 1.35 : 1); }
+          if (spawnT <= 0 && targets.length < cap) { spawn(); spawnT = rand(0.55, 1.0) / cfg.rate / (A.players.length > 1 ? 1.35 : 1) / k; }
         }
         for (const t of targets) {
           t.t += dt; t.x += t.vx * dt; t.y += t.vy * dt;
           if (t.kind === "balloon") t.x += Math.sin(t.t * 1.6) * 24 * dt;
-          if (t.kind === "star") t.y += Math.cos(t.t * 3) * t.amp * dt * 3;
+          if (t.kind === "star") t.y += Math.cos(t.t * 3 * k) * t.amp * dt * 3 * k;
           if (t.wet > 0) t.wet = Math.max(0, t.wet - dt * 1.2);
           if (t.y < -t.r * 3 || t.x < -120 || t.x > W + 120) t.dead = true;
         }

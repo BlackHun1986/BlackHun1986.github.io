@@ -28,11 +28,12 @@ export default {
   cal: "aim", calTip: "📱 핸드폰을 편하게 들고 가만히 있어요", range: { x: 30, y: 20 }, song: "sky", bpm: 112,
   rounds: [
     { title: "구름 위 산책", emoji: "☁️", hint: "고리를 쏙! 통과하면 20점", say: "핸드폰을 앞뒤로 기울여서 고리를 통과해요", secs: 40, speed: 1, clouds: 0, move: 0 },
-    { title: "심술 구름 피하기", emoji: "🌩️", hint: "심술 구름에 부딪히면 앗!", say: "심술 구름은 피해서 날아요", secs: 40, speed: 1.12, clouds: 0.45, move: 0 },
-    { title: "노을 비행", emoji: "🌅", hint: "움직이는 고리! 부스터로 더 빨리", say: "고리가 움직여요. 버튼을 누르면 부스터!", secs: 40, speed: 1.25, clouds: 0.4, move: 1 },
+    { title: "심술 구름 피하기", emoji: "🌩️", hint: "심술 구름에 부딪히면 앗!", say: "심술 구름은 피해서 날아요", secs: 40, speed: 1.05, clouds: 0.35, move: 0 },
+    { title: "노을 비행", emoji: "🌅", hint: "움직이는 고리! 부스터로 더 빨리", say: "고리가 움직여요. 버튼을 누르면 부스터!", secs: 40, speed: 1.1, clouds: 0.3, move: 1 },
   ],
   create(A) {
     const cfg = A.cfg, ri = A.round;
+    const k = A.speed || 1, ringUp = 1.35 * (k < 0.6 ? 1.15 : 1); // 고리는 더 넓게
     const items = [], trails = [];
     let spawnT = 0.5, time = 0, scroll = 0;
     const st = new Map();
@@ -41,7 +42,7 @@ export default {
 
     function spawn() {
       const { W, H } = A;
-      const ry = rand(H * 0.24, H * 0.76), rh = H * 0.15;
+      const ry = rand(H * 0.24, H * 0.76), rh = H * 0.15 * ringUp;
       items.push({ kind: "ring", x: W + 60, y: ry, y0: ry, rh, passed: new Set(), ph: rand(0, 6) });
       // 고리로 이어지는 별 길
       const n = 3, prevY = items.length > 1 ? (items.filter((i) => i.kind === "ring").slice(-2)[0] || {}).y0 || ry : ry;
@@ -56,14 +57,14 @@ export default {
       update(dt) {
         const { W, H } = A;
         time += dt;
-        const speed = W * 0.24 * cfg.speed;
+        const speed = W * 0.24 * cfg.speed * k;
         if (A.phase === "play") {
           scroll += speed * dt;
           spawnT -= dt;
-          if (spawnT <= 0) { spawn(); spawnT = 2.1 / cfg.speed; }
+          if (spawnT <= 0) { spawn(); spawnT = 2.1 / cfg.speed / k; }
           for (const it of items) {
             it.x -= speed * dt;
-            if (it.kind === "ring" && cfg.move) it.y = it.y0 + Math.sin(time * 1.6 + it.ph) * H * 0.12;
+            if (it.kind === "ring" && cfg.move) it.y = it.y0 + Math.sin(time * 1.6 * k + it.ph) * H * 0.12;
           }
         } else scroll += speed * dt * 0.4;
         for (const p of A.players) {

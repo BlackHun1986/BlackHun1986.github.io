@@ -88,3 +88,9 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 .final .btns button { border: none; border-radius: 22px; font-size: clamp(20px, 4.4vh, 28px); padding: 10px 26px; background: #ffd23f; color: #3a2c5a; box-shadow: 0 6px 0 rgba(0,0,0,.18); }
 .final .btns button.alt { background: #8f7dff; color: #fff; }
 .pause { background: rgba(255,255,255,.95); color: #3a2c5a; border-radius: 30px; padding: 16px 30px; font-size: 26px; text-align: center; }
+
+/* ---------- 속도 고르기 ---------- */
+.speed { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.speed .slabel { font-size: clamp(16px, 3.4vh, 22px); background: rgba(255,255,255,.3); padding: 6px 12px; border-radius: 14px; }
+.sbtn { border: 3px solid rgba(255,255,255,.7); border-radius: 18px; background: rgba(255,255,255,.25); font-size: clamp(17px, 3.6vh, 24px); padding: 6px 18px; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 0 rgba(0,0,0,.12); }
+.sbtn.on { background: #ffd23f; color: #3a2c5a; border-color: #fff; box-shadow: 0 5px 0 rgba(0,0,0,.2); transform: scale(1.04); }

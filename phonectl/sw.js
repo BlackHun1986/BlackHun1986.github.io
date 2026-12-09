@@ -3,7 +3,7 @@
  * - 라이브러리(vendor), 아이콘, 글꼴: 캐시 먼저
  * (핸드폰 연결은 인터넷이 있어야 해요. 캐시는 화면을 빨리 띄우는 용도)
  */
-const CACHE = "phonectl-v4";
+const CACHE = "phonectl-v5";
 const SHELL = [
   "./", "./index.html", "./controller.html", "./styles.css", "./controller.css", "./manifest.json",
   "./js/common.js", "./js/host.js", "./js/net.js", "./js/input.js", "./js/audio.js", "./js/draw.js", "./js/controller.js",

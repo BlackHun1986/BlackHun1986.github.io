@@ -97,6 +97,25 @@ function renderCards() {
     $("cards").appendChild(b);
   }
 }
+
+// ---------- 속도 고르기: 느리게(45%) / 보통(70%) / 빠르게(100%) ----------
+const SPEEDS = [
+  { id: "slow", name: "느리게", emoji: "🐢", v: 0.45, desc: "처음 하는 아이" },
+  { id: "normal", name: "보통", emoji: "🚶", v: 0.7, desc: "조금 빨라요" },
+  { id: "fast", name: "빠르게", emoji: "🚀", v: 1.0, desc: "지금 속도" },
+];
+let speedId = "slow";
+try { const s = localStorage.getItem("phonectl-speed"); if (SPEEDS.some((x) => x.id === s)) speedId = s; } catch (e) {}
+const curSpeed = () => SPEEDS.find((x) => x.id === speedId) || SPEEDS[0];
+function renderSpeed() {
+  const box = $("speed"); if (!box) return;
+  box.innerHTML = `<span class="slabel">속도</span>` + SPEEDS.map((x) => `<button class="sbtn${x.id === speedId ? " on" : ""}" data-s="${x.id}"><span>${x.emoji}</span>${x.name}</button>`).join("");
+  box.querySelectorAll(".sbtn").forEach((b) => b.addEventListener("click", () => {
+    speedId = b.dataset.s; try { localStorage.setItem("phonectl-speed", speedId); } catch (e) {}
+    unlockAudio(); sfx.select(); renderSpeed();
+  }));
+}
+renderSpeed();
 renderCards(); renderSlots();
 
 let curGame = null;
@@ -125,7 +144,7 @@ function startGame(gm) {
 }
 function api() {
   return {
-    W, H, players, round, phase, t: phaseT, secs: roundSecs, cfg: curGame.rounds[round], sfx, fx,
+    W, H, players, round, phase, t: phaseT, secs: roundSecs, cfg: curGame.rounds[round], sfx, fx, speed: curSpeed().v, speedId: curSpeed().id,
     score: (p, pts, x, y, label) => addScore(p, pts, x, y, label),
     vib: (p, ms) => p.vib(ms),
   };
@@ -137,7 +156,7 @@ function beginRound() {
   A = api();
   inst = curGame.create(A);
   setPhase("intro");
-  ov.innerHTML = `<div class="intro"><div class="rn">${round + 1}라운드 / 3</div><div class="em">${cfg.emoji || curGame.emoji}</div><h2>${cfg.title}</h2><p>${cfg.hint}</p><p class="hold">📱 ${curGame.hold}</p></div>`;
+  ov.innerHTML = `<div class="intro"><div class="rn">${round + 1}라운드 / 3</div><div class="em">${cfg.emoji || curGame.emoji}</div><h2>${cfg.title}</h2><p>${cfg.hint}</p><p class="hold">📱 ${curGame.hold}</p><p class="hold">⏱️ 속도: ${curSpeed().emoji} ${curSpeed().name}</p></div>`;
   ov.classList.remove("hidden");
   $("roundTag").textContent = `${round + 1}라운드 · ${cfg.title}`;
   $("timer").firstElementChild.style.transform = "scaleX(1)";
