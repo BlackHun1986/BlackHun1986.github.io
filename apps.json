@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T13:20:22Z",
+  "generated": "2026-12-09T07:36:19Z",
   "apps": [
     {
       "id": "sticker",
@@ -65,6 +65,19 @@
       "order": 103,
       "version": "c74d8d2665fe9c5ee232905bb03a897934d53bb9",
       "updatedAt": "2026-12-07T13:20:13Z"
+    },
+    {
+      "id": "phonectl",
+      "name": "흔들흔들 놀이터",
+      "short_name": "흔들흔들",
+      "description": "핸드폰이 컨트롤러! 휘두르고 기울여서 놀아요: 광선검 베기 (혼자 또는 둘이)",
+      "url": "/phonectl/",
+      "icon": "/phonectl/icons/icon-192.png",
+      "theme_color": "#5cc8ff",
+      "background_color": "#2a2f6b",
+      "order": 108,
+      "version": "b147be798f47b508a8224eac647a0ca1032b6315",
+      "updatedAt": "2026-12-09T07:36:06Z"
     },
     {
       "id": "fairytale",
