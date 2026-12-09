@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#2a2f6b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>흔들흔들 컨트롤러</title>
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="controller.css?v=1">
+</head>
+<body>
+<main id="app">
+  <header id="bar"><span id="who">🎮 흔들흔들 컨트롤러</span><span id="net" class="dot">⚪ 준비</span></header>
+
+  <!-- 방 번호가 없을 때 -->
+  <section id="join" class="panel hidden">
+    <p class="big">태블릿 화면의<br>방 번호 4자리를 넣어요</p>
+    <input id="code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000">
+    <button id="joinBtn" class="mainbtn">연결하기</button>
+  </section>
+
+  <!-- 시작 (센서 허용) -->
+  <section id="start" class="panel hidden">
+    <div class="phone-emoji">📱✨</div>
+    <p class="big">방 <b id="roomTxt">----</b> 에 들어가요</p>
+    <button id="startBtn" class="mainbtn go">시작! <small>센서 허용</small></button>
+    <p class="small">아이폰은 "동작 및 방향 접근"을 <b>허용</b>해 주세요</p>
+  </section>
+
+  <!-- 연결 중 / 오류 -->
+  <section id="wait" class="panel hidden">
+    <div class="spinner"></div>
+    <p class="big" id="waitTxt">태블릿과 연결하는 중…</p>
+  </section>
+  <section id="err" class="panel hidden">
+    <div class="phone-emoji">😢</div>
+    <p class="big" id="errTxt">연결이 안 돼요</p>
+    <p class="small">📶 태블릿과 핸드폰을 <b>같은 와이파이</b>에 연결해 주세요</p>
+    <button id="retryBtn" class="mainbtn">다시 연결하기</button>
+  </section>
+
+  <!-- 컨트롤러 -->
+  <section id="pad" class="hidden">
+    <div id="modeBox"><span id="modeIcon">🎮</span><div><b id="modeTitle">태블릿에서 놀이를 골라요</b><small id="modeHint">핸드폰은 이렇게 들고 있어요</small></div></div>
+    <div id="scoreBox"><span id="score">0</span>점</div>
+    <button id="action" class="action"><span id="actionTxt">누르기!</span></button>
+    <div class="row">
+      <button id="calBtn" class="sub">🎯 정면 맞추기</button>
+      <span id="sensor" class="small">센서 ✓</span>
+    </div>
+  </section>
+</main>
+<script src="vendor/peerjs.min.js"></script>
+<script type="module" src="js/controller.js?v=1"></script>
+</body>
+</html>

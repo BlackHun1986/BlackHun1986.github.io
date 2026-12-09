@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#5cc8ff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>흔들흔들 놀이터</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<div id="hud" class="hidden">
+  <button id="quit" aria-label="그만하기">✖</button>
+  <div id="chips"></div>
+  <div id="roundTag"></div>
+  <div id="timer"><i></i></div>
+</div>
+<div id="ov" class="hidden"></div>
+
+<section id="hub">
+  <a class="home" href="/" aria-label="우리 아이 앱으로">🏠</a>
+  <div class="left">
+    <h1>흔들흔들 놀이터</h1>
+    <div class="qrcard">
+      <div id="qr"><div class="qrwait">⏳</div></div>
+      <div class="codeRow">방 번호 <b id="code">····</b></div>
+      <div class="how">📱 핸드폰 카메라로 찍어요</div>
+    </div>
+    <div id="netStatus">연결 준비 중…</div>
+    <div class="slots"><div class="slot" id="slot0"></div><div class="slot" id="slot1"></div></div>
+  </div>
+  <div class="right">
+    <div class="cards" id="cards"></div>
+    <p class="tip">📶 태블릿과 핸드폰을 <b>같은 와이파이</b>에 연결해요 · 둘이 하려면 핸드폰 2대로 QR을 찍어요</p>
+  </div>
+</section>
+
+<script src="vendor/peerjs.min.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script type="module" src="js/host.js?v=1"></script>
+<script>
+  if ("serviceWorker" in navigator && !/[?&]nosw=1/.test(location.search)) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  }
+</script>
+</body>
+</html>

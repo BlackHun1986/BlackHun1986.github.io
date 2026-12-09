@@ -3,7 +3,7 @@
  * - 하위 앱(/sticker/, /space/, /dino/, /trike/ 등) 요청은 가로채지 않습니다.
  * - 런처 파일만 네트워크 우선으로 받고, 하위 앱 파일은 캐시하지 않습니다.
  */
-const CACHE = "kids-launcher-v7";
+const CACHE = "kids-launcher-v8";
 
 const LAUNCHER_ASSETS = [
   "./",
