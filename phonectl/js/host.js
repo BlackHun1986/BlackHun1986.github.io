@@ -6,8 +6,9 @@ import { sfx, music, say, unlockAudio } from "./audio.js";
 import { fx } from "./draw.js";
 import saber from "./games/saber.js";
 import water from "./games/water.js";
+import fly from "./games/fly.js";
 
-const GAMES = [saber, water];
+const GAMES = [saber, water, fly];
 
 const $ = (id) => document.getElementById(id);
 const qs = new URLSearchParams(location.search);
