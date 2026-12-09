@@ -5,8 +5,9 @@ import { makeLocalPlayers } from "./input.js";
 import { sfx, music, say, unlockAudio } from "./audio.js";
 import { fx } from "./draw.js";
 import saber from "./games/saber.js";
+import water from "./games/water.js";
 
-const GAMES = [saber];
+const GAMES = [saber, water];
 
 const $ = (id) => document.getElementById(id);
 const qs = new URLSearchParams(location.search);
