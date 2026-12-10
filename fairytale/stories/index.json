@@ -1,6 +1,28 @@
 {
  "books": [
   {
+   "id": "enormous-turnip",
+   "title": {
+    "ko": "커다란 순무",
+    "en": "The Enormous Turnip"
+   },
+   "cover": "stories/enormous-turnip/img/cover-sm.webp",
+   "pages": 8,
+   "added": "2026-12-11",
+   "order": 1
+  },
+  {
+   "id": "town-and-country-mouse",
+   "title": {
+    "ko": "시골 쥐와 도시 쥐",
+    "en": "The Town Mouse and the Country Mouse"
+   },
+   "cover": "stories/town-and-country-mouse/img/cover-sm.webp",
+   "pages": 8,
+   "added": "2026-12-11",
+   "order": 2
+  },
+  {
    "id": "little-red-hen",
    "title": {
     "ko": "작은 빨간 암탉",
@@ -67,5 +89,5 @@
    "order": 6
   }
  ],
- "updated": "2026-12-04T06:28:25Z"
+ "updated": "2026-12-10T19:13:00Z"
 }

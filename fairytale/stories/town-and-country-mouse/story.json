@@ -1,0 +1,1011 @@
+{
+ "id": "town-and-country-mouse",
+ "title": {
+  "ko": "시골 쥐와 도시 쥐",
+  "en": "The Town Mouse and the Country Mouse"
+ },
+ "source": "이솝 우화 (퍼블릭 도메인) 쉽게 다시 씀",
+ "cover": "img/cover-sm.webp",
+ "voices": {
+  "narrator": {
+   "ko": "ko-KR-SunHiNeural",
+   "en": "en-US-AvaNeural"
+  },
+  "roles": {
+   "countrymouse": {
+    "ko": "ko-KR-InJoonNeural",
+    "en": "en-US-BrianNeural"
+   },
+   "townmouse": {
+    "ko": "ko-KR-HyunsuMultilingualNeural",
+    "en": "en-GB-RyanNeural"
+   }
+  }
+ },
+ "spreads": [
+  {
+   "img": "img/cover.webp",
+   "ko": [
+    "시골 쥐와 도시 쥐"
+   ],
+   "en": [
+    "The Town Mouse and the Country Mouse"
+   ],
+   "title": true,
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-00-e6fef3a4.mp3",
+     "normal": "audio/ko-normal-00-391ee196.mp3",
+     "fast": "audio/ko-fast-00-6709e934.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-00-56829557.mp3",
+     "normal": "audio/en-normal-00-3fbb561b.mp3",
+     "fast": "audio/en-fast-00-b8def04b.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       1.998
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.735
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.536
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       2.694
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.321
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.043
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p1.webp",
+   "ko": [
+    "시골 들판에 작은 시골 쥐가 살았어요.",
+    "시골 쥐는 도시에 사는 사촌, 도시 쥐를 초대했어요."
+   ],
+   "en": [
+    "A little country mouse lived in a quiet field.",
+    "One day, he invited his cousin, the town mouse, to visit."
+   ],
+   "speakers": [
+    [],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-01-fe381829.mp3",
+     "normal": "audio/ko-normal-01-bd013211.mp3",
+     "fast": "audio/ko-fast-01-37c4e377.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-01-498a1e42.mp3",
+     "normal": "audio/en-normal-01-d367f949.mp3",
+     "fast": "audio/en-fast-01-81dd8251.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.489
+      ],
+      [
+       4.239,
+       9.463
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.989
+      ],
+      [
+       3.539,
+       7.972
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.626
+      ],
+      [
+       3.006,
+       6.846
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.689
+      ],
+      [
+       4.439,
+       9.378
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.168
+      ],
+      [
+       3.718,
+       7.907
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.783
+      ],
+      [
+       3.163,
+       6.799
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p2.webp",
+   "ko": [
+    "시골 쥐는 보리, 콩, 빨간 딸기를 차려 놓았어요.",
+    "\"어서 와, 많이 먹어!\"",
+    "\"음, 맛은 괜찮네. 그런데 좀 심심하다.\""
+   ],
+   "en": [
+    "The country mouse set out barley, beans, and red berries.",
+    "\"Welcome! Please eat as much as you like,\" he said.",
+    "\"Hmm, it's nice. But it's a bit plain,\" said the town mouse."
+   ],
+   "speakers": [
+    [],
+    [
+     "countrymouse"
+    ],
+    [
+     "townmouse"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-02-236a49af.mp3",
+     "normal": "audio/ko-normal-02-982dada7.mp3",
+     "fast": "audio/ko-fast-02-e895bb1a.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-02-909e4fbe.mp3",
+     "normal": "audio/en-normal-02-c27f9386.mp3",
+     "fast": "audio/en-fast-02-b7cfcb03.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.164
+      ],
+      [
+       5.914,
+       8.259
+      ],
+      [
+       9.009,
+       14.449
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.416
+      ],
+      [
+       4.966,
+       6.961
+      ],
+      [
+       7.511,
+       12.122
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.864
+      ],
+      [
+       4.244,
+       5.973
+      ],
+      [
+       6.353,
+       10.345
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.899
+      ],
+      [
+       5.649,
+       9.075
+      ],
+      [
+       9.825,
+       15.481
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.185
+      ],
+      [
+       4.735,
+       7.61
+      ],
+      [
+       8.16,
+       12.924
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.663
+      ],
+      [
+       4.043,
+       6.515
+      ],
+      [
+       6.895,
+       11.006
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p3.webp",
+   "ko": [
+    "\"우리 집에 가 보자. 맛있는 게 아주 많아!\"",
+    "둘은 짐수레를 타고 덜컹덜컹 도시로 갔어요."
+   ],
+   "en": [
+    "\"Come to my house. I have so many tasty treats!\"",
+    "So off they went to town, bumpity-bump, on a farm cart."
+   ],
+   "speakers": [
+    [
+     "townmouse"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-03-62c6dab4.mp3",
+     "normal": "audio/ko-normal-03-b99a6718.mp3",
+     "fast": "audio/ko-fast-03-f0b47682.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-03-e3954118.mp3",
+     "normal": "audio/en-normal-03-9bf71ce0.mp3",
+     "fast": "audio/en-fast-03-b08c8f0c.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.787
+      ],
+      [
+       5.537,
+       9.756
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.095
+      ],
+      [
+       4.644,
+       8.22
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.585
+      ],
+      [
+       3.965,
+       7.067
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.11
+      ],
+      [
+       5.86,
+       10.156
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.365
+      ],
+      [
+       4.915,
+       8.554
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.819
+      ],
+      [
+       4.199,
+       7.36
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p4.webp",
+   "ko": [
+    "도시 쥐의 집은 커다란 집의 부엌 안에 있었어요.",
+    "식탁 위에는 치즈, 케이크, 과자가 가득했어요.",
+    "\"우와, 이렇게 많다니!\""
+   ],
+   "en": [
+    "The town mouse lived inside the kitchen of a big house.",
+    "The table was full of cheese, cake, and cookies.",
+    "\"Wow! So much food!\" said the country mouse."
+   ],
+   "speakers": [
+    [],
+    [],
+    [
+     "countrymouse"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-04-918a0c94.mp3",
+     "normal": "audio/ko-normal-04-da7efd88.mp3",
+     "fast": "audio/ko-fast-04-7a20226b.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-04-f9606c2e.mp3",
+     "normal": "audio/en-normal-04-6e24e84c.mp3",
+     "fast": "audio/en-fast-04-b638bdd5.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.023
+      ],
+      [
+       4.773,
+       9.508
+      ],
+      [
+       10.258,
+       12.294
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.438
+      ],
+      [
+       3.988,
+       8.001
+      ],
+      [
+       8.551,
+       10.282
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.024
+      ],
+      [
+       3.404,
+       6.892
+      ],
+      [
+       7.272,
+       8.768
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.208
+      ],
+      [
+       4.958,
+       8.589
+      ],
+      [
+       9.339,
+       13.04
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.599
+      ],
+      [
+       4.149,
+       7.228
+      ],
+      [
+       7.777,
+       10.873
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.153
+      ],
+      [
+       3.533,
+       6.201
+      ],
+      [
+       6.581,
+       9.249
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p5.webp",
+   "ko": [
+    "둘이 막 치즈를 먹으려는데, 문이 덜컥 열렸어요.",
+    "사람들이 저벅저벅 들어왔어요.",
+    "\"얼른 숨어!\""
+   ],
+   "en": [
+    "Just as they began to nibble the cheese, the door swung open.",
+    "Stomp, stomp! In came the people.",
+    "\"Quick, hide!\" cried the town mouse."
+   ],
+   "speakers": [
+    [],
+    [],
+    [
+     "townmouse"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-05-acc7eeda.mp3",
+     "normal": "audio/ko-normal-05-34f60fd7.mp3",
+     "fast": "audio/ko-fast-05-f395f5b1.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-05-676e14ca.mp3",
+     "normal": "audio/en-normal-05-7b5e58f6.mp3",
+     "fast": "audio/en-fast-05-053396f3.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.516
+      ],
+      [
+       5.266,
+       7.955
+      ],
+      [
+       8.705,
+       9.896
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.873
+      ],
+      [
+       4.423,
+       6.706
+      ],
+      [
+       7.256,
+       8.266
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.391
+      ],
+      [
+       3.771,
+       5.755
+      ],
+      [
+       6.135,
+       7.001
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.815
+      ],
+      [
+       5.565,
+       8.603
+      ],
+      [
+       9.353,
+       12.246
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.117
+      ],
+      [
+       4.667,
+       7.243
+      ],
+      [
+       7.793,
+       10.201
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.601
+      ],
+      [
+       3.981,
+       6.211
+      ],
+      [
+       6.591,
+       8.654
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p6.webp",
+   "ko": [
+    "둘은 쥐구멍 속으로 쏙 숨었어요.",
+    "조금 뒤에는 고양이가 야옹 하고 지나갔어요.",
+    "시골 쥐는 콩닥콩닥 가슴이 뛰었어요."
+   ],
+   "en": [
+    "The two mice dashed into a little hole.",
+    "Then a cat strolled by. Meow!",
+    "The country mouse's heart went thump, thump."
+   ],
+   "speakers": [
+    [],
+    [],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-06-50f55899.mp3",
+     "normal": "audio/ko-normal-06-7cea523d.mp3",
+     "fast": "audio/ko-fast-06-3d084ce5.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-06-9c9e71bc.mp3",
+     "normal": "audio/en-normal-06-1119b07b.mp3",
+     "fast": "audio/en-fast-06-d473a485.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.16
+      ],
+      [
+       3.91,
+       7.766
+      ],
+      [
+       8.516,
+       11.716
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.71
+      ],
+      [
+       3.26,
+       6.534
+      ],
+      [
+       7.084,
+       9.797
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.389
+      ],
+      [
+       2.769,
+       5.605
+      ],
+      [
+       5.985,
+       8.345
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       2.877
+      ],
+      [
+       3.627,
+       6.356
+      ],
+      [
+       7.106,
+       10.079
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.478
+      ],
+      [
+       3.028,
+       5.338
+      ],
+      [
+       5.888,
+       8.41
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.185
+      ],
+      [
+       2.565,
+       4.564
+      ],
+      [
+       4.944,
+       7.127
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p7.webp",
+   "ko": [
+    "\"사촌아, 초대해 줘서 고마워.\"",
+    "\"그래도 나는 조용한 우리 집이 더 좋아.\"",
+    "시골 쥐는 사촌을 꼭 안아 주고 집으로 돌아갔어요."
+   ],
+   "en": [
+    "\"Thank you for inviting me, cousin,\" said the country mouse.",
+    "\"But I like my quiet home best.\"",
+    "He gave his cousin a big hug, and went back home."
+   ],
+   "speakers": [
+    [
+     "countrymouse"
+    ],
+    [
+     "countrymouse"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-07-6cd3b412.mp3",
+     "normal": "audio/ko-normal-07-71d31f79.mp3",
+     "fast": "audio/ko-fast-07-eb7b4dfe.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-07-7781d431.mp3",
+     "normal": "audio/en-normal-07-2866d7b8.mp3",
+     "fast": "audio/en-fast-07-a84ce8d1.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.236
+      ],
+      [
+       3.986,
+       6.928
+      ],
+      [
+       7.678,
+       12.138
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.777
+      ],
+      [
+       3.327,
+       5.82
+      ],
+      [
+       6.37,
+       10.154
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.442
+      ],
+      [
+       2.822,
+       4.992
+      ],
+      [
+       5.372,
+       8.657
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.828
+      ],
+      [
+       4.578,
+       6.426
+      ],
+      [
+       7.176,
+       10.896
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.255
+      ],
+      [
+       3.805,
+       5.366
+      ],
+      [
+       5.916,
+       9.066
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.83
+      ],
+      [
+       3.21,
+       4.563
+      ],
+      [
+       4.943,
+       7.677
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p8.webp",
+   "ko": [
+    "시골 쥐는 들판에서 딸기를 먹으며 별을 보았어요.",
+    "조용하고 편안한 밤이었어요.",
+    "누구에게나 가장 마음 편한 곳이 있답니다. 바로 우리 집이에요."
+   ],
+   "en": [
+    "Back in his field, the country mouse ate berries and watched the stars.",
+    "It was a calm and cozy night.",
+    "Everyone has a place where they feel happiest. And that place is home."
+   ],
+   "speakers": [
+    [],
+    [],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-08-b9dff2ac.mp3",
+     "normal": "audio/ko-normal-08-d19a32dd.mp3",
+     "fast": "audio/ko-fast-08-1d803db0.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-08-e434c40b.mp3",
+     "normal": "audio/en-normal-08-2a4867a8.mp3",
+     "fast": "audio/en-fast-08-4d05d836.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.509
+      ],
+      [
+       5.259,
+       7.709
+      ],
+      [
+       8.459,
+       14.945
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.864
+      ],
+      [
+       4.414,
+       6.483
+      ],
+      [
+       7.033,
+       12.526
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.39
+      ],
+      [
+       3.77,
+       5.573
+      ],
+      [
+       5.953,
+       10.723
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.78
+      ],
+      [
+       6.53,
+       8.613
+      ],
+      [
+       9.363,
+       14.404
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.939
+      ],
+      [
+       5.489,
+       7.252
+      ],
+      [
+       7.802,
+       12.075
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.316
+      ],
+      [
+       4.696,
+       6.219
+      ],
+      [
+       6.599,
+       10.309
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

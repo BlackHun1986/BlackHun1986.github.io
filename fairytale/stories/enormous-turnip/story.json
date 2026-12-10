@@ -1,0 +1,1042 @@
+{
+ "id": "enormous-turnip",
+ "title": {
+  "ko": "커다란 순무",
+  "en": "The Enormous Turnip"
+ },
+ "source": "러시아 옛이야기 (퍼블릭 도메인) 쉽게 다시 씀",
+ "cover": "img/cover-sm.webp",
+ "voices": {
+  "narrator": {
+   "ko": "ko-KR-SunHiNeural",
+   "en": "en-US-AvaNeural"
+  },
+  "roles": {
+   "everyone": {
+    "ko": "ko-KR-InJoonNeural",
+    "en": "en-US-EricNeural"
+   },
+   "girl": {
+    "ko": "ko-KR-SunHiNeural",
+    "en": "en-US-AriaNeural"
+   },
+   "grandpa": {
+    "ko": "ko-KR-HyunsuMultilingualNeural",
+    "en": "en-US-GuyNeural"
+   },
+   "mouse": {
+    "ko": "ko-KR-SunHiNeural",
+    "en": "en-US-MichelleNeural"
+   }
+  }
+ },
+ "spreads": [
+  {
+   "img": "img/cover.webp",
+   "ko": [
+    "커다란 순무"
+   ],
+   "en": [
+    "The Enormous Turnip"
+   ],
+   "title": true,
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-00-b2c40f3a.mp3",
+     "normal": "audio/ko-normal-00-d2c472c4.mp3",
+     "fast": "audio/ko-fast-00-c3dc9636.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-00-e865c5d3.mp3",
+     "normal": "audio/en-normal-00-522d1d1d.mp3",
+     "fast": "audio/en-fast-00-d4f14d83.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       1.459
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.284
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.13
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       1.871
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.591
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.412
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p1.webp",
+   "ko": [
+    "봄날, 할아버지가 밭에 작은 순무 씨앗을 심었어요.",
+    "\"쑥쑥 자라라, 달콤하게 자라라.\""
+   ],
+   "en": [
+    "One spring day, Grandpa planted a little turnip seed.",
+    "\"Grow, little turnip, grow big and sweet,\" he said."
+   ],
+   "speakers": [
+    [],
+    [
+     "grandpa"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-01-994be9a9.mp3",
+     "normal": "audio/ko-normal-01-5e4e1be1.mp3",
+     "fast": "audio/ko-fast-01-b0ce9c65.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-01-100f9ba1.mp3",
+     "normal": "audio/en-normal-01-2f78927b.mp3",
+     "fast": "audio/en-fast-01-1a1b9f19.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.893
+      ],
+      [
+       5.643,
+       9.102
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.184
+      ],
+      [
+       4.734,
+       7.666
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.664
+      ],
+      [
+       4.044,
+       6.58
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.388
+      ],
+      [
+       5.138,
+       9.022
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.757
+      ],
+      [
+       4.307,
+       7.582
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.292
+      ],
+      [
+       3.672,
+       6.476
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p2.webp",
+   "ko": [
+    "해님이 비추고, 비가 촉촉이 내렸어요.",
+    "순무는 쑥쑥, 쑥쑥 자랐어요.",
+    "어느새 집채만큼 커다래졌지요!"
+   ],
+   "en": [
+    "The sun shone, and the soft rain fell.",
+    "The turnip grew, and grew, and grew.",
+    "Soon it was as big as a little house!"
+   ],
+   "speakers": [
+    [],
+    [],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-02-036ecdc0.mp3",
+     "normal": "audio/ko-normal-02-91c81fd9.mp3",
+     "fast": "audio/ko-fast-02-0d4335b7.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-02-9d243ae4.mp3",
+     "normal": "audio/en-normal-02-46a52ea4.mp3",
+     "fast": "audio/en-fast-02-266bb66c.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.874
+      ],
+      [
+       4.624,
+       7.736
+      ],
+      [
+       8.486,
+       11.107
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.323
+      ],
+      [
+       3.873,
+       6.517
+      ],
+      [
+       7.067,
+       9.285
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.917
+      ],
+      [
+       3.296,
+       5.59
+      ],
+      [
+       5.97,
+       7.895
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.037
+      ],
+      [
+       3.787,
+       6.464
+      ],
+      [
+       7.214,
+       9.683
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.613
+      ],
+      [
+       3.163,
+       5.439
+      ],
+      [
+       5.989,
+       8.09
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.294
+      ],
+      [
+       2.674,
+       4.648
+      ],
+      [
+       5.028,
+       6.832
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p3.webp",
+   "ko": [
+    "할아버지가 순무 잎을 꽉 잡고 당겼어요.",
+    "\"영차, 영차!\"",
+    "하지만 순무는 꿈쩍도 하지 않았어요."
+   ],
+   "en": [
+    "Grandpa held the leaves and pulled.",
+    "\"Heave-ho, heave-ho!\"",
+    "But the turnip did not move."
+   ],
+   "speakers": [
+    [],
+    [
+     "grandpa"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-03-6496271d.mp3",
+     "normal": "audio/ko-normal-03-7fc22886.mp3",
+     "fast": "audio/ko-fast-03-20cc09e6.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-03-75eae3f9.mp3",
+     "normal": "audio/en-normal-03-db972f20.mp3",
+     "fast": "audio/en-fast-03-e7df4c18.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.772
+      ],
+      [
+       4.522,
+       6.78
+      ],
+      [
+       7.53,
+       10.784
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.231
+      ],
+      [
+       3.78,
+       5.692
+      ],
+      [
+       6.242,
+       8.998
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.846
+      ],
+      [
+       3.226,
+       4.885
+      ],
+      [
+       5.265,
+       7.664
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       2.4
+      ],
+      [
+       3.15,
+       4.531
+      ],
+      [
+       5.281,
+       7.152
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.069
+      ],
+      [
+       2.619,
+       3.786
+      ],
+      [
+       4.336,
+       5.916
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.83
+      ],
+      [
+       2.21,
+       3.223
+      ],
+      [
+       3.603,
+       4.97
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p4.webp",
+   "ko": [
+    "할아버지가 할머니를 불렀어요.",
+    "할머니는 할아버지를 잡고, 할아버지는 순무를 잡고, 영차 영차!",
+    "그래도 순무는 꿈쩍도 하지 않았어요."
+   ],
+   "en": [
+    "Grandpa called Grandma.",
+    "Grandma pulled Grandpa, Grandpa pulled the turnip, heave-ho!",
+    "But the turnip still did not move."
+   ],
+   "speakers": [
+    [],
+    [],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-04-0fc77db2.mp3",
+     "normal": "audio/ko-normal-04-5453427f.mp3",
+     "fast": "audio/ko-fast-04-b3926502.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-04-5bbbc300.mp3",
+     "normal": "audio/en-normal-04-9d806e59.mp3",
+     "fast": "audio/en-fast-04-b81285b0.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       2.661
+      ],
+      [
+       3.411,
+       9.647
+      ],
+      [
+       10.397,
+       13.486
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.288
+      ],
+      [
+       2.838,
+       8.119
+      ],
+      [
+       8.669,
+       11.285
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.031
+      ],
+      [
+       2.411,
+       6.979
+      ],
+      [
+       7.359,
+       9.633
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       1.862
+      ],
+      [
+       2.612,
+       6.752
+      ],
+      [
+       7.502,
+       9.8
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.616
+      ],
+      [
+       2.166,
+       5.677
+      ],
+      [
+       6.227,
+       8.174
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.435
+      ],
+      [
+       1.815,
+       4.859
+      ],
+      [
+       5.239,
+       6.926
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p5.webp",
+   "ko": [
+    "할머니가 손녀를 불렀어요.",
+    "\"제가 도와드릴게요!\"",
+    "셋이 함께 영차 영차! 그래도 순무는 그대로였어요."
+   ],
+   "en": [
+    "Grandma called the little girl.",
+    "\"I will help!\" she said.",
+    "The three of them pulled, heave-ho! But the turnip stayed put."
+   ],
+   "speakers": [
+    [],
+    [
+     "girl"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-05-3c763090.mp3",
+     "normal": "audio/ko-normal-05-533c76d0.mp3",
+     "fast": "audio/ko-fast-05-04a3dd18.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-05-da75dfa4.mp3",
+     "normal": "audio/en-normal-05-bec0d684.mp3",
+     "fast": "audio/en-fast-05-99af9159.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       2.437
+      ],
+      [
+       3.187,
+       4.772
+      ],
+      [
+       5.522,
+       11.206
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.1
+      ],
+      [
+       2.65,
+       3.998
+      ],
+      [
+       4.548,
+       9.358
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.864
+      ],
+      [
+       2.244,
+       3.413
+      ],
+      [
+       3.792,
+       7.967
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       2.236
+      ],
+      [
+       2.986,
+       4.943
+      ],
+      [
+       5.693,
+       10.056
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.933
+      ],
+      [
+       2.483,
+       4.096
+      ],
+      [
+       4.646,
+       8.344
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.702
+      ],
+      [
+       2.082,
+       3.447
+      ],
+      [
+       3.827,
+       7.021
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p6.webp",
+   "ko": [
+    "손녀가 강아지를 부르고, 강아지는 고양이를 불렀어요.",
+    "멍멍, 야옹! 다섯이 함께 영차 영차!",
+    "순무가 아주 조금 흔들흔들했어요."
+   ],
+   "en": [
+    "The girl called the puppy, and the puppy called the cat.",
+    "Woof! Meow! All five pulled, heave-ho!",
+    "The turnip wiggled, just a tiny bit."
+   ],
+   "speakers": [
+    [],
+    [],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-06-0058e78c.mp3",
+     "normal": "audio/ko-normal-06-22299524.mp3",
+     "fast": "audio/ko-fast-06-6a535be9.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-06-103fc453.mp3",
+     "normal": "audio/en-normal-06-ab82ac75.mp3",
+     "fast": "audio/en-fast-06-c990276f.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.924
+      ],
+      [
+       5.674,
+       11.234
+      ],
+      [
+       11.984,
+       14.935
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.204
+      ],
+      [
+       4.754,
+       9.459
+      ],
+      [
+       10.009,
+       12.512
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.684
+      ],
+      [
+       4.064,
+       8.141
+      ],
+      [
+       8.521,
+       10.689
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.759
+      ],
+      [
+       4.509,
+       8.623
+      ],
+      [
+       9.373,
+       12.284
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.222
+      ],
+      [
+       3.772,
+       7.263
+      ],
+      [
+       7.813,
+       10.282
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.822
+      ],
+      [
+       3.202,
+       6.226
+      ],
+      [
+       6.606,
+       8.741
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p7.webp",
+   "ko": [
+    "그때 작은 생쥐가 쪼르르 달려왔어요.",
+    "\"저도 같이 당길래요!\"",
+    "생쥐는 고양이 꼬리를 꼭 잡았어요."
+   ],
+   "en": [
+    "Then a little mouse came running.",
+    "\"Let me help too!\" she squeaked.",
+    "She held on to the cat's tail."
+   ],
+   "speakers": [
+    [],
+    [
+     "mouse"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-07-7a6b82f2.mp3",
+     "normal": "audio/ko-normal-07-17f1f57e.mp3",
+     "fast": "audio/ko-fast-07-f4a9e28e.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-07-25f4c5cb.mp3",
+     "normal": "audio/en-normal-07-9b787aa5.mp3",
+     "fast": "audio/en-fast-07-7509185c.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.498
+      ],
+      [
+       4.248,
+       6.002
+      ],
+      [
+       6.752,
+       9.86
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.003
+      ],
+      [
+       3.553,
+       5.041
+      ],
+      [
+       5.591,
+       8.222
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.644
+      ],
+      [
+       3.024,
+       4.315
+      ],
+      [
+       4.695,
+       6.984
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       2.185
+      ],
+      [
+       2.935,
+       5.334
+      ],
+      [
+       6.084,
+       7.927
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.892
+      ],
+      [
+       2.442,
+       4.442
+      ],
+      [
+       4.992,
+       6.556
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.672
+      ],
+      [
+       2.052,
+       3.762
+      ],
+      [
+       4.142,
+       5.493
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p8.webp",
+   "ko": [
+    "\"하나, 둘, 셋, 영차!\"",
+    "쑤욱! 순무가 뽑혀 나오고, 모두 엉덩방아를 찧으며 깔깔 웃었어요.",
+    "그날 저녁, 모두 함께 맛있는 순무 수프를 먹었답니다. 작은 힘도 모이면 큰 힘이 돼요."
+   ],
+   "en": [
+    "\"One, two, three, heave-ho!\"",
+    "Pop! Out came the turnip, and everyone tumbled down, laughing.",
+    "That night, they all shared a yummy turnip soup. Little helpers together make a big help."
+   ],
+   "speakers": [
+    [
+     "everyone"
+    ],
+    [],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-08-74c2ab7d.mp3",
+     "normal": "audio/ko-normal-08-6212edc3.mp3",
+     "fast": "audio/ko-fast-08-a597640d.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-08-1e2df67d.mp3",
+     "normal": "audio/en-normal-08-52955f73.mp3",
+     "fast": "audio/en-fast-08-58d78a3c.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.943
+      ],
+      [
+       4.693,
+       12.032
+      ],
+      [
+       12.782,
+       21.449
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.381
+      ],
+      [
+       3.931,
+       10.145
+      ],
+      [
+       10.695,
+       18.034
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.968
+      ],
+      [
+       3.348,
+       8.746
+      ],
+      [
+       9.126,
+       15.507
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.371
+      ],
+      [
+       4.121,
+       9.619
+      ],
+      [
+       10.369,
+       17.075
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.899
+      ],
+      [
+       3.449,
+       8.106
+      ],
+      [
+       8.656,
+       14.339
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.53
+      ],
+      [
+       2.91,
+       6.944
+      ],
+      [
+       7.324,
+       12.252
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}
