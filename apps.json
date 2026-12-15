@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15T08:54:15Z",
+  "generated": "2026-12-15T09:16:57Z",
   "apps": [
     {
       "id": "sticker",
@@ -65,19 +65,6 @@
       "order": 103,
       "version": "ba891acad5e403cd951aa1fd187e37c9c922e54d",
       "updatedAt": "2026-12-09T14:26:42Z"
-    },
-    {
-      "id": "projmap",
-      "name": "빔 영역 맞추기",
-      "short_name": "빔 영역",
-      "description": "빔 프로젝터 영상을 벽·상자·액자의 원하는 영역에만 맞춰서 틀어요 (PC·노트북용)",
-      "url": "/projmap/",
-      "icon": "/projmap/icons/icon-192.png",
-      "theme_color": "#2fbf71",
-      "background_color": "#000000",
-      "order": 107,
-      "version": "a066535024bfbc21f7f9d16794795ead96ea9fc2",
-      "updatedAt": "2026-12-15T08:54:00Z"
     },
     {
       "id": "phonectl",
