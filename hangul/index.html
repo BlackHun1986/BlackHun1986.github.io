@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FF8C5A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>한글 놀이터 — 보리 곰과 신나는 한글 놀이</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-level="beg">
+  <div id="app" class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <a id="hubBtn" class="pill-btn hub-btn" href="../" aria-label="우리 아이 앱 허브로 이동">
+          <span class="btn-ico">🏠</span><span class="btn-txt">우리 아이 앱</span>
+        </a>
+        <button id="backBtn" class="pill-btn back-btn hidden" type="button" aria-label="홈으로 돌아가기">
+          <span class="btn-ico">◀</span><span class="btn-txt">홈으로</span>
+        </button>
+      </div>
+      <div class="topbar-center">
+        <span id="topTitle" class="top-title">한글 놀이터</span>
+      </div>
+      <div class="topbar-right">
+        <button id="stickerBtn" class="pill-btn sticker-btn" type="button" aria-label="스티커 도감 열기">
+          <span class="btn-ico">🎁</span>
+          <span class="btn-txt">도감</span>
+          <span id="stickerCount" class="badge-num">1/16</span>
+        </button>
+        <div class="star-pill" aria-label="모은 별">
+          <span>⭐</span><span id="starCount">0</span>
+        </div>
+        <button id="soundBtn" class="icon-btn" type="button" aria-label="소리 켜기/끄기" title="소리 켜기/끄기">🔊</button>
+      </div>
+    </header>
+
+    <!-- Main View -->
+    <main id="mainView" class="main-view" role="main"></main>
+  </div>
+
+  <!-- Confetti & Toast Celebration Layer -->
+  <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+  <div id="toastBanner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+  <!-- Sticker Album Modal -->
+  <div id="stickerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="stickerModalTitle">
+    <div class="modal-card sticker-modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="stickerModalTitle">🎁 보리 곰의 스티커 도감</h2>
+          <p id="stickerModalSub" class="modal-sub">별 2개를 모을 때마다 새 스티커가 열려요!</p>
+        </div>
+        <button id="closeStickerBtn" class="icon-btn close-btn" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div id="stickerProgress" class="sticker-progress"></div>
+      <div id="stickerGrid" class="sticker-grid"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/trace.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "id": "hangul",
+  "name": "한글 놀이터",
+  "short_name": "한글 놀이터",
+  "description": "초급·중급·고급반으로 자음·모음 풍선, 글자 기차, 낱말 메모리, 문장 놀이, 크레파스 따라 쓰기와 스티커 도감을 즐겨요",
+  "order": 106,
+  "theme_color": "#FF8C5A",
+  "background_color": "#FFF9F0"
+}
