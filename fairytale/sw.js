@@ -1,4 +1,4 @@
-const CACHE = "fairytale-v3";
+const CACHE = "fairytale-v4";
 const SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.json", "./fonts/Jua.woff", "./stories/index.json",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 
