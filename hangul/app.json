@@ -1,8 +1,0 @@
-{
-  "name": "한글 놀이터",
-  "short_name": "한글 놀이터",
-  "description": "초급·중급·고급반으로 자음·모음, 글자 합치기, 낱말·문장 놀이, 따라 쓰기를 즐겨요",
-  "icon": "/hangul/icons/icon-192.png",
-  "theme_color": "#FF8C5A",
-  "background_color": "#FFF9F0"
-}
