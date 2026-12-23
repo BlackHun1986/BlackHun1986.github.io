@@ -69,23 +69,69 @@
     return String(code || '').normalize('NFC').replace(/[\u200B-\u200D\uFEFF]/g, '').trim().replace(/\s+/g, '');
   }
 
+  function bindVideoEl(videoEl, stream, { muted = true, wantUnmute = false } = {}) {
+    if (!videoEl) return Promise.resolve();
+    try {
+      videoEl.muted = true;
+      videoEl.playsInline = true;
+      videoEl.setAttribute('playsinline', '');
+      videoEl.setAttribute('webkit-playsinline', '');
+      videoEl.setAttribute('autoplay', '');
+      videoEl.autoplay = true;
+      if (stream) videoEl.srcObject = stream;
+      if (typeof muted === 'boolean') {
+        // keep muted for first play; apply after playing
+      }
+      const tryPlay = () => videoEl.play().catch(() => {});
+      const onMeta = () => {
+        tryPlay();
+        if (wantUnmute && !muted) {
+          videoEl.muted = false;
+          videoEl.play().catch(() => { videoEl.muted = true; });
+        } else {
+          videoEl.muted = !!muted;
+        }
+      };
+      videoEl.addEventListener('loadedmetadata', onMeta, { once: true });
+      videoEl.addEventListener('playing', () => {
+        if (wantUnmute && !muted && videoEl.muted) {
+          videoEl.muted = false;
+          videoEl.play().catch(() => { videoEl.muted = true; });
+        }
+      }, { once: true });
+      if (!videoEl._tapPlayBound) {
+        videoEl._tapPlayBound = true;
+        videoEl.addEventListener('click', () => {
+          if (videoEl.paused) tryPlay();
+          else if (wantUnmute && videoEl.muted) {
+            videoEl.muted = false;
+            videoEl.play().catch(() => { videoEl.muted = true; });
+          }
+        });
+      }
+      return tryPlay();
+    } catch (_) {
+      return Promise.resolve();
+    }
+  }
+
   function playMedia(videoEl, { muted } = {}) {
     if (!videoEl) return Promise.resolve();
     try {
+      videoEl.muted = typeof muted === 'boolean' ? muted : true;
+      videoEl.playsInline = true;
       videoEl.setAttribute('playsinline', '');
       videoEl.setAttribute('webkit-playsinline', '');
-      videoEl.playsInline = true;
-      if (typeof muted === 'boolean') videoEl.muted = muted;
+      videoEl.autoplay = true;
       const p = videoEl.play();
       if (p && p.catch) {
         return p.catch(() => {
-          // iOS autoplay block — keep muted and retry once
           videoEl.muted = true;
           return videoEl.play().catch(() => {});
         });
       }
-      return Promise.resolve();
-    } catch (_) { return Promise.resolve(); }
+    } catch (_) {}
+    return Promise.resolve();
   }
 
   function setConnBadge(text, kind) {
@@ -630,19 +676,22 @@
   function enterWatch(remoteStream) {
     showScreen('screen-watch');
     const remote = $('#watch-remote');
-    remote.srcObject = remoteStream;
-    // iOS/Safari: start muted to satisfy autoplay, then apply user mute preference
-    const wantMuted = state.mode === 'cctv' ? !!state.muted : !!state.muted;
-    playMedia(remote, { muted: true }).then(() => {
-      if (!wantMuted) {
-        remote.muted = false;
-        playMedia(remote, { muted: false });
-      } else {
-        remote.muted = true;
-      }
+    const wantMuted = !!state.muted;
+    bindVideoEl(remote, remoteStream, { muted: true, wantUnmute: !wantMuted }).then(() => {
       const muteBtn = $('#btn-watch-mute');
       if (muteBtn) muteBtn.textContent = remote.muted ? '🔇' : '🔊';
     });
+    // Also tap stage to kick playback on Samsung Internet
+    const stage = $('#watch-stage');
+    if (stage && !stage._tapPlayBound) {
+      stage._tapPlayBound = true;
+      stage.addEventListener('click', () => {
+        if (remote.paused || remote.videoWidth === 0) {
+          remote.muted = true;
+          remote.play().catch(() => {});
+        }
+      });
+    }
 
     updateWatchChrome();
 

@@ -370,6 +370,12 @@
       this._signalOnline = false;
       this._presenceTimer = null;
       this._parentWatchdog = null;
+      this._pendingIce = [];
+      this._remoteStream = null;
+      this._answerMode = null;
+      this._forceRelay = false;
+      this._relayRetried = false;
+      this._mediaWatchTimer = null;
     }
 
     async init() {
@@ -630,13 +636,25 @@
       }
     }
 
-    _createPc() {
+    _createPc(opts) {
+      opts = opts || {};
       if (this.pc) {
         try { this.pc.close(); } catch (_) {}
         this.pc = null;
       }
+      this._pendingIce = [];
+      this._remoteStream = new MediaStream();
+      if (this._mediaWatchTimer) {
+        clearTimeout(this._mediaWatchTimer);
+        this._mediaWatchTimer = null;
+      }
       const iceServers = buildIceServers(this.customTurn);
-      const pc = new RTCPeerConnection({ iceServers, iceTransportPolicy: 'all', bundlePolicy: 'max-bundle' });
+      const policy = opts.iceTransportPolicy || (this._forceRelay ? 'relay' : 'all');
+      const pc = new RTCPeerConnection({
+        iceServers,
+        iceTransportPolicy: policy,
+        bundlePolicy: 'max-bundle'
+      });
       this.pc = pc;
       const seq = ++this._callSeq;
 
@@ -651,10 +669,11 @@
 
       pc.ontrack = (ev) => {
         if (seq !== this._callSeq) return;
-        const stream = ev.streams && ev.streams[0]
-          ? ev.streams[0]
-          : new MediaStream([ev.track]);
-        this.onRemoteStream(stream);
+        if (ev.track) {
+          const exists = this._remoteStream.getTracks().some((t) => t.id === ev.track.id);
+          if (!exists) this._remoteStream.addTrack(ev.track);
+        }
+        this.onRemoteStream(this._remoteStream);
         if (this.role === 'parent') {
           const mode = this.currentMode || 'cctv';
           const label = mode === 'cctv' ? '조용히 보는 중' : (mode === 'talk' ? '말 걸기 중' : '영상통화 중');
@@ -667,9 +686,11 @@
         this.onIceInfo({ state: st });
         if (st === 'failed') {
           this.onStatus('error', '영상 통로(ICE) 연결에 실패했어요. TURN 중계로 다시 시도 중…');
+          this._retryWithRelay('connection-failed');
         } else if (st === 'connecting') {
           this.onStatus('step', '4. 영상 통로 연결 중…', { step: 4, state: st });
         } else if (st === 'connected') {
+          this._clearMediaWatch();
           this._detectRelay(pc);
         } else if (st === 'disconnected' || st === 'closed') {
           if (seq === this._callSeq) this.onRemoteStreamGone();
@@ -679,13 +700,63 @@
       pc.oniceconnectionstatechange = () => {
         const st = pc.iceConnectionState;
         if (st === 'checking') this.onStatus('step', '4. 영상 통로 연결 중…', { step: 4, state: st });
-        if (st === 'connected' || st === 'completed') this._detectRelay(pc);
+        if (st === 'connected' || st === 'completed') {
+          this._clearMediaWatch();
+          this._detectRelay(pc);
+        }
         if (st === 'failed') {
-          this.onStatus('error', '영상 통로(ICE) 연결에 실패했어요. 네트워크를 확인해 주세요');
+          this.onStatus('error', '영상 통로(ICE) 연결에 실패했어요. TURN 중계로 다시 시도 중…');
+          this._retryWithRelay('ice-failed');
         }
       };
 
       return pc;
+    }
+
+    _clearMediaWatch() {
+      if (this._mediaWatchTimer) {
+        clearTimeout(this._mediaWatchTimer);
+        this._mediaWatchTimer = null;
+      }
+    }
+
+    _armMediaWatch() {
+      this._clearMediaWatch();
+      const seq = this._callSeq;
+      this._mediaWatchTimer = setTimeout(() => {
+        if (this.destroyed || seq !== this._callSeq || !this.pc) return;
+        const st = this.pc.iceConnectionState;
+        if (st === 'connected' || st === 'completed') return;
+        const hasVideo = this._remoteStream && this._remoteStream.getVideoTracks().some((t) => t.readyState === 'live');
+        if (!hasVideo) {
+          this.onStatus('step', '4. 중계(TURN)로 다시 연결 중…', { step: 4 });
+          this._retryWithRelay('no-video-8s');
+        }
+      }, 8000);
+    }
+
+    async _flushPendingIce() {
+      if (!this.pc || !this.pc.remoteDescription) return;
+      const queued = this._pendingIce.splice(0, this._pendingIce.length);
+      for (const c of queued) {
+        try { await this.pc.addIceCandidate(c); } catch (_) {}
+      }
+    }
+
+    async _retryWithRelay(reason) {
+      if (this.destroyed || this._relayRetried || this._forceRelay) return;
+      if (this.currentMode === 'idle') return;
+      this._relayRetried = true;
+      this._forceRelay = true;
+      this.onIceInfo({ pair: 'relay', reason: reason || 'retry' });
+      try {
+        if (this.role === 'home') {
+          await this._homeStartOffer(this.currentMode || 'cctv');
+        } else if (this.role === 'parent') {
+          // Ask home to re-offer; keep answer stream
+          this.send({ type: 'mode', mode: this.currentMode || 'cctv', name: this.displayName, relay: true });
+        }
+      } catch (_) {}
     }
 
     async _detectRelay(pc) {
@@ -725,12 +796,29 @@
     }
 
     async _homeStartOffer(mode) {
+      if (!this.remoteId) return;
+      try {
+        const vt = this.localStream && this.localStream.getVideoTracks()[0];
+        if (!this.localStream || !vt || vt.readyState !== 'live') {
+          const fresh = await navigator.mediaDevices.getUserMedia({
+            audio: true,
+            video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }
+          });
+          if (this.localStream) {
+            this.localStream.getTracks().forEach((t) => { try { t.stop(); } catch (_) {} });
+          }
+          this.localStream = fresh;
+        }
+      } catch (e) {
+        this.onStatus('error', '집 카메라가 아직 준비되지 않았어요. 카메라 권한을 허용해 주세요');
+        return;
+      }
       if (!this.localStream || this.localStream.getVideoTracks().length === 0) {
         this.onStatus('error', '집 카메라가 아직 준비되지 않았어요. 카메라 권한을 허용해 주세요');
         return;
       }
-      if (!this.remoteId) return;
       this._makingOffer = true;
+      this._relayRetried = this._forceRelay ? this._relayRetried : false;
       try {
         const pc = this._createPc();
         this.localStream.getTracks().forEach((t) => pc.addTrack(t, this.localStream));
@@ -748,6 +836,7 @@
           mode,
           to: this.remoteId
         });
+        this._armMediaWatch();
       } catch (e) {
         this.onStatus('error', '영상 송출 실패: ' + (e && e.message));
       } finally {
@@ -801,7 +890,15 @@
       let localMedia;
       try {
         if (this.role === 'parent') {
-          localMedia = await this._buildParentAnswerStream(mode);
+          const liveOk = this.answerStream &&
+            this._answerMode === mode &&
+            this.answerStream.getTracks().some((t) => t.readyState === 'live');
+          if (liveOk) {
+            localMedia = this.answerStream;
+          } else {
+            localMedia = await this._buildParentAnswerStream(mode);
+            this._answerMode = mode;
+          }
         } else {
           localMedia = this.localStream;
         }
@@ -819,6 +916,7 @@
           silent.getTracks().forEach((t) => pc.addTrack(t, silent));
         }
         await pc.setRemoteDescription(msg.sdp);
+        await this._flushPendingIce();
         const answer = await pc.createAnswer();
         await pc.setLocalDescription(answer);
         this.onStatus('step', '4. 영상 통로 연결 중…', { step: 4, mode });
@@ -827,6 +925,7 @@
           sdp: pc.localDescription,
           to: this.remoteId
         });
+        this._armMediaWatch();
       } catch (e) {
         this.onStatus('error', '응답 실패: ' + (e && e.message));
       }
@@ -837,6 +936,8 @@
       try {
         if (this.pc.signalingState === 'have-local-offer') {
           await this.pc.setRemoteDescription(msg.sdp);
+          await this._flushPendingIce();
+          this._armMediaWatch();
         }
       } catch (e) {
         this.onStatus('error', '연결 마무리 실패: ' + (e && e.message));
@@ -844,10 +945,16 @@
     }
 
     async _handleRemoteIce(msg) {
-      if (!msg.candidate || !this.pc) return;
+      if (!msg.candidate) return;
+      if (!this.pc || !this.pc.remoteDescription) {
+        this._pendingIce.push(msg.candidate);
+        return;
+      }
       try {
         await this.pc.addIceCandidate(msg.candidate);
-      } catch (_) {}
+      } catch (_) {
+        this._pendingIce.push(msg.candidate);
+      }
     }
 
     _onRemoteBye() {
@@ -873,11 +980,14 @@
 
       try {
         await this._buildParentAnswerStream(mode);
+        this._answerMode = mode;
       } catch (e) {
         this.onStatus('error', '카메라/마이크 권한을 허용해 주세요');
         throw e;
       }
 
+      this._relayRetried = false;
+      this._forceRelay = false;
       this.onStatus('step', '4. 영상 통로 요청 중…', { step: 4, mode });
       this.send({ type: 'mode', mode: mode, name: this.displayName });
     }
@@ -913,10 +1023,13 @@
 
     _closePc(silent) {
       this._callSeq++;
+      this._clearMediaWatch();
+      this._pendingIce = [];
       if (this.pc) {
         try { this.pc.close(); } catch (_) {}
         this.pc = null;
       }
+      this._remoteStream = null;
       if (!silent) this.onRemoteStreamGone();
     }
 
