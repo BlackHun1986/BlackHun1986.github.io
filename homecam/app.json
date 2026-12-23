@@ -1,0 +1,9 @@
+{
+  "id": "homecam",
+  "name": "우리집 똑똑캠",
+  "short_name": "똑똑캠",
+  "description": "집 노트북은 자동 대기 홈캠으로, 밖에서 어른 핸드폰으로 조용히 보기(CCTV)·말 걸기·영상통화·함께 그리기를 즐겨요",
+  "order": 107,
+  "theme_color": "#FF8A5B",
+  "background_color": "#FFF9F2"
+}
