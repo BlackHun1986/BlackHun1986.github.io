@@ -64,6 +64,41 @@
   }
 
   /* ---------- Screen helpers ---------- */
+  function normalizeCode(code) {
+    if (window.HomecamCrypto && HomecamCrypto.normalizeSecret) return HomecamCrypto.normalizeSecret(code);
+    return String(code || '').normalize('NFC').replace(/[\u200B-\u200D\uFEFF]/g, '').trim().replace(/\s+/g, '');
+  }
+
+  function playMedia(videoEl, { muted } = {}) {
+    if (!videoEl) return Promise.resolve();
+    try {
+      videoEl.setAttribute('playsinline', '');
+      videoEl.setAttribute('webkit-playsinline', '');
+      videoEl.playsInline = true;
+      if (typeof muted === 'boolean') videoEl.muted = muted;
+      const p = videoEl.play();
+      if (p && p.catch) {
+        return p.catch(() => {
+          // iOS autoplay block — keep muted and retry once
+          videoEl.muted = true;
+          return videoEl.play().catch(() => {});
+        });
+      }
+      return Promise.resolve();
+    } catch (_) { return Promise.resolve(); }
+  }
+
+  function setConnBadge(text, kind) {
+    const ids = ['meta-conn', 'watch-conn-badge', 'call-conn-badge'];
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = text;
+      if (kind === 'relay') el.style.background = 'rgba(255,184,77,0.35)';
+      else if (kind === 'direct') el.style.background = 'rgba(94,207,138,0.35)';
+    });
+  }
+
   function showScreen(id) {
     document.querySelectorAll('.screen').forEach((s) => s.classList.add('hidden'));
     const el = document.getElementById(id);
@@ -122,14 +157,14 @@
 
     // Prefill from invite or saved
     if (invite.code) {
-      $('#secret-code').value = invite.code;
+      $('#secret-code').value = normalizeCode(invite.code);
       if (invite.role === 'parent') {
         $$('.role-card').forEach((c) => c.classList.remove('selected'));
         $('#role-parent').classList.add('selected');
         $('#parent-fields').classList.remove('hidden');
       }
     } else if (saved && saved.secretCode) {
-      $('#secret-code').value = saved.secretCode;
+      $('#secret-code').value = normalizeCode(saved.secretCode);
       if (saved.role === 'parent') {
         $$('.role-card').forEach((c) => c.classList.remove('selected'));
         $('#role-parent').classList.add('selected');
@@ -199,7 +234,8 @@
     const err = $('#setup-error');
     err.classList.add('hidden');
 
-    const code = ($('#secret-code').value || '').trim();
+    const code = normalizeCode($('#secret-code').value || '');
+    $('#secret-code').value = code;
     if (code.length < 4) {
       err.textContent = '가족 비밀코드는 4글자 이상 입력해 주세요';
       err.classList.remove('hidden');
@@ -321,7 +357,7 @@
     state.localStream = stream;
     const v = $('#home-local-video');
     v.srcObject = stream;
-    v.play().catch(() => {});
+    playMedia(v, { muted: true });
 
     setHomeStatus('ok', '집 카메라 대기 중 · 밖에서 언제든 볼 수 있어요');
 
@@ -448,10 +484,10 @@
     showScreen('screen-call');
     const remote = $('#call-remote');
     remote.srcObject = remoteStream;
-    remote.play().catch(() => {});
+    playMedia(remote, { muted: false });
     const local = $('#call-local');
     local.srcObject = state.localStream;
-    local.play().catch(() => {});
+    playMedia(local, { muted: true });
     $('#call-peer-name').textContent = withGa(state.peerName || '가족') + ' 말하고 있어요';
     $('#call-conn-badge').textContent = state.mode === 'talk' ? '말 걸기' : '영상통화';
 
@@ -511,22 +547,36 @@
       secretCode: state.secretCode,
       displayName: state.displayName,
       customTurn: state.customTurn,
-      onStatus: (kind, msg) => {
+      onStatus: (kind, msg, meta) => {
         if (kind === 'ready') {
-          setParentStatus('ok', '🟢 집 노트북 대기 중', '바로 연결할 수 있어요');
+          const pair = meta && meta.pair;
+          if (pair === 'relay' || pair === 'direct') {
+            setParentStatus('ok', msg.indexOf('보는') >= 0 || msg.indexOf('말') >= 0 || msg.indexOf('영상') >= 0 ? msg : '🟢 집 노트북 대기 중', pair === 'relay' ? '중계(TURN) 경로로 연결됐어요' : '직접(P2P) 경로로 연결됐어요');
+            setConnBadge(pair === 'relay' ? 'TURN 중계' : 'P2P 직접', pair);
+          } else {
+            setParentStatus('ok', '🟢 집 노트북 대기 중', '바로 연결할 수 있어요');
+            setConnBadge('연결됨', 'direct');
+          }
           enableModeButtons(true);
-          $('#meta-conn').textContent = '연결됨';
+        } else if (kind === 'step') {
+          const step = (meta && meta.step) || 0;
+          setParentStatus('wait', msg, step ? ('단계 ' + step + '/4') : '연결 진행 중');
+          enableModeButtons(false);
+          setConnBadge('연결 중', null);
         } else if (kind === 'connecting' || kind === 'reconnecting') {
           setParentStatus('wait', '🟡 집 노트북 연결 대기 중', msg);
           enableModeButtons(false);
-          $('#meta-conn').textContent = '재연결 중';
+          setConnBadge('재연결 중', null);
         } else if (kind === 'error' || kind === 'offline') {
-          setParentStatus('err', '🔴 집 노트북 연결 대기 중', msg);
+          setParentStatus('err', '🔴 연결 실패', msg);
           enableModeButtons(false);
-          $('#meta-conn').textContent = '끊김';
+          setConnBadge('끊김', null);
         } else if (kind === 'online') {
-          setParentStatus('wait', '시그널링 연결됨', '집 노트북을 찾는 중…');
+          setParentStatus('wait', msg || '시그널링 연결됨', '집 노트북을 찾는 중…');
         }
+      },
+      onIceInfo: (info) => {
+        if (info && info.pair) setConnBadge(info.pair === 'relay' ? 'TURN 중계' : 'P2P 직접', info.pair);
       },
       onPeerEvent: (ev) => {
         if (ev === 'authed') {
@@ -581,8 +631,18 @@
     showScreen('screen-watch');
     const remote = $('#watch-remote');
     remote.srcObject = remoteStream;
-    remote.muted = state.muted;
-    remote.play().catch(() => {});
+    // iOS/Safari: start muted to satisfy autoplay, then apply user mute preference
+    const wantMuted = state.mode === 'cctv' ? !!state.muted : !!state.muted;
+    playMedia(remote, { muted: true }).then(() => {
+      if (!wantMuted) {
+        remote.muted = false;
+        playMedia(remote, { muted: false });
+      } else {
+        remote.muted = true;
+      }
+      const muteBtn = $('#btn-watch-mute');
+      if (muteBtn) muteBtn.textContent = remote.muted ? '🔇' : '🔊';
+    });
 
     updateWatchChrome();
 
@@ -594,7 +654,7 @@
       local.classList.add('local');
       // Position like call local
       local.style.cssText = 'position:absolute;right:14px;bottom:calc(150px + env(safe-area-inset-bottom,0px));width:min(28vw,120px);aspect-ratio:3/4;border-radius:16px;border:3px solid rgba(255,255,255,0.85);object-fit:cover;background:#333;transform:scaleX(-1);z-index:6;';
-      local.play().catch(() => {});
+      playMedia(local, { muted: true });
     } else {
       local.srcObject = null;
       local.classList.add('hidden-local');
@@ -636,7 +696,7 @@
             loc.srcObject = state.rtc.localStream;
             loc.classList.remove('hidden-local');
             loc.style.cssText = 'position:absolute;right:14px;bottom:calc(150px + env(safe-area-inset-bottom,0px));width:min(28vw,120px);aspect-ratio:3/4;border-radius:16px;border:3px solid rgba(255,255,255,0.85);object-fit:cover;background:#333;transform:scaleX(-1);z-index:6;';
-            loc.play().catch(() => {});
+            playMedia(loc, { muted: true });
           } else {
             loc.srcObject = null;
             loc.classList.add('hidden-local');

@@ -7,11 +7,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="description" content="집 노트북은 자동 대기 홈캠, 밖에서 어른 핸드폰으로 조용히 보기·말 걸기·영상통화" />
-  <link rel="manifest" href="manifest.json" />
+  <link rel="manifest" href="manifest.json?v=20261223t2" />
   <link rel="icon" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <title>우리집 똑똑캠</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261223t2" />
 </head>
 <body>
   <a class="hub-back" id="hub-back" href="../" title="우리 아이 앱으로">🏠 우리 아이 앱</a>
@@ -132,6 +132,9 @@
       <div id="parent-status-icon" style="font-size:28px">🟡</div>
       <div class="big-status" id="parent-status-text">집 노트북 확인 중…</div>
       <div class="sub" id="parent-status-sub">잠시만 기다려 주세요</div>
+      <div class="sub" id="parent-steps" style="margin-top:8px;font-size:12px;color:#A88B72;line-height:1.45">
+        1 신호 서버 → 2 집 노트북 찾기 → 3 보안 확인 → 4 영상 통로
+      </div>
     </div>
     <div class="mode-grid">
       <button type="button" class="mode-btn cctv" id="btn-mode-cctv" disabled>
@@ -166,7 +169,7 @@
   <!-- ===== PARENT WATCH (CCTV / talk / video) ===== -->
   <section id="screen-watch" class="screen hidden">
     <div class="watch-stage" id="watch-stage">
-      <video class="remote" id="watch-remote" autoplay playsinline></video>
+      <video class="remote" id="watch-remote" autoplay playsinline webkit-playsinline muted></video>
       <video class="local hidden-local" id="watch-local" autoplay playsinline muted></video>
       <div class="call-frame" id="watch-frame"></div>
       <div class="sticker-layer" id="watch-stickers"></div>
@@ -205,7 +208,7 @@
   <!-- ===== HOME CALL (when parent talks / video) ===== -->
   <section id="screen-call" class="screen hidden">
     <div class="call-stage" id="call-stage">
-      <video class="remote" id="call-remote" autoplay playsinline></video>
+      <video class="remote" id="call-remote" autoplay playsinline webkit-playsinline></video>
       <video class="local" id="call-local" autoplay playsinline muted></video>
       <div class="call-frame" id="call-frame"></div>
       <div class="sticker-layer" id="call-stickers"></div>
@@ -242,11 +245,11 @@
     </div>
   </div>
 
-  <script src="js/vendor/peerjs.min.js"></script>
-  <script src="js/qr.js"></script>
-  <script src="js/sound.js"></script>
-  <script src="js/draw.js"></script>
-  <script src="js/rtc.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/vendor/peerjs.min.js?v=20261223t2"></script>
+  <script src="js/qr.js?v=20261223t2"></script>
+  <script src="js/sound.js?v=20261223t2"></script>
+  <script src="js/draw.js?v=20261223t2"></script>
+  <script src="js/rtc.js?v=20261223t2"></script>
+  <script src="js/app.js?v=20261223t2"></script>
 </body>
 </html>

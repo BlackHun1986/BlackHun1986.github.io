@@ -1,4 +1,4 @@
-const CACHE = 'homecam-v1-20261223';
+const CACHE = 'homecam-v2-20261223-turn';
 const CORE = [
   './',
   './index.html',
