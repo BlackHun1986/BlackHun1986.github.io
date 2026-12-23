@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T03:47:10Z",
+  "generated": "2026-12-23T10:17:34Z",
   "apps": [
     {
       "id": "sticker",
@@ -78,6 +78,19 @@
       "order": 106,
       "version": "81735e9ec8d3d1a8a85abfb208692e3b1a7a307e",
       "updatedAt": "2026-12-19T03:46:50Z"
+    },
+    {
+      "id": "homecam",
+      "name": "우리집 똑똑캠",
+      "short_name": "똑똑캠",
+      "description": "집 노트북은 자동 대기 홈캠으로, 밖에서 어른 핸드폰으로 조용히 보기(CCTV)·말 걸기·영상통화·함께 그리기를 즐겨요",
+      "url": "/homecam/",
+      "icon": "/homecam/icons/icon-192.png",
+      "theme_color": "#FF8A5B",
+      "background_color": "#FFF9F2",
+      "order": 107,
+      "version": "0b3404cccfd15d89a4cacc42b03759b04cd3b386",
+      "updatedAt": "2026-12-23T10:17:15Z"
     },
     {
       "id": "phonectl",
