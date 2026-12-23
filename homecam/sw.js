@@ -1,4 +1,4 @@
-const CACHE = 'homecam-v4-20261223-video';
+const CACHE = 'homecam-v5-20261223-ice';
 const CORE = [
   './',
   './index.html',

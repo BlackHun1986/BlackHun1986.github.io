@@ -598,10 +598,14 @@
           const pair = meta && meta.pair;
           if (pair === 'relay' || pair === 'direct') {
             setParentStatus('ok', msg.indexOf('보는') >= 0 || msg.indexOf('말') >= 0 || msg.indexOf('영상') >= 0 ? msg : '🟢 집 노트북 대기 중', pair === 'relay' ? '중계(TURN) 경로로 연결됐어요' : '직접(P2P) 경로로 연결됐어요');
-            setConnBadge(pair === 'relay' ? 'TURN 중계' : 'P2P 직접', pair);
+            setConnBadge(pair === 'relay' ? 'TURN 연결됨' : 'P2P 연결됨', pair);
           } else {
             setParentStatus('ok', '🟢 집 노트북 대기 중', '바로 연결할 수 있어요');
-            setConnBadge('연결됨', 'direct');
+            if (state.mediaIceConnected) {
+              setConnBadge(state.mediaIcePair === 'relay' ? 'TURN 연결됨' : 'P2P 연결됨', state.mediaIcePair === 'relay' ? 'relay' : 'direct');
+            } else if ($('#screen-watch') && !$('#screen-watch').classList.contains('hidden')) {
+              setConnBadge('영상 연결 중…', null);
+            }
           }
           enableModeButtons(true);
         } else if (kind === 'step') {
@@ -622,7 +626,19 @@
         }
       },
       onIceInfo: (info) => {
-        if (info && info.pair) setConnBadge(info.pair === 'relay' ? 'TURN 중계' : 'P2P 직접', info.pair);
+        if (!info) return;
+        const st = info.state;
+        if (st === 'connected' || st === 'completed' || info.pair) {
+          if (st === 'connected' || st === 'completed' || info.pair) {
+            state.mediaIceConnected = true;
+            if (info.pair) state.mediaIcePair = info.pair;
+            const relay = state.mediaIcePair === 'relay';
+            setConnBadge(relay ? 'TURN 연결됨' : 'P2P 연결됨', relay ? 'relay' : 'direct');
+          }
+        } else if (st === 'checking' || st === 'connecting' || st === 'new') {
+          state.mediaIceConnected = false;
+          setConnBadge('영상 연결 중…', null);
+        }
       },
       onPeerEvent: (ev) => {
         if (ev === 'authed') {
@@ -675,6 +691,7 @@
 
   function enterWatch(remoteStream) {
     showScreen('screen-watch');
+    if (!state.mediaIceConnected) setConnBadge('영상 연결 중…', null);
     const remote = $('#watch-remote');
     const wantMuted = !!state.muted;
     bindVideoEl(remote, remoteStream, { muted: true, wantUnmute: !wantMuted }).then(() => {

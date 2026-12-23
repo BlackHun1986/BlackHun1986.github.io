@@ -585,6 +585,7 @@
       if (switched || (this.pc && this.authed)) {
         this._closePc(true);
       }
+      if (switched) this._pendingIce = [];
       this.remoteId = remoteId;
       this.authed = true;
       if (this._parentWatchdog) {
@@ -642,7 +643,6 @@
         try { this.pc.close(); } catch (_) {}
         this.pc = null;
       }
-      this._pendingIce = [];
       this._remoteStream = new MediaStream();
       if (this._mediaWatchTimer) {
         clearTimeout(this._mediaWatchTimer);
@@ -703,6 +703,7 @@
         if (st === 'connected' || st === 'completed') {
           this._clearMediaWatch();
           this._detectRelay(pc);
+          if (this._remoteStream) this.onRemoteStream(this._remoteStream);
         }
         if (st === 'failed') {
           this.onStatus('error', '영상 통로(ICE) 연결에 실패했어요. TURN 중계로 다시 시도 중…');
@@ -727,12 +728,30 @@
         if (this.destroyed || seq !== this._callSeq || !this.pc) return;
         const st = this.pc.iceConnectionState;
         if (st === 'connected' || st === 'completed') return;
-        const hasVideo = this._remoteStream && this._remoteStream.getVideoTracks().some((t) => t.readyState === 'live');
-        if (!hasVideo) {
-          this.onStatus('step', '4. 중계(TURN)로 다시 연결 중…', { step: 4 });
-          this._retryWithRelay('no-video-8s');
-        }
-      }, 8000);
+        this.onStatus('step', '4. 중계(TURN)로 다시 연결 중…', { step: 4 });
+        this._retryWithRelay('ice-timeout-6s');
+      }, 6000);
+    }
+
+    _waitIceGather(pc, ms) {
+      ms = ms || 1500;
+      if (!pc || pc.iceGatheringState === 'complete') return Promise.resolve();
+      return new Promise((resolve) => {
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          try { pc.removeEventListener('icegatheringstatechange', onChange); } catch (_) {}
+          clearTimeout(timer);
+          resolve();
+        };
+        const onChange = () => {
+          if (pc.iceGatheringState === 'complete') finish();
+        };
+        const timer = setTimeout(finish, ms);
+        pc.addEventListener('icegatheringstatechange', onChange);
+        if (pc.iceGatheringState === 'complete') finish();
+      });
     }
 
     async _flushPendingIce() {
@@ -792,6 +811,10 @@
         this._publish({ type: 'bye', to: this.remoteId });
         return;
       }
+      if (msg.relay) {
+        this._forceRelay = true;
+        this._relayRetried = true;
+      }
       await this._homeStartOffer(mode);
     }
 
@@ -829,6 +852,7 @@
         if (!hasVideo) pc.addTransceiver('video', { direction: 'recvonly' });
         const offer = await pc.createOffer();
         await pc.setLocalDescription(offer);
+        await this._waitIceGather(pc, 1500);
         this.onStatus('step', '4. 영상 통로 연결 중…', { step: 4, mode });
         await this._publish({
           type: 'offer',
@@ -919,6 +943,7 @@
         await this._flushPendingIce();
         const answer = await pc.createAnswer();
         await pc.setLocalDescription(answer);
+        await this._waitIceGather(pc, 1500);
         this.onStatus('step', '4. 영상 통로 연결 중…', { step: 4, mode });
         await this._publish({
           type: 'answer',
@@ -988,6 +1013,7 @@
 
       this._relayRetried = false;
       this._forceRelay = false;
+      this._pendingIce = [];
       this.onStatus('step', '4. 영상 통로 요청 중…', { step: 4, mode });
       this.send({ type: 'mode', mode: mode, name: this.displayName });
     }
@@ -1024,7 +1050,6 @@
     _closePc(silent) {
       this._callSeq++;
       this._clearMediaWatch();
-      this._pendingIce = [];
       if (this.pc) {
         try { this.pc.close(); } catch (_) {}
         this.pc = null;
