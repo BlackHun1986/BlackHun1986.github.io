@@ -1,12 +1,13 @@
-/* Family Homecam WebRTC — PeerJS + SHA-256 + ExpressTURN (non-China)
- * Media: HOME initiates MediaConnection with camera stream; parent answers.
+/* Family Homecam WebRTC — native RTCPeerConnection + dual non-China signaling
+ * Signaling: ntfy.sh (DE) + HiveMQ MQTT WSS (EU) in parallel, first-wins + dedupe
+ * Media: HOME creates offer with camera; parent answers (silent/audio/av)
+ * No PeerJS / no Chinese brokers
  */
 (function (global) {
   'use strict';
 
-  // ExpressTURN free account (EU/US/JP/SG etc — NOT Chinese). Verified relay candidate 2026-12-23.
-  const EXPRESS_TURN_USER = "000000002113466944";
-  const EXPRESS_TURN_PASS = "sclBJvTcZizf+3JcWhMhy/60SDc=";
+  const EXPRESS_TURN_USER = '000000002113466944';
+  const EXPRESS_TURN_PASS = 'sclBJvTcZizf+3JcWhMhy/60SDc=';
 
   const DEFAULT_ICE = [
     { urls: 'stun:stun.l.google.com:19302' },
@@ -21,24 +22,13 @@
       ],
       username: EXPRESS_TURN_USER,
       credential: EXPRESS_TURN_PASS
-    },
-    {
-      urls: [
-        'turns:free.expressturn.com:443?transport=tcp',
-        'turn:free.expressturn.com:443?transport=tcp'
-      ],
-      username: EXPRESS_TURN_USER,
-      credential: EXPRESS_TURN_PASS
     }
   ];
 
-  const PEER_HOST = '0.peerjs.com';
-  const PEER_PORT = 443;
-  const PEER_PATH = '/';
-  const PEER_SECURE = true;
-  const PEER_DEBUG = 1;
+  const NTFY_BASE = 'https://ntfy.sh';
+  const NTFY_WS = 'wss://ntfy.sh';
+  const MQTT_URL = 'wss://broker.hivemq.com:8884/mqtt';
 
-  /** Normalize family secret: trim, collapse spaces, NFC — keep case for Korean friendliness but strip zero-width */
   function normalizeSecret(code) {
     return String(code || '')
       .normalize('NFC')
@@ -55,13 +45,18 @@
       .join('');
   }
 
-  async function homePeerId(secretCode) {
-    const hash = await sha256Hex('woorijip-homecam-v1|' + normalizeSecret(secretCode));
-    return 'woorijip-cam-' + hash.slice(0, 16) + '-home';
+  async function roomId(secretCode) {
+    return sha256Hex('woorijip-homecam-v2|' + normalizeSecret(secretCode));
   }
 
   async function authToken(secretCode) {
-    return sha256Hex('woorijip-auth-v1|' + normalizeSecret(secretCode));
+    return sha256Hex('woorijip-auth-v2|' + normalizeSecret(secretCode));
+  }
+
+  // Back-compat aliases used by app invite helpers
+  async function homePeerId(secretCode) {
+    const hash = await roomId(secretCode);
+    return 'woorijip-cam-' + hash.slice(0, 16) + '-home';
   }
 
   function buildIceServers(customTurn) {
@@ -99,12 +94,243 @@
     return stream;
   }
 
-  function iceTypeLabel(pc) {
-    try {
-      const statsWait = pc.getStats();
-      return statsWait;
-    } catch (_) {
-      return null;
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  }
+
+  /* ---------- Minimal MQTT over WebSocket (MQTT 3.1.1) ---------- */
+  function mqttEncStr(bytes) {
+    const b = typeof bytes === 'string' ? new TextEncoder().encode(bytes) : bytes;
+    const out = new Uint8Array(2 + b.length);
+    out[0] = (b.length >> 8) & 0xff;
+    out[1] = b.length & 0xff;
+    out.set(b, 2);
+    return out;
+  }
+  function mqttRemLen(n) {
+    const bytes = [];
+    do {
+      let d = n % 128;
+      n = Math.floor(n / 128);
+      if (n > 0) d |= 0x80;
+      bytes.push(d);
+    } while (n > 0);
+    return Uint8Array.from(bytes);
+  }
+  function mqttPkt(typeFlags, vh) {
+    const rl = mqttRemLen(vh.length);
+    const out = new Uint8Array(1 + rl.length + vh.length);
+    out[0] = typeFlags;
+    out.set(rl, 1);
+    out.set(vh, 1 + rl.length);
+    return out;
+  }
+  function mqttParsePublish(buf) {
+    let i = 1;
+    let mul = 1;
+    let rem = 0;
+    while (i < buf.length) {
+      const byte = buf[i++];
+      rem += (byte & 127) * mul;
+      if ((byte & 128) === 0) break;
+      mul *= 128;
+    }
+    if (i + 2 > buf.length) return null;
+    const tlen = (buf[i] << 8) | buf[i + 1];
+    i += 2;
+    if (i + tlen > buf.length) return null;
+    const topic = new TextDecoder().decode(buf.subarray(i, i + tlen));
+    i += tlen;
+    const qos = (buf[0] >> 1) & 0x03;
+    if (qos > 0) i += 2;
+    const payload = new TextDecoder().decode(buf.subarray(i));
+    return { topic, payload };
+  }
+
+  class DualSignal {
+    constructor(opts) {
+      this.topic = opts.topic;
+      this.mqttTopic = opts.mqttTopic;
+      this.onMessage = opts.onMessage || (() => {});
+      this.onStatus = opts.onStatus || (() => {});
+      this.clientId = opts.clientId;
+      this.destroyed = false;
+      this.ntfyWs = null;
+      this.mqttWs = null;
+      this.ntfyOk = false;
+      this.mqttOk = false;
+      this.seen = new Map();
+      this.reconnectTimers = [];
+      this.pingTimer = null;
+      this.anyConnected = false;
+    }
+
+    start() {
+      this._connectNtfy();
+      this._connectMqtt();
+      this.pingTimer = setInterval(() => this._keepalive(), 25000);
+    }
+
+    destroy() {
+      this.destroyed = true;
+      this.reconnectTimers.forEach((t) => clearTimeout(t));
+      this.reconnectTimers = [];
+      if (this.pingTimer) clearInterval(this.pingTimer);
+      try { if (this.ntfyWs) this.ntfyWs.close(); } catch (_) {}
+      try { if (this.mqttWs) this.mqttWs.close(); } catch (_) {}
+      this.ntfyWs = null;
+      this.mqttWs = null;
+    }
+
+    _markConnected(which) {
+      if (which === 'ntfy') this.ntfyOk = true;
+      if (which === 'mqtt') this.mqttOk = true;
+      if (!this.anyConnected && (this.ntfyOk || this.mqttOk)) {
+        this.anyConnected = true;
+        this.onStatus('online', which);
+      }
+    }
+
+    _markDown(which) {
+      if (which === 'ntfy') this.ntfyOk = false;
+      if (which === 'mqtt') this.mqttOk = false;
+      if (!this.ntfyOk && !this.mqttOk) {
+        this.anyConnected = false;
+        this.onStatus('offline');
+      }
+    }
+
+    _schedule(fn, ms) {
+      if (this.destroyed) return;
+      const t = setTimeout(fn, ms);
+      this.reconnectTimers.push(t);
+    }
+
+    _connectNtfy() {
+      if (this.destroyed) return;
+      try {
+        const ws = new WebSocket(NTFY_WS + '/' + this.topic + '/ws');
+        this.ntfyWs = ws;
+        ws.onopen = () => this._markConnected('ntfy');
+        ws.onmessage = (ev) => {
+          try {
+            const j = JSON.parse(String(ev.data));
+            if (j.event === 'message' && j.message) this._ingest(j.message, 'ntfy');
+          } catch (_) {}
+        };
+        ws.onclose = () => {
+          this._markDown('ntfy');
+          this._schedule(() => this._connectNtfy(), 1500);
+        };
+        ws.onerror = () => {};
+      } catch (_) {
+        this._schedule(() => this._connectNtfy(), 2500);
+      }
+    }
+
+    _connectMqtt() {
+      if (this.destroyed) return;
+      try {
+        const ws = new WebSocket(MQTT_URL, 'mqtt');
+        ws.binaryType = 'arraybuffer';
+        this.mqttWs = ws;
+        ws.onopen = () => {
+          const proto = mqttEncStr('MQTT');
+          const flags = new Uint8Array([0x04, 0x02, 0x00, 0x3c]);
+          const cid = mqttEncStr(this.clientId.slice(0, 20));
+          const vh = new Uint8Array(proto.length + flags.length + cid.length);
+          vh.set(proto, 0);
+          vh.set(flags, proto.length);
+          vh.set(cid, proto.length + flags.length);
+          ws.send(mqttPkt(0x10, vh));
+        };
+        ws.onmessage = (ev) => {
+          const buf = new Uint8Array(ev.data);
+          const type = buf[0] >> 4;
+          if (type === 2) {
+            // SUBSCRIBE
+            const tb = mqttEncStr(this.mqttTopic);
+            const sub = new Uint8Array(2 + tb.length + 1);
+            sub[0] = 0;
+            sub[1] = 1;
+            sub.set(tb, 2);
+            sub[2 + tb.length] = 0;
+            ws.send(mqttPkt(0x82, sub));
+            this._markConnected('mqtt');
+          } else if (type === 3) {
+            const pub = mqttParsePublish(buf);
+            if (pub && pub.payload) this._ingest(pub.payload, 'mqtt');
+          } else if (type === 13) {
+            // PINGRESP
+          }
+        };
+        ws.onclose = () => {
+          this._markDown('mqtt');
+          this._schedule(() => this._connectMqtt(), 2000);
+        };
+        ws.onerror = () => {};
+      } catch (_) {
+        this._schedule(() => this._connectMqtt(), 3000);
+      }
+    }
+
+    _keepalive() {
+      try {
+        if (this.mqttWs && this.mqttWs.readyState === 1) {
+          this.mqttWs.send(mqttPkt(0xc0, new Uint8Array(0)));
+        }
+      } catch (_) {}
+    }
+
+    _ingest(raw, via) {
+      let msg;
+      try {
+        msg = typeof raw === 'string' ? JSON.parse(raw) : raw;
+      } catch (_) {
+        return;
+      }
+      if (!msg || typeof msg !== 'object' || !msg.id) return;
+      if (this.seen.has(msg.id)) return;
+      this.seen.set(msg.id, Date.now());
+      if (this.seen.size > 200) {
+        const cutoff = Date.now() - 120000;
+        for (const [k, t] of this.seen) if (t < cutoff) this.seen.delete(k);
+      }
+      this.onMessage(msg, via);
+    }
+
+    async publish(obj) {
+      const body = JSON.stringify(obj);
+      let ok = false;
+      // Primary: MQTT WSS publish (reliable, no CORS)
+      try {
+        if (this.mqttWs && this.mqttWs.readyState === 1) {
+          const tb = mqttEncStr(this.mqttTopic);
+          const payload = new TextEncoder().encode(body);
+          const pub = new Uint8Array(tb.length + payload.length);
+          pub.set(tb, 0);
+          pub.set(payload, tb.length);
+          this.mqttWs.send(mqttPkt(0x30, pub));
+          ok = true;
+        }
+      } catch (_) {}
+      // Secondary: ntfy POST (CORS * on github.io; may fail on some origins — silent)
+      if (!ok || this.ntfyOk) {
+        try {
+          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const t = ctrl ? setTimeout(() => ctrl.abort(), 4000) : null;
+          const r = await fetch(NTFY_BASE + '/' + this.topic, {
+            method: 'POST',
+            body,
+            headers: { 'Content-Type': 'text/plain' },
+            signal: ctrl ? ctrl.signal : undefined,
+            mode: 'cors'
+          });
+          if (t) clearTimeout(t);
+          if (r && r.ok) ok = true;
+        } catch (_) {}
+      }
+      return ok;
     }
   }
 
@@ -122,256 +348,263 @@
       this.onAuthFailed = opts.onAuthFailed || (() => {});
       this.onIceInfo = opts.onIceInfo || (() => {});
 
-      this.peer = null;
-      this.conn = null;
-      this.call = null;
+      this.signal = null;
+      this.pc = null;
       this.localStream = null;
       this.answerStream = null;
-      this.homeId = null;
-      this.remotePeerId = null;
+      this.roomHash = null;
       this.token = null;
+      this.selfId = uid();
+      this.remoteId = null;
       this.authed = false;
       this.destroyed = false;
       this.reconnectTimer = null;
       this.heartbeatTimer = null;
-      this.backoffMs = 1500;
       this.currentMode = 'idle';
       this.pendingMode = null;
       this._callSeq = 0;
-      this._connectAttempt = 0;
-      this.lastIce = { local: '', remote: '', pair: '' };
+      this._makingOffer = false;
+      this._ignoreOffer = false;
+      this.lastIce = { pair: '' };
+      this.polite = this.role === 'parent'; // parent is polite peer
+      this._signalOnline = false;
+      this._presenceTimer = null;
+      this._parentWatchdog = null;
     }
 
     async init() {
-      this.homeId = await homePeerId(this.secretCode);
+      this.roomHash = await roomId(this.secretCode);
       this.token = await authToken(this.secretCode);
       this.onStatus('step', '1. 신호 서버 연결 중…', { step: 1 });
-      await this._openPeer();
+      await this._openSignal();
     }
 
-    async _openPeer() {
+    async _openSignal() {
       if (this.destroyed) return;
-      this._clearReconnect();
-
-      const peerId = this.role === 'home' ? this.homeId : undefined;
-      const iceServers = buildIceServers(this.customTurn);
-
-      try {
-        if (this.peer) {
-          try { this.peer.destroy(); } catch (_) {}
-          this.peer = null;
-        }
-
-        this.peer = new Peer(peerId, {
-          host: PEER_HOST,
-          port: PEER_PORT,
-          path: PEER_PATH,
-          secure: PEER_SECURE,
-          debug: PEER_DEBUG,
-          config: {
-            iceServers,
-            sdpSemantics: 'unified-plan',
-            iceTransportPolicy: 'all'
-          },
-          pingInterval: 5000
-        });
-
-        this.peer.on('open', (id) => {
-          this.backoffMs = 1500;
-          this.onStatus('online', this.role === 'home'
-            ? '🟢 집 카메라 대기 중 · 밖에서 언제든 볼 수 있어요'
-            : '1. 신호 서버 연결됨', { step: 1 });
-          this.onPeerEvent('open', { id });
-          if (this.role === 'parent') this._connectToHome();
-        });
-
-        this.peer.on('error', (err) => {
-          const type = err && err.type;
-          let hint = '연결 오류: ' + (type || (err && err.message) || 'unknown');
-          if (type === 'peer-unavailable') {
-            hint = '집 노트북을 찾지 못했어요. 노트북에서 집 모드가 켜져 있는지·비밀코드가 같은지 확인해 주세요';
-          } else if (type === 'network' || type === 'socket-error' || type === 'socket-closed') {
-            hint = '인터넷 또는 신호 서버 연결이 불안정해요. 다시 시도하는 중…';
-          } else if (type === 'unavailable-id' && this.role === 'home') {
-            hint = '다른 기기가 이미 집 노트북으로 연결되어 있어요. 그 탭을 닫고 다시 시작해 주세요';
-          } else if (type === 'browser-incompatible') {
-            hint = '이 브라우저는 영상통화를 지원하지 않아요. Chrome/Safari 최신 버전을 써 주세요';
+      if (this.signal) {
+        try { this.signal.destroy(); } catch (_) {}
+        this.signal = null;
+      }
+      const short = this.roomHash.slice(0, 32);
+      const topic = 'hc' + short;
+      const mqttTopic = 'woorijip/homecam/' + short + '/s';
+      this.signal = new DualSignal({
+        topic,
+        mqttTopic,
+        clientId: 'hc' + this.selfId.slice(0, 12),
+        onStatus: (kind, via) => {
+          if (kind === 'online') {
+            this._signalOnline = true;
+            this.onStatus(
+              'online',
+              this.role === 'home'
+                ? '🟢 집 카메라 대기 중 · 밖에서 언제든 볼 수 있어요'
+                : '1. 신호 서버 연결됨',
+              { step: 1, via }
+            );
+            this.onPeerEvent('open', { id: this.selfId, via });
+            this._announce();
+            if (this.role === 'parent') this._parentSeekHome();
+          } else if (kind === 'offline') {
+            this._signalOnline = false;
+            this.onStatus('reconnecting', '신호 서버가 잠시 끊겼어요 · 다시 연결 중…');
           }
-          this.onStatus('error', hint, { type });
-          this.onPeerEvent('error', { type, message: err && err.message });
-          if (type === 'peer-unavailable' || type === 'network' || type === 'server-error' ||
-              type === 'socket-error' || type === 'socket-closed') {
-            this._scheduleReconnect();
-          }
-        });
+        },
+        onMessage: (msg) => this._onSignal(msg)
+      });
+      this.signal.start();
+      this._startHeartbeat();
+      // presence beep
+      this._presenceTimer = setInterval(() => {
+        if (this.destroyed || !this._signalOnline) return;
+        this._publish({ type: 'presence', role: this.role, name: this.displayName });
+      }, 12000);
+    }
 
-        this.peer.on('disconnected', () => {
-          this.onStatus('reconnecting', '신호 서버가 잠시 끊겼어요 · 다시 연결 중…');
-          if (!this.destroyed) {
-            try { this.peer.reconnect(); } catch (_) { this._scheduleReconnect(); }
-          }
-        });
-
-        this.peer.on('close', () => {
-          this.onStatus('offline', '신호 서버 연결이 끝났어요');
-          if (!this.destroyed) this._scheduleReconnect();
-        });
-
-        if (this.role === 'home') {
-          this.peer.on('connection', (conn) => this._acceptDataConn(conn));
-        } else {
-          this.peer.on('call', (call) => this._parentAnswerCall(call));
-        }
-      } catch (e) {
-        this.onStatus('error', 'Peer 생성 실패: ' + e.message);
-        this._scheduleReconnect();
+    _announce() {
+      this._publish({ type: 'presence', role: this.role, name: this.displayName });
+      if (this.role === 'home') {
+        this._publish({ type: 'home-ready', name: this.displayName });
       }
     }
 
-    _scheduleReconnect() {
-      if (this.destroyed || this.reconnectTimer) return;
-      const wait = Math.min(this.backoffMs, 20000);
-      this.backoffMs = Math.min(this.backoffMs * 1.6, 20000);
-      this.onStatus('reconnecting', Math.round(wait / 1000) + '초 후 다시 연결…');
-      this.reconnectTimer = setTimeout(() => {
-        this.reconnectTimer = null;
-        this._openPeer();
-      }, wait);
+    _parentSeekHome() {
+      this.onStatus('step', '2. 우리집 노트북 찾는 중…', { step: 2 });
+      this._publish({ type: 'hello', role: 'parent', name: this.displayName });
+      if (this._parentWatchdog) clearTimeout(this._parentWatchdog);
+      this._parentWatchdog = setTimeout(() => {
+        if (this.destroyed || this.authed) return;
+        this.onStatus('error', '집 노트북이 응답하지 않아요. 노트북 화면이 켜져 있고 집 모드인지 확인해 주세요');
+        // keep seeking
+        this._publish({ type: 'hello', role: 'parent', name: this.displayName });
+      }, 18000);
     }
 
-    _clearReconnect() {
-      if (this.reconnectTimer) {
-        clearTimeout(this.reconnectTimer);
-        this.reconnectTimer = null;
+    _publish(fields) {
+      if (!this.signal) return Promise.resolve(false);
+      const msg = Object.assign(
+        {
+          id: uid(),
+          from: this.selfId,
+          role: this.role,
+          token: this.token,
+          ts: Date.now()
+        },
+        fields
+      );
+      // targeted
+      if (this.remoteId && !msg.to) {
+        if (fields.type === 'offer' || fields.type === 'answer' || fields.type === 'ice' ||
+            fields.type === 'auth-ok' || fields.type === 'auth-fail') {
+          msg.to = this.remoteId;
+        }
       }
+      return this.signal.publish(msg);
     }
 
-    _acceptDataConn(conn) {
-      if (this.conn && this.conn.open) {
-        try { conn.close(); } catch (_) {}
+    send(obj) {
+      // app-level data (sticker/frame/draw/mode) over signaling
+      if (!obj || typeof obj !== 'object') return false;
+      const type = obj.type;
+      if (type === 'mode' || type === 'sticker' || type === 'frame' || type === 'draw' ||
+          type === 'ping' || type === 'pong' || type === 'auth' || type === 'auth-ok') {
+        this._publish(Object.assign({}, obj, { app: true }));
+        return true;
+      }
+      this._publish(Object.assign({ app: true }, obj));
+      return true;
+    }
+
+    _onSignal(msg) {
+      if (!msg || msg.from === this.selfId) return;
+      if (msg.to && msg.to !== this.selfId) return;
+      if (msg.token && msg.token !== this.token) {
+        // only reject auth-like / media signaling with wrong token
+        if (msg.type === 'auth' || msg.type === 'offer' || msg.type === 'answer' || msg.type === 'ice' || msg.type === 'hello') {
+          if (msg.type === 'auth' || msg.type === 'hello') {
+            this._publish({ type: 'auth-fail', to: msg.from });
+          }
+          return;
+        }
+      }
+
+      if (msg.type === 'presence' || msg.type === 'home-ready') {
+        if (this.role === 'parent' && msg.role === 'home') {
+          this.onStatus('step', '2. 집 노트북 발견 · 보안 확인…', { step: 2 });
+          this._doAuth(msg.from, msg.name);
+        }
+        if (this.role === 'home' && msg.role === 'parent' && !this.authed) {
+          // wait for their auth/hello
+        }
         return;
       }
-      this.conn = conn;
-      this.remotePeerId = conn.peer;
-      this.authed = false;
-      this._wireDataConn(conn);
-    }
 
-    _connectToHome() {
-      if (!this.peer || !this.peer.open) return;
-      try {
-        if (this.conn) {
-          try { this.conn.close(); } catch (_) {}
-          this.conn = null;
+      if (msg.type === 'hello' && this.role === 'home') {
+        // Parent seeking home — reply and accept (zombie-safe replace)
+        this._publish({ type: 'home-ready', name: this.displayName, to: msg.from });
+        return;
+      }
+
+      if (msg.type === 'auth') {
+        if (msg.token === this.token) {
+          this._acceptPeer(msg.from, msg.name || '가족');
+          this._publish({ type: 'auth-ok', name: this.displayName, to: msg.from });
+        } else {
+          this.onAuthFailed();
+          this._publish({ type: 'auth-fail', to: msg.from });
         }
-        this.authed = false;
-        this._connectAttempt += 1;
-        this.onStatus('step', '2. 우리집 노트북 찾는 중…', { step: 2, attempt: this._connectAttempt });
-        // JSON serialization: more reliable on mobile WebViews than default binary
-        const conn = this.peer.connect(this.homeId, {
-          reliable: true,
-          serialization: 'json',
-          metadata: { role: 'parent', name: this.displayName }
-        });
-        this.conn = conn;
-        this.remotePeerId = this.homeId;
-        this._wireDataConn(conn);
+        return;
+      }
 
-        // Extra timeout if home never answers data channel
-        const attempt = this._connectAttempt;
-        setTimeout(() => {
-          if (this.destroyed || attempt !== this._connectAttempt) return;
-          if (!this.authed) {
-            this.onStatus('error', '집 노트북이 응답하지 않아요. 노트북 화면이 켜져 있고 집 모드인지 확인해 주세요');
-            try { if (this.conn) this.conn.close(); } catch (_) {}
-            this._scheduleReconnect();
-          }
-        }, 18000);
-      } catch (e) {
-        this.onStatus('error', '연결 시도 실패: ' + e.message);
-        this._scheduleReconnect();
+      if (msg.type === 'auth-ok') {
+        this._acceptPeer(msg.from, msg.name || '집');
+        return;
+      }
+
+      if (msg.type === 'auth-fail') {
+        this.authed = false;
+        this.onAuthFailed();
+        this.onStatus('error', '비밀코드가 달라요. 집 노트북과 같은 가족 비밀코드를 입력해 주세요');
+        return;
+      }
+
+      if (msg.type === 'ping') {
+        this._publish({ type: 'pong', t: msg.t, to: msg.from });
+        return;
+      }
+      if (msg.type === 'pong') return;
+
+      if (!this.authed && msg.type !== 'offer' && msg.type !== 'answer' && msg.type !== 'ice') {
+        // allow app messages only after auth, except we already handled auth
+        if (msg.app) return;
+      }
+
+      if (msg.type === 'mode' && this.role === 'home') {
+        this._homeHandleMode(msg);
+        this.onData(msg);
+        return;
+      }
+
+      if (msg.type === 'offer') {
+        this._handleOffer(msg);
+        return;
+      }
+      if (msg.type === 'answer') {
+        this._handleAnswer(msg);
+        return;
+      }
+      if (msg.type === 'ice') {
+        this._handleRemoteIce(msg);
+        return;
+      }
+      if (msg.type === 'bye') {
+        this._onRemoteBye();
+        return;
+      }
+
+      if (msg.app || msg.type === 'sticker' || msg.type === 'frame' || msg.type === 'draw') {
+        if (this.authed || msg.token === this.token) this.onData(msg);
       }
     }
 
-    _wireDataConn(conn) {
-      conn.on('open', () => {
-        this.onStatus('step', '3. 보안 확인 중…', { step: 3 });
-        this.send({ type: 'auth', token: this.token, name: this.displayName, role: this.role });
-        this._startHeartbeat();
-      });
+    _doAuth(remoteId, name) {
+      this.onStatus('step', '3. 보안 확인 중…', { step: 3 });
+      this.remoteId = remoteId;
+      this._publish({ type: 'auth', name: this.displayName, to: remoteId });
+    }
 
-      conn.on('data', (raw) => {
-        let msg = raw;
-        try { if (typeof raw === 'string') msg = JSON.parse(raw); } catch (_) { return; }
-        if (!msg || typeof msg !== 'object') return;
-
-        if (msg.type === 'auth') {
-          if (msg.token === this.token) {
-            this.authed = true;
-            this.remotePeerId = conn.peer;
-            this.onStatus('ready', this.role === 'home' ? '가족 연결됨' : '집 노트북 연결됨', { step: 3 });
-            this.onPeerEvent('authed', { name: msg.name, role: msg.role, peerId: conn.peer });
-            this.send({ type: 'auth-ok', name: this.displayName, role: this.role });
-            if (this.role === 'parent' && this.pendingMode) {
-              const mode = this.pendingMode;
-              this.pendingMode = null;
-              this.startWatch(mode);
-            }
-          } else {
-            this.authed = false;
-            this.onAuthFailed();
-            this.onStatus('error', '비밀코드가 달라요. 집 노트북과 같은 가족 비밀코드를 입력해 주세요');
-            try { conn.close(); } catch (_) {}
-          }
-          return;
-        }
-
-        if (msg.type === 'auth-ok') {
-          this.authed = true;
-          this.remotePeerId = conn.peer;
-          this.onStatus('ready', this.role === 'home' ? '가족 연결됨' : '집 노트북 연결됨', { step: 3 });
-          this.onPeerEvent('authed', { name: msg.name, role: msg.role, peerId: conn.peer });
-          return;
-        }
-
-        if (msg.type === 'ping') { this.send({ type: 'pong', t: msg.t }); return; }
-        if (msg.type === 'pong') return;
-
-        if (!this.authed) return;
-
-        if (this.role === 'home' && msg.type === 'mode') {
-          this._homeHandleMode(msg);
-        }
-
-        this.onData(msg);
-      });
-
-      conn.on('close', () => {
-        this.authed = false;
-        this._stopHeartbeat();
-        this._closeCall();
-        this.onPeerEvent('data-close', {});
-        if (this.role === 'parent' && !this.destroyed) {
-          this.onStatus('reconnecting', '집 노트북 재연결 중…');
-          setTimeout(() => this._connectToHome(), 1500);
-        } else if (this.role === 'home') {
-          this.currentMode = 'idle';
-          this.onStatus('online', '🟢 집 카메라 대기 중 · 밖에서 언제든 볼 수 있어요');
-          this.onPeerEvent('parent-gone', {});
-          this.onRemoteStreamGone();
-        }
-      });
-
-      conn.on('error', (err) => {
-        this.onPeerEvent('data-error', { message: err && err.message });
-      });
+    _acceptPeer(remoteId, name) {
+      // Zombie-safe: replace previous session
+      const switched = this.remoteId && this.remoteId !== remoteId;
+      if (switched || (this.pc && this.authed)) {
+        this._closePc(true);
+      }
+      this.remoteId = remoteId;
+      this.authed = true;
+      if (this._parentWatchdog) {
+        clearTimeout(this._parentWatchdog);
+        this._parentWatchdog = null;
+      }
+      this.onStatus(
+        'ready',
+        this.role === 'home' ? '가족 연결됨' : '집 노트북 연결됨',
+        { step: 3 }
+      );
+      this.onPeerEvent('authed', { name, role: this.role === 'home' ? 'parent' : 'home', peerId: remoteId });
+      if (this.role === 'parent' && this.pendingMode) {
+        const mode = this.pendingMode;
+        this.pendingMode = null;
+        this.startWatch(mode);
+      }
     }
 
     _startHeartbeat() {
       this._stopHeartbeat();
       this.heartbeatTimer = setInterval(() => {
-        this.send({ type: 'ping', t: Date.now() });
-      }, 8000);
+        if (this.authed && this.remoteId) {
+          this._publish({ type: 'ping', t: Date.now(), to: this.remoteId });
+        }
+      }, 10000);
     }
 
     _stopHeartbeat() {
@@ -381,18 +614,12 @@
       }
     }
 
-    send(obj) {
-      if (!this.conn || !this.conn.open) return false;
-      try { this.conn.send(obj); return true; } catch (_) { return false; }
-    }
-
     async setLocalStream(stream) {
       this.localStream = stream;
-      if (this.call && this.call.peerConnection && stream) {
-        const senders = this.call.peerConnection.getSenders();
+      if (this.pc && stream) {
         const videoTrack = stream.getVideoTracks()[0];
         const audioTrack = stream.getAudioTracks()[0];
-        for (const sender of senders) {
+        for (const sender of this.pc.getSenders()) {
           if (sender.track && sender.track.kind === 'video' && videoTrack) {
             try { await sender.replaceTrack(videoTrack); } catch (_) {}
           }
@@ -403,35 +630,62 @@
       }
     }
 
-    _homeHandleMode(msg) {
-      const mode = msg.mode || 'idle';
-      this.currentMode = mode;
-      if (mode === 'idle') {
-        this._closeCall();
-        return;
+    _createPc() {
+      if (this.pc) {
+        try { this.pc.close(); } catch (_) {}
+        this.pc = null;
       }
-      this._homeStartCall(mode);
-    }
+      const iceServers = buildIceServers(this.customTurn);
+      const pc = new RTCPeerConnection({ iceServers, iceTransportPolicy: 'all', bundlePolicy: 'max-bundle' });
+      this.pc = pc;
+      const seq = ++this._callSeq;
 
-    _attachIceWatch(call, label) {
-      try {
-        const pc = call.peerConnection;
-        if (!pc) return;
-        const report = () => {
-          const state = pc.iceConnectionState || pc.connectionState;
-          this.onIceInfo({ label, state, iceGathering: pc.iceGatheringState });
-          if (state === 'failed') {
-            this.onStatus('error', '영상 통로(ICE) 연결에 실패했어요. 방화벽이거나 다른 망일 수 있어요 · TURN 중계로 다시 시도 중…');
-          } else if (state === 'checking' || state === 'connecting') {
-            this.onStatus('step', '4. 영상 통로 연결 중…', { step: 4, state });
-          } else if (state === 'connected' || state === 'completed') {
-            this._detectRelay(pc);
-          }
-        };
-        pc.addEventListener('iceconnectionstatechange', report);
-        pc.addEventListener('connectionstatechange', report);
-        report();
-      } catch (_) {}
+      pc.onicecandidate = (ev) => {
+        if (!ev.candidate || !this.remoteId) return;
+        this._publish({
+          type: 'ice',
+          candidate: ev.candidate.toJSON(),
+          to: this.remoteId
+        });
+      };
+
+      pc.ontrack = (ev) => {
+        if (seq !== this._callSeq) return;
+        const stream = ev.streams && ev.streams[0]
+          ? ev.streams[0]
+          : new MediaStream([ev.track]);
+        this.onRemoteStream(stream);
+        if (this.role === 'parent') {
+          const mode = this.currentMode || 'cctv';
+          const label = mode === 'cctv' ? '조용히 보는 중' : (mode === 'talk' ? '말 걸기 중' : '영상통화 중');
+          this.onStatus('ready', label, { step: 4, mode });
+        }
+      };
+
+      pc.onconnectionstatechange = () => {
+        const st = pc.connectionState;
+        this.onIceInfo({ state: st });
+        if (st === 'failed') {
+          this.onStatus('error', '영상 통로(ICE) 연결에 실패했어요. TURN 중계로 다시 시도 중…');
+        } else if (st === 'connecting') {
+          this.onStatus('step', '4. 영상 통로 연결 중…', { step: 4, state: st });
+        } else if (st === 'connected') {
+          this._detectRelay(pc);
+        } else if (st === 'disconnected' || st === 'closed') {
+          if (seq === this._callSeq) this.onRemoteStreamGone();
+        }
+      };
+
+      pc.oniceconnectionstatechange = () => {
+        const st = pc.iceConnectionState;
+        if (st === 'checking') this.onStatus('step', '4. 영상 통로 연결 중…', { step: 4, state: st });
+        if (st === 'connected' || st === 'completed') this._detectRelay(pc);
+        if (st === 'failed') {
+          this.onStatus('error', '영상 통로(ICE) 연결에 실패했어요. 네트워크를 확인해 주세요');
+        }
+      };
+
+      return pc;
     }
 
     async _detectRelay(pc) {
@@ -450,43 +704,54 @@
         this.lastIce.pair = pairType;
         this.onIceInfo({ pair: pairType });
         if (this.role === 'parent') {
-          this.onStatus('ready', pairType === 'relay'
-            ? '연결됨 · 중계(TURN) 경로'
-            : '연결됨 · 직접(P2P) 경로', { step: 4, pair: pairType });
+          this.onStatus(
+            'ready',
+            pairType === 'relay' ? '연결됨 · 중계(TURN) 경로' : '연결됨 · 직접(P2P) 경로',
+            { step: 4, pair: pairType }
+          );
         }
       } catch (_) {}
     }
 
-    _homeStartCall(mode) {
-      if (!this.peer || !this.peer.open || !this.remotePeerId) return;
+    async _homeHandleMode(msg) {
+      const mode = msg.mode || 'idle';
+      this.currentMode = mode;
+      if (mode === 'idle') {
+        this._closePc();
+        this._publish({ type: 'bye', to: this.remoteId });
+        return;
+      }
+      await this._homeStartOffer(mode);
+    }
+
+    async _homeStartOffer(mode) {
       if (!this.localStream || this.localStream.getVideoTracks().length === 0) {
         this.onStatus('error', '집 카메라가 아직 준비되지 않았어요. 카메라 권한을 허용해 주세요');
         return;
       }
-      this._closeCall(true);
-      const seq = ++this._callSeq;
+      if (!this.remoteId) return;
+      this._makingOffer = true;
       try {
-        const call = this.peer.call(this.remotePeerId, this.localStream, {
-          metadata: { mode: mode, name: '집', seq: seq }
-        });
-        this.call = call;
-        this._attachIceWatch(call, 'home-out');
-        call.on('stream', (remote) => {
-          if (seq !== this._callSeq) return;
-          this.onRemoteStream(remote);
-        });
-        call.on('close', () => {
-          if (seq !== this._callSeq) return;
-          this.call = null;
-          this.onRemoteStreamGone();
-        });
-        call.on('error', () => {
-          if (seq !== this._callSeq) return;
-          this.call = null;
-          this.onRemoteStreamGone();
+        const pc = this._createPc();
+        this.localStream.getTracks().forEach((t) => pc.addTrack(t, this.localStream));
+        const hasAudio = this.localStream.getAudioTracks().length > 0;
+        const hasVideo = this.localStream.getVideoTracks().length > 0;
+        if (!hasAudio) pc.addTransceiver('audio', { direction: 'recvonly' });
+        else pc.getTransceivers().forEach((tr) => { if (tr.sender && tr.sender.track && tr.sender.track.kind === 'audio') try { tr.direction = 'sendrecv'; } catch (_) {} });
+        if (!hasVideo) pc.addTransceiver('video', { direction: 'recvonly' });
+        const offer = await pc.createOffer();
+        await pc.setLocalDescription(offer);
+        this.onStatus('step', '4. 영상 통로 연결 중…', { step: 4, mode });
+        await this._publish({
+          type: 'offer',
+          sdp: pc.localDescription,
+          mode,
+          to: this.remoteId
         });
       } catch (e) {
-        this.onStatus('error', '영상 송출 실패: ' + e.message);
+        this.onStatus('error', '영상 송출 실패: ' + (e && e.message));
+      } finally {
+        this._makingOffer = false;
       }
     }
 
@@ -516,39 +781,82 @@
       return silent;
     }
 
-    async _parentAnswerCall(call) {
-      const meta = (call && call.metadata) || {};
-      const mode = meta.mode || this.currentMode || 'cctv';
-      let answerStream;
+    async _handleOffer(msg) {
+      if (!msg.sdp) return;
+      /* offer-before-auth */
+      if (this.role !== 'parent' && this.role !== 'home') return;
+      if (!this.authed && msg.token === this.token && msg.from) {
+        this._acceptPeer(msg.from, msg.name || '집');
+      }
+
+      // Collision: if we're also offering
+      const offerCollision = this._makingOffer || (this.pc && this.pc.signalingState !== 'stable');
+      this._ignoreOffer = !this.polite && offerCollision;
+      if (this._ignoreOffer) return;
+
+      const mode = msg.mode || this.currentMode || 'cctv';
+      this.currentMode = mode;
+      if (msg.from) this.remoteId = msg.from;
+
+      let localMedia;
       try {
-        answerStream = await this._buildParentAnswerStream(mode);
+        if (this.role === 'parent') {
+          localMedia = await this._buildParentAnswerStream(mode);
+        } else {
+          localMedia = this.localStream;
+        }
       } catch (e) {
         this.onStatus('error', '카메라/마이크 권한을 허용해 주세요');
-        try { call.close(); } catch (_) {}
         return;
       }
-      this._closeCall(true);
-      this.call = call;
-      const seq = ++this._callSeq;
-      this.onStatus('step', '4. 영상 통로 연결 중…', { step: 4, mode });
-      call.answer(answerStream || makeSilentStream());
-      this._attachIceWatch(call, 'parent-in');
-      call.on('stream', (remote) => {
-        if (seq !== this._callSeq) return;
-        this.onRemoteStream(remote);
-        const label = mode === 'cctv' ? '조용히 보는 중' : (mode === 'talk' ? '말 걸기 중' : '영상통화 중');
-        this.onStatus('ready', label, { step: 4, mode });
-      });
-      call.on('close', () => {
-        if (seq !== this._callSeq) return;
-        this.call = null;
-        this.onRemoteStreamGone();
-      });
-      call.on('error', () => {
-        if (seq !== this._callSeq) return;
-        this.call = null;
-        this.onRemoteStreamGone();
-      });
+
+      try {
+        const pc = this._createPc();
+        if (localMedia) {
+          localMedia.getTracks().forEach((t) => pc.addTrack(t, localMedia));
+        } else {
+          const silent = makeSilentStream();
+          silent.getTracks().forEach((t) => pc.addTrack(t, silent));
+        }
+        await pc.setRemoteDescription(msg.sdp);
+        const answer = await pc.createAnswer();
+        await pc.setLocalDescription(answer);
+        this.onStatus('step', '4. 영상 통로 연결 중…', { step: 4, mode });
+        await this._publish({
+          type: 'answer',
+          sdp: pc.localDescription,
+          to: this.remoteId
+        });
+      } catch (e) {
+        this.onStatus('error', '응답 실패: ' + (e && e.message));
+      }
+    }
+
+    async _handleAnswer(msg) {
+      if (!msg.sdp || !this.pc) return;
+      try {
+        if (this.pc.signalingState === 'have-local-offer') {
+          await this.pc.setRemoteDescription(msg.sdp);
+        }
+      } catch (e) {
+        this.onStatus('error', '연결 마무리 실패: ' + (e && e.message));
+      }
+    }
+
+    async _handleRemoteIce(msg) {
+      if (!msg.candidate || !this.pc) return;
+      try {
+        await this.pc.addIceCandidate(msg.candidate);
+      } catch (_) {}
+    }
+
+    _onRemoteBye() {
+      this._closePc();
+      if (this.role === 'home') {
+        this.currentMode = 'idle';
+        this.onStatus('online', '🟢 집 카메라 대기 중 · 밖에서 언제든 볼 수 있어요');
+        this.onPeerEvent('parent-gone', {});
+      }
     }
 
     async startWatch(mode) {
@@ -556,9 +864,10 @@
       this.pendingMode = null;
       this.currentMode = mode;
 
-      if (!this.authed || !this.peer || !this.peer.open) {
+      if (!this.authed || !this._signalOnline) {
         this.pendingMode = mode;
         this.onStatus('connecting', '집 노트북 연결을 기다리는 중…');
+        if (this._signalOnline) this._parentSeekHome();
         return;
       }
 
@@ -590,8 +899,8 @@
       });
       const newVideo = fresh.getVideoTracks()[0];
       const newAudio = fresh.getAudioTracks()[0];
-      if (this.call && this.call.peerConnection) {
-        for (const sender of this.call.peerConnection.getSenders()) {
+      if (this.pc) {
+        for (const sender of this.pc.getSenders()) {
           if (sender.track && sender.track.kind === 'video' && newVideo) await sender.replaceTrack(newVideo);
           if (sender.track && sender.track.kind === 'audio' && newAudio) await sender.replaceTrack(newAudio);
         }
@@ -602,11 +911,11 @@
       return fresh;
     }
 
-    _closeCall(silent) {
+    _closePc(silent) {
       this._callSeq++;
-      if (this.call) {
-        try { this.call.close(); } catch (_) {}
-        this.call = null;
+      if (this.pc) {
+        try { this.pc.close(); } catch (_) {}
+        this.pc = null;
       }
       if (!silent) this.onRemoteStreamGone();
     }
@@ -614,7 +923,7 @@
     hangUp() {
       this.currentMode = 'idle';
       this.pendingMode = null;
-      this._closeCall();
+      this._closePc();
       if (this.answerStream) {
         this.answerStream.getTracks().forEach((t) => { try { t.stop(); } catch (_) {} });
         this.answerStream = null;
@@ -624,16 +933,23 @@
         this.localStream = null;
       }
       this.send({ type: 'mode', mode: 'idle', name: this.displayName });
+      if (this.remoteId) this._publish({ type: 'bye', to: this.remoteId });
       if (this.role === 'parent') this.onStatus('ready', '집 노트북 연결됨');
     }
 
     destroy() {
       this.destroyed = true;
-      this._clearReconnect();
       this._stopHeartbeat();
-      this._closeCall(true);
-      try { if (this.conn) this.conn.close(); } catch (_) {}
-      try { if (this.peer) this.peer.destroy(); } catch (_) {}
+      if (this._presenceTimer) clearInterval(this._presenceTimer);
+      if (this._parentWatchdog) clearTimeout(this._parentWatchdog);
+      this._closePc(true);
+      if (this.remoteId) {
+        try { this._publish({ type: 'bye', to: this.remoteId }); } catch (_) {}
+      }
+      if (this.signal) {
+        try { this.signal.destroy(); } catch (_) {}
+        this.signal = null;
+      }
       if (this.answerStream) {
         this.answerStream.getTracks().forEach((t) => { try { t.stop(); } catch (_) {} });
         this.answerStream = null;
@@ -646,5 +962,5 @@
   }
 
   global.HomecamRTC = HomecamRTC;
-  global.HomecamCrypto = { sha256Hex, homePeerId, authToken, normalizeSecret };
+  global.HomecamCrypto = { sha256Hex, homePeerId, authToken, normalizeSecret, roomId };
 })(window);

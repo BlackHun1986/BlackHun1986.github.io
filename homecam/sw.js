@@ -1,9 +1,8 @@
-const CACHE = 'homecam-v2-20261223-turn';
+const CACHE = 'homecam-v3-20261223-wss';
 const CORE = [
   './',
   './index.html',
   './css/style.css',
-  './js/vendor/peerjs.min.js',
   './js/qr.js',
   './js/sound.js',
   './js/draw.js',
@@ -30,19 +29,51 @@ self.addEventListener('activate', (e) => {
   );
 });
 
+// Network-First for navigations and app shell JS/CSS/HTML so phones get updates immediately.
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
+
+  const dest = e.request.destination;
+  const path = url.pathname;
+  const isShell =
+    e.request.mode === 'navigate' ||
+    dest === 'document' ||
+    dest === 'script' ||
+    dest === 'style' ||
+    /\/(index\.html)?$/.test(path) ||
+    path.endsWith('.js') ||
+    path.endsWith('.css') ||
+    path.endsWith('sw.js') ||
+    path.endsWith('manifest.json');
+
+  if (isShell) {
+    e.respondWith(
+      fetch(e.request)
+        .then((res) => {
+          if (res && res.status === 200 && res.type === 'basic') {
+            const clone = res.clone();
+            caches.open(CACHE).then((c) => c.put(e.request, clone));
+          }
+          return res;
+        })
+        .catch(() => caches.match(e.request))
+    );
+    return;
+  }
+
+  // images/icons: cache-first
   e.respondWith(
     caches.match(e.request).then((cached) =>
-      cached || fetch(e.request).then((res) => {
+      cached ||
+      fetch(e.request).then((res) => {
         if (res && res.status === 200 && res.type === 'basic') {
           const clone = res.clone();
           caches.open(CACHE).then((c) => c.put(e.request, clone));
         }
         return res;
-      }).catch(() => cached)
+      })
     )
   );
 });
