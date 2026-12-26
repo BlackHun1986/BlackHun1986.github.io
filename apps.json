@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T11:19:19Z",
+  "generated": "2026-12-26T12:03:59Z",
   "apps": [
     {
       "id": "sticker",
@@ -78,6 +78,19 @@
       "order": 106,
       "version": "81735e9ec8d3d1a8a85abfb208692e3b1a7a307e",
       "updatedAt": "2026-12-19T03:46:50Z"
+    },
+    {
+      "id": "english",
+      "name": "영어 파닉스 놀이터",
+      "short_name": "영어 파닉스",
+      "description": "올리 부엉이와 23단계 파닉스 여행! 알파벳 소리 카드, 소리 합치기 블렌딩, 단어 조립, 그림 읽기 퀴즈, 무지개 따라 쓰기, 파닉스 규칙 카드",
+      "url": "/english/",
+      "icon": "/english/icons/icon-192.png",
+      "theme_color": "#4A90E2",
+      "background_color": "#F7FBFF",
+      "order": 108,
+      "version": "sha256:1afe479a811f697d",
+      "updatedAt": "2026-12-26T11:42:24Z"
     },
     {
       "id": "phonectl",

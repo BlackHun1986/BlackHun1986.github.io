@@ -1,0 +1,9 @@
+{
+  "id": "english",
+  "name": "영어 파닉스 놀이터",
+  "short_name": "영어 파닉스",
+  "description": "올리 부엉이와 23단계 파닉스 여행! 알파벳 소리 카드, 소리 합치기 블렌딩, 단어 조립, 그림 읽기 퀴즈, 무지개 따라 쓰기, 파닉스 규칙 카드",
+  "order": 108,
+  "theme_color": "#4A90E2",
+  "background_color": "#F7FBFF"
+}

@@ -1,0 +1,2447 @@
+{
+  "level": 1,
+  "title": "Level 1 · 알파벳 소리 & 단모음",
+  "alphabet": [
+    {
+      "letter": "a",
+      "upper": "A",
+      "ipa": "/æ/",
+      "koSound": "애",
+      "type": "vowel",
+      "anchor": "apple",
+      "tip": "입을 크게 벌리고 짧게 '애!'"
+    },
+    {
+      "letter": "b",
+      "upper": "B",
+      "ipa": "/b/",
+      "koSound": "브",
+      "type": "consonant",
+      "anchor": "bus",
+      "tip": "두 입술을 붙였다가 통! '브'"
+    },
+    {
+      "letter": "c",
+      "upper": "C",
+      "ipa": "/k/",
+      "koSound": "크",
+      "type": "consonant",
+      "anchor": "cat",
+      "tip": "목 안쪽에서 가볍게 '크'"
+    },
+    {
+      "letter": "d",
+      "upper": "D",
+      "ipa": "/d/",
+      "koSound": "드",
+      "type": "consonant",
+      "anchor": "dog",
+      "tip": "혀끝을 윗잇몸에 대고 '드'"
+    },
+    {
+      "letter": "e",
+      "upper": "E",
+      "ipa": "/ɛ/",
+      "koSound": "에",
+      "type": "vowel",
+      "anchor": "egg",
+      "tip": "입을 살짝 벌리고 짧게 '에!'"
+    },
+    {
+      "letter": "f",
+      "upper": "F",
+      "ipa": "/f/",
+      "koSound": "프(후)",
+      "type": "consonant",
+      "anchor": "fan",
+      "tip": "윗니를 아랫입술에 살짝 대고 바람을 후~"
+    },
+    {
+      "letter": "g",
+      "upper": "G",
+      "ipa": "/g/",
+      "koSound": "그",
+      "type": "consonant",
+      "anchor": "goat",
+      "tip": "목 울리며 부드럽게 '그'"
+    },
+    {
+      "letter": "h",
+      "upper": "H",
+      "ipa": "/h/",
+      "koSound": "흐",
+      "type": "consonant",
+      "anchor": "hen",
+      "tip": "입김을 따뜻하게 하~ '흐'"
+    },
+    {
+      "letter": "i",
+      "upper": "I",
+      "ipa": "/ɪ/",
+      "koSound": "이",
+      "type": "vowel",
+      "anchor": "igloo",
+      "tip": "입꼬리를 살짝 당겨 짧게 '이!'"
+    },
+    {
+      "letter": "j",
+      "upper": "J",
+      "ipa": "/dʒ/",
+      "koSound": "즈(ㅈ)",
+      "type": "consonant",
+      "anchor": "jam",
+      "tip": "입술을 살짝 내밀고 '즈'"
+    },
+    {
+      "letter": "k",
+      "upper": "K",
+      "ipa": "/k/",
+      "koSound": "크",
+      "type": "consonant",
+      "anchor": "kid",
+      "tip": "c와 똑같이 가볍게 '크'"
+    },
+    {
+      "letter": "l",
+      "upper": "L",
+      "ipa": "/l/",
+      "koSound": "을(ㄹ)",
+      "type": "consonant",
+      "anchor": "log",
+      "tip": "혀끝을 윗니 뒤에 대고 '을~'"
+    },
+    {
+      "letter": "m",
+      "upper": "M",
+      "ipa": "/m/",
+      "koSound": "음",
+      "type": "consonant",
+      "anchor": "map",
+      "tip": "두 입술을 꼭 다물고 콧소리 '음~'"
+    },
+    {
+      "letter": "n",
+      "upper": "N",
+      "ipa": "/n/",
+      "koSound": "느",
+      "type": "consonant",
+      "anchor": "net",
+      "tip": "혀끝을 윗잇몸에 대고 콧소리 '느~'"
+    },
+    {
+      "letter": "o",
+      "upper": "O",
+      "ipa": "/ɑ/",
+      "koSound": "아(오)",
+      "type": "vowel",
+      "anchor": "octopus",
+      "tip": "입을 동그랗게 벌리고 '아~'"
+    },
+    {
+      "letter": "p",
+      "upper": "P",
+      "ipa": "/p/",
+      "koSound": "프",
+      "type": "consonant",
+      "anchor": "pen",
+      "tip": "두 입술에서 바람을 톡! '프'"
+    },
+    {
+      "letter": "q",
+      "upper": "Q",
+      "ipa": "/kw/",
+      "koSound": "쿼",
+      "type": "consonant",
+      "anchor": "queen",
+      "tip": "입술을 모았다가 '쿼'"
+    },
+    {
+      "letter": "r",
+      "upper": "R",
+      "ipa": "/r/",
+      "koSound": "어르",
+      "type": "consonant",
+      "anchor": "rug",
+      "tip": "혀를 살짝 말아 올리며 '어르~'"
+    },
+    {
+      "letter": "s",
+      "upper": "S",
+      "ipa": "/s/",
+      "koSound": "스",
+      "type": "consonant",
+      "anchor": "sun",
+      "tip": "뱀처럼 이 사이로 바람을 스~"
+    },
+    {
+      "letter": "t",
+      "upper": "T",
+      "ipa": "/t/",
+      "koSound": "트",
+      "type": "consonant",
+      "anchor": "tap",
+      "tip": "혀끝을 톡 떼며 가볍게 '트'"
+    },
+    {
+      "letter": "u",
+      "upper": "U",
+      "ipa": "/ʌ/",
+      "koSound": "어",
+      "type": "vowel",
+      "anchor": "umbrella",
+      "tip": "힘을 빼고 짧게 '어!'"
+    },
+    {
+      "letter": "v",
+      "upper": "V",
+      "ipa": "/v/",
+      "koSound": "브(진동)",
+      "type": "consonant",
+      "anchor": "van",
+      "tip": "윗니를 아랫입술에 대고 목을 울리며 브~"
+    },
+    {
+      "letter": "w",
+      "upper": "W",
+      "ipa": "/w/",
+      "koSound": "워",
+      "type": "consonant",
+      "anchor": "web",
+      "tip": "입술을 동그랗게 오므렸다 '워'"
+    },
+    {
+      "letter": "x",
+      "upper": "X",
+      "ipa": "/ks/",
+      "koSound": "크스",
+      "type": "consonant",
+      "anchor": "box",
+      "tip": "box 끝소리처럼 '크스!'"
+    },
+    {
+      "letter": "y",
+      "upper": "Y",
+      "ipa": "/j/",
+      "koSound": "이여",
+      "type": "consonant",
+      "anchor": "yoyo",
+      "tip": "부드럽게 이어서 '이여'"
+    },
+    {
+      "letter": "z",
+      "upper": "Z",
+      "ipa": "/z/",
+      "koSound": "즈~",
+      "type": "consonant",
+      "anchor": "zip",
+      "tip": "꿀벌 날갯짓처럼 이 사이로 즈~"
+    }
+  ],
+  "lessons": [
+    {
+      "id": 1,
+      "title": "알파벳 A~Z 소리 여행",
+      "soundsLabel": "a ~ z 소리",
+      "sounds": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p",
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "words": [
+        "apple",
+        "bus",
+        "cat",
+        "dog",
+        "egg",
+        "sun"
+      ],
+      "mode": "alphabet",
+      "tip": "26개 알파벳의 기본 소리를 하나씩 들어 봐요!"
+    },
+    {
+      "id": 2,
+      "title": "첫 소리 s · a · t · p",
+      "soundsLabel": "s · a · t · p",
+      "sounds": [
+        "s",
+        "a",
+        "t",
+        "p"
+      ],
+      "words": [
+        "tap",
+        "sat",
+        "pat"
+      ],
+      "mode": "blend",
+      "tip": "가장 먼저 배우는 네 글자로 첫 단어를 합쳐 봐요!"
+    },
+    {
+      "id": 3,
+      "title": "소리 친구 i · n",
+      "soundsLabel": "i · n",
+      "sounds": [
+        "i",
+        "n"
+      ],
+      "words": [
+        "tin",
+        "pin",
+        "tip",
+        "sit"
+      ],
+      "mode": "blend",
+      "tip": "짧은 '이(i)'와 콧소리 '느(n)'를 더해 봐요."
+    },
+    {
+      "id": 4,
+      "title": "p 소리 복습",
+      "soundsLabel": "p 복습",
+      "sounds": [
+        "p",
+        "s",
+        "a",
+        "t",
+        "i",
+        "n"
+      ],
+      "words": [
+        "tap",
+        "sit",
+        "pat",
+        "nap"
+      ],
+      "mode": "blend",
+      "tip": "배운 글자들을 섞어서 톡톡 p 소리를 연습해요."
+    },
+    {
+      "id": 5,
+      "title": "콧소리 m",
+      "soundsLabel": "m",
+      "sounds": [
+        "m"
+      ],
+      "words": [
+        "mat",
+        "map",
+        "man"
+      ],
+      "mode": "blend",
+      "tip": "입술을 다물고 음~ m으로 시작하는 단어들이에요."
+    },
+    {
+      "id": 6,
+      "title": "똑같은 크! c · k",
+      "soundsLabel": "c · k",
+      "sounds": [
+        "c",
+        "k"
+      ],
+      "words": [
+        "cat",
+        "cap",
+        "kid",
+        "kit"
+      ],
+      "mode": "blend",
+      "tip": "c와 k는 똑같이 '크(/k/)' 소리가 나요!"
+    },
+    {
+      "id": 7,
+      "title": "똑똑 d 소리",
+      "soundsLabel": "d",
+      "sounds": [
+        "d"
+      ],
+      "words": [
+        "pad",
+        "pan",
+        "pin",
+        "tap",
+        "sat",
+        "din",
+        "pat"
+      ],
+      "mode": "blend",
+      "tip": "d가 앞이나 뒤에 올 때 소리를 귀 기울여 들어요."
+    },
+    {
+      "id": 8,
+      "title": "동글동글 o · g",
+      "soundsLabel": "o · g",
+      "sounds": [
+        "o",
+        "g"
+      ],
+      "words": [
+        "pot",
+        "dog",
+        "pod",
+        "dig",
+        "pop"
+      ],
+      "mode": "blend",
+      "tip": "동그란 o와 부드러운 g가 만나요."
+    },
+    {
+      "id": 9,
+      "title": "c 소리 복습",
+      "soundsLabel": "c 복습",
+      "sounds": [
+        "c",
+        "o",
+        "d",
+        "g"
+      ],
+      "words": [
+        "cat",
+        "tap",
+        "cap",
+        "dog",
+        "cod",
+        "pat",
+        "nap"
+      ],
+      "mode": "blend",
+      "tip": "지금까지 배운 단어를 척척 읽어 봐요!"
+    },
+    {
+      "id": 10,
+      "title": "단모음 e 소리",
+      "soundsLabel": "e",
+      "sounds": [
+        "e"
+      ],
+      "words": [
+        "pen",
+        "peg",
+        "pet"
+      ],
+      "mode": "blend",
+      "tip": "입을 살짝 벌리고 짧게 '에!' e 단어예요."
+    },
+    {
+      "id": 11,
+      "title": "단모음 u 소리",
+      "soundsLabel": "u",
+      "sounds": [
+        "u"
+      ],
+      "words": [
+        "cup",
+        "pup",
+        "mug",
+        "mud",
+        "pop"
+      ],
+      "mode": "blend",
+      "tip": "힘을 빼고 짧게 '어!' u 소리를 익혀요."
+    },
+    {
+      "id": 12,
+      "title": "따뜻한 입김 h 소리",
+      "soundsLabel": "h",
+      "sounds": [
+        "h"
+      ],
+      "words": [
+        "hen",
+        "egg",
+        "hop",
+        "hum",
+        "men",
+        "hug"
+      ],
+      "mode": "blend",
+      "tip": "하~ 입김을 불어내는 h 소리예요."
+    },
+    {
+      "id": 13,
+      "title": "모음 5형제 a·e·i·o·u",
+      "soundsLabel": "모음 5개",
+      "sounds": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u"
+      ],
+      "words": [
+        "mat",
+        "net",
+        "kit",
+        "hop",
+        "cup"
+      ],
+      "mode": "blend",
+      "tip": "다섯 모음 a, e, i, o, u 소리를 비교해 봐요!"
+    },
+    {
+      "id": 14,
+      "title": "u 소리 복습",
+      "soundsLabel": "u 복습",
+      "sounds": [
+        "u"
+      ],
+      "words": [
+        "cub",
+        "tub",
+        "hut",
+        "bug",
+        "mum"
+      ],
+      "mode": "blend",
+      "tip": "가운데 u가 들어간 단어들을 신나게 읽어요."
+    },
+    {
+      "id": 15,
+      "title": "통통 b 소리",
+      "soundsLabel": "b",
+      "sounds": [
+        "b"
+      ],
+      "words": [
+        "bug",
+        "bus",
+        "bin",
+        "bad",
+        "bop"
+      ],
+      "mode": "blend",
+      "tip": "b와 d를 헷갈리지 않게 통통 b 소리를 연습해요."
+    },
+    {
+      "id": 16,
+      "title": "바람 소리 f",
+      "soundsLabel": "f",
+      "sounds": [
+        "f"
+      ],
+      "words": [
+        "fog",
+        "fin",
+        "fan"
+      ],
+      "mode": "blend",
+      "tip": "윗니를 아랫입술에 살짝 대고 후~ f 소리!"
+    },
+    {
+      "id": 17,
+      "title": "쌍둥이 자음 ll · ss · ff",
+      "soundsLabel": "ll · ss · ff",
+      "sounds": [
+        "ll",
+        "ss",
+        "ff"
+      ],
+      "words": [
+        "tub",
+        "hill",
+        "doll",
+        "bell",
+        "kiss",
+        "mess",
+        "miss",
+        "ill",
+        "puff"
+      ],
+      "mode": "blend",
+      "tip": "같은 자음이 둘 붙어도 소리는 한 번만 나요!"
+    },
+    {
+      "id": 18,
+      "title": "모음 소리 비교 복습",
+      "soundsLabel": "모음 복습",
+      "sounds": [
+        "a",
+        "i",
+        "o",
+        "u"
+      ],
+      "words": [
+        "top",
+        "bug",
+        "bag",
+        "big"
+      ],
+      "mode": "blend",
+      "tip": "bug, bag, big! 가운데 모음만 바뀌어도 뜻이 달라져요."
+    },
+    {
+      "id": 19,
+      "title": "여러 개예요! 복수 -s",
+      "soundsLabel": "복수 -s / -es",
+      "sounds": [
+        "s"
+      ],
+      "words": [
+        "hat",
+        "hats",
+        "cup",
+        "cups",
+        "bun",
+        "buns",
+        "bus",
+        "buses"
+      ],
+      "mode": "plural",
+      "tip": "물건이 여러 개면 끝에 -s나 -es가 붙어요!"
+    },
+    {
+      "id": 20,
+      "title": "단모음 낱말 총복습",
+      "soundsLabel": "단모음 복습",
+      "sounds": [
+        "c",
+        "o",
+        "d",
+        "t",
+        "p"
+      ],
+      "words": [
+        "cod",
+        "cot",
+        "pot",
+        "dot",
+        "pop",
+        "cop",
+        "pod"
+      ],
+      "mode": "blend",
+      "tip": "비슷해 보이는 o 단어들을 정확하게 읽어 봐요."
+    },
+    {
+      "id": 21,
+      "title": "랄라 l 소리",
+      "soundsLabel": "l",
+      "sounds": [
+        "l"
+      ],
+      "words": [
+        "log",
+        "lid",
+        "bed",
+        "ted",
+        "cot",
+        "lips",
+        "hug",
+        "nap"
+      ],
+      "mode": "blend",
+      "tip": "혀끝을 윗니 뒤에 대고 랄라 l 소리를 내요."
+    },
+    {
+      "id": 22,
+      "title": "부릉 r 소리",
+      "soundsLabel": "r",
+      "sounds": [
+        "r"
+      ],
+      "words": [
+        "rug",
+        "rod",
+        "rag",
+        "red",
+        "rig",
+        "dig"
+      ],
+      "mode": "blend",
+      "tip": "혀를 살짝 말아 올리며 부릉 r 소리!"
+    },
+    {
+      "id": 23,
+      "title": "짝꿍 끝소리 k · ck",
+      "soundsLabel": "k · ck",
+      "sounds": [
+        "k",
+        "ck"
+      ],
+      "words": [
+        "cot",
+        "kit",
+        "kid",
+        "cat",
+        "sock",
+        "sack",
+        "kick"
+      ],
+      "mode": "blend",
+      "tip": "단어 끝에서 c와 k가 만나면 둘이 합쳐 한 번 '크!' 소리가 나요."
+    }
+  ],
+  "ruleCards": [
+    {
+      "id": "r_a",
+      "cat": "vowel",
+      "symbol": "a",
+      "koSound": "애 /æ/",
+      "title": "짧은 모음 a",
+      "rule": "자음 사이에 낀 a는 '에이'가 아니라 입을 크게 벌려 짧게 '애!' 소리가 나요.",
+      "words": [
+        "apple",
+        "sat",
+        "tap",
+        "cat",
+        "mat",
+        "hat"
+      ]
+    },
+    {
+      "id": "r_e",
+      "cat": "vowel",
+      "symbol": "e",
+      "koSound": "에 /ɛ/",
+      "title": "짧은 모음 e",
+      "rule": "자음 사이에 낀 e는 짧고 가볍게 '에!' 소리가 나요.",
+      "words": [
+        "egg",
+        "pen",
+        "pet",
+        "hen",
+        "net",
+        "bed"
+      ]
+    },
+    {
+      "id": "r_i",
+      "cat": "vowel",
+      "symbol": "i",
+      "koSound": "이 /ɪ/",
+      "title": "짧은 모음 i",
+      "rule": "자음 사이에 낀 i는 짧게 '이!' 소리가 나요.",
+      "words": [
+        "igloo",
+        "pin",
+        "sit",
+        "kid",
+        "dig",
+        "big"
+      ]
+    },
+    {
+      "id": "r_o",
+      "cat": "vowel",
+      "symbol": "o",
+      "koSound": "아 /ɑ/",
+      "title": "짧은 모음 o",
+      "rule": "자음 사이에 낀 o는 입을 동그랗게 벌려 '아(오)' 소리가 나요.",
+      "words": [
+        "octopus",
+        "dog",
+        "pot",
+        "hop",
+        "top",
+        "log"
+      ]
+    },
+    {
+      "id": "r_u",
+      "cat": "vowel",
+      "symbol": "u",
+      "koSound": "어 /ʌ/",
+      "title": "짧은 모음 u",
+      "rule": "자음 사이에 낀 u는 힘을 빼고 짧게 '어!' 소리가 나요.",
+      "words": [
+        "umbrella",
+        "cup",
+        "sun",
+        "bug",
+        "bus",
+        "hug"
+      ]
+    },
+    {
+      "id": "r_s",
+      "cat": "consonant",
+      "symbol": "s",
+      "koSound": "스 /s/",
+      "title": "자음 s",
+      "rule": "뱀이 지나가는 소리처럼 이 사이로 부드럽게 스~",
+      "words": [
+        "sun",
+        "sat",
+        "sit",
+        "sock",
+        "sack"
+      ]
+    },
+    {
+      "id": "r_t",
+      "cat": "consonant",
+      "symbol": "t",
+      "koSound": "트 /t/",
+      "title": "자음 t",
+      "rule": "혀끝을 윗잇몸에서 톡 떼며 가볍게 트!",
+      "words": [
+        "tap",
+        "tin",
+        "tip",
+        "top",
+        "tub"
+      ]
+    },
+    {
+      "id": "r_p",
+      "cat": "consonant",
+      "symbol": "p",
+      "koSound": "프 /p/",
+      "title": "자음 p",
+      "rule": "두 입술을 붙였다가 바람을 톡 내보내며 프!",
+      "words": [
+        "pen",
+        "pat",
+        "pin",
+        "pot",
+        "pup"
+      ]
+    },
+    {
+      "id": "r_n",
+      "cat": "consonant",
+      "symbol": "n",
+      "koSound": "느 /n/",
+      "title": "자음 n",
+      "rule": "혀끝을 윗잇몸에 대고 코로 울리며 느~",
+      "words": [
+        "net",
+        "nap",
+        "tin",
+        "pin",
+        "pan"
+      ]
+    },
+    {
+      "id": "r_m",
+      "cat": "consonant",
+      "symbol": "m",
+      "koSound": "음 /m/",
+      "title": "자음 m",
+      "rule": "두 입술을 꼭 다물고 콧소리로 음~",
+      "words": [
+        "map",
+        "mat",
+        "man",
+        "mug",
+        "mum"
+      ]
+    },
+    {
+      "id": "r_ck_single",
+      "cat": "consonant",
+      "symbol": "c · k",
+      "koSound": "크 /k/",
+      "title": "쌍둥이 소리 c와 k",
+      "rule": "c와 k는 모양은 다르지만 똑같이 '크' 소리가 나요!",
+      "words": [
+        "cat",
+        "cap",
+        "cup",
+        "kid",
+        "kit",
+        "kick"
+      ]
+    },
+    {
+      "id": "r_d",
+      "cat": "consonant",
+      "symbol": "d",
+      "koSound": "드 /d/",
+      "title": "자음 d",
+      "rule": "혀끝을 윗잇몸에 대고 목을 울리며 드!",
+      "words": [
+        "dog",
+        "dig",
+        "dot",
+        "doll",
+        "din"
+      ]
+    },
+    {
+      "id": "r_g",
+      "cat": "consonant",
+      "symbol": "g",
+      "koSound": "그 /g/",
+      "title": "자음 g",
+      "rule": "목 안쪽에서 부드럽게 울리며 그!",
+      "words": [
+        "goat",
+        "dog",
+        "dig",
+        "bug",
+        "rug"
+      ]
+    },
+    {
+      "id": "r_h",
+      "cat": "consonant",
+      "symbol": "h",
+      "koSound": "흐 /h/",
+      "title": "자음 h",
+      "rule": "손에 입김을 불어넣듯 따뜻하게 흐~",
+      "words": [
+        "hen",
+        "hat",
+        "hop",
+        "hug",
+        "hill"
+      ]
+    },
+    {
+      "id": "r_b",
+      "cat": "consonant",
+      "symbol": "b",
+      "koSound": "브 /b/",
+      "title": "자음 b",
+      "rule": "두 입술을 붙였다가 힘차게 통! 브!",
+      "words": [
+        "bus",
+        "bug",
+        "bin",
+        "bag",
+        "bed"
+      ]
+    },
+    {
+      "id": "r_f",
+      "cat": "consonant",
+      "symbol": "f",
+      "koSound": "프(후) /f/",
+      "title": "자음 f",
+      "rule": "윗니를 아랫입술에 살짝 대고 바람을 후~",
+      "words": [
+        "fan",
+        "fog",
+        "fin",
+        "puff"
+      ]
+    },
+    {
+      "id": "r_l",
+      "cat": "consonant",
+      "symbol": "l",
+      "koSound": "을 /l/",
+      "title": "자음 l",
+      "rule": "혀끝을 윗니 바로 뒤에 대고 랄라 을~",
+      "words": [
+        "log",
+        "lid",
+        "lips",
+        "hill",
+        "bell"
+      ]
+    },
+    {
+      "id": "r_r",
+      "cat": "consonant",
+      "symbol": "r",
+      "koSound": "어르 /r/",
+      "title": "자음 r",
+      "rule": "혀끝이 입천장에 닿지 않게 살짝 말아 어르~",
+      "words": [
+        "rug",
+        "rod",
+        "rag",
+        "red",
+        "rig"
+      ]
+    },
+    {
+      "id": "r_ll",
+      "cat": "special",
+      "symbol": "ll",
+      "koSound": "을 /l/",
+      "title": "쌍둥이 자음 ll",
+      "rule": "짧은 모음 뒤에 l이 두 번 와도 소리는 한 번만 '을~' 하고 읽어요!",
+      "words": [
+        "hill",
+        "doll",
+        "bell",
+        "ill"
+      ]
+    },
+    {
+      "id": "r_ss",
+      "cat": "special",
+      "symbol": "ss",
+      "koSound": "스 /s/",
+      "title": "쌍둥이 자음 ss",
+      "rule": "짧은 모음 뒤에 s가 두 번 와도 소리는 한 번만 '스~' 하고 읽어요!",
+      "words": [
+        "kiss",
+        "mess",
+        "miss"
+      ]
+    },
+    {
+      "id": "r_ff",
+      "cat": "special",
+      "symbol": "ff",
+      "koSound": "후 /f/",
+      "title": "쌍둥이 자음 ff",
+      "rule": "짧은 모음 뒤에 f가 두 번 와도 소리는 한 번만 '후~' 하고 읽어요!",
+      "words": [
+        "puff",
+        "fan",
+        "fog"
+      ]
+    },
+    {
+      "id": "r_ck",
+      "cat": "special",
+      "symbol": "ck",
+      "koSound": "크 /k/",
+      "title": "끝소리 짝꿍 ck",
+      "rule": "짧은 모음 뒤에 c와 k가 나란히 오면 둘이 합쳐 한 번만 '크!' 소리가 나요.",
+      "words": [
+        "sock",
+        "sack",
+        "kick"
+      ]
+    },
+    {
+      "id": "r_plural_s",
+      "cat": "plural",
+      "symbol": "-s",
+      "koSound": "스/즈",
+      "title": "여러 개예요! 복수 -s",
+      "rule": "물건이 두 개 이상이면 단어 끝에 -s를 붙여요. hat → hats!",
+      "words": [
+        "hat",
+        "hats",
+        "cup",
+        "cups",
+        "bun",
+        "buns"
+      ]
+    },
+    {
+      "id": "r_plural_es",
+      "cat": "plural",
+      "symbol": "-es",
+      "koSound": "이즈",
+      "title": "s로 끝날 땐 -es",
+      "rule": "bus처럼 s로 끝나는 단어는 여러 개일 때 -es를 붙여 '버시즈(buses)'라고 읽어요!",
+      "words": [
+        "bus",
+        "buses"
+      ]
+    }
+  ],
+  "stickers": [
+    {
+      "id": "st_01",
+      "name": "올리 부엉이",
+      "word": "hen",
+      "starsNeeded": 0,
+      "img": "img/mascot_ollie.webp",
+      "desc": "영어 파닉스 놀이터에 온 걸 환영해요!"
+    },
+    {
+      "id": "st_02",
+      "name": "반짝 사과",
+      "word": "apple",
+      "starsNeeded": 2,
+      "img": "img/w_apple.webp",
+      "desc": "a 소리 탐험 완료!"
+    },
+    {
+      "id": "st_03",
+      "name": "노란 스쿨버스",
+      "word": "bus",
+      "starsNeeded": 4,
+      "img": "img/w_bus.webp",
+      "desc": "부릉부릉 b 소리 마스터!"
+    },
+    {
+      "id": "st_04",
+      "name": "귀여운 고양이",
+      "word": "cat",
+      "starsNeeded": 6,
+      "img": "img/w_cat.webp",
+      "desc": "c 소리 첫 단어 성공!"
+    },
+    {
+      "id": "st_05",
+      "name": "신난 강아지",
+      "word": "dog",
+      "starsNeeded": 8,
+      "img": "img/w_dog.webp",
+      "desc": "d와 o 소리 짝꿍!"
+    },
+    {
+      "id": "st_06",
+      "name": "따뜻한 암탉",
+      "word": "hen",
+      "starsNeeded": 10,
+      "img": "img/w_hen.webp",
+      "desc": "h와 e 소리 멋져요!"
+    },
+    {
+      "id": "st_07",
+      "name": "반짝 태양",
+      "word": "sun",
+      "starsNeeded": 12,
+      "img": "img/w_sun.webp",
+      "desc": "s와 u 소리 환하게!"
+    },
+    {
+      "id": "st_08",
+      "name": "무지개 우산",
+      "word": "umbrella",
+      "starsNeeded": 14,
+      "img": "img/w_umbrella.webp",
+      "desc": "모음 5형제 정복!"
+    },
+    {
+      "id": "st_09",
+      "name": "보물 지도",
+      "word": "map",
+      "starsNeeded": 16,
+      "img": "img/w_map.webp",
+      "desc": "m 소리 보물찾기!"
+    },
+    {
+      "id": "st_10",
+      "name": "아기 문어",
+      "word": "octopus",
+      "starsNeeded": 18,
+      "img": "img/w_octopus.webp",
+      "desc": "동글동글 o 소리!"
+    },
+    {
+      "id": "st_11",
+      "name": "무당벌레 친구",
+      "word": "bug",
+      "starsNeeded": 20,
+      "img": "img/w_bug.webp",
+      "desc": "b와 u 블렌딩 최고!"
+    },
+    {
+      "id": "st_12",
+      "name": "황금 종",
+      "word": "bell",
+      "starsNeeded": 22,
+      "img": "img/w_bell.webp",
+      "desc": "쌍둥이 자음 ll 통과!"
+    },
+    {
+      "id": "st_13",
+      "name": "줄무늬 양말",
+      "word": "sock",
+      "starsNeeded": 24,
+      "img": "img/w_sock.webp",
+      "desc": "끝소리 ck 해결!"
+    },
+    {
+      "id": "st_14",
+      "name": "여왕님 왕관",
+      "word": "queen",
+      "starsNeeded": 26,
+      "img": "img/w_queen.webp",
+      "desc": "A~Z 파닉스 왕관!"
+    },
+    {
+      "id": "st_15",
+      "name": "눈꽃 이글루",
+      "word": "igloo",
+      "starsNeeded": 28,
+      "img": "img/w_igloo.webp",
+      "desc": "짧은 i 소리 마스터!"
+    },
+    {
+      "id": "st_16",
+      "name": "아기 곰 인형",
+      "word": "cub",
+      "starsNeeded": 30,
+      "img": "img/w_cub.webp",
+      "desc": "Level 1 완전 정복!"
+    }
+  ],
+  "words": [
+    {
+      "word": "apple",
+      "ko": "사과",
+      "phonemes": [
+        "a",
+        "p",
+        "l"
+      ],
+      "vowel": "a",
+      "tag": "az",
+      "img": "img/w_apple.webp",
+      "audio": "w_apple"
+    },
+    {
+      "word": "bus",
+      "ko": "버스",
+      "phonemes": [
+        "b",
+        "u",
+        "s"
+      ],
+      "vowel": "u",
+      "tag": "cvc",
+      "img": "img/w_bus.webp",
+      "audio": "w_bus"
+    },
+    {
+      "word": "cat",
+      "ko": "고양이",
+      "phonemes": [
+        "c",
+        "a",
+        "t"
+      ],
+      "vowel": "a",
+      "tag": "cvc",
+      "img": "img/w_cat.webp",
+      "audio": "w_cat"
+    },
+    {
+      "word": "dog",
+      "ko": "강아지",
+      "phonemes": [
+        "d",
+        "o",
+        "g"
+      ],
+      "vowel": "o",
+      "tag": "cvc",
+      "img": "img/w_dog.webp",
+      "audio": "w_dog"
+    },
+    {
+      "word": "egg",
+      "ko": "달걀",
+      "phonemes": [
+        "e",
+        "g"
+      ],
+      "vowel": "e",
+      "tag": "cvc",
+      "img": "img/w_egg.webp",
+      "audio": "w_egg"
+    },
+    {
+      "word": "fan",
+      "ko": "선풍기",
+      "phonemes": [
+        "f",
+        "a",
+        "n"
+      ],
+      "vowel": "a",
+      "tag": "cvc",
+      "img": "img/w_fan.webp",
+      "audio": "w_fan"
+    },
+    {
+      "word": "goat",
+      "ko": "염소",
+      "phonemes": [
+        "g",
+        "o",
+        "t"
+      ],
+      "vowel": "o",
+      "tag": "az",
+      "img": "img/w_goat.webp",
+      "audio": "w_goat"
+    },
+    {
+      "word": "hen",
+      "ko": "암탉",
+      "phonemes": [
+        "h",
+        "e",
+        "n"
+      ],
+      "vowel": "e",
+      "tag": "cvc",
+      "img": "img/w_hen.webp",
+      "audio": "w_hen"
+    },
+    {
+      "word": "igloo",
+      "ko": "이글루",
+      "phonemes": [
+        "i",
+        "g",
+        "l",
+        "u"
+      ],
+      "vowel": "i",
+      "tag": "az",
+      "img": "img/w_igloo.webp",
+      "audio": "w_igloo"
+    },
+    {
+      "word": "jam",
+      "ko": "잼",
+      "phonemes": [
+        "j",
+        "a",
+        "m"
+      ],
+      "vowel": "a",
+      "tag": "az",
+      "img": "img/w_jam.webp",
+      "audio": "w_jam"
+    },
+    {
+      "word": "kid",
+      "ko": "어린이",
+      "phonemes": [
+        "k",
+        "i",
+        "d"
+      ],
+      "vowel": "i",
+      "tag": "cvc",
+      "img": "img/w_kid.webp",
+      "audio": "w_kid"
+    },
+    {
+      "word": "log",
+      "ko": "통나무",
+      "phonemes": [
+        "l",
+        "o",
+        "g"
+      ],
+      "vowel": "o",
+      "tag": "cvc",
+      "img": "img/w_log.webp",
+      "audio": "w_log"
+    },
+    {
+      "word": "map",
+      "ko": "지도",
+      "phonemes": [
+        "m",
+        "a",
+        "p"
+      ],
+      "vowel": "a",
+      "tag": "cvc",
+      "img": "img/w_map.webp",
+      "audio": "w_map"
+    },
+    {
+      "word": "net",
+      "ko": "그물",
+      "phonemes": [
+        "n",
+        "e",
+        "t"
+      ],
+      "vowel": "e",
+      "tag": "cvc",
+      "img": "img/w_net.webp",
+      "audio": "w_net"
+    },
+    {
+      "word": "octopus",
+      "ko": "문어",
+      "phonemes": [
+        "o",
+        "c",
+        "t",
+        "o",
+        "p",
+        "u",
+        "s"
+      ],
+      "vowel": "o",
+      "tag": "az",
+      "img": "img/w_octopus.webp",
+      "audio": "w_octopus"
+    },
+    {
+      "word": "pen",
+      "ko": "펜",
+      "phonemes": [
+        "p",
+        "e",
+        "n"
+      ],
+      "vowel": "e",
+      "tag": "cvc",
+      "img": "img/w_pen.webp",
+      "audio": "w_pen"
+    },
+    {
+      "word": "queen",
+      "ko": "여왕",
+      "phonemes": [
+        "q",
+        "e",
+        "n"
+      ],
+      "vowel": "e",
+      "tag": "az",
+      "img": "img/w_queen.webp",
+      "audio": "w_queen"
+    },
+    {
+      "word": "rug",
+      "ko": "양탄자",
+      "phonemes": [
+        "r",
+        "u",
+        "g"
+      ],
+      "vowel": "u",
+      "tag": "cvc",
+      "img": "img/w_rug.webp",
+      "audio": "w_rug"
+    },
+    {
+      "word": "sun",
+      "ko": "태양",
+      "phonemes": [
+        "s",
+        "u",
+        "n"
+      ],
+      "vowel": "u",
+      "tag": "cvc",
+      "img": "img/w_sun.webp",
+      "audio": "w_sun"
+    },
+    {
+      "word": "tap",
+      "ko": "수도꼭지",
+      "phonemes": [
+        "t",
+        "a",
+        "p"
+      ],
+      "vowel": "a",
+      "tag": "cvc",
+      "img": "img/w_tap.webp",
+      "audio": "w_tap"
+    },
+    {
+      "word": "umbrella",
+      "ko": "우산",
+      "phonemes": [
+        "u",
+        "m",
+        "b",
+        "r",
+        "e",
+        "l",
+        "a"
+      ],
+      "vowel": "u",
+      "tag": "az",
+      "img": "img/w_umbrella.webp",
+      "audio": "w_umbrella"
+    },
+    {
+      "word": "van",
+      "ko": "승합차",
+      "phonemes": [
+        "v",
+        "a",
+        "n"
+      ],
+      "vowel": "a",
+      "tag": "az",
+      "img": "img/w_van.webp",
+      "audio": "w_van"
+    },
+    {
+      "word": "web",
+      "ko": "거미줄",
+      "phonemes": [
+        "w",
+        "e",
+        "b"
+      ],
+      "vowel": "e",
+      "tag": "az",
+      "img": "img/w_web.webp",
+      "audio": "w_web"
+    },
+    {
+      "word": "box",
+      "ko": "상자",
+      "phonemes": [
+        "b",
+        "o",
+        "x"
+      ],
+      "vowel": "o",
+      "tag": "az",
+      "img": "img/w_box.webp",
+      "audio": "w_box"
+    },
+    {
+      "word": "yoyo",
+      "ko": "요요",
+      "phonemes": [
+        "y",
+        "o",
+        "y",
+        "o"
+      ],
+      "vowel": "o",
+      "tag": "az",
+      "img": "img/w_yoyo.webp",
+      "audio": "w_yoyo"
+    },
+    {
+      "word": "zip",
+      "ko": "지퍼",
+      "phonemes": [
+        "z",
+        "i",
+        "p"
+      ],
+      "vowel": "i",
+      "tag": "az",
+      "img": "img/w_zip.webp",
+      "audio": "w_zip"
+    },
+    {
+      "word": "sat",
+      "ko": "앉았다",
+      "phonemes": [
+        "s",
+        "a",
+        "t"
+      ],
+      "vowel": "a",
+      "tag": "cvc",
+      "img": "img/w_sat.webp",
+      "audio": "w_sat"
+    },
+    {
+      "word": "pat",
+      "ko": "쓰다듬다",
+      "phonemes": [
+        "p",
+        "a",
+        "t"
+      ],
+      "vowel": "a",
+      "tag": "cvc",
+      "img": "img/w_pat.webp",
+      "audio": "w_pat"
+    },
+    {
+      "word": "tin",
+      "ko": "깡통",
+      "phonemes": [
+        "t",
+        "i",
+        "n"
+      ],
+      "vowel": "i",
+      "tag": "cvc",
+      "img": "img/w_tin.webp",
+      "audio": "w_tin"
+    },
+    {
+      "word": "pin",
+      "ko": "핀",
+      "phonemes": [
+        "p",
+        "i",
+        "n"
+      ],
+      "vowel": "i",
+      "tag": "cvc",
+      "img": "img/w_pin.webp",
+      "audio": "w_pin"
+    },
+    {
+      "word": "tip",
+      "ko": "끝부분",
+      "phonemes": [
+        "t",
+        "i",
+        "p"
+      ],
+      "vowel": "i",
+      "tag": "cvc",
+      "img": "img/w_tip.webp",
+      "audio": "w_tip"
+    },
+    {
+      "word": "sit",
+      "ko": "앉다",
+      "phonemes": [
+        "s",
+        "i",
+        "t"
+      ],
+      "vowel": "i",
+      "tag": "cvc",
+      "img": "img/w_sit.webp",
+      "audio": "w_sit"
+    },
+    {
+      "word": "nap",
+      "ko": "낮잠",
+      "phonemes": [
+        "n",
+        "a",
+        "p"
+      ],
+      "vowel": "a",
+      "tag": "cvc",
+      "img": "img/w_nap.webp",
+      "audio": "w_nap"
+    },
+    {
+      "word": "mat",
+      "ko": "매트",
+      "phonemes": [
+        "m",
+        "a",
+        "t"
+      ],
+      "vowel": "a",
+      "tag": "cvc",
+      "img": "img/w_mat.webp",
+      "audio": "w_mat"
+    },
+    {
+      "word": "man",
+      "ko": "남자",
+      "phonemes": [
+        "m",
+        "a",
+        "n"
+      ],
+      "vowel": "a",
+      "tag": "cvc",
+      "img": "img/w_man.webp",
+      "audio": "w_man"
+    },
+    {
+      "word": "cap",
+      "ko": "모자",
+      "phonemes": [
+        "c",
+        "a",
+        "p"
+      ],
+      "vowel": "a",
+      "tag": "cvc",
+      "img": "img/w_cap.webp",
+      "audio": "w_cap"
+    },
+    {
+      "word": "kit",
+      "ko": "도구 상자",
+      "phonemes": [
+        "k",
+        "i",
+        "t"
+      ],
+      "vowel": "i",
+      "tag": "cvc",
+      "img": "img/w_kit.webp",
+      "audio": "w_kit"
+    },
+    {
+      "word": "pad",
+      "ko": "메모장",
+      "phonemes": [
+        "p",
+        "a",
+        "d"
+      ],
+      "vowel": "a",
+      "tag": "cvc",
+      "img": "img/w_pad.webp",
+      "audio": "w_pad"
+    },
+    {
+      "word": "pan",
+      "ko": "프라이팬",
+      "phonemes": [
+        "p",
+        "a",
+        "n"
+      ],
+      "vowel": "a",
+      "tag": "cvc",
+      "img": "img/w_pan.webp",
+      "audio": "w_pan"
+    },
+    {
+      "word": "din",
+      "ko": "시끄러운 소리",
+      "phonemes": [
+        "d",
+        "i",
+        "n"
+      ],
+      "vowel": "i",
+      "tag": "cvc",
+      "img": "img/w_din.webp",
+      "audio": "w_din"
+    },
+    {
+      "word": "pot",
+      "ko": "냄비",
+      "phonemes": [
+        "p",
+        "o",
+        "t"
+      ],
+      "vowel": "o",
+      "tag": "cvc",
+      "img": "img/w_pot.webp",
+      "audio": "w_pot"
+    },
+    {
+      "word": "pod",
+      "ko": "콩깍지",
+      "phonemes": [
+        "p",
+        "o",
+        "d"
+      ],
+      "vowel": "o",
+      "tag": "cvc",
+      "img": "img/w_pod.webp",
+      "audio": "w_pod"
+    },
+    {
+      "word": "dig",
+      "ko": "땅을 파다",
+      "phonemes": [
+        "d",
+        "i",
+        "g"
+      ],
+      "vowel": "i",
+      "tag": "cvc",
+      "img": "img/w_dig.webp",
+      "audio": "w_dig"
+    },
+    {
+      "word": "pop",
+      "ko": "펑 터지다",
+      "phonemes": [
+        "p",
+        "o",
+        "p"
+      ],
+      "vowel": "o",
+      "tag": "cvc",
+      "img": "img/w_pop.webp",
+      "audio": "w_pop"
+    },
+    {
+      "word": "cod",
+      "ko": "대구 물고기",
+      "phonemes": [
+        "c",
+        "o",
+        "d"
+      ],
+      "vowel": "o",
+      "tag": "cvc",
+      "img": "img/w_cod.webp",
+      "audio": "w_cod"
+    },
+    {
+      "word": "peg",
+      "ko": "빨래집게",
+      "phonemes": [
+        "p",
+        "e",
+        "g"
+      ],
+      "vowel": "e",
+      "tag": "cvc",
+      "img": "img/w_peg.webp",
+      "audio": "w_peg"
+    },
+    {
+      "word": "pet",
+      "ko": "반려동물",
+      "phonemes": [
+        "p",
+        "e",
+        "t"
+      ],
+      "vowel": "e",
+      "tag": "cvc",
+      "img": "img/w_pet.webp",
+      "audio": "w_pet"
+    },
+    {
+      "word": "cup",
+      "ko": "컵",
+      "phonemes": [
+        "c",
+        "u",
+        "p"
+      ],
+      "vowel": "u",
+      "tag": "cvc",
+      "img": "img/w_cup.webp",
+      "audio": "w_cup"
+    },
+    {
+      "word": "pup",
+      "ko": "강아지",
+      "phonemes": [
+        "p",
+        "u",
+        "p"
+      ],
+      "vowel": "u",
+      "tag": "cvc",
+      "img": "img/w_pup.webp",
+      "audio": "w_pup"
+    },
+    {
+      "word": "mug",
+      "ko": "머그컵",
+      "phonemes": [
+        "m",
+        "u",
+        "g"
+      ],
+      "vowel": "u",
+      "tag": "cvc",
+      "img": "img/w_mug.webp",
+      "audio": "w_mug"
+    },
+    {
+      "word": "mud",
+      "ko": "진흙",
+      "phonemes": [
+        "m",
+        "u",
+        "d"
+      ],
+      "vowel": "u",
+      "tag": "cvc",
+      "img": "img/w_mud.webp",
+      "audio": "w_mud"
+    },
+    {
+      "word": "hop",
+      "ko": "깡충 뛰다",
+      "phonemes": [
+        "h",
+        "o",
+        "p"
+      ],
+      "vowel": "o",
+      "tag": "cvc",
+      "img": "img/w_hop.webp",
+      "audio": "w_hop"
+    },
+    {
+      "word": "hum",
+      "ko": "콧노래 부르다",
+      "phonemes": [
+        "h",
+        "u",
+        "m"
+      ],
+      "vowel": "u",
+      "tag": "cvc",
+      "img": "img/w_hum.webp",
+      "audio": "w_hum"
+    },
+    {
+      "word": "men",
+      "ko": "남자들",
+      "phonemes": [
+        "m",
+        "e",
+        "n"
+      ],
+      "vowel": "e",
+      "tag": "cvc",
+      "img": "img/w_men.webp",
+      "audio": "w_men"
+    },
+    {
+      "word": "hug",
+      "ko": "안아주다",
+      "phonemes": [
+        "h",
+        "u",
+        "g"
+      ],
+      "vowel": "u",
+      "tag": "cvc",
+      "img": "img/w_hug.webp",
+      "audio": "w_hug"
+    },
+    {
+      "word": "cub",
+      "ko": "아기 곰",
+      "phonemes": [
+        "c",
+        "u",
+        "b"
+      ],
+      "vowel": "u",
+      "tag": "cvc",
+      "img": "img/w_cub.webp",
+      "audio": "w_cub"
+    },
+    {
+      "word": "tub",
+      "ko": "욕조",
+      "phonemes": [
+        "t",
+        "u",
+        "b"
+      ],
+      "vowel": "u",
+      "tag": "cvc",
+      "img": "img/w_tub.webp",
+      "audio": "w_tub"
+    },
+    {
+      "word": "hut",
+      "ko": "오두막",
+      "phonemes": [
+        "h",
+        "u",
+        "t"
+      ],
+      "vowel": "u",
+      "tag": "cvc",
+      "img": "img/w_hut.webp",
+      "audio": "w_hut"
+    },
+    {
+      "word": "bug",
+      "ko": "벌레",
+      "phonemes": [
+        "b",
+        "u",
+        "g"
+      ],
+      "vowel": "u",
+      "tag": "cvc",
+      "img": "img/w_bug.webp",
+      "audio": "w_bug"
+    },
+    {
+      "word": "mum",
+      "ko": "엄마",
+      "phonemes": [
+        "m",
+        "u",
+        "m"
+      ],
+      "vowel": "u",
+      "tag": "cvc",
+      "img": "img/w_mum.webp",
+      "audio": "w_mum"
+    },
+    {
+      "word": "bin",
+      "ko": "쓰레기통",
+      "phonemes": [
+        "b",
+        "i",
+        "n"
+      ],
+      "vowel": "i",
+      "tag": "cvc",
+      "img": "img/w_bin.webp",
+      "audio": "w_bin"
+    },
+    {
+      "word": "bad",
+      "ko": "상한 · 나쁜",
+      "phonemes": [
+        "b",
+        "a",
+        "d"
+      ],
+      "vowel": "a",
+      "tag": "cvc",
+      "img": "img/w_bad.webp",
+      "audio": "w_bad"
+    },
+    {
+      "word": "bop",
+      "ko": "신나게 춤추다",
+      "phonemes": [
+        "b",
+        "o",
+        "p"
+      ],
+      "vowel": "o",
+      "tag": "cvc",
+      "img": "img/w_bop.webp",
+      "audio": "w_bop"
+    },
+    {
+      "word": "fog",
+      "ko": "안개",
+      "phonemes": [
+        "f",
+        "o",
+        "g"
+      ],
+      "vowel": "o",
+      "tag": "cvc",
+      "img": "img/w_fog.webp",
+      "audio": "w_fog"
+    },
+    {
+      "word": "fin",
+      "ko": "지느러미",
+      "phonemes": [
+        "f",
+        "i",
+        "n"
+      ],
+      "vowel": "i",
+      "tag": "cvc",
+      "img": "img/w_fin.webp",
+      "audio": "w_fin"
+    },
+    {
+      "word": "hill",
+      "ko": "언덕",
+      "phonemes": [
+        "h",
+        "i",
+        "ll"
+      ],
+      "vowel": "i",
+      "tag": "double",
+      "img": "img/w_hill.webp",
+      "audio": "w_hill"
+    },
+    {
+      "word": "doll",
+      "ko": "인형",
+      "phonemes": [
+        "d",
+        "o",
+        "ll"
+      ],
+      "vowel": "o",
+      "tag": "double",
+      "img": "img/w_doll.webp",
+      "audio": "w_doll"
+    },
+    {
+      "word": "bell",
+      "ko": "종",
+      "phonemes": [
+        "b",
+        "e",
+        "ll"
+      ],
+      "vowel": "e",
+      "tag": "double",
+      "img": "img/w_bell.webp",
+      "audio": "w_bell"
+    },
+    {
+      "word": "kiss",
+      "ko": "뽀뽀",
+      "phonemes": [
+        "k",
+        "i",
+        "ss"
+      ],
+      "vowel": "i",
+      "tag": "double",
+      "img": "img/w_kiss.webp",
+      "audio": "w_kiss"
+    },
+    {
+      "word": "mess",
+      "ko": "어질러진 방",
+      "phonemes": [
+        "m",
+        "e",
+        "ss"
+      ],
+      "vowel": "e",
+      "tag": "double",
+      "img": "img/w_mess.webp",
+      "audio": "w_mess"
+    },
+    {
+      "word": "miss",
+      "ko": "놓치다",
+      "phonemes": [
+        "m",
+        "i",
+        "ss"
+      ],
+      "vowel": "i",
+      "tag": "double",
+      "img": "img/w_miss.webp",
+      "audio": "w_miss"
+    },
+    {
+      "word": "ill",
+      "ko": "아프다",
+      "phonemes": [
+        "i",
+        "ll"
+      ],
+      "vowel": "i",
+      "tag": "double",
+      "img": "img/w_ill.webp",
+      "audio": "w_ill"
+    },
+    {
+      "word": "puff",
+      "ko": "후~ 불다",
+      "phonemes": [
+        "p",
+        "u",
+        "ff"
+      ],
+      "vowel": "u",
+      "tag": "double",
+      "img": "img/w_puff.webp",
+      "audio": "w_puff"
+    },
+    {
+      "word": "top",
+      "ko": "팽이",
+      "phonemes": [
+        "t",
+        "o",
+        "p"
+      ],
+      "vowel": "o",
+      "tag": "cvc",
+      "img": "img/w_top.webp",
+      "audio": "w_top"
+    },
+    {
+      "word": "bag",
+      "ko": "가방",
+      "phonemes": [
+        "b",
+        "a",
+        "g"
+      ],
+      "vowel": "a",
+      "tag": "cvc",
+      "img": "img/w_bag.webp",
+      "audio": "w_bag"
+    },
+    {
+      "word": "big",
+      "ko": "크다",
+      "phonemes": [
+        "b",
+        "i",
+        "g"
+      ],
+      "vowel": "i",
+      "tag": "cvc",
+      "img": "img/w_big.webp",
+      "audio": "w_big"
+    },
+    {
+      "word": "hat",
+      "ko": "모자",
+      "phonemes": [
+        "h",
+        "a",
+        "t"
+      ],
+      "vowel": "a",
+      "tag": "plural",
+      "img": "img/w_hat.webp",
+      "audio": "w_hat"
+    },
+    {
+      "word": "bun",
+      "ko": "빵",
+      "phonemes": [
+        "b",
+        "u",
+        "n"
+      ],
+      "vowel": "u",
+      "tag": "plural",
+      "img": "img/w_bun.webp",
+      "audio": "w_bun"
+    },
+    {
+      "word": "hats",
+      "ko": "모자들",
+      "phonemes": [
+        "h",
+        "a",
+        "t",
+        "s"
+      ],
+      "vowel": "a",
+      "tag": "plural",
+      "img": "img/w_hats.webp",
+      "audio": "w_hats"
+    },
+    {
+      "word": "cups",
+      "ko": "컵들",
+      "phonemes": [
+        "c",
+        "u",
+        "p",
+        "s"
+      ],
+      "vowel": "u",
+      "tag": "plural",
+      "img": "img/w_cups.webp",
+      "audio": "w_cups"
+    },
+    {
+      "word": "buns",
+      "ko": "빵들",
+      "phonemes": [
+        "b",
+        "u",
+        "n",
+        "s"
+      ],
+      "vowel": "u",
+      "tag": "plural",
+      "img": "img/w_buns.webp",
+      "audio": "w_buns"
+    },
+    {
+      "word": "buses",
+      "ko": "버스들",
+      "phonemes": [
+        "b",
+        "u",
+        "s",
+        "e",
+        "s"
+      ],
+      "vowel": "u",
+      "tag": "plural",
+      "img": "img/w_buses.webp",
+      "audio": "w_buses"
+    },
+    {
+      "word": "cot",
+      "ko": "아기 침대",
+      "phonemes": [
+        "c",
+        "o",
+        "t"
+      ],
+      "vowel": "o",
+      "tag": "cvc",
+      "img": "img/w_cot.webp",
+      "audio": "w_cot"
+    },
+    {
+      "word": "dot",
+      "ko": "점",
+      "phonemes": [
+        "d",
+        "o",
+        "t"
+      ],
+      "vowel": "o",
+      "tag": "cvc",
+      "img": "img/w_dot.webp",
+      "audio": "w_dot"
+    },
+    {
+      "word": "cop",
+      "ko": "경찰관",
+      "phonemes": [
+        "c",
+        "o",
+        "p"
+      ],
+      "vowel": "o",
+      "tag": "cvc",
+      "img": "img/w_cop.webp",
+      "audio": "w_cop"
+    },
+    {
+      "word": "lid",
+      "ko": "뚜껑",
+      "phonemes": [
+        "l",
+        "i",
+        "d"
+      ],
+      "vowel": "i",
+      "tag": "cvc",
+      "img": "img/w_lid.webp",
+      "audio": "w_lid"
+    },
+    {
+      "word": "bed",
+      "ko": "침대",
+      "phonemes": [
+        "b",
+        "e",
+        "d"
+      ],
+      "vowel": "e",
+      "tag": "cvc",
+      "img": "img/w_bed.webp",
+      "audio": "w_bed"
+    },
+    {
+      "word": "ted",
+      "ko": "테디 곰인형",
+      "phonemes": [
+        "t",
+        "e",
+        "d"
+      ],
+      "vowel": "e",
+      "tag": "cvc",
+      "img": "img/w_ted.webp",
+      "audio": "w_ted"
+    },
+    {
+      "word": "lips",
+      "ko": "입술",
+      "phonemes": [
+        "l",
+        "i",
+        "p",
+        "s"
+      ],
+      "vowel": "i",
+      "tag": "cvc",
+      "img": "img/w_lips.webp",
+      "audio": "w_lips"
+    },
+    {
+      "word": "rod",
+      "ko": "낚싯대",
+      "phonemes": [
+        "r",
+        "o",
+        "d"
+      ],
+      "vowel": "o",
+      "tag": "cvc",
+      "img": "img/w_rod.webp",
+      "audio": "w_rod"
+    },
+    {
+      "word": "rag",
+      "ko": "걸레",
+      "phonemes": [
+        "r",
+        "a",
+        "g"
+      ],
+      "vowel": "a",
+      "tag": "cvc",
+      "img": "img/w_rag.webp",
+      "audio": "w_rag"
+    },
+    {
+      "word": "red",
+      "ko": "빨간색",
+      "phonemes": [
+        "r",
+        "e",
+        "d"
+      ],
+      "vowel": "e",
+      "tag": "cvc",
+      "img": "img/w_red.webp",
+      "audio": "w_red"
+    },
+    {
+      "word": "rig",
+      "ko": "큰 트럭",
+      "phonemes": [
+        "r",
+        "i",
+        "g"
+      ],
+      "vowel": "i",
+      "tag": "cvc",
+      "img": "img/w_rig.webp",
+      "audio": "w_rig"
+    },
+    {
+      "word": "sock",
+      "ko": "양말",
+      "phonemes": [
+        "s",
+        "o",
+        "ck"
+      ],
+      "vowel": "o",
+      "tag": "ck",
+      "img": "img/w_sock.webp",
+      "audio": "w_sock"
+    },
+    {
+      "word": "sack",
+      "ko": "자루",
+      "phonemes": [
+        "s",
+        "a",
+        "ck"
+      ],
+      "vowel": "a",
+      "tag": "ck",
+      "img": "img/w_sack.webp",
+      "audio": "w_sack"
+    },
+    {
+      "word": "kick",
+      "ko": "발로 차다",
+      "phonemes": [
+        "k",
+        "i",
+        "ck"
+      ],
+      "vowel": "i",
+      "tag": "ck",
+      "img": "img/w_kick.webp",
+      "audio": "w_kick"
+    }
+  ]
+}

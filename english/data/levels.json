@@ -1,0 +1,66 @@
+{
+  "appVersion": "1.0.0",
+  "defaultLevel": 1,
+  "levels": [
+    {
+      "id": 1,
+      "code": "level1",
+      "title": "Level 1 · 알파벳 소리 & 단모음",
+      "shortTitle": "Level 1",
+      "subtitle": "a~z 소리 · 단모음 CVC · ll/ss/ff · ck · 복수 -s",
+      "badge": "23단계 완성",
+      "status": "ready",
+      "dataFile": "data/level1.json",
+      "episodeCount": 23,
+      "soundsSummary": "a~z · s a t p · i n · m · c k · d · o g · e · u · h · b · f · ll ss ff · l · r · ck · -s"
+    },
+    {
+      "id": 2,
+      "code": "level2",
+      "title": "Level 2 · 단모음 단어 & 단어 가족",
+      "shortTitle": "Level 2",
+      "subtitle": "x · w · j · v · y · z/zz · qu · -ig/-og/-ug · -an/-in/-at",
+      "badge": "준비 중 (26단계)",
+      "status": "coming_soon",
+      "dataFile": "data/level2.json",
+      "episodeCount": 26,
+      "soundsSummary": "x · h m · r w · n · e · -ig -og -ug · j v · -an -in -at · y z zz · w x · qu"
+    },
+    {
+      "id": 3,
+      "code": "level3",
+      "title": "Level 3 · 이중자음 & 이중모음",
+      "shortTitle": "Level 3",
+      "subtitle": "sh ch · ng · th · nk · ai ee igh oa oo · ar or ur oi ow air ear",
+      "badge": "준비 중 (21단계)",
+      "status": "coming_soon",
+      "dataFile": "data/level3.json",
+      "episodeCount": 21,
+      "soundsSummary": "sh ch · ng · th · nk · ai · ee · igh · oa · oo · ar · or ur oi · ow · air ear"
+    },
+    {
+      "id": 4,
+      "code": "level4",
+      "title": "Level 4 · 연속자음",
+      "shortTitle": "Level 4",
+      "subtitle": "앞 연속자음 st sl sp fl fr … · 뒤 연속자음 -nd -st -nt -nk · 합성어",
+      "badge": "준비 중 (17단계)",
+      "status": "coming_soon",
+      "dataFile": "data/level4.json",
+      "episodeCount": 17,
+      "soundsSummary": "앞 연속자음 st sl sp fl fr cl tr cr gr sm sn … · 뒤 연속자음 -nd -st -nt · -nk · 합성어"
+    },
+    {
+      "id": 5,
+      "code": "level5",
+      "title": "Level 5 · 장모음 & 매직 e",
+      "shortTitle": "Level 5",
+      "subtitle": "wh ph · a_e/ay/ai · ee/ea · i_e/igh/ie · o_e/oa/ow · u_e/ue/ew · aw/au/ir/oy/ou",
+      "badge": "준비 중 (19단계)",
+      "status": "coming_soon",
+      "dataFile": "data/level5.json",
+      "episodeCount": 19,
+      "soundsSummary": "wh ph · ay ai a_e · ee ea · igh ie i_e · y · oa oe o_e ow · ew ue u_e · aw au · ir · oy ou"
+    }
+  ]
+}
