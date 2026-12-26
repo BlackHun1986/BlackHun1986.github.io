@@ -1,4 +1,4 @@
-const CACHE = 'english-phonics-v1-20261226';
+const CACHE = 'english-phonics-v2-20261226-fit';
 const CORE = [
   './',
   './index.html',

@@ -128,6 +128,8 @@
   function setView(newView, titleText) {
     A.stop();
     view = newView;
+    mainView.classList.toggle('home-view', newView === 'home');
+    document.body.dataset.view = newView;
     const isHome = newView === 'home';
     hubBtn.classList.toggle('hidden', !isHome);
     backBtn.classList.toggle('hidden', isHome);
@@ -135,9 +137,37 @@
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
+
+  // ==================== ONE-SCREEN FIT HELPERS ====================
+  const isPortrait = () => window.innerWidth < 700 || window.innerHeight > window.innerWidth;
+  const pagerState = { lessons: 0, rules: 0, stickers: 0, blendWords: 0, lessonWords: 0 };
+
+  function pagerHtml(key, page, pages) {
+    if (pages <= 1) return '';
+    const dots = Array.from({ length: pages }, (_, i) => `<span class="pager-dot ${i === page ? 'on' : ''}"></span>`).join('');
+    return `
+      <div class="pager" data-pager="${key}">
+        <button type="button" class="pager-btn" data-pg="-1" ${page === 0 ? 'disabled' : ''} aria-label="이전 쪽">◀</button>
+        <div class="pager-mid"><span class="pager-dots">${dots}</span><span class="pager-num">${page + 1} / ${pages}</span></div>
+        <button type="button" class="pager-btn" data-pg="1" ${page >= pages - 1 ? 'disabled' : ''} aria-label="다음 쪽">▶</button>
+      </div>`;
+  }
+  function bindPager(root, key, pages, rerender) {
+    root.querySelectorAll(`.pager[data-pager="${key}"] .pager-btn`).forEach(b => {
+      b.addEventListener('click', () => {
+        const np = pagerState[key] + Number(b.dataset.pg);
+        if (np < 0 || np >= pages) return;
+        pagerState[key] = np;
+        A.sfx('tap');
+        rerender();
+      });
+    });
+  }
+
   // ==================== HOME VIEW ====================
   function renderHome() {
     setView('home', '영어 파닉스 놀이터');
+    mainView.classList.add('home-view');
     const nextSticker = data.stickers.find(s => state.stars < s.starsNeeded);
     const pct = nextSticker
       ? Math.min(100, Math.round((state.stars / nextSticker.starsNeeded) * 100))
@@ -269,8 +299,14 @@
   // ==================== 1. 23-LESSON JOURNEY MAP ====================
   function renderLessonsMap() {
     setView('lessons', '🗺️ 23단계 파닉스 여행');
+    const spec = isPortrait() ? { cols: 2, rows: 4 } : { cols: 4, rows: 3 };
+    const per = spec.cols * spec.rows;
+    const pages = Math.ceil(data.lessons.length / per);
+    if (pagerState.lessons >= pages) pagerState.lessons = pages - 1;
+    const page = pagerState.lessons;
+    const items = data.lessons.slice(page * per, page * per + per);
     mainView.innerHTML = `
-      <section class="panel">
+      <section class="panel fit-panel lessons-panel">
         <div class="panel-head">
           <div>
             <h2>🗺️ Level 1 · 23단계 파닉스 여행</h2>
@@ -278,8 +314,8 @@
           </div>
           <div class="progress-pill">완료 <strong>${state.doneLessons.length} / 23</strong></div>
         </div>
-        <div class="lesson-grid">
-          ${data.lessons.map(l => {
+        <div class="lesson-grid fit-grid" style="--cols:${spec.cols};--rows:${spec.rows};">
+          ${items.map(l => {
             const done = state.doneLessons.includes(l.id);
             return `
               <button type="button" class="lesson-card ${done ? 'done' : ''}" data-lid="${l.id}">
@@ -294,6 +330,7 @@
             `;
           }).join('')}
         </div>
+        ${pagerHtml('lessons', page, pages)}
       </section>
     `;
 
@@ -304,18 +341,44 @@
         renderLessonPlayer(lid, 0);
       });
     });
+    bindPager(mainView, 'lessons', pages, renderLessonsMap);
   }
 
+  function lessonWordsPer() {
+    return isPortrait() ? 4 : 8;
+  }
+  function lessonWordStrip(words, wIdx) {
+    const per = lessonWordsPer();
+    const pages = Math.ceil(words.length / per);
+    // keep the current word visible
+    if (Math.floor(wIdx / per) !== pagerState.lessonWords && pagerState.lessonWordsFollow !== wIdx) {
+      pagerState.lessonWords = Math.floor(wIdx / per);
+    }
+    pagerState.lessonWordsFollow = wIdx;
+    if (pagerState.lessonWords >= pages) pagerState.lessonWords = pages - 1;
+    const pg = pagerState.lessonWords;
+    const slice = words.map((it, i) => [it, i]).slice(pg * per, pg * per + per);
+    const pills = slice.map(([it, i]) => `<button type="button" class="word-pill-btn ${i === wIdx ? 'active' : ''}" data-wi="${i}">${it.word}</button>`).join('');
+    if (pages <= 1) return `<div class="word-strip">${pills}</div>`;
+    return `<div class="word-strip paged-strip">
+        <button type="button" class="pager-btn mini" data-lwp="-1" ${pg === 0 ? 'disabled' : ''} aria-label="이전 낱말 묶음">◀</button>
+        ${pills}
+        <button type="button" class="pager-btn mini" data-lwp="1" ${pg >= pages - 1 ? 'disabled' : ''} aria-label="다음 낱말 묶음">▶</button>
+      </div>`;
+  }
+
+  let lessonPlayKey = '';
   function renderLessonPlayer(lessonId, stepIdx) {
     const lesson = data.lessons.find(l => l.id === lessonId);
     if (!lesson) return renderLessonsMap();
     setView('lesson-play', `Step ${lesson.id} · ${lesson.soundsLabel}`);
 
     const words = lesson.words.map(w => wordMap[w]).filter(Boolean);
+    if (lessonPlayKey !== lessonId + ':' + stepIdx) { pagerState.lessonWords = 0; lessonPlayKey = lessonId + ':' + stepIdx; }
     const steps = ['1. 소리 익히기', '2. 단어 합치기', '3. 미니 퀴즈'];
 
     mainView.innerHTML = `
-      <section class="panel">
+      <section class="panel fit-panel lesson-play-panel step-${stepIdx}">
         <div class="panel-head">
           <div>
             <h2>Step ${lesson.id}. ${lesson.title}</h2>
@@ -338,16 +401,16 @@
     const body = document.getElementById('lessonBody');
     if (stepIdx === 0) {
       // Step 1: Sounds + Words showcase
-      const soundKeys = lesson.sounds.slice(0, 12);
+      const soundKeys = lesson.sounds;
       body.innerHTML = `
-        <div class="quiz-stage">
-          <div class="word-strip">
+        <div class="quiz-stage lesson-sound-stage">
+          <div class="word-strip sound-strip" style="--n:${soundKeys.length}">
             ${soundKeys.map(s => `
-              <button type="button" class="blend-tile ${DIGRAPHS.has(s) ? 'digraph' : (VOWELS.has(s) ? 'vowel' : '')}" data-ph="${s}" style="min-width:74px;min-height:76px;font-size:2.2rem;">${s}</button>
+              <button type="button" class="blend-tile sound-tile ${DIGRAPHS.has(s) ? 'digraph' : (VOWELS.has(s) ? 'vowel' : '')}" data-ph="${s}">${s}</button>
             `).join('')}
           </div>
           <p class="panel-sub">👆 글자를 눌러서 소리를 들어 본 다음, 아래 낱말 카드도 눌러 보세요!</p>
-          <div class="choice-grid">
+          <div class="choice-grid lesson-word-grid" style="--n:${Math.min(8, words.length)}">
             ${words.slice(0, 8).map(w => `
               <button type="button" class="choice-card" data-w="${w.word}">
                 <img src="${w.img}" alt="${w.word}" />
@@ -368,10 +431,8 @@
       function drawLessonBlend() {
         const w = words[wIdx];
         body.innerHTML = `
-          <div class="blend-stage">
-            <div class="word-strip">
-              ${words.map((it, i) => `<button type="button" class="word-pill-btn ${i === wIdx ? 'active' : ''}" data-wi="${i}">${it.word}</button>`).join('')}
-            </div>
+          <div class="blend-stage lesson-blend-stage">
+            ${lessonWordStrip(words, wIdx)}
             <div class="blend-track" id="lBlendTrack">
               ${w.phonemes.map((ph, idx) => `
                 <button type="button" class="blend-tile ${DIGRAPHS.has(ph) ? 'digraph' : (VOWELS.has(ph) ? 'vowel' : '')}" data-pidx="${idx}" data-ph="${ph}">${ph}</button>
@@ -392,6 +453,15 @@
           </div>
         `;
         body.querySelectorAll('[data-wi]').forEach(b => b.addEventListener('click', () => { wIdx = Number(b.dataset.wi); drawLessonBlend(); }));
+        body.querySelectorAll('[data-lwp]').forEach(b => b.addEventListener('click', () => {
+          const per = lessonWordsPer();
+          const pages = Math.ceil(words.length / per);
+          const np = pagerState.lessonWords + Number(b.dataset.lwp);
+          if (np < 0 || np >= pages) return;
+          pagerState.lessonWords = np;
+          A.sfx('tap');
+          drawLessonBlend();
+        }));
         const tiles = body.querySelectorAll('.blend-tile');
         tiles.forEach(t => t.addEventListener('click', () => {
           t.classList.add('lit');
@@ -467,8 +537,8 @@
                   awardStars(firstTime ? 2 : 1, `Step ${lessonId} 완료!`);
                   const nextId = lessonId < 23 ? lessonId + 1 : 1;
                   body.innerHTML = `
-                    <div class="quiz-stage" style="padding:24px 0;">
-                      <img src="img/mascot_ollie.webp" alt="올리" style="width:120px;height:120px;border-radius:24px;" />
+                    <div class="quiz-stage lesson-done-stage">
+                      <img class="done-mascot" src="img/mascot_ollie.webp" alt="올리" />
                       <h2 style="margin:6px 0;">🎉 Step ${lessonId} 완료! 정말 잘했어요!</h2>
                       <div class="az-btn-row">
                         <button type="button" class="pill-btn primary-btn" id="goNextLessonBtn">Step ${nextId} 이어하기 ▶</button>
@@ -505,7 +575,7 @@
   function renderAlphabetZone(mode = 'cards') {
     setView('alphabet', '🔤 알파벳 소리 & 듣고 찾기');
     mainView.innerHTML = `
-      <section class="panel">
+      <section class="panel fit-panel az-panel mode-${mode}">
         <div class="panel-head">
           <div>
             <h2>🔤 알파벳 소리 놀이터</h2>
@@ -711,7 +781,7 @@
     const blendWords = data.words.filter(w => w.phonemes.length >= 2 && w.phonemes.length <= 4 && w.tag !== 'az');
 
     mainView.innerHTML = `
-      <section class="panel">
+      <section class="panel fit-panel blend-panel mode-${mode}">
         <div class="panel-head">
           <div>
             <h2>🚂 소리 합치기 블렌딩 놀이터</h2>
@@ -735,6 +805,30 @@
     } else {
       drawWordBuilder(body, blendWords);
     }
+  }
+
+  function blendWordsPer() {
+    if (isPortrait()) return window.innerHeight < 800 ? 6 : 8;
+    return 12;
+  }
+  function blendWordStrip(pool) {
+    const per = blendWordsPer();
+    const cur = blendIdx % pool.length;
+    const pages = Math.ceil(pool.length / per);
+    if (pagerState.blendFollow !== cur) {
+      pagerState.blendWords = Math.floor(cur / per);
+      pagerState.blendFollow = cur;
+    }
+    if (pagerState.blendWords >= pages) pagerState.blendWords = pages - 1;
+    const pg = pagerState.blendWords;
+    const pills = pool.map((it, idx) => [it, idx]).slice(pg * per, pg * per + per).map(([it, idx]) =>
+      `<button type="button" class="word-pill-btn ${idx === cur ? 'active' : ''}" data-pick="${idx}">${it.word}</button>`).join('');
+    if (pages <= 1) return `<div class="word-strip">${pills}</div>`;
+    return `<div class="word-strip paged-strip">
+        <button type="button" class="pager-btn mini" data-bwp="-1" ${pg === 0 ? 'disabled' : ''} aria-label="이전 낱말 묶음">◀</button>
+        <div class="strip-pills">${pills}</div>
+        <button type="button" class="pager-btn mini" data-bwp="1" ${pg >= pages - 1 ? 'disabled' : ''} aria-label="다음 낱말 묶음">▶</button>
+      </div>`;
   }
 
   function drawBlendSlide(container, pool) {
@@ -761,11 +855,7 @@
           </div>
         </div>
 
-        <div class="word-strip">
-          ${pool.slice(0, 18).map((it, idx) => `
-            <button type="button" class="word-pill-btn ${idx === (blendIdx % pool.length) ? 'active' : ''}" data-pick="${idx}">${it.word}</button>
-          `).join('')}
-        </div>
+        ${blendWordStrip(pool)}
       </div>
     `;
 
@@ -802,6 +892,16 @@
       btn.addEventListener('click', () => {
         A.sfx('tap');
         blendIdx = Number(btn.dataset.pick);
+        drawBlendSlide(container, pool);
+      });
+    });
+    container.querySelectorAll('[data-bwp]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pages = Math.ceil(pool.length / blendWordsPer());
+        const np = pagerState.blendWords + Number(btn.dataset.bwp);
+        if (np < 0 || np >= pages) return;
+        pagerState.blendWords = np;
+        A.sfx('tap');
         drawBlendSlide(container, pool);
       });
     });
@@ -935,7 +1035,7 @@
     ];
 
     mainView.innerHTML = `
-      <section class="panel">
+      <section class="panel fit-panel read-panel mode-${mode}">
         <div class="panel-head">
           <div>
             <h2>🖼️ 그림 낱말 읽기 퀴즈</h2>
@@ -946,7 +1046,7 @@
             <button type="button" class="mode-tab ${mode === 'pic2word' ? 'active' : ''}" data-m="pic2word">🖼️ 그림 보고 단어 고르기</button>
           </div>
         </div>
-        <div class="word-strip" style="margin-bottom:16px;">
+        <div class="word-strip filter-strip">
           ${filters.map(f => `<button type="button" class="word-pill-btn ${readFilter === f.id ? 'active' : ''}" data-f="${f.id}">${f.label}</button>`).join('')}
         </div>
         <div id="readBody"></div>
@@ -991,7 +1091,7 @@
       container.innerHTML = `
         <div class="quiz-stage">
           <div class="quiz-prompt-box">
-            <img src="${target.img}" alt="${target.word}" style="width:140px;height:140px;border-radius:20px;object-fit:cover;" />
+            <img class="prompt-pic" src="${target.img}" alt="${target.word}" />
             <div>
               <div style="font-family:'Jua',sans-serif;font-size:1.35rem;margin-bottom:8px;">${target.ko}</div>
               <button type="button" class="pill-btn primary-btn" id="rqPlayBtn">🔊 발음 듣기</button>
@@ -1047,7 +1147,7 @@
     const shown = traceUpper ? info.upper : info.letter;
 
     mainView.innerHTML = `
-      <section class="panel">
+      <section class="panel fit-panel trace-panel">
         <div class="panel-head">
           <div>
             <h2>✏️ 무지개 알파벳 따라 쓰기</h2>
@@ -1060,7 +1160,7 @@
         </div>
 
         <div class="trace-layout">
-          <div id="traceCanvasBox"></div>
+          <div id="traceCanvasBox" class="trace-canvas-box"></div>
           <div class="trace-side">
             <div class="az-letter ${info.type === 'vowel' ? 'vowel' : ''}" style="font-size:3.2rem;">${shown}</div>
             <img src="${anchor.img}" alt="${anchor.word}" />
@@ -1073,7 +1173,7 @@
           </div>
         </div>
 
-        <div class="az-grid" style="margin-top:16px;">
+        <div class="az-grid trace-keys">
           ${data.alphabet.map(it => `
             <button type="button" class="az-key ${it.type === 'vowel' ? 'vowel' : ''} ${it.letter === info.letter ? 'active' : ''}" data-tch="${it.letter}">
               <span>${traceUpper ? it.upper : it.letter}</span>
@@ -1115,8 +1215,10 @@
   }
 
   // ==================== 6. PHONICS RULE CARDS ====================
+  let rulesCat = null;
   function renderRulesZone(cat = 'all') {
     setView('rules', '🃏 파닉스 규칙 카드');
+    if (rulesCat !== cat) { pagerState.rules = 0; rulesCat = cat; }
     const tabs = [
       { id: 'all', label: '전체 (24)' },
       { id: 'vowel', label: '단모음 5형제' },
@@ -1124,10 +1226,16 @@
       { id: 'special', label: '쌍둥이 & ck' },
       { id: 'plural', label: '복수 -s/-es' }
     ];
-    const items = cat === 'all' ? data.ruleCards : data.ruleCards.filter(r => r.cat === cat);
+    const all = cat === 'all' ? data.ruleCards : data.ruleCards.filter(r => r.cat === cat);
+    const spec = isPortrait() ? { cols: 1, rows: 3 } : { cols: 4, rows: 2 };
+    const per = spec.cols * spec.rows;
+    const pages = Math.ceil(all.length / per);
+    if (pagerState.rules >= pages) pagerState.rules = pages - 1;
+    const page = pagerState.rules;
+    const items = all.slice(page * per, page * per + per);
 
     mainView.innerHTML = `
-      <section class="panel">
+      <section class="panel fit-panel rules-panel">
         <div class="panel-head">
           <div>
             <h2>🃏 Level 1 파닉스 규칙 카드</h2>
@@ -1137,14 +1245,14 @@
             ${tabs.map(t => `<button type="button" class="mode-tab ${t.id === cat ? 'active' : ''}" data-cat="${t.id}">${t.label}</button>`).join('')}
           </div>
         </div>
-        <div class="rule-grid">
+        <div class="rule-grid fit-grid" style="--cols:${spec.cols};--rows:${spec.rows};">
           ${items.map(r => `
             <article class="rule-card cat-${r.cat}">
               <div class="rule-card-head">
                 <span class="rule-symbol">${r.symbol}</span>
                 <span class="rule-ko">${r.koSound}</span>
               </div>
-              <h3 style="margin:0;font-size:1.12rem;">${r.title}</h3>
+              <h3 class="rule-title">${r.title}</h3>
               <p class="rule-text">${r.rule}</p>
               <div class="rule-words">
                 ${r.words.map(w => `<button type="button" class="word-chip" data-rw="${w}">🔊 ${w}</button>`).join('')}
@@ -1152,18 +1260,26 @@
             </article>
           `).join('')}
         </div>
+        ${pagerHtml('rules', page, pages)}
       </section>
     `;
 
     mainView.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => { A.sfx('tap'); renderRulesZone(b.dataset.cat); }));
     mainView.querySelectorAll('[data-rw]').forEach(b => b.addEventListener('click', () => { A.sfx('tap'); A.playWord(b.dataset.rw); }));
+    bindPager(mainView, 'rules', pages, () => renderRulesZone(cat));
   }
 
-  // ==================== STICKER MODAL ====================
   function openStickerModal() {
     const unlocked = unlockedStickersCount();
+    const spec = isPortrait() ? { cols: 2, rows: 4 } : { cols: 4, rows: 2 };
+    const per = spec.cols * spec.rows;
+    const pages = Math.ceil(data.stickers.length / per);
+    if (pagerState.stickers >= pages) pagerState.stickers = pages - 1;
+    const page = pagerState.stickers;
     stickerProgress.innerHTML = `<div class="progress-pill">⭐ 현재 별 <strong>${state.stars}개</strong> · 모은 스티커 <strong>${unlocked}/${data.stickers.length}</strong></div>`;
-    stickerGrid.innerHTML = data.stickers.map(s => {
+    stickerGrid.style.setProperty('--cols', spec.cols);
+    stickerGrid.style.setProperty('--rows', spec.rows);
+    stickerGrid.innerHTML = data.stickers.map((s, i) => [s, i]).slice(page * per, page * per + per).map(([s]) => {
       const ok = state.stars >= s.starsNeeded;
       return `
         <div class="sticker-item ${ok ? '' : 'locked'}" data-sw="${ok ? s.word : ''}" style="${ok ? 'cursor:pointer;' : ''}">
@@ -1173,6 +1289,14 @@
         </div>
       `;
     }).join('');
+    let pager = document.getElementById('stickerPager');
+    if (!pager) {
+      pager = document.createElement('div');
+      pager.id = 'stickerPager';
+      stickerGrid.after(pager);
+    }
+    pager.innerHTML = pagerHtml('stickers', page, pages);
+    bindPager(pager, 'stickers', pages, openStickerModal);
     stickerGrid.querySelectorAll('[data-sw]').forEach(el => {
       if (el.dataset.sw) el.addEventListener('click', () => A.playWord(el.dataset.sw));
     });
@@ -1186,9 +1310,28 @@
   closeStickerBtn.addEventListener('click', () => stickerModal.classList.add('hidden'));
   stickerModal.addEventListener('click', (e) => { if (e.target === stickerModal) stickerModal.classList.add('hidden'); });
 
+  // Re-layout when the viewport changes (rotation, browser bars) so paging stays right
+  let lastShape = '';
+  function rerenderForResize() {
+    const shape = (isPortrait() ? 'p' : 'l') + (window.innerHeight < 800 ? 's' : 't');
+    if (shape === lastShape || !data) return;
+    lastShape = shape;
+    if (!stickerModal.classList.contains('hidden')) openStickerModal();
+    if (view === 'lessons') renderLessonsMap();
+    else if (view === 'rules') renderRulesZone(rulesCat || 'all');
+    else if (view === 'blend') {
+      const active = mainView.querySelector('.mode-tab.active');
+      renderBlendZone(active ? active.dataset.m : 'slide');
+    }
+  }
+  let resizeTimer = null;
+  const onResize = () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(rerenderForResize, 150); };
+  window.addEventListener('resize', onResize);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', onResize);
+
   // Register Network-First Service Worker
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=2fit').catch(() => {});
   }
 
   // Boot: load multi-level catalog + Level 1 data
