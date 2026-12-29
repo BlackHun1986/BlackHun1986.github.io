@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#4CAF50" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>곤충 탐험대</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="preload" href="fonts/Jua.woff" as="font" type="font/woff" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="app">
+  <!-- 메인 캔버스 탐험 월드 -->
+  <canvas id="world" aria-label="곤충 탐험 세계"></canvas>
+
+  <!-- 상단 HUD -->
+  <header id="hud" class="hud hidden">
+    <div class="hud-left">
+      <a id="btnHome" class="pill-btn home-btn" href="../" aria-label="우리 아이 앱 허브">
+        <span class="ico">🏠</span><span class="lbl">우리 아이 앱</span>
+      </a>
+      <button id="areaChip" class="area-chip" type="button" aria-label="지역 바꾸기">
+        <span id="areaIcon">🌿</span><span id="areaName">거대한 풀밭</span>
+      </button>
+    </div>
+    <div class="hud-right">
+      <button id="btnMap" class="hud-btn" type="button" aria-label="지도 및 머신">
+        <span class="ico">🗺️</span><small>지도</small>
+      </button>
+      <button id="btnBook" class="hud-btn" type="button" aria-label="곤충 도감">
+        <span class="ico">📒</span><small id="bookCount">0/30</small>
+      </button>
+      <button id="btnQuiz" class="hud-btn" type="button" aria-label="퀴즈와 몸 교실">
+        <span class="ico">🧩</span><small>퀴즈</small>
+      </button>
+      <button id="btnSettings" class="hud-btn" type="button" aria-label="탐험가 및 소리 설정">
+        <span class="ico">⚙️</span><small>설정</small>
+      </button>
+    </div>
+  </header>
+
+  <!-- 좌우 이동 표지판 -->
+  <button id="goLeft" class="edge left hidden" type="button" aria-label="이전 지역으로">
+    <span class="arrow">◀</span><span class="ei"></span><span class="en"></span>
+  </button>
+  <button id="goRight" class="edge right hidden" type="button" aria-label="다음 지역으로">
+    <span class="en"></span><span class="ei"></span><span class="arrow">▶</span>
+  </button>
+
+  <!-- 바닥 힌트 & 알림 배너 -->
+  <div id="hint" class="hint hidden">👆 곤충을 콕 눌러 보세요!</div>
+  <div id="banner" class="banner hidden"></div>
+  <div id="fade" class="fade"></div>
+
+  <!-- =========================================================
+       1. 탐험가 등록 화면 (온보딩)
+       ========================================================= -->
+  <section id="register" class="overlay" role="dialog" aria-label="탐험가 등록">
+    <div class="reg-card">
+      <div class="reg-head">
+        <div class="reg-title">
+          <span class="reg-badge">🔍 곤충 탐험대</span>
+          <h1>탐험가 등록하기</h1>
+        </div>
+        <div class="reg-privacy">🔒 이름·사진은 이 기기 안에만 저장돼요</div>
+      </div>
+
+      <div class="reg-grid">
+        <!-- 왼쪽: 이름 + 남자/여자 선택 + 탐험대원증 미리보기 -->
+        <div class="reg-col reg-left">
+          <div class="field-box">
+            <label for="explorerName" class="field-lbl">1. 탐험가 이름</label>
+            <input id="explorerName" class="name-input" type="text" maxlength="8" placeholder="이름을 써 주세요" autocomplete="off" />
+            <div id="nameChips" class="name-chips">
+              <button type="button" class="chip-btn" data-name="민수">민수</button>
+              <button type="button" class="chip-btn" data-name="지우">지우</button>
+              <button type="button" class="chip-btn" data-name="하준">하준</button>
+              <button type="button" class="chip-btn" data-name="서연">서연</button>
+              <button type="button" class="chip-btn" data-name="도윤">도윤</button>
+              <button type="button" class="chip-btn" data-name="탐험가">탐험가</button>
+            </div>
+          </div>
+
+          <div class="field-box">
+            <div class="field-lbl">2. 탐험가 고르기</div>
+            <div class="gender-row">
+              <button id="pickBoy" type="button" class="gender-btn active" data-gender="boy">
+                <img src="assets/chars/boy.webp" alt="남자 탐험가" />
+                <span>남자 탐험가</span>
+              </button>
+              <button id="pickGirl" type="button" class="gender-btn" data-gender="girl">
+                <img src="assets/chars/girl.webp" alt="여자 탐험가" />
+                <span>여자 탐험가</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 오른쪽: 카메라 얼굴 찍기 + 탐험대원증 미리보기 -->
+        <div class="reg-col reg-right">
+          <div class="field-box cam-box">
+            <div class="field-lbl">3. 내 얼굴 사진 (선택)</div>
+            <div class="cam-stage">
+              <div class="cam-circle" id="camCircle">
+                <video id="camVideo" autoplay playsinline muted class="hidden"></video>
+                <img id="camPreview" alt="등록된 얼굴" class="hidden" />
+                <div id="camDefault" class="cam-default">
+                  <img id="camDefaultChar" src="assets/chars/boy.webp" alt="기본 얼굴" />
+                  <span>기본 얼굴</span>
+                </div>
+                <div id="camCountdown" class="cam-countdown hidden">3</div>
+              </div>
+              <div class="cam-controls">
+                <button id="btnOpenCam" type="button" class="act-btn blue">📷 카메라 켜기</button>
+                <button id="btnShutter" type="button" class="act-btn orange hidden">📸 사진 찍기 (3초)</button>
+                <button id="btnRetake" type="button" class="act-btn blue hidden">🔄 다시 찍기</button>
+                <button id="btnNoPhoto" type="button" class="act-btn soft">😊 사진 없이 하기</button>
+                <p id="camMsg" class="cam-msg">카메라로 내 얼굴을 찍으면 탐험가 얼굴에 쏙 들어가요!</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reg-footer">
+            <div class="id-mini">
+              <div class="id-mini-avatar"><img id="idMiniImg" src="assets/chars/boy.webp" alt="" /></div>
+              <div class="id-mini-info">
+                <small>탐험대원증</small>
+                <strong id="idMiniName">탐험가</strong>
+              </div>
+            </div>
+            <button id="btnRegStart" type="button" class="start-big">🔬 작아작아 머신 출발!</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. 작아작아 머신 축소 인트로 시퀀스
+       ========================================================= -->
+  <section id="intro" class="overlay hidden" role="dialog" aria-label="작아작아 머신 출발">
+    <canvas id="introCanvas"></canvas>
+    <div class="intro-ui">
+      <div id="introCaption" class="intro-caption">작아작아 머신으로 걸어 들어가고 있어요!</div>
+      <button id="btnSkipIntro" type="button" class="pill-btn skip-btn">건너뛰기 ⏭</button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. 곤충 발견 / 상세 설명 카드
+       ========================================================= -->
+  <section id="talk" class="overlay hidden" role="dialog" aria-label="곤충 정보">
+    <div class="talk-card">
+      <div class="talk-left">
+        <div class="talk-badges">
+          <span id="talkNewBadge" class="badge new hidden">✨ 도감 등록!</span>
+          <span id="talkNotInsect" class="badge warn hidden">⭐ 곤충이 아니에요!</span>
+        </div>
+        <div class="talk-art-wrap">
+          <img id="talkImg" alt="" />
+        </div>
+        <div id="talkSafety" class="safety-pill safe">🟢 안전해요</div>
+      </div>
+
+      <div class="talk-right">
+        <div class="talk-head">
+          <div>
+            <div id="talkGreet" class="talk-greet">탐험가님, 새 친구를 찾았어요!</div>
+            <h2 id="talkName">무당벌레</h2>
+          </div>
+          <button id="talkClose" type="button" class="close-btn" aria-label="닫기">✕</button>
+        </div>
+
+        <div id="talkNotReason" class="not-insect-box hidden"></div>
+
+        <div class="fact-grid">
+          <div class="fact-pill"><span>🏡 사는 곳</span><strong id="fHabitat"></strong></div>
+          <div class="fact-pill"><span>☀️ 계절</span><strong id="fSeason"></strong></div>
+          <div class="fact-pill"><span>🍃 먹이</span><strong id="fFood"></strong></div>
+          <div class="fact-pill"><span>📏 크기</span><strong id="fSize"></strong></div>
+        </div>
+
+        <div id="talkFunFact" class="fun-bubble"></div>
+
+        <div class="talk-actions">
+          <button id="btnHearName" type="button" class="act-btn green">🔊 이름 듣기</button>
+          <button id="btnHearFact" type="button" class="act-btn blue">📖 설명 듣기</button>
+          <button id="btnHearSfx" type="button" class="act-btn orange hidden">🎵 자연 소리</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. 지도 & 작아작아 머신 허브
+       ========================================================= -->
+  <section id="map" class="overlay hidden" role="dialog" aria-label="탐험 지도">
+    <div class="panel map-panel">
+      <div class="panel-head">
+        <h2>🗺️ 어디로 탐험할까요?</h2>
+        <div class="head-right">
+          <button id="btnReplayMachine" type="button" class="act-btn soft small">🔬 축소 머신 다시 보기</button>
+          <button class="close-btn" type="button" data-close="map" aria-label="닫기">✕</button>
+        </div>
+      </div>
+      <div id="mapList" class="map-grid"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. 곤충 도감 (페이지네이션 — 스크롤 없음!)
+       ========================================================= -->
+  <section id="book" class="overlay hidden" role="dialog" aria-label="곤충 도감">
+    <div class="panel book-panel">
+      <div class="panel-head">
+        <div class="book-title-wrap">
+          <div class="id-chip">
+            <img id="bookAvatar" src="assets/chars/boy.webp" alt="" />
+            <div>
+              <strong id="bookExplorerName">탐험가</strong>
+              <small id="bookProgress">0 / 30 발견</small>
+            </div>
+          </div>
+          <h2>📒 곤충 도감</h2>
+        </div>
+        <button class="close-btn" type="button" data-close="book" aria-label="닫기">✕</button>
+      </div>
+
+      <div id="bookTabs" class="filter-tabs"></div>
+
+      <div class="book-stage">
+        <button id="bookPrev" type="button" class="page-arrow" aria-label="이전 페이지">◀</button>
+        <div id="bookGrid" class="book-grid"></div>
+        <button id="bookNext" type="button" class="page-arrow" aria-label="다음 페이지">▶</button>
+      </div>
+
+      <div class="book-foot">
+        <span id="bookPageInfo" class="page-info">1 / 5 쪽</span>
+        <button id="btnGrowCelebrate" type="button" class="act-btn orange hidden">🎉 다시 커지기 축하 보기!</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. 퀴즈 & 곤충 몸 교실 (4가지 모드 — 스크롤 없음!)
+       ========================================================= -->
+  <section id="quiz" class="overlay hidden" role="dialog" aria-label="퀴즈와 곤충 몸 교실">
+    <div class="panel quiz-panel">
+      <div class="panel-head">
+        <h2>🧩 곤충 퀴즈 & 몸 교실</h2>
+        <div class="head-right">
+          <span class="star-pill">⭐ <b id="quizStars">0</b></span>
+          <button class="close-btn" type="button" data-close="quiz" aria-label="닫기">✕</button>
+        </div>
+      </div>
+
+      <div class="quiz-tabs" id="quizTabs">
+        <button type="button" class="qtab active" data-qmode="who">❓ 누구일까요?</button>
+        <button type="button" class="qtab" data-qmode="where">🗺️ 어디에 살까요?</button>
+        <button type="button" class="qtab" data-qmode="sound">🎵 소리 맞히기</button>
+        <button type="button" class="qtab" data-qmode="body">🔍 곤충 몸 교실</button>
+      </div>
+
+      <div id="quizBody" class="quiz-body"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. 설정 (소리, 탐험가 바꾸기/사진 다시 찍기)
+       ========================================================= -->
+  <section id="settings" class="overlay hidden" role="dialog" aria-label="설정">
+    <div class="panel small-panel">
+      <div class="panel-head">
+        <h2>⚙️ 탐험가 & 소리 설정</h2>
+        <button class="close-btn" type="button" data-close="settings" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="set-profile">
+        <div class="id-card-big">
+          <div class="id-avatar-lg"><img id="setAvatar" src="assets/chars/boy.webp" alt="" /></div>
+          <div class="id-meta">
+            <span class="id-label">공식 곤충 탐험대원증</span>
+            <strong id="setExplorerName">탐험가</strong>
+            <span id="setStats">발견 0/30 · ⭐ 0</span>
+          </div>
+        </div>
+        <button id="btnEditProfile" type="button" class="act-btn blue full">📷 탐험가 바꾸기 / 사진 다시 찍기</button>
+      </div>
+
+      <div class="set-sound">
+        <button id="btnSoundOn" type="button" class="act-btn green">🔊 소리 켜기</button>
+        <button id="btnSoundOff" type="button" class="act-btn soft">🔇 소리 끄기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. 30마리 모두 발견! "다시 커지기" 축하 화면
+       ========================================================= -->
+  <section id="party" class="overlay hidden" role="dialog" aria-label="탐험 완료 축하">
+    <div class="party-card">
+      <div class="party-top">
+        <div class="party-avatar"><img id="partyAvatar" src="assets/chars/boy.webp" alt="" /></div>
+        <div>
+          <span class="reg-badge">🏆 전설의 곤충 박사</span>
+          <h1 id="partyTitle">30마리 친구를 모두 찾았어요!</h1>
+          <p id="partySub">작아작아 머신이 원래 크기로 돌아왔어요!</p>
+        </div>
+      </div>
+      <div id="partyBadges" class="party-badges"></div>
+      <div class="party-actions">
+        <button id="btnPartyClose" type="button" class="start-big">🌿 계속 탐험하기</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

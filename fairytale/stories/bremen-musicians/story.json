@@ -1,0 +1,1082 @@
+{
+ "id": "bremen-musicians",
+ "title": {
+  "ko": "브레멘 음악대",
+  "en": "The Town Musicians of Bremen"
+ },
+ "source": "그림 형제 옛이야기 (퍼블릭 도메인) 쉽게 다시 씀, 다정한 결말",
+ "cover": "img/cover-sm.webp",
+ "voices": {
+  "engine": "supertonic3",
+  "narrator": {
+   "ko": "F1",
+   "en": "F1"
+  },
+  "roles": {
+   "cat": {
+    "ko": "F3",
+    "en": "F3"
+   },
+   "dog": {
+    "ko": "M3",
+    "en": "M3"
+   },
+   "donkey": {
+    "ko": "M4",
+    "en": "M4"
+   },
+   "robbers": {
+    "ko": "M5",
+    "en": "M5"
+   },
+   "rooster": {
+    "ko": "M1",
+    "en": "M1"
+   }
+  }
+ },
+ "spreads": [
+  {
+   "img": "img/cover.webp",
+   "ko": [
+    "브레멘 음악대"
+   ],
+   "en": [
+    "The Town Musicians of Bremen"
+   ],
+   "title": true,
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-00-995dca33.mp3",
+     "normal": "audio/ko-normal-00-71f7a34e.mp3",
+     "fast": "audio/ko-fast-00-9f7c75da.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-00-363a3993.mp3",
+     "normal": "audio/en-normal-00-17fde398.mp3",
+     "fast": "audio/en-fast-00-d6f3150e.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       1.196
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.196
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.134
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       2.029
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.802
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.75
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p1.webp",
+   "ko": [
+    "오래 일해서 힘이 빠진 당나귀가 길을 떠났어요.",
+    "\"브레멘에 가서 멋진 음악가가 될 거야!\"",
+    "당나귀는 씩씩하게 노래를 흥얼거리며 걸었어요."
+   ],
+   "en": [
+    "An old donkey who could no longer carry heavy loads set off down the road.",
+    "\"I'll go to Bremen and become a great musician!\"",
+    "The donkey walked along bravely, humming a cheerful tune."
+   ],
+   "speakers": [
+    [],
+    [
+     "donkey"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-01-e928b4c1.mp3",
+     "normal": "audio/ko-normal-01-2bf68bce.mp3",
+     "fast": "audio/ko-fast-01-5823e34e.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-01-a53e2d49.mp3",
+     "normal": "audio/en-normal-01-a439c259.mp3",
+     "fast": "audio/en-fast-01-8060e3fd.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.453
+      ],
+      [
+       5.203,
+       8.323
+      ],
+      [
+       9.073,
+       13.126
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.0
+      ],
+      [
+       4.55,
+       7.244
+      ],
+      [
+       7.794,
+       11.656
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.271
+      ],
+      [
+       3.651,
+       5.842
+      ],
+      [
+       6.222,
+       9.352
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       6.166
+      ],
+      [
+       6.916,
+       10.03
+      ],
+      [
+       10.78,
+       15.039
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.421
+      ],
+      [
+       5.971,
+       8.631
+      ],
+      [
+       9.181,
+       12.766
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.538
+      ],
+      [
+       4.918,
+       7.225
+      ],
+      [
+       7.605,
+       10.587
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p2.webp",
+   "ko": [
+    "길에서 풀 죽은 강아지를 만났어요.",
+    "\"이제 빨리 달리지 못해서 슬퍼요.\" 강아지가 귀를 축 늘어뜨렸어요.",
+    "\"나랑 같이 브레멘에서 북을 치자!\" 강아지가 꼬리를 흔들었어요."
+   ],
+   "en": [
+    "Along the way, he met a sad little hound dog.",
+    "\"I can't run fast anymore, so I feel sad,\" said the dog with droopy ears.",
+    "\"Come to Bremen and play the drum with me!\" The dog wagged his tail."
+   ],
+   "speakers": [
+    [],
+    [
+     "dog"
+    ],
+    [
+     "donkey"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-02-ea37f1dd.mp3",
+     "normal": "audio/ko-normal-02-dea4d7ce.mp3",
+     "fast": "audio/ko-fast-02-24481cde.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-02-d3e08b27.mp3",
+     "normal": "audio/en-normal-02-628e8552.mp3",
+     "fast": "audio/en-fast-02-43b75646.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.082
+      ],
+      [
+       3.832,
+       8.646
+      ],
+      [
+       9.396,
+       14.068
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.654
+      ],
+      [
+       3.204,
+       7.189
+      ],
+      [
+       7.739,
+       11.757
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.197
+      ],
+      [
+       2.577,
+       5.908
+      ],
+      [
+       6.288,
+       9.742
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.484
+      ],
+      [
+       4.234,
+       8.713
+      ],
+      [
+       9.463,
+       13.566
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.943
+      ],
+      [
+       3.493,
+       7.444
+      ],
+      [
+       7.994,
+       11.851
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.542
+      ],
+      [
+       2.922,
+       6.205
+      ],
+      [
+       6.585,
+       9.727
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p3.webp",
+   "ko": [
+    "조금 더 가니 턱을 괸 고양이가 앉아 있었어요.",
+    "\"목소리는 고운데, 이제 쥐 잡기가 힘들어졌어요.\"",
+    "\"그럼 우리 음악대에서 노래해 줘!\" 고양이도 기쁘게 따라나섰어요."
+   ],
+   "en": [
+    "A little further on, they saw a cat sitting with her chin in her paws.",
+    "\"My voice is sweet, yet I'm too tired to chase mice.\"",
+    "\"Then sing in our band!\" The cat gladly joined them."
+   ],
+   "speakers": [
+    [],
+    [
+     "cat"
+    ],
+    [
+     "donkey"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-03-a7a82a03.mp3",
+     "normal": "audio/ko-normal-03-a0996f4c.mp3",
+     "fast": "audio/ko-fast-03-81da489e.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-03-dbc16d03.mp3",
+     "normal": "audio/en-normal-03-8f311826.mp3",
+     "fast": "audio/en-fast-03-555c395d.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.573
+      ],
+      [
+       5.323,
+       9.929
+      ],
+      [
+       10.679,
+       15.744
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.028
+      ],
+      [
+       4.578,
+       8.732
+      ],
+      [
+       9.282,
+       13.522
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.259
+      ],
+      [
+       3.639,
+       7.039
+      ],
+      [
+       7.419,
+       10.858
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.703
+      ],
+      [
+       6.453,
+       10.417
+      ],
+      [
+       11.167,
+       14.339
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.01
+      ],
+      [
+       5.56,
+       8.974
+      ],
+      [
+       9.524,
+       12.341
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.233
+      ],
+      [
+       4.613,
+       7.683
+      ],
+      [
+       8.063,
+       10.557
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p4.webp",
+   "ko": [
+    "농장 담장 위에서 수탉이 목청껏 울고 있었어요.",
+    "\"꼬끼오! 나도 멋진 노래를 부르고 싶어요!\"",
+    "네 친구는 나란히 발을 맞추어 브레멘으로 향했어요."
+   ],
+   "en": [
+    "On a farm fence, a rooster was crowing at the top of his lungs.",
+    "\"Cock-a-doodle-doo! I want to sing in a band too!\"",
+    "The four friends marched side by side toward Bremen."
+   ],
+   "speakers": [
+    [],
+    [
+     "rooster"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-04-5f39ec46.mp3",
+     "normal": "audio/ko-normal-04-7762d011.mp3",
+     "fast": "audio/ko-fast-04-e98c6c04.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-04-88e9185e.mp3",
+     "normal": "audio/en-normal-04-9dee967a.mp3",
+     "fast": "audio/en-fast-04-31dcc274.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.082
+      ],
+      [
+       5.832,
+       10.399
+      ],
+      [
+       11.149,
+       15.867
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.573
+      ],
+      [
+       5.123,
+       9.194
+      ],
+      [
+       9.744,
+       13.991
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.736
+      ],
+      [
+       4.116,
+       7.271
+      ],
+      [
+       7.651,
+       11.145
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.273
+      ],
+      [
+       6.023,
+       10.612
+      ],
+      [
+       11.362,
+       15.387
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.663
+      ],
+      [
+       5.213,
+       9.273
+      ],
+      [
+       9.823,
+       13.333
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.89
+      ],
+      [
+       4.27,
+       7.461
+      ],
+      [
+       7.841,
+       10.71
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p5.webp",
+   "ko": [
+    "해가 지고 밤이 되자, 숲속에서 반짝이는 불빛이 보였어요.",
+    "창문 너머로 심술궂은 도둑들이 맛있는 음식을 잔뜩 차려 놓고 있었어요.",
+    "\"우리, 다 같이 멋진 깜짝 공연을 해 볼까?\" 친구들이 고개를 끄덕였어요."
+   ],
+   "en": [
+    "When night fell, they spotted a warm light glowing in the forest.",
+    "Through the window, grumpy robbers sat around a table full of yummy food.",
+    "\"Shall we put on a surprise concert together?\" The friends nodded."
+   ],
+   "speakers": [
+    [],
+    [],
+    [
+     "cat"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-05-8f4b0259.mp3",
+     "normal": "audio/ko-normal-05-8e5ddebf.mp3",
+     "fast": "audio/ko-fast-05-6c5decbe.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-05-304d8c32.mp3",
+     "normal": "audio/en-normal-05-76021a39.mp3",
+     "fast": "audio/en-fast-05-627d7df1.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       6.282
+      ],
+      [
+       7.032,
+       14.406
+      ],
+      [
+       15.156,
+       21.545
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.539
+      ],
+      [
+       6.089,
+       12.574
+      ],
+      [
+       13.124,
+       18.417
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.575
+      ],
+      [
+       4.955,
+       10.367
+      ],
+      [
+       10.747,
+       15.327
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.117
+      ],
+      [
+       5.867,
+       11.844
+      ],
+      [
+       12.594,
+       17.058
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.529
+      ],
+      [
+       5.079,
+       10.269
+      ],
+      [
+       10.819,
+       14.675
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.791
+      ],
+      [
+       4.171,
+       8.443
+      ],
+      [
+       8.823,
+       12.08
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p6.webp",
+   "ko": [
+    "당나귀 위에 강아지, 그 위에 고양이, 맨 위에 수탉이 올라섰어요.",
+    "히잉! 멍멍! 야옹! 꼬끼오! 네 친구가 한꺼번에 큰 소리로 노래했어요.",
+    "창문 밖 커다란 그림자에 도둑들이 깜짝 놀랐어요."
+   ],
+   "en": [
+    "The dog stood on the donkey, the cat on the dog, and the rooster on top.",
+    "Hee-haw! Woof! Meow! Cock-a-doodle-doo! They all sang at once.",
+    "Seeing the huge shadow outside the window, the robbers jumped in surprise."
+   ],
+   "speakers": [
+    [],
+    [],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-06-e85f9382.mp3",
+     "normal": "audio/ko-normal-06-9cf9f488.mp3",
+     "fast": "audio/ko-fast-06-34c0db28.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-06-23d54b98.mp3",
+     "normal": "audio/en-normal-06-460bf313.mp3",
+     "fast": "audio/en-fast-06-1374cbe7.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       7.246
+      ],
+      [
+       7.996,
+       18.696
+      ],
+      [
+       19.446,
+       24.45
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       6.436
+      ],
+      [
+       6.986,
+       16.629
+      ],
+      [
+       17.179,
+       21.546
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       5.254
+      ],
+      [
+       5.634,
+       13.307
+      ],
+      [
+       13.687,
+       17.22
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       6.039
+      ],
+      [
+       6.789,
+       15.709
+      ],
+      [
+       16.459,
+       22.579
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.44
+      ],
+      [
+       5.99,
+       13.93
+      ],
+      [
+       14.48,
+       19.858
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.553
+      ],
+      [
+       4.933,
+       11.499
+      ],
+      [
+       11.879,
+       16.541
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p7.webp",
+   "ko": [
+    "\"으악! 숲속에 커다란 음악 괴물이 나타났어!\"",
+    "도둑들은 뒤도 돌아보지 않고 숲 밖으로 후다닥 도망쳐 버렸어요.",
+    "네 친구는 따뜻한 집 안에서 맛있는 저녁을 나누어 먹었어요."
+   ],
+   "en": [
+    "\"Yikes! A giant singing monster is outside!\"",
+    "Without looking back, the robbers dashed away out of the forest.",
+    "The four friends went inside and shared a warm, delicious supper."
+   ],
+   "speakers": [
+    [
+     "robbers"
+    ],
+    [],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-07-7917e246.mp3",
+     "normal": "audio/ko-normal-07-af27ee63.mp3",
+     "fast": "audio/ko-fast-07-e6dae959.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-07-ea93963d.mp3",
+     "normal": "audio/en-normal-07-574595c8.mp3",
+     "fast": "audio/en-fast-07-8424e516.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.478
+      ],
+      [
+       6.228,
+       11.382
+      ],
+      [
+       12.132,
+       18.251
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.704
+      ],
+      [
+       5.254,
+       10.937
+      ],
+      [
+       11.487,
+       16.946
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.905
+      ],
+      [
+       4.285,
+       8.821
+      ],
+      [
+       9.201,
+       13.654
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.813
+      ],
+      [
+       5.563,
+       10.479
+      ],
+      [
+       11.229,
+       16.755
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.27
+      ],
+      [
+       4.82,
+       9.177
+      ],
+      [
+       9.727,
+       14.852
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.657
+      ],
+      [
+       4.037,
+       7.562
+      ],
+      [
+       7.942,
+       11.958
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p8.webp",
+   "ko": [
+    "아늑한 숲속 집이 네 친구의 마음에 쏙 들었어요.",
+    "\"여기가 바로 우리만의 브레멘이야!\"",
+    "네 친구는 매일 즐겁게 연주하며 사이좋게 살았답니다."
+   ],
+   "en": [
+    "The cozy forest house felt just right for the four friends.",
+    "\"This is our very own Bremen!\"",
+    "Every day they played joyful music and lived happily together."
+   ],
+   "speakers": [
+    [],
+    [
+     "rooster"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-08-1eec0b78.mp3",
+     "normal": "audio/ko-normal-08-a4a793e5.mp3",
+     "fast": "audio/ko-fast-08-9d1a836d.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-08-6ba06dd6.mp3",
+     "normal": "audio/en-normal-08-549d828a.mp3",
+     "fast": "audio/en-fast-08-33f3d79f.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.083
+      ],
+      [
+       4.833,
+       7.548
+      ],
+      [
+       8.298,
+       13.601
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.619
+      ],
+      [
+       5.169,
+       7.468
+      ],
+      [
+       8.018,
+       12.687
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.766
+      ],
+      [
+       4.146,
+       6.035
+      ],
+      [
+       6.415,
+       10.307
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.939
+      ],
+      [
+       5.689,
+       7.574
+      ],
+      [
+       8.324,
+       13.276
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.027
+      ],
+      [
+       4.577,
+       6.196
+      ],
+      [
+       6.746,
+       11.104
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.514
+      ],
+      [
+       3.894,
+       5.242
+      ],
+      [
+       5.622,
+       9.271
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

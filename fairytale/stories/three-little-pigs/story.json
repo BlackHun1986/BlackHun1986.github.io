@@ -1,0 +1,1080 @@
+{
+ "id": "three-little-pigs",
+ "title": {
+  "ko": "아기 돼지 삼형제",
+  "en": "The Three Little Pigs"
+ },
+ "source": "영국 옛이야기 (퍼블릭 도메인) 쉽게 다시 씀, 다정한 결말",
+ "cover": "img/cover-sm.webp",
+ "voices": {
+  "engine": "supertonic3",
+  "narrator": {
+   "ko": "F1",
+   "en": "F1"
+  },
+  "roles": {
+   "pig1": {
+    "ko": "M1",
+    "en": "M1"
+   },
+   "pig2": {
+    "ko": "M2",
+    "en": "M2"
+   },
+   "pig3": {
+    "ko": "M3",
+    "en": "M3"
+   },
+   "pigs": {
+    "ko": "F2",
+    "en": "F2"
+   },
+   "wolf": {
+    "ko": "M5",
+    "en": "M5"
+   }
+  }
+ },
+ "spreads": [
+  {
+   "img": "img/cover.webp",
+   "ko": [
+    "아기 돼지 삼형제"
+   ],
+   "en": [
+    "The Three Little Pigs"
+   ],
+   "title": true,
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-00-e069d156.mp3",
+     "normal": "audio/ko-normal-00-ad6f57ab.mp3",
+     "fast": "audio/ko-fast-00-16115c17.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-00-8f26dedb.mp3",
+     "normal": "audio/en-normal-00-681eeef3.mp3",
+     "fast": "audio/en-fast-00-7b1d2fae.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       1.573
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.317
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.335
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       1.541
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.405
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.323
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p1.webp",
+   "ko": [
+    "푸른 들판에 아기 돼지 삼형제가 살았어요.",
+    "이제 각자 멋진 집을 짓기로 했어요.",
+    "\"우리 힘으로 예쁜 집을 지어 보자!\" 삼형제가 신나게 출발했어요."
+   ],
+   "en": [
+    "Three little pigs lived in a sunny green meadow.",
+    "It was time for each pig to build a house of his own.",
+    "\"Let's build our own cozy houses!\" they cheered and set off."
+   ],
+   "speakers": [
+    [],
+    [],
+    [
+     "pigs"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-01-32d1b157.mp3",
+     "normal": "audio/ko-normal-01-87988239.mp3",
+     "fast": "audio/ko-fast-01-71546e53.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-01-d4f95756.mp3",
+     "normal": "audio/en-normal-01-9876e781.mp3",
+     "fast": "audio/en-fast-01-6c22c54c.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.072
+      ],
+      [
+       4.822,
+       7.902
+      ],
+      [
+       8.652,
+       13.779
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.668
+      ],
+      [
+       4.218,
+       6.949
+      ],
+      [
+       7.499,
+       11.798
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.968
+      ],
+      [
+       3.348,
+       5.385
+      ],
+      [
+       5.765,
+       9.134
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.577
+      ],
+      [
+       4.327,
+       8.253
+      ],
+      [
+       9.003,
+       12.577
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.366
+      ],
+      [
+       3.916,
+       7.299
+      ],
+      [
+       7.849,
+       10.976
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.61
+      ],
+      [
+       2.99,
+       5.695
+      ],
+      [
+       6.075,
+       8.561
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p2.webp",
+   "ko": [
+    "첫째 돼지는 노란 지푸라기로 뚝딱뚝딱 집을 지었어요.",
+    "\"빨리 지었으니 이제 실컷 놀아야지!\"",
+    "둘째 돼지는 나뭇가지로 금세 집을 만들고 콧노래를 불렀어요."
+   ],
+   "en": [
+    "The first little pig quickly built a house out of yellow straw.",
+    "\"All done! Now I can play all day!\"",
+    "The second little pig made a house of sticks and hummed a happy tune."
+   ],
+   "speakers": [
+    [],
+    [
+     "pig1"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-02-b8c3a399.mp3",
+     "normal": "audio/ko-normal-02-da35fb9e.mp3",
+     "fast": "audio/ko-fast-02-5e3372e8.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-02-ef9421a0.mp3",
+     "normal": "audio/en-normal-02-ca7902e1.mp3",
+     "fast": "audio/en-fast-02-e2966fcf.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.42
+      ],
+      [
+       6.17,
+       9.141
+      ],
+      [
+       9.891,
+       15.021
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.137
+      ],
+      [
+       5.687,
+       8.292
+      ],
+      [
+       8.842,
+       14.617
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.298
+      ],
+      [
+       4.678,
+       6.62
+      ],
+      [
+       7.0,
+       11.765
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.893
+      ],
+      [
+       5.643,
+       8.703
+      ],
+      [
+       9.453,
+       14.827
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.39
+      ],
+      [
+       4.94,
+       7.393
+      ],
+      [
+       7.943,
+       12.762
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.589
+      ],
+      [
+       3.969,
+       6.066
+      ],
+      [
+       6.446,
+       10.478
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p3.webp",
+   "ko": [
+    "셋째 돼지는 빨간 벽돌을 차곡차곡 쌓았어요.",
+    "이마에 땀이 송골송골 맺혔지만 쉬지 않았어요.",
+    "\"시간이 걸려도 튼튼한 집이 제일 좋아!\" 셋째 돼지가 웃었어요."
+   ],
+   "en": [
+    "The third little pig stacked red bricks carefully, one by one.",
+    "Drops of sweat rolled down his brow, yet he kept working.",
+    "\"It takes time, but a strong house is the best!\" he smiled."
+   ],
+   "speakers": [
+    [],
+    [],
+    [
+     "pig3"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-03-f30a293e.mp3",
+     "normal": "audio/ko-normal-03-cc18132d.mp3",
+     "fast": "audio/ko-fast-03-a98fd46c.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-03-e36d7f2e.mp3",
+     "normal": "audio/en-normal-03-ea1f50a4.mp3",
+     "fast": "audio/en-fast-03-b9e035e7.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.865
+      ],
+      [
+       5.615,
+       9.972
+      ],
+      [
+       10.722,
+       15.12
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.175
+      ],
+      [
+       4.725,
+       8.515
+      ],
+      [
+       9.065,
+       12.878
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.574
+      ],
+      [
+       3.954,
+       7.136
+      ],
+      [
+       7.516,
+       10.881
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.974
+      ],
+      [
+       5.724,
+       9.687
+      ],
+      [
+       10.437,
+       14.283
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.686
+      ],
+      [
+       5.236,
+       8.816
+      ],
+      [
+       9.366,
+       12.768
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.865
+      ],
+      [
+       4.245,
+       7.319
+      ],
+      [
+       7.699,
+       10.718
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p4.webp",
+   "ko": [
+    "어느 날, 배고픈 늑대가 첫째 돼지 집에 찾아왔어요.",
+    "\"후우, 후우! 집을 날려 버릴 테다!\" 늑대가 크게 바람을 불었어요.",
+    "지푸라기 집이 팔랑팔랑 날아가자, 첫째 돼지는 둘째 집으로 쏜살같이 달렸어요."
+   ],
+   "en": [
+    "One day, a hungry wolf came to the first pig's straw house.",
+    "\"Huff, puff! I will blow your house down!\" the wolf blew hard.",
+    "The straw house flew away, and the first pig raced to his brother's house."
+   ],
+   "speakers": [
+    [],
+    [
+     "wolf"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-04-387411c9.mp3",
+     "normal": "audio/ko-normal-04-daa80df3.mp3",
+     "fast": "audio/ko-fast-04-9264b85a.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-04-55943ddc.mp3",
+     "normal": "audio/en-normal-04-2faa2469.mp3",
+     "fast": "audio/en-fast-04-e7e14f96.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.573
+      ],
+      [
+       6.323,
+       12.628
+      ],
+      [
+       13.378,
+       22.236
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.883
+      ],
+      [
+       5.433,
+       10.754
+      ],
+      [
+       11.304,
+       18.815
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.924
+      ],
+      [
+       4.304,
+       8.983
+      ],
+      [
+       9.363,
+       15.676
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.676
+      ],
+      [
+       5.426,
+       10.412
+      ],
+      [
+       11.162,
+       16.849
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.255
+      ],
+      [
+       4.805,
+       9.396
+      ],
+      [
+       9.946,
+       14.902
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.522
+      ],
+      [
+       3.902,
+       7.656
+      ],
+      [
+       8.036,
+       12.224
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p5.webp",
+   "ko": [
+    "늑대가 둘째 돼지의 나무 집 앞에서도 바람을 크게 불었어요.",
+    "\"으악, 집이 흔들려! 셋째 집으로 가자!\"",
+    "나뭇가지 집도 와르르 무너져, 두 형제는 셋째의 벽돌 집으로 달려갔어요."
+   ],
+   "en": [
+    "The wolf puffed his big cheeks at the house of sticks too.",
+    "\"Oh no, it's shaking! Let's run to our brother's house!\"",
+    "The stick house tumbled down, and both pigs hurried to the brick house."
+   ],
+   "speakers": [
+    [],
+    [
+     "pig2"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-05-e4040a0b.mp3",
+     "normal": "audio/ko-normal-05-774ab0c2.mp3",
+     "fast": "audio/ko-fast-05-e4a58187.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-05-d978a567.mp3",
+     "normal": "audio/en-normal-05-e605a652.mp3",
+     "fast": "audio/en-fast-05-a3636f08.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       6.146
+      ],
+      [
+       6.896,
+       11.331
+      ],
+      [
+       12.081,
+       17.896
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.579
+      ],
+      [
+       6.129,
+       9.833
+      ],
+      [
+       10.383,
+       16.875
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.561
+      ],
+      [
+       4.941,
+       8.136
+      ],
+      [
+       8.516,
+       13.994
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.331
+      ],
+      [
+       5.081,
+       9.254
+      ],
+      [
+       10.004,
+       15.592
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.816
+      ],
+      [
+       4.366,
+       8.256
+      ],
+      [
+       8.806,
+       13.773
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.252
+      ],
+      [
+       3.631,
+       6.688
+      ],
+      [
+       7.068,
+       11.077
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p6.webp",
+   "ko": [
+    "늑대가 벽돌 집 앞에서 얼굴이 빨개지도록 바람을 불었어요.",
+    "\"후우! 어라, 왜 꼼짝도 안 하지?\"",
+    "벽돌 집은 끄떡도 하지 않았고, 늑대는 숨이 찼어요."
+   ],
+   "en": [
+    "At the brick house, the wolf blew until his face turned bright red.",
+    "\"Huff! Hey, why won't this house budge?\"",
+    "The brick house did not move an inch, and the wolf ran out of breath."
+   ],
+   "speakers": [
+    [],
+    [
+     "wolf"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-06-b8e7f1a2.mp3",
+     "normal": "audio/ko-normal-06-b3f7795c.mp3",
+     "fast": "audio/ko-fast-06-7b6c24a1.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-06-7c49c23d.mp3",
+     "normal": "audio/en-normal-06-896f32da.mp3",
+     "fast": "audio/en-fast-06-8a67f693.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       6.479
+      ],
+      [
+       7.229,
+       10.696
+      ],
+      [
+       11.446,
+       16.246
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.529
+      ],
+      [
+       6.079,
+       9.169
+      ],
+      [
+       9.719,
+       13.932
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.498
+      ],
+      [
+       4.878,
+       7.486
+      ],
+      [
+       7.865,
+       11.216
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.356
+      ],
+      [
+       6.106,
+       8.962
+      ],
+      [
+       9.712,
+       15.007
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.802
+      ],
+      [
+       5.352,
+       7.876
+      ],
+      [
+       8.426,
+       12.822
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.017
+      ],
+      [
+       4.397,
+       6.548
+      ],
+      [
+       6.928,
+       10.801
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p7.webp",
+   "ko": [
+    "늑대는 지붕 위로 올라가 굴뚝을 들여다보았어요.",
+    "그런데 굴뚝에서 뜨거운 수프 김이 푹 올라와 늑대 코가 간지러웠어요.",
+    "\"에취! 아야야, 다시는 안 올게!\" 늑대는 멀리 숲속으로 도망쳤어요."
+   ],
+   "en": [
+    "The wolf climbed onto the roof and peeked down the chimney.",
+    "Warm steam from a big soup pot tickled his nose right away.",
+    "\"Achoo! Ouch, I'll never come back!\" The wolf ran far into the woods."
+   ],
+   "speakers": [
+    [],
+    [],
+    [
+     "wolf"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-07-70677cdc.mp3",
+     "normal": "audio/ko-normal-07-fa13c3a9.mp3",
+     "fast": "audio/ko-fast-07-d2f3a197.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-07-a3e43267.mp3",
+     "normal": "audio/en-normal-07-a729dc34.mp3",
+     "fast": "audio/en-fast-07-3e206064.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.802
+      ],
+      [
+       5.552,
+       12.345
+      ],
+      [
+       13.095,
+       19.582
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.191
+      ],
+      [
+       4.741,
+       10.959
+      ],
+      [
+       11.509,
+       17.114
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.514
+      ],
+      [
+       3.894,
+       9.051
+      ],
+      [
+       9.431,
+       14.041
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.414
+      ],
+      [
+       5.164,
+       9.961
+      ],
+      [
+       10.711,
+       16.116
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.936
+      ],
+      [
+       4.486,
+       8.752
+      ],
+      [
+       9.302,
+       14.09
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.092
+      ],
+      [
+       3.472,
+       6.991
+      ],
+      [
+       7.371,
+       11.464
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p8.webp",
+   "ko": [
+    "\"셋째야, 정말 고마워!\" 두 형제가 셋째를 꼭 안아 주었어요.",
+    "아기 돼지 삼형제는 튼튼한 벽돌 집에서 따뜻한 수프를 나누어 먹었어요.",
+    "그 뒤로 삼형제는 힘을 합쳐 오래오래 행복하게 살았답니다."
+   ],
+   "en": [
+    "\"Thank you so much, little brother!\" the two pigs hugged him tight.",
+    "Inside the cozy brick house, the three pigs shared warm soup together.",
+    "From that day on, they worked together and lived happily ever after."
+   ],
+   "speakers": [
+    [
+     "pig1"
+    ],
+    [],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-08-bee8d0b8.mp3",
+     "normal": "audio/ko-normal-08-50c39065.mp3",
+     "fast": "audio/ko-fast-08-9a93de60.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-08-c80f7607.mp3",
+     "normal": "audio/en-normal-08-f8e33ebc.mp3",
+     "fast": "audio/en-fast-08-ac71879a.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.09
+      ],
+      [
+       5.84,
+       11.401
+      ],
+      [
+       12.151,
+       17.747
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.452
+      ],
+      [
+       5.002,
+       11.367
+      ],
+      [
+       11.917,
+       16.84
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.644
+      ],
+      [
+       4.024,
+       9.286
+      ],
+      [
+       9.666,
+       13.556
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.259
+      ],
+      [
+       5.009,
+       10.585
+      ],
+      [
+       11.335,
+       16.82
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.737
+      ],
+      [
+       4.287,
+       9.317
+      ],
+      [
+       9.867,
+       14.684
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.245
+      ],
+      [
+       3.625,
+       7.689
+      ],
+      [
+       8.069,
+       12.03
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

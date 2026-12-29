@@ -1,0 +1,1078 @@
+{
+ "id": "golden-axe",
+ "title": {
+  "ko": "금도끼 은도끼",
+  "en": "The Honest Woodcutter"
+ },
+ "source": "이솝 우화·한국 전래동화 (퍼블릭 도메인) 쉽게 다시 씀",
+ "cover": "img/cover-sm.webp",
+ "voices": {
+  "engine": "supertonic3",
+  "narrator": {
+   "ko": "F1",
+   "en": "F1"
+  },
+  "roles": {
+   "greedy": {
+    "ko": "M5",
+    "en": "M5"
+   },
+   "spirit": {
+    "ko": "M4",
+    "en": "M4"
+   },
+   "woodcutter": {
+    "ko": "M3",
+    "en": "M3"
+   }
+  }
+ },
+ "spreads": [
+  {
+   "img": "img/cover.webp",
+   "ko": [
+    "금도끼 은도끼"
+   ],
+   "en": [
+    "The Honest Woodcutter"
+   ],
+   "title": true,
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-00-38660c49.mp3",
+     "normal": "audio/ko-normal-00-3952908e.mp3",
+     "fast": "audio/ko-fast-00-90b96035.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-00-a6af0208.mp3",
+     "normal": "audio/en-normal-00-80d86db5.mp3",
+     "fast": "audio/en-fast-00-057a3f3a.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       1.457
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.37
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.272
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       1.439
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.346
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.266
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p1.webp",
+   "ko": [
+    "깊은 숲속에 마음씨 착한 나무꾼이 살았어요.",
+    "어느 날 연못가에서 나무를 하다가, 아차! 쇠도끼가 물에 풍덩 빠졌어요.",
+    "\"어쩌지? 하나뿐인 내 도끼인데!\" 나무꾼이 시무룩하게 앉았어요."
+   ],
+   "en": [
+    "A kind-hearted woodcutter lived near a quiet forest.",
+    "One day by a clear pond, splash! His iron axe slipped into the water.",
+    "\"Oh no! That was my only axe!\" He sat down looking sad."
+   ],
+   "speakers": [
+    [],
+    [],
+    [
+     "woodcutter"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-01-16d3d606.mp3",
+     "normal": "audio/ko-normal-01-7c5c9909.mp3",
+     "fast": "audio/ko-fast-01-87a3b6b8.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-01-728f19a1.mp3",
+     "normal": "audio/en-normal-01-de9bbb78.mp3",
+     "fast": "audio/en-fast-01-d9a5cb5b.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.876
+      ],
+      [
+       5.626,
+       12.697
+      ],
+      [
+       13.447,
+       18.797
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.203
+      ],
+      [
+       4.753,
+       10.393
+      ],
+      [
+       10.943,
+       15.722
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.409
+      ],
+      [
+       3.789,
+       10.261
+      ],
+      [
+       10.641,
+       14.461
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.255
+      ],
+      [
+       5.005,
+       11.624
+      ],
+      [
+       12.374,
+       16.277
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.669
+      ],
+      [
+       4.219,
+       10.151
+      ],
+      [
+       10.701,
+       14.175
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.015
+      ],
+      [
+       3.395,
+       8.316
+      ],
+      [
+       8.696,
+       11.881
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p2.webp",
+   "ko": [
+    "그때 연못 물결이 반짝이더니 흰 수염의 산신령님이 나타났어요.",
+    "산신령님이 번쩍번쩍 빛나는 금도끼를 들어 올리며 물었어요.",
+    "\"이 금도끼가 네 도끼냐?\""
+   ],
+   "en": [
+    "Suddenly the pond sparkled, and a gentle white-bearded spirit rose up.",
+    "Holding up a shining golden axe, the spirit asked kindly,",
+    "\"Is this golden axe yours?\""
+   ],
+   "speakers": [
+    [],
+    [],
+    [
+     "spirit"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-02-e767f4e0.mp3",
+     "normal": "audio/ko-normal-02-2d89d4d2.mp3",
+     "fast": "audio/ko-fast-02-bb3787a5.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-02-1d6108e9.mp3",
+     "normal": "audio/en-normal-02-23d36eaf.mp3",
+     "fast": "audio/en-fast-02-53a8cf1f.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       7.021
+      ],
+      [
+       7.771,
+       12.693
+      ],
+      [
+       13.443,
+       14.98
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       6.226
+      ],
+      [
+       6.776,
+       12.675
+      ],
+      [
+       13.225,
+       14.565
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       5.12
+      ],
+      [
+       5.5,
+       10.496
+      ],
+      [
+       10.876,
+       12.099
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       6.348
+      ],
+      [
+       7.098,
+       11.795
+      ],
+      [
+       12.545,
+       14.067
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.453
+      ],
+      [
+       6.003,
+       10.082
+      ],
+      [
+       10.632,
+       11.956
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.624
+      ],
+      [
+       5.004,
+       8.492
+      ],
+      [
+       8.872,
+       10.077
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p3.webp",
+   "ko": [
+    "나무꾼은 고개를 저으며 솔직하게 대답했어요.",
+    "\"아니에요, 산신령님. 제 도끼는 낡은 쇠도끼예요.\"",
+    "산신령님은 다시 물속으로 들어가더니 이번에는 은도끼를 가져왔어요."
+   ],
+   "en": [
+    "The woodcutter shook his head and answered honestly.",
+    "\"No, kind spirit. My axe is just an old iron one.\"",
+    "The spirit dipped back into the pond and brought up a silver axe."
+   ],
+   "speakers": [
+    [],
+    [
+     "woodcutter"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-03-947a3cac.mp3",
+     "normal": "audio/ko-normal-03-7de1d237.mp3",
+     "fast": "audio/ko-fast-03-7a98fb76.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-03-c481c8ae.mp3",
+     "normal": "audio/en-normal-03-703169f6.mp3",
+     "fast": "audio/en-fast-03-b071c531.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.307
+      ],
+      [
+       5.057,
+       9.34
+      ],
+      [
+       10.09,
+       17.055
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.816
+      ],
+      [
+       4.366,
+       8.2
+      ],
+      [
+       8.75,
+       14.906
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.987
+      ],
+      [
+       3.367,
+       6.49
+      ],
+      [
+       6.87,
+       11.823
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.14
+      ],
+      [
+       4.89,
+       8.674
+      ],
+      [
+       9.424,
+       14.592
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.567
+      ],
+      [
+       4.117,
+       7.508
+      ],
+      [
+       8.058,
+       12.595
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.955
+      ],
+      [
+       3.335,
+       6.126
+      ],
+      [
+       6.506,
+       10.102
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p4.webp",
+   "ko": [
+    "\"그럼 이 은도끼가 네 도끼냐?\" 산신령님이 물었어요.",
+    "\"그것도 제 것이 아니에요. 제 도끼는 평범한 쇠도끼예요.\"",
+    "세 번째로 낡은 쇠도끼가 나오자 나무꾼의 얼굴이 환해졌어요."
+   ],
+   "en": [
+    "\"Then is this silver axe yours?\" asked the spirit.",
+    "\"No, that isn't mine either. Mine is a plain iron axe.\"",
+    "When the spirit held up the old iron axe, the woodcutter's face lit up."
+   ],
+   "speakers": [
+    [
+     "spirit"
+    ],
+    [
+     "woodcutter"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-04-94ea0d2c.mp3",
+     "normal": "audio/ko-normal-04-563bb1bd.mp3",
+     "fast": "audio/ko-fast-04-9b00712e.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-04-e3b11edc.mp3",
+     "normal": "audio/en-normal-04-e34148c0.mp3",
+     "fast": "audio/en-fast-04-75f41074.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.132
+      ],
+      [
+       4.882,
+       9.5
+      ],
+      [
+       10.25,
+       17.275
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.46
+      ],
+      [
+       4.01,
+       8.162
+      ],
+      [
+       8.712,
+       14.718
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.046
+      ],
+      [
+       3.426,
+       6.757
+      ],
+      [
+       7.137,
+       12.125
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.324
+      ],
+      [
+       4.074,
+       7.743
+      ],
+      [
+       8.493,
+       13.831
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.997
+      ],
+      [
+       3.547,
+       6.716
+      ],
+      [
+       7.266,
+       11.882
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.632
+      ],
+      [
+       3.012,
+       5.774
+      ],
+      [
+       6.154,
+       9.955
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p5.webp",
+   "ko": [
+    "\"맞아요! 바로 저 쇠도끼예요! 감사합니다!\"",
+    "\"정직한 마음이 참 예쁘구나. 세 도끼를 모두 가지렴.\"",
+    "나무꾼은 금도끼와 은도끼, 쇠도끼를 품에 안고 기쁘게 집으로 돌아갔어요."
+   ],
+   "en": [
+    "\"Yes! That is my iron axe! Thank you so much!\"",
+    "\"Your honest heart is wonderful. Take all three axes as a gift.\"",
+    "The woodcutter hugged all three axes and walked home happily."
+   ],
+   "speakers": [
+    [
+     "woodcutter"
+    ],
+    [
+     "spirit"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-05-0e9603ed.mp3",
+     "normal": "audio/ko-normal-05-711e70dd.mp3",
+     "fast": "audio/ko-fast-05-bf00b04c.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-05-bdb7b8bd.mp3",
+     "normal": "audio/en-normal-05-2c74e683.mp3",
+     "fast": "audio/en-fast-05-113781e3.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.678
+      ],
+      [
+       5.428,
+       10.964
+      ],
+      [
+       11.714,
+       19.717
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.11
+      ],
+      [
+       4.66,
+       9.378
+      ],
+      [
+       9.928,
+       17.086
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.427
+      ],
+      [
+       3.807,
+       7.677
+      ],
+      [
+       8.057,
+       14.119
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.534
+      ],
+      [
+       5.284,
+       10.18
+      ],
+      [
+       10.93,
+       15.593
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.997
+      ],
+      [
+       4.546,
+       8.709
+      ],
+      [
+       9.259,
+       13.373
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.233
+      ],
+      [
+       3.613,
+       7.164
+      ],
+      [
+       7.544,
+       10.925
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p6.webp",
+   "ko": [
+    "이 이야기를 들은 욕심쟁이 이웃이 연못으로 달려갔어요.",
+    "일부러 자기 도끼를 물에 풍덩 던지고는 거짓으로 울상을 지었어요.",
+    "\"아이고, 내 도끼가 빠졌네! 산신령님 나와 주세요!\""
+   ],
+   "en": [
+    "A greedy neighbor heard the tale and hurried to the pond.",
+    "He tossed his own axe into the water on purpose and pretended to cry.",
+    "\"Oh dear, I lost my axe! Please come out, spirit!\""
+   ],
+   "speakers": [
+    [],
+    [],
+    [
+     "greedy"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-06-62492e26.mp3",
+     "normal": "audio/ko-normal-06-214d29b1.mp3",
+     "fast": "audio/ko-fast-06-9c9a7432.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-06-05567a25.mp3",
+     "normal": "audio/en-normal-06-4fc854d6.mp3",
+     "fast": "audio/en-fast-06-f347efec.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.516
+      ],
+      [
+       6.266,
+       11.623
+      ],
+      [
+       12.373,
+       18.593
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.734
+      ],
+      [
+       5.284,
+       11.039
+      ],
+      [
+       11.589,
+       16.981
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.026
+      ],
+      [
+       4.406,
+       9.126
+      ],
+      [
+       9.506,
+       13.881
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.505
+      ],
+      [
+       5.255,
+       10.964
+      ],
+      [
+       11.714,
+       17.266
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.973
+      ],
+      [
+       4.523,
+       9.611
+      ],
+      [
+       10.161,
+       14.911
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.28
+      ],
+      [
+       3.66,
+       7.741
+      ],
+      [
+       8.121,
+       11.994
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p7.webp",
+   "ko": [
+    "산신령님이 금도끼를 보여 주자 욕심쟁이가 냉큼 소리쳤어요.",
+    "\"네! 그 금도끼도, 은도끼도 다 제 거예요!\"",
+    "\"거짓말은 나쁜 것이란다.\" 산신령님이 고개를 저으며 물속으로 사라졌어요."
+   ],
+   "en": [
+    "The moment the spirit showed the golden axe, the greedy man shouted,",
+    "\"Yes! That golden axe and the silver one are both mine!\"",
+    "\"Telling lies is not right,\" said the spirit, shaking his head and vanishing."
+   ],
+   "speakers": [
+    [],
+    [
+     "greedy"
+    ],
+    [
+     "spirit"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-07-3d9bc2c9.mp3",
+     "normal": "audio/ko-normal-07-62266078.mp3",
+     "fast": "audio/ko-fast-07-c1d387de.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-07-5ec64f6f.mp3",
+     "normal": "audio/en-normal-07-7378f908.mp3",
+     "fast": "audio/en-fast-07-a7855c4a.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.474
+      ],
+      [
+       6.224,
+       10.697
+      ],
+      [
+       11.447,
+       17.849
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.93
+      ],
+      [
+       6.48,
+       10.499
+      ],
+      [
+       11.049,
+       16.703
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       5.055
+      ],
+      [
+       5.435,
+       8.768
+      ],
+      [
+       9.148,
+       13.774
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.615
+      ],
+      [
+       6.365,
+       11.517
+      ],
+      [
+       12.267,
+       17.864
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.334
+      ],
+      [
+       5.884,
+       10.523
+      ],
+      [
+       11.073,
+       15.916
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.281
+      ],
+      [
+       4.661,
+       8.495
+      ],
+      [
+       8.876,
+       12.84
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p8.webp",
+   "ko": [
+    "욕심쟁이는 금도끼도 못 얻고 부끄러워 얼굴이 빨개졌어요.",
+    "\"에휴, 욕심부리지 말고 정직하게 살아야겠어.\"",
+    "마을 사람들은 착한 나무꾼처럼 늘 정직하게 살기로 약속했답니다."
+   ],
+   "en": [
+    "The greedy neighbor got nothing at all and blushed with shame.",
+    "\"Sigh, I should stop being greedy and be honest from now on.\"",
+    "Everyone in the village promised to live honestly like the kind woodcutter."
+   ],
+   "speakers": [
+    [],
+    [
+     "greedy"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-08-f483fb77.mp3",
+     "normal": "audio/ko-normal-08-8139dd7c.mp3",
+     "fast": "audio/ko-fast-08-f0eba299.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-08-dd85ed90.mp3",
+     "normal": "audio/en-normal-08-d1720800.mp3",
+     "fast": "audio/en-fast-08-1ba7dd42.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.145
+      ],
+      [
+       5.895,
+       10.242
+      ],
+      [
+       10.992,
+       16.986
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.595
+      ],
+      [
+       6.145,
+       10.038
+      ],
+      [
+       10.588,
+       16.835
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.666
+      ],
+      [
+       5.046,
+       8.332
+      ],
+      [
+       8.712,
+       13.932
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.827
+      ],
+      [
+       5.577,
+       10.314
+      ],
+      [
+       11.064,
+       17.002
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.439
+      ],
+      [
+       4.989,
+       9.201
+      ],
+      [
+       9.751,
+       15.043
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.548
+      ],
+      [
+       3.928,
+       7.377
+      ],
+      [
+       7.757,
+       12.033
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

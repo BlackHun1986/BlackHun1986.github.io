@@ -1,0 +1,1076 @@
+{
+ "id": "heungbu-and-nolbu",
+ "title": {
+  "ko": "흥부와 놀부",
+  "en": "Heungbu and Nolbu"
+ },
+ "source": "한국 전래동화 (퍼블릭 도메인) 쉽게 다시 씀, 따뜻한 결말",
+ "cover": "img/cover-sm.webp",
+ "voices": {
+  "engine": "supertonic3",
+  "narrator": {
+   "ko": "F1",
+   "en": "F1"
+  },
+  "roles": {
+   "heungbu": {
+    "ko": "M3",
+    "en": "M3"
+   },
+   "heungbu_wife": {
+    "ko": "F4",
+    "en": "F4"
+   },
+   "nolbu": {
+    "ko": "M5",
+    "en": "M5"
+   },
+   "swallow": {
+    "ko": "F2",
+    "en": "F2"
+   }
+  }
+ },
+ "spreads": [
+  {
+   "img": "img/cover.webp",
+   "ko": [
+    "흥부와 놀부"
+   ],
+   "en": [
+    "Heungbu and Nolbu"
+   ],
+   "title": true,
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-00-d1af674a.mp3",
+     "normal": "audio/ko-normal-00-8f25a56e.mp3",
+     "fast": "audio/ko-fast-00-4497ed8a.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-00-0895af22.mp3",
+     "normal": "audio/en-normal-00-d5c89821.mp3",
+     "fast": "audio/en-fast-00-33c51777.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       1.222
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.11
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.054
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       1.307
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.359
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.28
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p1.webp",
+   "ko": [
+    "옛날에 형 놀부와 동생 흥부가 살았어요.",
+    "동생 흥부는 가난하지만 마음이 아주 따뜻했고, 형 놀부는 부자지만 욕심이 많았어요.",
+    "\"형님, 우리 사이좋게 지내요.\" 흥부는 늘 웃으며 인사했어요."
+   ],
+   "en": [
+    "Long ago, there lived two brothers: older Nolbu and younger Heungbu.",
+    "Heungbu was poor yet warm-hearted, while rich Nolbu was very greedy.",
+    "\"Brother, let's always be kind to each other,\" Heungbu smiled."
+   ],
+   "speakers": [
+    [],
+    [],
+    [
+     "heungbu"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-01-30217f27.mp3",
+     "normal": "audio/ko-normal-01-5996426e.mp3",
+     "fast": "audio/ko-fast-01-8baeddae.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-01-64edb104.mp3",
+     "normal": "audio/en-normal-01-3682da7a.mp3",
+     "fast": "audio/en-fast-01-024c6b2d.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.137
+      ],
+      [
+       4.887,
+       11.799
+      ],
+      [
+       12.549,
+       16.826
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.498
+      ],
+      [
+       4.048,
+       11.661
+      ],
+      [
+       12.211,
+       15.69
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.955
+      ],
+      [
+       3.335,
+       9.781
+      ],
+      [
+       10.161,
+       13.259
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.959
+      ],
+      [
+       6.709,
+       12.177
+      ],
+      [
+       12.927,
+       16.501
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.365
+      ],
+      [
+       5.915,
+       10.81
+      ],
+      [
+       11.36,
+       14.695
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.625
+      ],
+      [
+       5.005,
+       8.899
+      ],
+      [
+       9.279,
+       12.17
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p2.webp",
+   "ko": [
+    "어느 봄날, 흥부네 처마 밑에 살던 아기 제비가 다리를 다쳤어요.",
+    "흥부와 아내는 부드러운 실로 제비의 다리를 정성껏 감아 주었어요.",
+    "\"제비야, 어서 나아서 훨훨 날아오르렴.\" 제비가 짹짹 고마워했어요."
+   ],
+   "en": [
+    "One spring day, a baby swallow under Heungbu's roof hurt its leg.",
+    "Heungbu and his wife gently wrapped the little leg with soft thread.",
+    "\"Get well soon, little swallow!\" The swallow chirped in thanks."
+   ],
+   "speakers": [
+    [],
+    [],
+    [
+     "heungbu_wife"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-02-a8e3ae97.mp3",
+     "normal": "audio/ko-normal-02-a98573bf.mp3",
+     "fast": "audio/ko-fast-02-450be58f.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-02-4f979e54.mp3",
+     "normal": "audio/en-normal-02-70168c87.mp3",
+     "fast": "audio/en-fast-02-358502a3.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       7.066
+      ],
+      [
+       7.816,
+       14.833
+      ],
+      [
+       15.583,
+       20.815
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       6.133
+      ],
+      [
+       6.683,
+       12.592
+      ],
+      [
+       13.142,
+       17.54
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       5.002
+      ],
+      [
+       5.382,
+       10.33
+      ],
+      [
+       10.71,
+       14.516
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.262
+      ],
+      [
+       6.012,
+       11.106
+      ],
+      [
+       11.856,
+       16.013
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.719
+      ],
+      [
+       5.269,
+       9.692
+      ],
+      [
+       10.242,
+       13.709
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.893
+      ],
+      [
+       4.273,
+       8.045
+      ],
+      [
+       8.425,
+       11.406
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p3.webp",
+   "ko": [
+    "이듬해 봄, 건강해진 제비가 반짝이는 박씨 하나를 물어다 주었어요.",
+    "\"짹짹! 은혜에 감사해요. 이 씨앗을 심어 보세요!\"",
+    "흥부가 마당에 심자, 지붕 위에 집채만큼 큰 박이 주렁주렁 열렸어요."
+   ],
+   "en": [
+    "The next spring, the healthy swallow returned with a shiny gourd seed.",
+    "\"Chirp! Thank you for helping me! Please plant this seed!\"",
+    "Heungbu planted it, and huge gourds grew right up onto the roof."
+   ],
+   "speakers": [
+    [],
+    [
+     "swallow"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-03-f6b25fd2.mp3",
+     "normal": "audio/ko-normal-03-d0af3b6c.mp3",
+     "fast": "audio/ko-fast-03-c874cfa5.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-03-648b848d.mp3",
+     "normal": "audio/en-normal-03-bcf6bb78.mp3",
+     "fast": "audio/en-fast-03-3bc8de31.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       7.433
+      ],
+      [
+       8.183,
+       12.631
+      ],
+      [
+       13.381,
+       20.633
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       6.67
+      ],
+      [
+       7.22,
+       12.271
+      ],
+      [
+       12.821,
+       19.3
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       5.595
+      ],
+      [
+       5.975,
+       10.144
+      ],
+      [
+       10.524,
+       15.878
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.812
+      ],
+      [
+       6.562,
+       12.269
+      ],
+      [
+       13.019,
+       18.129
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.302
+      ],
+      [
+       5.852,
+       10.786
+      ],
+      [
+       11.336,
+       15.723
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.462
+      ],
+      [
+       4.842,
+       8.942
+      ],
+      [
+       9.322,
+       12.895
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p4.webp",
+   "ko": [
+    "흥부 가족이 모두 모여 신나게 톱질을 했어요.",
+    "\"쓱싹쓱싹! 우리 모두 힘을 모으자!\"",
+    "박이 쩍 갈라지자 하얀 쌀과 고운 비단, 멋진 새집이 쏟아져 나왔어요."
+   ],
+   "en": [
+    "Heungbu's whole family gathered around to saw the big gourd open.",
+    "\"Zing-zang! Let's pull the saw together!\"",
+    "Pop! Out poured white rice, pretty silk, and a cozy new house."
+   ],
+   "speakers": [
+    [],
+    [
+     "heungbu"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-04-c3ad9312.mp3",
+     "normal": "audio/ko-normal-04-878869bd.mp3",
+     "fast": "audio/ko-fast-04-7856eb2d.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-04-4814176f.mp3",
+     "normal": "audio/en-normal-04-4a4bd1a7.mp3",
+     "fast": "audio/en-fast-04-72e8b0a3.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.921
+      ],
+      [
+       4.671,
+       8.177
+      ],
+      [
+       8.927,
+       16.329
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.505
+      ],
+      [
+       4.055,
+       7.101
+      ],
+      [
+       7.651,
+       14.333
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.879
+      ],
+      [
+       3.259,
+       5.681
+      ],
+      [
+       6.061,
+       11.592
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.193
+      ],
+      [
+       5.943,
+       8.997
+      ],
+      [
+       9.747,
+       16.182
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.372
+      ],
+      [
+       4.922,
+       7.57
+      ],
+      [
+       8.12,
+       13.769
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.686
+      ],
+      [
+       4.066,
+       6.316
+      ],
+      [
+       6.696,
+       11.505
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p5.webp",
+   "ko": [
+    "소문을 들은 형 놀부가 부러워서 마당으로 뛰어왔어요.",
+    "\"흥, 나도 박씨만 있으면 더 큰 부자가 될 거야!\"",
+    "놀부는 제비를 성급하게 쫓아다니며 겨우 박씨 하나를 구해 심었어요."
+   ],
+   "en": [
+    "Hearing the news, older brother Nolbu hurried over feeling jealous.",
+    "\"Hmph! With a gourd seed, I'll become even richer!\"",
+    "Nolbu chased after swallows impatiently until he found a seed to plant."
+   ],
+   "speakers": [
+    [],
+    [
+     "nolbu"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-05-e09b3089.mp3",
+     "normal": "audio/ko-normal-05-3d46942a.mp3",
+     "fast": "audio/ko-fast-05-e9fbd835.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-05-1012bdaf.mp3",
+     "normal": "audio/en-normal-05-a25bcb96.mp3",
+     "fast": "audio/en-fast-05-5ded7082.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.164
+      ],
+      [
+       5.914,
+       9.988
+      ],
+      [
+       10.738,
+       17.787
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.507
+      ],
+      [
+       5.057,
+       8.631
+      ],
+      [
+       9.181,
+       15.46
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.778
+      ],
+      [
+       4.158,
+       7.07
+      ],
+      [
+       7.45,
+       12.571
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.715
+      ],
+      [
+       6.465,
+       11.153
+      ],
+      [
+       11.903,
+       17.98
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.214
+      ],
+      [
+       5.764,
+       9.82
+      ],
+      [
+       10.37,
+       15.57
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.4
+      ],
+      [
+       4.78,
+       8.305
+      ],
+      [
+       8.685,
+       13.104
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p6.webp",
+   "ko": [
+    "놀부네 지붕에도 커다란 박이 열렸어요.",
+    "\"금 나와라, 은 나와라! 얼른 톱질해라!\"",
+    "그런데 박이 열리자 장난꾸러기 도깨비들이 우르르 뛰어나왔어요."
+   ],
+   "en": [
+    "Soon a big gourd grew on Nolbu's roof as well.",
+    "\"Come out gold, come out silver! Saw it faster!\"",
+    "Instead, when the gourd split open, mischievous little goblins tumbled out."
+   ],
+   "speakers": [
+    [],
+    [
+     "nolbu"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-06-df70b687.mp3",
+     "normal": "audio/ko-normal-06-8247af82.mp3",
+     "fast": "audio/ko-fast-06-b82bca56.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-06-902b5ebf.mp3",
+     "normal": "audio/en-normal-06-e3b3d1a0.mp3",
+     "fast": "audio/en-fast-06-a7cc0b0d.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.759
+      ],
+      [
+       4.509,
+       9.011
+      ],
+      [
+       9.761,
+       16.062
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.161
+      ],
+      [
+       3.711,
+       7.677
+      ],
+      [
+       8.227,
+       13.911
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.695
+      ],
+      [
+       3.075,
+       6.416
+      ],
+      [
+       6.796,
+       11.297
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.307
+      ],
+      [
+       4.057,
+       9.068
+      ],
+      [
+       9.818,
+       16.084
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.936
+      ],
+      [
+       3.486,
+       7.631
+      ],
+      [
+       8.181,
+       13.449
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.596
+      ],
+      [
+       2.976,
+       6.412
+      ],
+      [
+       6.792,
+       11.485
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p7.webp",
+   "ko": [
+    "도깨비들은 놀부의 욕심을 꾸짖으며 쌓아 둔 보물을 모두 가져가 버렸어요.",
+    "\"아이고, 내가 동생에게 너무 못되게 굴었어. 정말 미안해!\"",
+    "놀부는 그제야 눈물을 글썽이며 크게 뉘우쳤어요."
+   ],
+   "en": [
+    "The goblins scolded Nolbu for his greed and carried away his extra riches.",
+    "\"Oh dear, I was so unkind to my brother. I'm truly sorry!\"",
+    "With tears in his eyes, Nolbu realized his mistake."
+   ],
+   "speakers": [
+    [],
+    [
+     "nolbu"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-07-90d79816.mp3",
+     "normal": "audio/ko-normal-07-a6b69d1e.mp3",
+     "fast": "audio/ko-fast-07-1ca6eb7b.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-07-c20d4722.mp3",
+     "normal": "audio/en-normal-07-f4359718.mp3",
+     "fast": "audio/en-fast-07-f1bd0428.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       7.828
+      ],
+      [
+       8.578,
+       14.616
+      ],
+      [
+       15.366,
+       19.913
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.97
+      ],
+      [
+       6.52,
+       11.908
+      ],
+      [
+       12.458,
+       16.565
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       5.603
+      ],
+      [
+       5.983,
+       10.685
+      ],
+      [
+       11.065,
+       14.244
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       6.548
+      ],
+      [
+       7.298,
+       12.454
+      ],
+      [
+       13.204,
+       17.347
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.73
+      ],
+      [
+       6.28,
+       10.757
+      ],
+      [
+       11.307,
+       14.782
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.792
+      ],
+      [
+       5.172,
+       8.907
+      ],
+      [
+       9.287,
+       12.299
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p8.webp",
+   "ko": [
+    "흥부는 형의 손을 꼭 잡고 따뜻한 집으로 모셨어요.",
+    "\"형님, 괜찮아요! 이제부터 우리 함께 나누며 살아요.\"",
+    "흥부와 놀부는 서로 아끼고 도우며 오래오래 행복하게 살았답니다."
+   ],
+   "en": [
+    "Heungbu held his brother's hand warmly and welcomed him home.",
+    "\"It's okay, brother! Let's share everything and live together.\"",
+    "From that day on, Heungbu and Nolbu cared for each other happily ever after."
+   ],
+   "speakers": [
+    [],
+    [
+     "heungbu"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-08-a79bb8ca.mp3",
+     "normal": "audio/ko-normal-08-8f7b5f73.mp3",
+     "fast": "audio/ko-fast-08-807e9c1c.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-08-ca49b950.mp3",
+     "normal": "audio/en-normal-08-32e40d88.mp3",
+     "fast": "audio/en-fast-08-c3d1ab9f.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.653
+      ],
+      [
+       5.403,
+       10.395
+      ],
+      [
+       11.145,
+       15.899
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.304
+      ],
+      [
+       4.854,
+       9.278
+      ],
+      [
+       9.828,
+       15.485
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.596
+      ],
+      [
+       3.976,
+       7.581
+      ],
+      [
+       7.961,
+       12.688
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.559
+      ],
+      [
+       5.309,
+       9.652
+      ],
+      [
+       10.402,
+       16.736
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.947
+      ],
+      [
+       4.497,
+       8.494
+      ],
+      [
+       9.044,
+       14.708
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.318
+      ],
+      [
+       3.698,
+       6.844
+      ],
+      [
+       7.224,
+       11.822
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

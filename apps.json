@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T12:43:32Z",
+  "generated": "2026-12-29T13:03:02Z",
   "apps": [
     {
       "id": "sticker",
@@ -80,6 +80,19 @@
       "updatedAt": "2026-12-19T03:46:50Z"
     },
     {
+      "id": "math",
+      "name": "수학 놀이터",
+      "short_name": "수학 놀이터",
+      "description": "덧셈·뺄셈·곱셈·나눗셈 순서로, 쉬움·보통·어려움 3단계! 그림 세기, 수직선, 묶음·배열, 접시 나누기와 스티커 도감을 즐겨요",
+      "url": "/math/",
+      "icon": "/math/icons/icon-192.png",
+      "theme_color": "#FF9F5A",
+      "background_color": "#FFF9F0",
+      "order": 107,
+      "version": "sha256:1fb02bce89e242f1",
+      "updatedAt": "2026-12-26T14:25:04Z"
+    },
+    {
       "id": "english",
       "name": "영어 파닉스 놀이터",
       "short_name": "영어 파닉스",
@@ -109,7 +122,7 @@
       "id": "fairytale",
       "name": "그림 동화책",
       "short_name": "동화책",
-      "description": "책장을 넘기며 한글·영어 동화를 들어요 (6권, 새 책이 계속 추가돼요)",
+      "description": "책장을 넘기며 한글·영어 동화를 들어요 (16권, 새 책이 계속 추가돼요)",
       "url": "/fairytale/",
       "icon": "/fairytale/icons/icon-192.png",
       "theme_color": "#f3c27a",
@@ -117,6 +130,19 @@
       "order": 109,
       "version": "e5d7ceea905a2270ebb5d1d7f911df053e8d8ab4",
       "updatedAt": "2026-12-19T03:15:28Z"
+    },
+    {
+      "id": "insect",
+      "name": "곤충 탐험대",
+      "short_name": "곤충 탐험대",
+      "description": "작아작아 머신을 타고 풀밭·꽃밭·숲·연못·밤들판에서 우리 주변 곤충 30마리를 찾아 도감을 모으고 퀴즈를 풀어요",
+      "url": "/insect/",
+      "icon": "/insect/icons/icon-192.png",
+      "theme_color": "#4CAF50",
+      "background_color": "#F3FBF0",
+      "order": 110,
+      "version": "sha256:d9be03562604128f",
+      "updatedAt": "2026-12-29T13:01:23Z"
     }
   ]
 }

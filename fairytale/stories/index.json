@@ -1,6 +1,94 @@
 {
  "books": [
   {
+   "id": "three-little-pigs",
+   "title": {
+    "ko": "아기 돼지 삼형제",
+    "en": "The Three Little Pigs"
+   },
+   "cover": "stories/three-little-pigs/img/cover-sm.webp",
+   "pages": 8,
+   "added": "2026-12-29",
+   "order": 1
+  },
+  {
+   "id": "bremen-musicians",
+   "title": {
+    "ko": "브레멘 음악대",
+    "en": "The Town Musicians of Bremen"
+   },
+   "cover": "stories/bremen-musicians/img/cover-sm.webp",
+   "pages": 8,
+   "added": "2026-12-29",
+   "order": 2
+  },
+  {
+   "id": "sun-and-wind",
+   "title": {
+    "ko": "해님과 바람",
+    "en": "The North Wind and the Sun"
+   },
+   "cover": "stories/sun-and-wind/img/cover-sm.webp",
+   "pages": 8,
+   "added": "2026-12-29",
+   "order": 3
+  },
+  {
+   "id": "ant-and-grasshopper",
+   "title": {
+    "ko": "개미와 베짱이",
+    "en": "The Ant and the Grasshopper"
+   },
+   "cover": "stories/ant-and-grasshopper/img/cover-sm.webp",
+   "pages": 8,
+   "added": "2026-12-29",
+   "order": 4
+  },
+  {
+   "id": "golden-axe",
+   "title": {
+    "ko": "금도끼 은도끼",
+    "en": "The Honest Woodcutter"
+   },
+   "cover": "stories/golden-axe/img/cover-sm.webp",
+   "pages": 8,
+   "added": "2026-12-29",
+   "order": 5
+  },
+  {
+   "id": "fox-and-stork",
+   "title": {
+    "ko": "여우와 두루미",
+    "en": "The Fox and the Stork"
+   },
+   "cover": "stories/fox-and-stork/img/cover-sm.webp",
+   "pages": 8,
+   "added": "2026-12-29",
+   "order": 6
+  },
+  {
+   "id": "lump-old-man",
+   "title": {
+    "ko": "혹부리 영감",
+    "en": "The Old Man with a Lump"
+   },
+   "cover": "stories/lump-old-man/img/cover-sm.webp",
+   "pages": 8,
+   "added": "2026-12-29",
+   "order": 7
+  },
+  {
+   "id": "heungbu-and-nolbu",
+   "title": {
+    "ko": "흥부와 놀부",
+    "en": "Heungbu and Nolbu"
+   },
+   "cover": "stories/heungbu-and-nolbu/img/cover-sm.webp",
+   "pages": 8,
+   "added": "2026-12-29",
+   "order": 8
+  },
+  {
    "id": "enormous-turnip",
    "title": {
     "ko": "커다란 순무",
@@ -89,5 +177,5 @@
    "order": 6
   }
  ],
- "updated": "2026-12-10T19:13:00Z"
+ "updated": "2026-12-29T09:39:55Z"
 }

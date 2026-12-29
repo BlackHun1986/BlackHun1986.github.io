@@ -1,0 +1,9 @@
+{
+  "id": "insect",
+  "name": "곤충 탐험대",
+  "short_name": "곤충 탐험대",
+  "description": "작아작아 머신을 타고 풀밭·꽃밭·숲·연못·밤들판에서 우리 주변 곤충 30마리를 찾아 도감을 모으고 퀴즈를 풀어요",
+  "order": 110,
+  "theme_color": "#4CAF50",
+  "background_color": "#F3FBF0"
+}

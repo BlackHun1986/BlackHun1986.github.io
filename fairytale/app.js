@@ -8,7 +8,7 @@
   };
   const st = {
     lang: LS.get('lang', 'ko'), speed: LS.get('speed', 'normal'), auto: LS.get('auto', true),
-    opened: LS.get('opened', {}), books: [], book: null, idx: 0,
+    opened: LS.get('opened', {}), books: [], shelfPage: 0, book: null, idx: 0,
     reading: false, paused: false, turning: false, fallback: false
   };
   const NEW_DAYS = 21;
@@ -37,6 +37,7 @@
       /* 휴대폰 세로: 그림이 위, 글이 아래 */
       const w = stage.clientWidth - 16, h = stage.clientHeight - 10;
       const bh = Math.max(300, h), ph = Math.min(Math.round(w * 0.86), Math.round(bh * (bh < 480 ? 0.4 : 0.46)));
+      st.phoneW = w; st.phonePh = ph;
       root.setProperty('--bw', w + 'px'); root.setProperty('--bh', bh + 'px'); root.setProperty('--ph', ph + 'px');
       st.pageSize = Math.round(Math.min(w, bh - ph) * 1.02);
       st.fsMin = 15;
@@ -47,7 +48,7 @@
       root.setProperty('--bw', (s * 2) + 'px'); root.setProperty('--bh', s + 'px');
       st.pageSize = s; st.fsMin = 14;
     }
-    if (st.book) fitText($('textR'));
+    if (st.book) fitText($('textR')); else if (st.books.length) renderShelf();
   }
   window.addEventListener('resize', layout);
   if (window.visualViewport) window.visualViewport.addEventListener('resize', layout);
@@ -93,20 +94,42 @@
     const d = (Date.now() - Date.parse(b.added + 'T00:00:00+09:00')) / 864e5;
     return d >= -1 && d <= NEW_DAYS;
   }
+  function shelfPerPage() { return st.stacked ? 4 : 8; }
   function renderShelf() {
     const box = $('books'); box.innerHTML = '';
     const other = st.lang === 'ko' ? 'en' : 'ko';
-    st.books.forEach(b => {
+    const per = shelfPerPage();
+    const totalPages = Math.max(1, Math.ceil(st.books.length / per));
+    if (st.shelfPage >= totalPages) st.shelfPage = totalPages - 1;
+    if (st.shelfPage < 0) st.shelfPage = 0;
+    const slice = st.books.slice(st.shelfPage * per, (st.shelfPage + 1) * per);
+    slice.forEach(b => {
       const el = document.createElement('button'); el.className = 'bk';
-      el.innerHTML = `<div class="cv"><img src="${b.cover}" alt="" loading="lazy"></div>
-        <div class="tt"><div class="t1"></div><div class="t2"></div>${st.opened[b.id] ? '<div class="read">✔ 읽었어요</div>' : ''}</div>
-        ${isNew(b) ? '<div class="new">NEW</div>' : ''}`;
+      el.innerHTML = `<div class="cvw"><div class="cv"><img src="${b.cover}" alt="" loading="eager"></div>${isNew(b) ? '<div class="new">NEW</div>' : ''}</div>
+        <div class="tt"><div class="t1"></div><div class="t2"></div>${st.opened[b.id] ? '<div class="read">✔ 읽었어요</div>' : ''}</div>`;
       el.querySelector('.t1').textContent = b.title[st.lang];
       el.querySelector('.t2').textContent = b.title[other];
       el.addEventListener('click', () => openBook(b.id));
       box.appendChild(el);
     });
+    const sbar = $('sbar');
+    if (sbar) {
+      sbar.classList.toggle('hidden', totalPages <= 1);
+      $('shelfPnum').textContent = `${st.shelfPage + 1} / ${totalPages}`;
+      $('shelfPrev').disabled = st.shelfPage <= 0;
+      $('shelfNext').disabled = st.shelfPage >= totalPages - 1;
+    }
   }
+  function turnShelf(delta) {
+    const per = shelfPerPage();
+    const totalPages = Math.max(1, Math.ceil(st.books.length / per));
+    const next = st.shelfPage + delta;
+    if (next < 0 || next >= totalPages) return;
+    st.shelfPage = next;
+    renderShelf();
+  }
+  $('shelfPrev')?.addEventListener('click', () => turnShelf(-1));
+  $('shelfNext')?.addEventListener('click', () => turnShelf(1));
   async function loadShelf() {
     try {
       const r = await fetch('stories/index.json', { cache: 'no-cache' });
@@ -152,11 +175,26 @@
     return d;
   }
   function fitText(el) {
+    if (st.stacked && el.parentElement === $('pageR') && st.phonePh) document.documentElement.style.setProperty('--ph', st.phonePh + 'px');
     const s = st.pageSize || 430;
     let fs = Math.round(s * (st.lang === 'en' ? 0.07 : 0.072));
     el.style.setProperty('--fs', fs + 'px');
     let guard = 0;
     while (el.scrollHeight > el.clientHeight + 1 && fs > (st.fsMin || 14) && guard++ < 30) { fs -= 1; el.style.setProperty('--fs', fs + 'px'); }
+
+    if (st.stacked && el.parentElement === $('pageR') && st.phonePh) {
+      const root = document.documentElement.style;
+      root.setProperty('--ph', st.phonePh + 'px');
+      const kids = [...el.children];
+      if (kids.length && el.clientHeight > 0) {
+        const first = kids[0].getBoundingClientRect(), lastEl = kids[kids.length - 1].getBoundingClientRect();
+        const cs = getComputedStyle(el);
+        const used = lastEl.bottom - first.top + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+        const spare = Math.floor(el.clientHeight - used - 12);
+        const ph = Math.max(st.phonePh, Math.min(st.phoneW, st.phonePh + Math.max(0, spare)));
+        root.setProperty('--ph', ph + 'px');
+      }
+    }
   }
   function placeText(container, i) {
     container.innerHTML = '';
@@ -365,7 +403,7 @@
 
   document.addEventListener('contextmenu', e => e.preventDefault());
   syncControls(); setAppH(); layout(); loadShelf();
-  window.__fairytale = { st, openBook, turn, playPage, setLang, setSpeed, closeBook, renderSpread };
+  window.__fairytale = { st, openBook, turn, turnShelf, playPage, setLang, setSpeed, closeBook, renderSpread };
 
   /* ---------- 오프라인(서비스 워커) ---------- */
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {

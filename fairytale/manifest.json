@@ -1,7 +1,7 @@
 {
   "name": "그림 동화책",
   "short_name": "동화책",
-  "description": "책장을 넘기며 한글·영어 동화를 들어요 (6권, 새 책이 계속 추가돼요)",
+  "description": "책장을 넘기며 한글·영어 동화를 들어요 (16권, 새 책이 계속 추가돼요)",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

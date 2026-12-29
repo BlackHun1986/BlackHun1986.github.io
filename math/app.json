@@ -1,0 +1,9 @@
+{
+  "id": "math",
+  "name": "수학 놀이터",
+  "short_name": "수학 놀이터",
+  "description": "덧셈·뺄셈·곱셈·나눗셈 순서로, 쉬움·보통·어려움 3단계! 그림 세기, 수직선, 묶음·배열, 접시 나누기와 스티커 도감을 즐겨요",
+  "order": 107,
+  "theme_color": "#FF9F5A",
+  "background_color": "#FFF9F0"
+}

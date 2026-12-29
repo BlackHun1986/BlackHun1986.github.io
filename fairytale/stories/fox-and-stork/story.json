@@ -1,0 +1,1066 @@
+{
+ "id": "fox-and-stork",
+ "title": {
+  "ko": "여우와 두루미",
+  "en": "The Fox and the Stork"
+ },
+ "source": "이솝 우화 (퍼블릭 도메인) 쉽게 다시 씀, 다정한 결말",
+ "cover": "img/cover-sm.webp",
+ "voices": {
+  "engine": "supertonic3",
+  "narrator": {
+   "ko": "F1",
+   "en": "F1"
+  },
+  "roles": {
+   "fox": {
+    "ko": "M1",
+    "en": "M1"
+   },
+   "stork": {
+    "ko": "F4",
+    "en": "F4"
+   }
+  }
+ },
+ "spreads": [
+  {
+   "img": "img/cover.webp",
+   "ko": [
+    "여우와 두루미"
+   ],
+   "en": [
+    "The Fox and the Stork"
+   ],
+   "title": true,
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-00-9248ddff.mp3",
+     "normal": "audio/ko-normal-00-c6103329.mp3",
+     "fast": "audio/ko-fast-00-106c2d30.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-00-a81f1f94.mp3",
+     "normal": "audio/en-normal-00-91a2095e.mp3",
+     "fast": "audio/en-fast-00-3b15ce4f.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       1.229
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.125
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.015
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       1.753
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.582
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.326
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p1.webp",
+   "ko": [
+    "숲속 마을에 장난꾸러기 여우와 다정한 두루미가 살았어요.",
+    "어느 날 여우가 두루미를 저녁 식사에 초대했어요.",
+    "\"두루미야, 오늘 저녁에 맛있는 수프 먹으러 놀러 와!\" 여우가 씩 웃었어요."
+   ],
+   "en": [
+    "In a woodland village lived a playful Fox and a gentle Stork.",
+    "One day, Fox invited Stork over for dinner.",
+    "\"Come over tonight for some yummy soup, Stork!\" grinned Fox."
+   ],
+   "speakers": [
+    [],
+    [],
+    [
+     "fox"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-01-556d58b8.mp3",
+     "normal": "audio/ko-normal-01-ec53cdf6.mp3",
+     "fast": "audio/ko-fast-01-beda5e5b.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-01-0b528542.mp3",
+     "normal": "audio/en-normal-01-efdbad3a.mp3",
+     "fast": "audio/en-fast-01-888ebf34.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.37
+      ],
+      [
+       5.12,
+       9.748
+      ],
+      [
+       10.498,
+       17.336
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.12
+      ],
+      [
+       4.67,
+       8.576
+      ],
+      [
+       9.126,
+       15.006
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.581
+      ],
+      [
+       4.961,
+       8.181
+      ],
+      [
+       8.561,
+       13.511
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.689
+      ],
+      [
+       6.439,
+       10.217
+      ],
+      [
+       10.967,
+       15.459
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.967
+      ],
+      [
+       5.517,
+       8.852
+      ],
+      [
+       9.402,
+       13.382
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.063
+      ],
+      [
+       4.443,
+       7.085
+      ],
+      [
+       7.465,
+       10.893
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p2.webp",
+   "ko": [
+    "두루미가 예쁜 꽃다발을 들고 여우의 집에 찾아왔어요.",
+    "그런데 여우는 아주 납작한 접시에 수프를 담아 내놓았어요.",
+    "\"자, 어서 맛있게 먹어!\" 여우는 혀로 낼름낼름 잘도 먹었어요."
+   ],
+   "en": [
+    "Stork arrived at Fox's house carrying a pretty bunch of flowers.",
+    "But Fox served the soup on a very wide, flat plate.",
+    "\"Go ahead, eat up!\" Fox lapped his soup right up with his tongue."
+   ],
+   "speakers": [
+    [],
+    [],
+    [
+     "fox"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-02-ede746f9.mp3",
+     "normal": "audio/ko-normal-02-dfc5d851.mp3",
+     "fast": "audio/ko-fast-02-9ac365cd.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-02-ced767bc.mp3",
+     "normal": "audio/en-normal-02-93e474b3.mp3",
+     "fast": "audio/en-fast-02-25df0c74.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.211
+      ],
+      [
+       5.961,
+       11.538
+      ],
+      [
+       12.288,
+       17.353
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.04
+      ],
+      [
+       5.59,
+       10.511
+      ],
+      [
+       11.061,
+       15.342
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.199
+      ],
+      [
+       4.579,
+       8.655
+      ],
+      [
+       9.035,
+       12.731
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.491
+      ],
+      [
+       6.241,
+       10.399
+      ],
+      [
+       11.149,
+       15.948
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.843
+      ],
+      [
+       5.393,
+       8.903
+      ],
+      [
+       9.453,
+       13.557
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.928
+      ],
+      [
+       4.308,
+       7.132
+      ],
+      [
+       7.512,
+       10.894
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p3.webp",
+   "ko": [
+    "두루미는 길고 뾰족한 부리로 톡톡 찍어 보았지만 먹을 수가 없었어요.",
+    "\"어머, 접시가 너무 얕아서 한 방울도 못 먹겠네.\"",
+    "두루미는 배가 고팠지만 화내지 않고 조용히 집으로 돌아갔어요."
+   ],
+   "en": [
+    "Stork tapped the plate with her long, slim beak, yet could not get a sip.",
+    "\"Oh dear, the plate is too flat for me to drink a single drop.\"",
+    "Stork was still hungry, yet she stayed polite and walked home quietly."
+   ],
+   "speakers": [
+    [],
+    [
+     "stork"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-03-75d24bbe.mp3",
+     "normal": "audio/ko-normal-03-265197c8.mp3",
+     "fast": "audio/ko-fast-03-3dd977fe.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-03-1b41ebcd.mp3",
+     "normal": "audio/en-normal-03-710b7442.mp3",
+     "fast": "audio/en-fast-03-53cc910c.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       6.186
+      ],
+      [
+       6.936,
+       10.877
+      ],
+      [
+       11.627,
+       17.494
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       6.595
+      ],
+      [
+       7.145,
+       10.607
+      ],
+      [
+       11.157,
+       16.182
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       5.42
+      ],
+      [
+       5.8,
+       8.603
+      ],
+      [
+       8.983,
+       13.292
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.935
+      ],
+      [
+       6.685,
+       10.734
+      ],
+      [
+       11.484,
+       17.155
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.327
+      ],
+      [
+       5.877,
+       9.402
+      ],
+      [
+       9.952,
+       14.799
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.587
+      ],
+      [
+       4.967,
+       7.97
+      ],
+      [
+       8.35,
+       12.309
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p4.webp",
+   "ko": [
+    "며칠 뒤, 이번에는 두루미가 여우를 초대했어요.",
+    "\"여우야, 오늘은 우리 집에서 저녁을 먹자!\"",
+    "여우는 맛있는 냄새에 군침을 꼴깍 삼키며 달려갔어요."
+   ],
+   "en": [
+    "A few days later, Stork invited Fox to her house.",
+    "\"Fox, come have dinner at my place today!\"",
+    "Smelling something delicious, Fox hurried right over."
+   ],
+   "speakers": [
+    [],
+    [
+     "stork"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-04-f10088a6.mp3",
+     "normal": "audio/ko-normal-04-a9ae1352.mp3",
+     "fast": "audio/ko-fast-04-1dcb4210.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-04-b68b39c3.mp3",
+     "normal": "audio/en-normal-04-0eccb16d.mp3",
+     "fast": "audio/en-fast-04-e7312fa5.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.539
+      ],
+      [
+       5.289,
+       8.64
+      ],
+      [
+       9.39,
+       13.955
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.953
+      ],
+      [
+       4.503,
+       7.473
+      ],
+      [
+       8.023,
+       12.942
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.31
+      ],
+      [
+       3.69,
+       6.193
+      ],
+      [
+       6.573,
+       10.485
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.507
+      ],
+      [
+       5.257,
+       8.222
+      ],
+      [
+       8.972,
+       13.471
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.996
+      ],
+      [
+       4.546,
+       7.053
+      ],
+      [
+       7.603,
+       11.597
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.294
+      ],
+      [
+       3.674,
+       5.86
+      ],
+      [
+       6.24,
+       9.311
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p5.webp",
+   "ko": [
+    "식탁 위에는 목이 아주 길고 좁은 호리병 두 개가 놓여 있었어요.",
+    "두루미는 긴 부리를 쏙 넣어 맛있게 호로록 마셨어요.",
+    "\"어라? 내 입이 안 들어가잖아!\" 여우는 병 주위만 맴돌며 당황했어요."
+   ],
+   "en": [
+    "On the table stood two tall jars with very narrow necks.",
+    "Stork slipped her long beak right in and sipped happily.",
+    "\"Hey, my nose won't fit inside!\" Fox paced around the jar, puzzled."
+   ],
+   "speakers": [
+    [],
+    [],
+    [
+     "fox"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-05-dd37d0da.mp3",
+     "normal": "audio/ko-normal-05-7de22987.mp3",
+     "fast": "audio/ko-fast-05-7413f5ff.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-05-58e69ecd.mp3",
+     "normal": "audio/en-normal-05-c6d9e189.mp3",
+     "fast": "audio/en-fast-05-8d7509d1.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.577
+      ],
+      [
+       6.327,
+       11.214
+      ],
+      [
+       11.964,
+       18.223
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.49
+      ],
+      [
+       6.04,
+       10.321
+      ],
+      [
+       10.871,
+       16.4
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.474
+      ],
+      [
+       4.854,
+       8.364
+      ],
+      [
+       8.744,
+       13.234
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.738
+      ],
+      [
+       5.488,
+       10.041
+      ],
+      [
+       10.791,
+       15.848
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.03
+      ],
+      [
+       4.58,
+       8.528
+      ],
+      [
+       9.078,
+       13.088
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.324
+      ],
+      [
+       3.704,
+       7.007
+      ],
+      [
+       7.387,
+       10.811
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p6.webp",
+   "ko": [
+    "여우는 그제야 지난번에 두루미가 얼마나 속상했을지 깨달았어요.",
+    "\"두루미야, 정말 미안해! 지난번에 내가 너를 배려하지 못했어.\"",
+    "여우는 귀를 축 내리고 진심으로 사과했어요."
+   ],
+   "en": [
+    "Just then, Fox realized how sad Stork must have felt before.",
+    "\"I'm truly sorry, Stork! I wasn't thoughtful toward you last time.\"",
+    "Fox drooped his ears and apologized from the heart."
+   ],
+   "speakers": [
+    [],
+    [
+     "fox"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-06-36db2d18.mp3",
+     "normal": "audio/ko-normal-06-6909d6b6.mp3",
+     "fast": "audio/ko-fast-06-895e3679.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-06-a8f43dc9.mp3",
+     "normal": "audio/en-normal-06-b57ba52d.mp3",
+     "fast": "audio/en-fast-06-04ae4321.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       6.765
+      ],
+      [
+       7.515,
+       14.406
+      ],
+      [
+       15.156,
+       19.049
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.981
+      ],
+      [
+       6.531,
+       12.477
+      ],
+      [
+       13.027,
+       16.454
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.981
+      ],
+      [
+       5.361,
+       10.269
+      ],
+      [
+       10.649,
+       13.453
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.366
+      ],
+      [
+       6.116,
+       11.986
+      ],
+      [
+       12.736,
+       17.307
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.815
+      ],
+      [
+       5.365,
+       10.53
+      ],
+      [
+       11.08,
+       14.952
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.857
+      ],
+      [
+       4.237,
+       8.352
+      ],
+      [
+       8.732,
+       11.838
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p7.webp",
+   "ko": [
+    "\"괜찮아, 여우야. 이제 내 마음을 알았으니 됐어!\" 두루미가 따뜻하게 웃었어요.",
+    "두루미는 부엌에서 넓은 그릇을 가져와 여우에게 수프를 덜어 주었어요.",
+    "여우는 고마운 마음으로 맛있게 수프를 먹었어요."
+   ],
+   "en": [
+    "\"It's okay, Fox. Now you understand how I felt!\" Stork smiled warmly.",
+    "Stork brought a wide bowl from the kitchen and poured soup for Fox.",
+    "Fox ate his warm soup with a grateful heart."
+   ],
+   "speakers": [
+    [
+     "stork"
+    ],
+    [],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-07-ae5dc647.mp3",
+     "normal": "audio/ko-normal-07-90d5173b.mp3",
+     "fast": "audio/ko-fast-07-98462ac0.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-07-b187a5a5.mp3",
+     "normal": "audio/en-normal-07-41e09ca7.mp3",
+     "fast": "audio/en-fast-07-e9afc3d1.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       6.792
+      ],
+      [
+       7.542,
+       13.034
+      ],
+      [
+       13.784,
+       18.275
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.894
+      ],
+      [
+       6.444,
+       12.67
+      ],
+      [
+       13.22,
+       17.162
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.982
+      ],
+      [
+       5.362,
+       10.553
+      ],
+      [
+       10.933,
+       14.069
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.317
+      ],
+      [
+       6.067,
+       11.48
+      ],
+      [
+       12.23,
+       16.002
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.859
+      ],
+      [
+       5.409,
+       10.272
+      ],
+      [
+       10.822,
+       14.16
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.199
+      ],
+      [
+       4.579,
+       8.648
+      ],
+      [
+       9.028,
+       11.652
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p8.webp",
+   "ko": [
+    "그 뒤로 둘은 서로에게 딱 맞는 그릇을 늘 준비했어요.",
+    "여우는 넓은 접시, 두루미는 길쭉한 컵으로 함께 즐겁게 식사했어요.",
+    "서로를 배려하는 둘은 언제나 다정한 친구가 되었답니다."
+   ],
+   "en": [
+    "From then on, they always set the table to fit each other.",
+    "A wide bowl for Fox and a tall cup for Stork made every meal joyful.",
+    "By caring for each other, they stayed the very best of friends."
+   ],
+   "speakers": [
+    [],
+    [],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-08-e761ebc3.mp3",
+     "normal": "audio/ko-normal-08-d4f63797.mp3",
+     "fast": "audio/ko-fast-08-44b43a83.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-08-5aa955d5.mp3",
+     "normal": "audio/en-normal-08-38d29b5b.mp3",
+     "fast": "audio/en-fast-08-32cb22f0.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.027
+      ],
+      [
+       5.777,
+       13.0
+      ],
+      [
+       13.75,
+       18.194
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.412
+      ],
+      [
+       4.962,
+       11.336
+      ],
+      [
+       11.886,
+       16.539
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.71
+      ],
+      [
+       4.09,
+       9.301
+      ],
+      [
+       9.681,
+       13.477
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.637
+      ],
+      [
+       5.387,
+       11.441
+      ],
+      [
+       12.191,
+       17.164
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.985
+      ],
+      [
+       4.535,
+       9.862
+      ],
+      [
+       10.412,
+       14.659
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.223
+      ],
+      [
+       3.603,
+       8.149
+      ],
+      [
+       8.529,
+       12.093
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

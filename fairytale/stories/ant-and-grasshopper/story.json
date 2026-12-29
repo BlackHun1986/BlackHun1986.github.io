@@ -1,0 +1,1068 @@
+{
+ "id": "ant-and-grasshopper",
+ "title": {
+  "ko": "개미와 베짱이",
+  "en": "The Ant and the Grasshopper"
+ },
+ "source": "이솝 우화 (퍼블릭 도메인) 쉽게 다시 씀, 다정한 결말",
+ "cover": "img/cover-sm.webp",
+ "voices": {
+  "engine": "supertonic3",
+  "narrator": {
+   "ko": "F1",
+   "en": "F1"
+  },
+  "roles": {
+   "ant": {
+    "ko": "F3",
+    "en": "F3"
+   },
+   "grasshopper": {
+    "ko": "M1",
+    "en": "M1"
+   }
+  }
+ },
+ "spreads": [
+  {
+   "img": "img/cover.webp",
+   "ko": [
+    "개미와 베짱이"
+   ],
+   "en": [
+    "The Ant and the Grasshopper"
+   ],
+   "title": true,
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-00-85e3e88a.mp3",
+     "normal": "audio/ko-normal-00-a2afd1cb.mp3",
+     "fast": "audio/ko-fast-00-cfa57934.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-00-f9cabafe.mp3",
+     "normal": "audio/en-normal-00-0fc23816.mp3",
+     "fast": "audio/en-fast-00-12f7d0a4.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       1.345
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.093
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.061
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       2.204
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.888
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.634
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p1.webp",
+   "ko": [
+    "햇살이 반짝이는 여름 들판이에요.",
+    "부지런한 개미는 무거운 밀알을 등에 지고 영차영차 날랐어요.",
+    "풀잎 위에서는 베짱이가 바이올린을 켜며 신나게 노래했어요."
+   ],
+   "en": [
+    "It was a bright, sunny summer day in the meadow.",
+    "Busy little Ant carried a heavy grain of wheat on her back.",
+    "Up on a leaf, Grasshopper played his violin and sang a joyful song."
+   ],
+   "speakers": [
+    [],
+    [],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-01-416135f9.mp3",
+     "normal": "audio/ko-normal-01-a43b3897.mp3",
+     "fast": "audio/ko-fast-01-4bf3b73d.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-01-37fd0e2b.mp3",
+     "normal": "audio/en-normal-01-bcc001c0.mp3",
+     "fast": "audio/en-fast-01-6b9088f2.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.172
+      ],
+      [
+       3.922,
+       8.407
+      ],
+      [
+       9.157,
+       13.774
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       2.792
+      ],
+      [
+       3.342,
+       8.759
+      ],
+      [
+       9.309,
+       14.684
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.362
+      ],
+      [
+       2.742,
+       7.233
+      ],
+      [
+       7.613,
+       12.121
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.759
+      ],
+      [
+       4.509,
+       9.193
+      ],
+      [
+       9.943,
+       15.647
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.281
+      ],
+      [
+       3.831,
+       7.859
+      ],
+      [
+       8.409,
+       13.481
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.92
+      ],
+      [
+       3.3,
+       6.533
+      ],
+      [
+       6.913,
+       10.992
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p2.webp",
+   "ko": [
+    "\"개미야, 이렇게 좋은 날에 왜 일만 해? 같이 놀자!\"",
+    "\"추운 겨울이 오기 전에 먹을 것을 모아 두어야 해.\"",
+    "\"에이, 겨울은 아직 멀었어!\" 베짱이는 다시 흥겹게 연주했어요."
+   ],
+   "en": [
+    "\"Hey Ant, why work on such a nice day? Come play with me!\"",
+    "\"I need to store food before the cold winter arrives.\"",
+    "\"Oh, winter is far away!\" Grasshopper went right back to his music."
+   ],
+   "speakers": [
+    [
+     "grasshopper"
+    ],
+    [
+     "ant"
+    ],
+    [
+     "grasshopper"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-02-69d44431.mp3",
+     "normal": "audio/ko-normal-02-754fdce7.mp3",
+     "fast": "audio/ko-fast-02-2971307b.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-02-a27ec0e0.mp3",
+     "normal": "audio/en-normal-02-db7eadd0.mp3",
+     "fast": "audio/en-fast-02-39a08d4e.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.52
+      ],
+      [
+       6.27,
+       10.896
+      ],
+      [
+       11.646,
+       16.685
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.736
+      ],
+      [
+       5.286,
+       9.49
+      ],
+      [
+       10.04,
+       14.348
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.79
+      ],
+      [
+       4.17,
+       7.662
+      ],
+      [
+       8.042,
+       11.377
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.95
+      ],
+      [
+       5.7,
+       9.48
+      ],
+      [
+       10.23,
+       15.033
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.264
+      ],
+      [
+       4.814,
+       8.286
+      ],
+      [
+       8.836,
+       13.149
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.733
+      ],
+      [
+       4.113,
+       7.096
+      ],
+      [
+       7.476,
+       11.066
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p3.webp",
+   "ko": [
+    "가을이 되어 나뭇잎이 알록달록 물들었어요.",
+    "개미는 도토리와 곡식을 차곡차곡 창고에 채워 넣었어요.",
+    "베짱이는 서늘한 바람을 맞으며 노래만 불렀어요."
+   ],
+   "en": [
+    "Autumn came, and the leaves turned red and gold.",
+    "Ant neatly filled her pantry with acorns and golden grain.",
+    "Grasshopper felt the cool breeze, yet kept on singing."
+   ],
+   "speakers": [
+    [],
+    [],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-03-2db65277.mp3",
+     "normal": "audio/ko-normal-03-d54d207e.mp3",
+     "fast": "audio/ko-fast-03-da5286b8.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-03-44c2c7f1.mp3",
+     "normal": "audio/en-normal-03-05400398.mp3",
+     "fast": "audio/en-fast-03-87615411.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.151
+      ],
+      [
+       4.901,
+       10.746
+      ],
+      [
+       11.496,
+       16.022
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.819
+      ],
+      [
+       4.369,
+       8.391
+      ],
+      [
+       8.941,
+       13.022
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.997
+      ],
+      [
+       3.377,
+       7.551
+      ],
+      [
+       7.931,
+       11.198
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.928
+      ],
+      [
+       4.678,
+       9.317
+      ],
+      [
+       10.067,
+       14.134
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.37
+      ],
+      [
+       3.92,
+       7.737
+      ],
+      [
+       8.287,
+       11.781
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.795
+      ],
+      [
+       3.175,
+       6.338
+      ],
+      [
+       6.718,
+       9.515
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p4.webp",
+   "ko": [
+    "어느새 하얀 눈이 펑펑 내리는 겨울이 왔어요.",
+    "들판에는 먹을 것도 없고 바람도 무척 차가웠어요.",
+    "\"으으, 배도 고프고 너무 추워!\" 베짱이가 오들오들 떨었어요."
+   ],
+   "en": [
+    "Before long, snowy white winter covered the meadow.",
+    "There was no food outside, and the wind blew icy cold.",
+    "\"Brr, I'm so hungry and freezing!\" Grasshopper shivered."
+   ],
+   "speakers": [
+    [],
+    [],
+    [
+     "grasshopper"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-04-80b6ae6e.mp3",
+     "normal": "audio/ko-normal-04-1e385779.mp3",
+     "fast": "audio/ko-fast-04-b27a16e3.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-04-a4649b68.mp3",
+     "normal": "audio/en-normal-04-b6d75fd3.mp3",
+     "fast": "audio/en-fast-04-4dc486a1.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.256
+      ],
+      [
+       5.006,
+       9.779
+      ],
+      [
+       10.529,
+       14.841
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.771
+      ],
+      [
+       4.321,
+       8.438
+      ],
+      [
+       8.988,
+       12.605
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.129
+      ],
+      [
+       3.509,
+       6.857
+      ],
+      [
+       7.237,
+       10.549
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.814
+      ],
+      [
+       4.564,
+       8.718
+      ],
+      [
+       9.468,
+       13.711
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.477
+      ],
+      [
+       4.027,
+       7.712
+      ],
+      [
+       8.262,
+       11.748
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.825
+      ],
+      [
+       3.205,
+       6.31
+      ],
+      [
+       6.69,
+       9.613
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p5.webp",
+   "ko": [
+    "베짱이는 용기를 내어 개미의 집 문을 똑똑 두드렸어요.",
+    "\"개미야, 미안해. 먹을 것을 조금만 나눠 줄 수 있을까?\"",
+    "개미는 추위에 떠는 베짱이를 보고 얼른 문을 활짝 열었어요."
+   ],
+   "en": [
+    "Grasshopper gathered his courage and tapped on Ant's little door.",
+    "\"I'm sorry, Ant. Could you share just a tiny bit of food?\"",
+    "Seeing her shivering friend, kind Ant opened the door wide right away."
+   ],
+   "speakers": [
+    [],
+    [
+     "grasshopper"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-05-ff99f9f4.mp3",
+     "normal": "audio/ko-normal-05-52169dc2.mp3",
+     "fast": "audio/ko-fast-05-a3de269a.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-05-e107df4d.mp3",
+     "normal": "audio/en-normal-05-b84c4b76.mp3",
+     "fast": "audio/en-fast-05-cf0b425f.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.4
+      ],
+      [
+       6.15,
+       11.601
+      ],
+      [
+       12.351,
+       16.628
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.507
+      ],
+      [
+       5.057,
+       9.924
+      ],
+      [
+       10.474,
+       15.646
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.828
+      ],
+      [
+       4.208,
+       7.956
+      ],
+      [
+       8.336,
+       12.675
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.434
+      ],
+      [
+       6.184,
+       10.803
+      ],
+      [
+       11.553,
+       17.101
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.72
+      ],
+      [
+       5.27,
+       9.148
+      ],
+      [
+       9.698,
+       14.608
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.068
+      ],
+      [
+       4.448,
+       7.578
+      ],
+      [
+       7.958,
+       12.023
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p6.webp",
+   "ko": [
+    "\"어서 들어와! 밖이 많이 추웠지?\" 개미가 따뜻한 수프를 내어 주었어요.",
+    "김이 모락모락 나는 수프를 먹자 베짱이의 몸이 사르르 녹았어요.",
+    "\"정말 고마워, 개미야! 네 말이 맞았어.\" 베짱이가 눈시울을 붉혔어요."
+   ],
+   "en": [
+    "\"Come right in! You must be freezing!\" Ant served a warm bowl of soup.",
+    "As Grasshopper sipped the steaming soup, he warmed right up.",
+    "\"Thank you so much, Ant! You were right,\" he said gratefully."
+   ],
+   "speakers": [
+    [
+     "ant"
+    ],
+    [],
+    [
+     "grasshopper"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-06-5aac3ec4.mp3",
+     "normal": "audio/ko-normal-06-2b6535a5.mp3",
+     "fast": "audio/ko-fast-06-ea682e4f.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-06-0c65dd20.mp3",
+     "normal": "audio/en-normal-06-ff6a182e.mp3",
+     "fast": "audio/en-fast-06-a28ec14c.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       6.83
+      ],
+      [
+       7.58,
+       14.444
+      ],
+      [
+       15.194,
+       22.112
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.641
+      ],
+      [
+       6.191,
+       12.054
+      ],
+      [
+       12.604,
+       18.61
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       5.006
+      ],
+      [
+       5.386,
+       10.25
+      ],
+      [
+       10.63,
+       15.357
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.772
+      ],
+      [
+       6.522,
+       11.612
+      ],
+      [
+       12.362,
+       17.094
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.122
+      ],
+      [
+       5.672,
+       10.035
+      ],
+      [
+       10.585,
+       14.644
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.378
+      ],
+      [
+       4.758,
+       8.385
+      ],
+      [
+       8.765,
+       12.028
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p7.webp",
+   "ko": [
+    "베짱이는 감사의 마음으로 부드러운 바이올린을 연주했어요.",
+    "개미의 작은 집 안에 아름다운 음악이 가득 퍼졌어요.",
+    "\"와, 정말 멋진 노래야! 겨울이 하나도 심심하지 않겠어!\" 개미가 손뼉을 쳤어요."
+   ],
+   "en": [
+    "To say thank you, Grasshopper played a sweet tune on his violin.",
+    "Lovely music filled Ant's cozy little home.",
+    "\"What a wonderful song! Winter won't be boring at all!\" Ant clapped."
+   ],
+   "speakers": [
+    [],
+    [],
+    [
+     "ant"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-07-99db82ed.mp3",
+     "normal": "audio/ko-normal-07-6dbdcf5e.mp3",
+     "fast": "audio/ko-fast-07-bc130f96.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-07-1d6e12e9.mp3",
+     "normal": "audio/en-normal-07-f1da9c34.mp3",
+     "fast": "audio/en-fast-07-3aca18cd.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       6.018
+      ],
+      [
+       6.768,
+       11.767
+      ],
+      [
+       12.517,
+       21.475
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.275
+      ],
+      [
+       5.825,
+       10.237
+      ],
+      [
+       10.787,
+       18.583
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.31
+      ],
+      [
+       4.69,
+       8.318
+      ],
+      [
+       8.698,
+       15.361
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.481
+      ],
+      [
+       6.231,
+       9.37
+      ],
+      [
+       10.12,
+       16.062
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.864
+      ],
+      [
+       5.414,
+       7.935
+      ],
+      [
+       8.485,
+       14.028
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.014
+      ],
+      [
+       4.394,
+       6.718
+      ],
+      [
+       7.098,
+       11.692
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p8.webp",
+   "ko": [
+    "이듬해 여름, 베짱이는 개미와 함께 땀 흘려 곡식을 날랐어요.",
+    "일이 끝나면 둘은 풀밭에 앉아 신나게 노래를 불렀어요.",
+    "일도 함께, 음악도 함께 나누는 최고의 친구가 되었답니다."
+   ],
+   "en": [
+    "The next summer, Grasshopper happily helped Ant gather grain.",
+    "When the work was done, they sat in the grass and sang together.",
+    "They became the very best of friends, sharing both work and music."
+   ],
+   "speakers": [
+    [],
+    [],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-08-28e5d3c7.mp3",
+     "normal": "audio/ko-normal-08-4f916b1a.mp3",
+     "fast": "audio/ko-fast-08-d49a6f92.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-08-4f6f23f0.mp3",
+     "normal": "audio/en-normal-08-e10168c2.mp3",
+     "fast": "audio/en-fast-08-e63f481b.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       6.966
+      ],
+      [
+       7.716,
+       13.251
+      ],
+      [
+       14.001,
+       19.016
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.928
+      ],
+      [
+       6.478,
+       11.388
+      ],
+      [
+       11.938,
+       16.894
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.893
+      ],
+      [
+       5.273,
+       9.3
+      ],
+      [
+       9.68,
+       14.288
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.328
+      ],
+      [
+       6.078,
+       10.911
+      ],
+      [
+       11.661,
+       16.972
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.586
+      ],
+      [
+       5.136,
+       9.314
+      ],
+      [
+       9.864,
+       14.474
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.918
+      ],
+      [
+       4.298,
+       7.71
+      ],
+      [
+       8.09,
+       11.935
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

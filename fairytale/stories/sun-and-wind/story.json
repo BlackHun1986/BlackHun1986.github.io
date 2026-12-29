@@ -1,0 +1,1076 @@
+{
+ "id": "sun-and-wind",
+ "title": {
+  "ko": "해님과 바람",
+  "en": "The North Wind and the Sun"
+ },
+ "source": "이솝 우화 (퍼블릭 도메인) 쉽게 다시 씀",
+ "cover": "img/cover-sm.webp",
+ "voices": {
+  "engine": "supertonic3",
+  "narrator": {
+   "ko": "F1",
+   "en": "F1"
+  },
+  "roles": {
+   "sun": {
+    "ko": "F4",
+    "en": "F4"
+   },
+   "traveler": {
+    "ko": "M3",
+    "en": "M3"
+   },
+   "wind": {
+    "ko": "M5",
+    "en": "M5"
+   }
+  }
+ },
+ "spreads": [
+  {
+   "img": "img/cover.webp",
+   "ko": [
+    "해님과 바람"
+   ],
+   "en": [
+    "The North Wind and the Sun"
+   ],
+   "title": true,
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-00-c480c52e.mp3",
+     "normal": "audio/ko-normal-00-2da24abe.mp3",
+     "fast": "audio/ko-fast-00-b2bcbd63.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-00-3adb4dfd.mp3",
+     "normal": "audio/en-normal-00-977336d6.mp3",
+     "fast": "audio/en-fast-00-c7359649.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       1.178
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.152
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.055
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       1.878
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       1.761
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       1.489
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p1.webp",
+   "ko": [
+    "높은 하늘에서 바람과 해님이 만났어요.",
+    "\"내가 세상에서 제일 세! 큰 나무도 흔들 수 있다고!\"",
+    "\"호호, 부드러운 따뜻함이 더 클 수도 있단다.\" 해님이 웃었어요."
+   ],
+   "en": [
+    "High up in the sky, the North Wind and the Sun met one day.",
+    "\"I am the strongest! I can shake the biggest trees!\"",
+    "\"Gentle warmth can be even stronger,\" the Sun smiled."
+   ],
+   "speakers": [
+    [],
+    [
+     "wind"
+    ],
+    [
+     "sun"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-01-5521116c.mp3",
+     "normal": "audio/ko-normal-01-c6d79c51.mp3",
+     "fast": "audio/ko-fast-01-26900932.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-01-476c9821.mp3",
+     "normal": "audio/en-normal-01-85723630.mp3",
+     "fast": "audio/en-fast-01-36c67607.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.764
+      ],
+      [
+       4.514,
+       10.42
+      ],
+      [
+       11.17,
+       15.654
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.309
+      ],
+      [
+       3.859,
+       9.227
+      ],
+      [
+       9.777,
+       13.73
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.711
+      ],
+      [
+       3.091,
+       7.394
+      ],
+      [
+       7.774,
+       10.95
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.742
+      ],
+      [
+       5.492,
+       10.237
+      ],
+      [
+       10.987,
+       14.52
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.193
+      ],
+      [
+       4.743,
+       8.893
+      ],
+      [
+       9.443,
+       12.418
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.375
+      ],
+      [
+       3.755,
+       7.2
+      ],
+      [
+       7.58,
+       10.227
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p2.webp",
+   "ko": [
+    "그때 저 아래 오솔길로 두툼한 외투를 입은 나그네가 걸어왔어요.",
+    "\"좋아, 저 나그네의 외투를 먼저 벗기는 사람이 이기는 거야!\"",
+    "\"그래, 네가 먼저 해 보렴.\" 해님은 구름 뒤로 살짝 숨었어요."
+   ],
+   "en": [
+    "Just then, a traveler in a thick coat walked down the country path.",
+    "\"Let's see who can make that traveler take off his coat first!\"",
+    "\"Go ahead, you try first,\" said the Sun, slipping behind a cloud."
+   ],
+   "speakers": [
+    [],
+    [
+     "wind"
+    ],
+    [
+     "sun"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-02-23653f34.mp3",
+     "normal": "audio/ko-normal-02-f9520fb9.mp3",
+     "fast": "audio/ko-fast-02-11aabcf9.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-02-efc40825.mp3",
+     "normal": "audio/en-normal-02-05ca9f63.mp3",
+     "fast": "audio/en-fast-02-0a454913.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       6.629
+      ],
+      [
+       7.379,
+       13.199
+      ],
+      [
+       13.949,
+       18.787
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.711
+      ],
+      [
+       6.261,
+       11.251
+      ],
+      [
+       11.801,
+       16.055
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.995
+      ],
+      [
+       5.375,
+       9.603
+      ],
+      [
+       9.983,
+       13.331
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.374
+      ],
+      [
+       6.124,
+       10.522
+      ],
+      [
+       11.272,
+       15.895
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.0
+      ],
+      [
+       5.55,
+       9.316
+      ],
+      [
+       9.866,
+       13.9
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.011
+      ],
+      [
+       4.391,
+       7.5
+      ],
+      [
+       7.88,
+       11.145
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p3.webp",
+   "ko": [
+    "바람이 볼을 빵빵하게 부풀려 쌩쌩 불었어요.",
+    "나뭇잎이 빙글빙글 날리고 풀이 납작 누웠어요.",
+    "\"어우 추워! 갑자기 왜 이렇게 바람이 세지?\" 나그네가 옷깃을 여몄어요."
+   ],
+   "en": [
+    "The Wind puffed up his cheeks and blew a chilly gust.",
+    "Leaves whirled in the air and the tall grass bent flat.",
+    "\"Brr, it's cold! Why is the wind so strong?\" He pulled his collar tight."
+   ],
+   "speakers": [
+    [],
+    [],
+    [
+     "traveler"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-03-50190dcb.mp3",
+     "normal": "audio/ko-normal-03-be05a35e.mp3",
+     "fast": "audio/ko-fast-03-e2d4a592.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-03-8ce3ce00.mp3",
+     "normal": "audio/en-normal-03-e0448850.mp3",
+     "fast": "audio/en-fast-03-91e7c8cc.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       4.808
+      ],
+      [
+       5.558,
+       10.043
+      ],
+      [
+       10.793,
+       16.738
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.148
+      ],
+      [
+       4.698,
+       8.523
+      ],
+      [
+       9.073,
+       14.058
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.42
+      ],
+      [
+       3.8,
+       6.99
+      ],
+      [
+       7.37,
+       11.655
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.233
+      ],
+      [
+       4.983,
+       9.167
+      ],
+      [
+       9.917,
+       14.977
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.587
+      ],
+      [
+       4.137,
+       7.617
+      ],
+      [
+       8.168,
+       12.359
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.053
+      ],
+      [
+       3.433,
+       6.516
+      ],
+      [
+       6.896,
+       10.509
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p4.webp",
+   "ko": [
+    "바람은 더 세게 휙휙, 윙윙 불었어요.",
+    "하지만 나그네는 외투를 두 팔로 꼭 껴안고 단추까지 꽉 채웠어요.",
+    "\"휴, 숨차! 아무리 불어도 안 벗잖아!\" 바람이 고개를 저었어요."
+   ],
+   "en": [
+    "The Wind blew even harder, whooshing and whistling.",
+    "Yet the traveler hugged his coat closer and buttoned it to the top.",
+    "\"Phew, I'm worn out! He won't take it off!\" the Wind sighed."
+   ],
+   "speakers": [
+    [],
+    [],
+    [
+     "wind"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-04-e3ce3a7f.mp3",
+     "normal": "audio/ko-normal-04-77978ea7.mp3",
+     "fast": "audio/ko-fast-04-98e7e655.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-04-7e0262af.mp3",
+     "normal": "audio/en-normal-04-1f53fae7.mp3",
+     "fast": "audio/en-fast-04-06e35060.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       3.951
+      ],
+      [
+       4.701,
+       11.172
+      ],
+      [
+       11.922,
+       17.865
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.392
+      ],
+      [
+       3.942,
+       9.765
+      ],
+      [
+       10.315,
+       15.676
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.842
+      ],
+      [
+       3.222,
+       8.008
+      ],
+      [
+       8.389,
+       12.762
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       3.899
+      ],
+      [
+       4.649,
+       9.705
+      ],
+      [
+       10.455,
+       14.549
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       3.53
+      ],
+      [
+       4.08,
+       8.443
+      ],
+      [
+       8.993,
+       12.799
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       2.796
+      ],
+      [
+       3.176,
+       6.735
+      ],
+      [
+       7.115,
+       10.088
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p5.webp",
+   "ko": [
+    "\"이제 내 차례구나.\" 해님이 구름 뒤에서 방긋 얼굴을 내밀었어요.",
+    "포근하고 노란 햇살이 들판과 오솔길에 부드럽게 내려앉았어요.",
+    "나그네의 얼었던 볼이 사르르 따뜻해졌어요."
+   ],
+   "en": [
+    "\"Now it is my turn,\" said the Sun, peeking brightly from the cloud.",
+    "Soft golden sunshine poured gently over the meadow and path.",
+    "The traveler's chilly cheeks began to feel cozy and warm."
+   ],
+   "speakers": [
+    [
+     "sun"
+    ],
+    [],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-05-8520fc97.mp3",
+     "normal": "audio/ko-normal-05-208fc8c5.mp3",
+     "fast": "audio/ko-fast-05-6e2eee3a.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-05-43ff6406.mp3",
+     "normal": "audio/en-normal-05-ed4e2c09.mp3",
+     "fast": "audio/en-fast-05-07602748.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.623
+      ],
+      [
+       6.373,
+       13.104
+      ],
+      [
+       13.854,
+       17.487
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.947
+      ],
+      [
+       5.497,
+       10.959
+      ],
+      [
+       11.509,
+       14.63
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.139
+      ],
+      [
+       4.519,
+       9.1
+      ],
+      [
+       9.48,
+       12.108
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.065
+      ],
+      [
+       5.815,
+       10.478
+      ],
+      [
+       11.228,
+       15.27
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.649
+      ],
+      [
+       5.199,
+       9.333
+      ],
+      [
+       9.883,
+       13.421
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.838
+      ],
+      [
+       4.218,
+       7.601
+      ],
+      [
+       7.981,
+       11.085
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p6.webp",
+   "ko": [
+    "해님이 조금 더 환하게 웃자, 새들도 즐겁게 노래했어요.",
+    "\"아, 정말 따스하고 기분 좋은 날씨네!\"",
+    "나그네는 단추를 하나씩 풀고 스르르 외투를 벗었어요."
+   ],
+   "en": [
+    "The Sun smiled a little brighter, and little birds began to sing.",
+    "\"Oh, what a warm and lovely day!\"",
+    "The traveler unbuttoned his coat and happily slipped it off."
+   ],
+   "speakers": [
+    [],
+    [
+     "traveler"
+    ],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-06-e92da109.mp3",
+     "normal": "audio/ko-normal-06-f886c785.mp3",
+     "fast": "audio/ko-fast-06-a0231461.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-06-41a94c29.mp3",
+     "normal": "audio/en-normal-06-ed5d5df0.mp3",
+     "fast": "audio/en-fast-06-20ab6866.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.667
+      ],
+      [
+       6.417,
+       9.458
+      ],
+      [
+       10.208,
+       14.898
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       5.026
+      ],
+      [
+       5.576,
+       8.088
+      ],
+      [
+       8.638,
+       13.007
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.277
+      ],
+      [
+       4.657,
+       6.651
+      ],
+      [
+       7.031,
+       10.585
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.698
+      ],
+      [
+       6.448,
+       8.414
+      ],
+      [
+       9.164,
+       13.883
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.867
+      ],
+      [
+       5.417,
+       7.138
+      ],
+      [
+       7.688,
+       11.82
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       4.174
+      ],
+      [
+       4.554,
+       6.008
+      ],
+      [
+       6.388,
+       9.648
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p7.webp",
+   "ko": [
+    "나그네는 외투를 팔에 걸고 콧노래를 부르며 걸어갔어요.",
+    "\"와, 해님이 정말 대단해! 내가 졌어.\" 바람이 솔직하게 말했어요.",
+    "\"억지로 밀어붙이기보다 다정함이 마음을 여는 법이란다.\" 해님이 다정하게 답했어요."
+   ],
+   "en": [
+    "With his coat over his arm, the traveler strolled along humming.",
+    "\"Wow, Sun, you are amazing! You win,\" admitted the Wind.",
+    "\"Kindness and warmth open hearts better than force,\" said the Sun gently."
+   ],
+   "speakers": [
+    [],
+    [
+     "wind"
+    ],
+    [
+     "sun"
+    ]
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-07-119298ff.mp3",
+     "normal": "audio/ko-normal-07-cbba5cf6.mp3",
+     "fast": "audio/ko-fast-07-22b90562.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-07-aea2e9fd.mp3",
+     "normal": "audio/en-normal-07-88c14255.mp3",
+     "fast": "audio/en-fast-07-1dbe6bd8.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.517
+      ],
+      [
+       6.267,
+       12.578
+      ],
+      [
+       13.328,
+       19.76
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.9
+      ],
+      [
+       5.45,
+       10.839
+      ],
+      [
+       11.389,
+       17.068
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.998
+      ],
+      [
+       4.378,
+       9.046
+      ],
+      [
+       9.427,
+       14.122
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       5.284
+      ],
+      [
+       6.034,
+       10.959
+      ],
+      [
+       11.709,
+       16.49
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.731
+      ],
+      [
+       5.28,
+       9.636
+      ],
+      [
+       10.186,
+       14.52
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.947
+      ],
+      [
+       4.327,
+       7.992
+      ],
+      [
+       8.372,
+       11.895
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "img": "img/p8.webp",
+   "ko": [
+    "그 뒤로 바람도 산들산들 부드럽게 부는 법을 배웠어요.",
+    "따뜻한 햇살과 시원한 산들바람이 들판에 함께 불었어요.",
+    "꽃들도 나그네도 모두 환하게 웃었답니다."
+   ],
+   "en": [
+    "From then on, the Wind learned to blow as a gentle breeze.",
+    "Warm sunshine and soft breezes danced together across the meadow.",
+    "The flowers and the traveler all smiled brightly."
+   ],
+   "speakers": [
+    [],
+    [],
+    []
+   ],
+   "audio": {
+    "ko": {
+     "slow": "audio/ko-slow-08-d8171c9e.mp3",
+     "normal": "audio/ko-normal-08-a650ec24.mp3",
+     "fast": "audio/ko-fast-08-037ad506.mp3"
+    },
+    "en": {
+     "slow": "audio/en-slow-08-848540a4.mp3",
+     "normal": "audio/en-normal-08-5811c083.mp3",
+     "fast": "audio/en-fast-08-811ba1a9.mp3"
+    }
+   },
+   "times": {
+    "ko": {
+     "slow": [
+      [
+       0.25,
+       5.142
+      ],
+      [
+       5.892,
+       10.317
+      ],
+      [
+       11.067,
+       14.776
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.424
+      ],
+      [
+       4.974,
+       10.166
+      ],
+      [
+       10.716,
+       13.918
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.639
+      ],
+      [
+       4.019,
+       8.206
+      ],
+      [
+       8.586,
+       11.104
+      ]
+     ]
+    },
+    "en": {
+     "slow": [
+      [
+       0.25,
+       4.703
+      ],
+      [
+       5.453,
+       10.726
+      ],
+      [
+       11.476,
+       15.131
+      ]
+     ],
+     "normal": [
+      [
+       0.25,
+       4.103
+      ],
+      [
+       4.653,
+       9.256
+      ],
+      [
+       9.806,
+       12.96
+      ]
+     ],
+     "fast": [
+      [
+       0.25,
+       3.403
+      ],
+      [
+       3.783,
+       7.619
+      ],
+      [
+       7.999,
+       10.579
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}
