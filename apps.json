@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T13:03:02Z",
+  "generated": "2026-12-29T13:03:21Z",
   "apps": [
     {
       "id": "sticker",
@@ -89,8 +89,8 @@
       "theme_color": "#FF9F5A",
       "background_color": "#FFF9F0",
       "order": 107,
-      "version": "sha256:1fb02bce89e242f1",
-      "updatedAt": "2026-12-26T14:25:04Z"
+      "version": "d6082f951c67b48a1ee56bc627c762a34449a73c",
+      "updatedAt": "2026-12-29T13:03:21Z"
     },
     {
       "id": "english",
@@ -128,8 +128,8 @@
       "theme_color": "#f3c27a",
       "background_color": "#f6deb0",
       "order": 109,
-      "version": "e5d7ceea905a2270ebb5d1d7f911df053e8d8ab4",
-      "updatedAt": "2026-12-19T03:15:28Z"
+      "version": "d6082f951c67b48a1ee56bc627c762a34449a73c",
+      "updatedAt": "2026-12-29T13:03:21Z"
     },
     {
       "id": "insect",
@@ -141,8 +141,8 @@
       "theme_color": "#4CAF50",
       "background_color": "#F3FBF0",
       "order": 110,
-      "version": "sha256:d9be03562604128f",
-      "updatedAt": "2026-12-29T13:01:23Z"
+      "version": "d6082f951c67b48a1ee56bc627c762a34449a73c",
+      "updatedAt": "2026-12-29T13:03:21Z"
     }
   ]
 }
