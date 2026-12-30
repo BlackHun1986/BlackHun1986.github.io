@@ -1,0 +1,9 @@
+{
+  "id": "farm",
+  "name": "농장 타이쿤",
+  "short_name": "농장 타이쿤",
+  "description": "씨앗을 심고 물을 주고 거두고, 닭·소·양·돼지·오리를 길러서 가판대에 팔아요. 주문서를 채우면 별이 쌓여요",
+  "order": 111,
+  "theme_color": "#7CC35A",
+  "background_color": "#9fd47a"
+}

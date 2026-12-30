@@ -1,0 +1,656 @@
+{
+  "tiles": {
+    "tile_grass": {
+      "file": "assets/tiles/tile_grass.png",
+      "w": 32,
+      "h": 32,
+      "top": 4
+    },
+    "tile_soil_dry": {
+      "file": "assets/tiles/tile_soil_dry.png",
+      "w": 32,
+      "h": 32,
+      "top": 4
+    },
+    "tile_soil_wet": {
+      "file": "assets/tiles/tile_soil_wet.png",
+      "w": 32,
+      "h": 32,
+      "top": 4
+    },
+    "tile_path": {
+      "file": "assets/tiles/tile_path.png",
+      "w": 32,
+      "h": 32,
+      "top": 4
+    },
+    "tile_water": {
+      "file": "assets/tiles/tile_water.png",
+      "w": 32,
+      "h": 32,
+      "top": 4
+    },
+    "tile_grass_flowers": {
+      "file": "assets/tiles/tile_grass_flowers.png",
+      "w": 32,
+      "h": 32,
+      "top": 4
+    },
+    "tile_grass_plain": {
+      "file": "assets/tiles/tile_grass_plain.png"
+    },
+    "tile_grass_flowers_plain": {
+      "file": "assets/tiles/tile_grass_flowers_plain.png"
+    },
+    "tile_wild_grass_1": {
+      "file": "assets/tiles/tile_wild_grass_1.png"
+    },
+    "tile_wild_grass_2": {
+      "file": "assets/tiles/tile_wild_grass_2.png"
+    },
+    "tile_wild_grass_3": {
+      "file": "assets/tiles/tile_wild_grass_3.png"
+    }
+  },
+  "sprites": {
+    "assets/crops/crop_carrot_growing.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_carrot_ripe.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_carrot_seed.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_carrot_sprout.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_corn_growing.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_corn_ripe.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_corn_seed.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_corn_sprout.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_tomato_growing.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_tomato_ripe.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_tomato_seed.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_tomato_sprout.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/buildings/bld_barn.png": {
+      "w": 96,
+      "h": 96,
+      "anchor": "bottom"
+    },
+    "assets/buildings/bld_fence.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/buildings/bld_fence_b.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/buildings/bld_house.png": {
+      "w": 96,
+      "h": 96,
+      "anchor": "bottom"
+    },
+    "assets/buildings/bld_market.png": {
+      "w": 96,
+      "h": 96,
+      "anchor": "bottom"
+    },
+    "assets/buildings/bld_order_board.png": {
+      "w": 64,
+      "h": 64,
+      "anchor": "bottom"
+    },
+    "assets/buildings/bld_well.png": {
+      "w": 64,
+      "h": 64,
+      "anchor": "bottom"
+    },
+    "assets/items/item_egg.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/items/item_milk.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/ui/ui_basket.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/ui/ui_coin.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/ui/ui_feed.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/ui/ui_home.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/ui/ui_lock.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/ui/ui_order.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/ui/ui_seed_bag.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/ui/ui_sell.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/ui/ui_shop.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/ui/ui_star.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/ui/ui_water_can.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/buildings/bld_coop.png": {
+      "w": 64,
+      "h": 64,
+      "anchor": "bottom"
+    },
+    "assets/buildings/bld_feed_trough.png": {
+      "w": 64,
+      "h": 64,
+      "anchor": "bottom"
+    },
+    "assets/buildings/bld_fence_corner.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/decor/deco_bush.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/decor/deco_flowers.png": {
+      "w": 64,
+      "h": 64,
+      "anchor": "bottom"
+    },
+    "assets/decor/deco_hay.png": {
+      "w": 64,
+      "h": 64,
+      "anchor": "bottom"
+    },
+    "assets/decor/deco_scarecrow.png": {
+      "w": 64,
+      "h": 64,
+      "anchor": "bottom"
+    },
+    "assets/decor/deco_tree.png": {
+      "w": 64,
+      "h": 64,
+      "anchor": "bottom"
+    },
+    "assets/decor/deco_tree_small.png": {
+      "w": 64,
+      "h": 64,
+      "anchor": "bottom"
+    },
+    "assets/items/item_duck_egg.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/items/item_truffle.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/items/item_wool.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_carrot_growing_wet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_carrot_ripe_wet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_carrot_seed_wet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_carrot_sprout_wet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_corn_growing_wet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_corn_ripe_wet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_corn_seed_wet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_corn_sprout_wet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_tomato_growing_wet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_tomato_ripe_wet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_tomato_seed_wet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_tomato_sprout_wet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_strawberry_seed.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_strawberry_seed_wet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_strawberry_sprout.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_strawberry_sprout_wet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_strawberry_growing.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_strawberry_growing_wet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_strawberry_ripe.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_strawberry_ripe_wet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_potato_seed.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_potato_seed_wet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_potato_sprout.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_potato_sprout_wet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_potato_growing.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_potato_growing_wet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_potato_ripe.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_potato_ripe_wet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_pumpkin_seed.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_pumpkin_seed_wet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_pumpkin_sprout.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_pumpkin_sprout_wet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_pumpkin_growing.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_pumpkin_growing_wet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_pumpkin_ripe.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/crops/crop_pumpkin_ripe_wet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/characters/farmer/south.png": {
+      "w": 48,
+      "h": 48,
+      "anchor": "bottom"
+    },
+    "assets/characters/farmer/north.png": {
+      "w": 48,
+      "h": 48,
+      "anchor": "bottom"
+    },
+    "assets/characters/farmer/east.png": {
+      "w": 48,
+      "h": 48,
+      "anchor": "bottom"
+    },
+    "assets/characters/farmer/west.png": {
+      "w": 48,
+      "h": 48,
+      "anchor": "bottom"
+    },
+    "assets/characters/farmer_walk_south.png": {
+      "w": 336,
+      "h": 48,
+      "anchor": "bottom",
+      "frames": 7
+    },
+    "assets/characters/farmer_walk_north.png": {
+      "w": 336,
+      "h": 48,
+      "anchor": "bottom",
+      "frames": 7
+    },
+    "assets/characters/farmer_walk_east.png": {
+      "w": 336,
+      "h": 48,
+      "anchor": "bottom",
+      "frames": 7
+    },
+    "assets/characters/farmer_walk_west.png": {
+      "w": 336,
+      "h": 48,
+      "anchor": "bottom",
+      "frames": 7
+    },
+    "assets/wild/obj_rock.png": {
+      "file": "assets/wild/obj_rock.png"
+    },
+    "assets/wild/obj_rock_pile.png": {
+      "file": "assets/wild/obj_rock_pile.png"
+    },
+    "assets/wild/obj_boulder.png": {
+      "file": "assets/wild/obj_boulder.png"
+    },
+    "assets/wild/obj_stump.png": {
+      "file": "assets/wild/obj_stump.png"
+    },
+    "assets/wild/obj_tall_grass.png": {
+      "file": "assets/wild/obj_tall_grass.png"
+    },
+    "assets/wild/obj_wood_log.png": {
+      "file": "assets/wild/obj_wood_log.png"
+    },
+    "assets/ui/ui_axe.png": {
+      "file": "assets/ui/ui_axe.png"
+    },
+    "assets/ui/ui_pickaxe.png": {
+      "file": "assets/ui/ui_pickaxe.png"
+    },
+    "assets/ui/ui_sickle.png": {
+      "file": "assets/ui/ui_sickle.png"
+    }
+  },
+  "animals": {
+    "chicken": {
+      "size": 48,
+      "dirs": {
+        "south": {
+          "idle": "assets/animals/chicken/south.png",
+          "walk": "assets/animals/chicken_walk_south.png",
+          "frames": 7
+        },
+        "east": {
+          "idle": "assets/animals/chicken/east.png",
+          "walk": "assets/animals/chicken_walk_east.png",
+          "frames": 7
+        },
+        "north": {
+          "idle": "assets/animals/chicken/north.png",
+          "walk": "assets/animals/chicken_walk_north.png",
+          "frames": 7
+        },
+        "west": {
+          "idle": "assets/animals/chicken/west.png",
+          "walk": "assets/animals/chicken_walk_west.png",
+          "frames": 7
+        }
+      }
+    },
+    "cow": {
+      "size": 64,
+      "dirs": {
+        "south": {
+          "idle": "assets/animals/cow/south.png",
+          "walk": "assets/animals/cow_walk_south.png",
+          "frames": 7
+        },
+        "east": {
+          "idle": "assets/animals/cow/east.png",
+          "walk": "assets/animals/cow_walk_east.png",
+          "frames": 7
+        },
+        "north": {
+          "idle": "assets/animals/cow/north.png",
+          "walk": "assets/animals/cow_walk_north.png",
+          "frames": 7
+        },
+        "west": {
+          "idle": "assets/animals/cow/west.png",
+          "walk": "assets/animals/cow_walk_west.png",
+          "frames": 7
+        }
+      }
+    },
+    "duck": {
+      "size": 48,
+      "dirs": {
+        "south": {
+          "idle": "assets/animals/duck/south.png",
+          "walk": "assets/animals/duck_walk_south.png",
+          "frames": 7
+        },
+        "north": {
+          "idle": "assets/animals/duck/north.png",
+          "walk": "assets/animals/duck_walk_north.png",
+          "frames": 7
+        },
+        "east": {
+          "idle": "assets/animals/duck/east.png",
+          "walk": "assets/animals/duck_walk_east.png",
+          "frames": 7
+        },
+        "west": {
+          "idle": "assets/animals/duck/west.png",
+          "walk": "assets/animals/duck_walk_west.png",
+          "frames": 7
+        }
+      }
+    },
+    "sheep": {
+      "size": 64,
+      "dirs": {
+        "south": {
+          "idle": "assets/animals/sheep/south.png",
+          "walk": "assets/animals/sheep_walk_south.png",
+          "frames": 7
+        },
+        "north": {
+          "idle": "assets/animals/sheep/north.png",
+          "walk": "assets/animals/sheep_walk_north.png",
+          "frames": 7
+        },
+        "east": {
+          "idle": "assets/animals/sheep/east.png",
+          "walk": "assets/animals/sheep_walk_east.png",
+          "frames": 7
+        },
+        "west": {
+          "idle": "assets/animals/sheep/west.png",
+          "walk": "assets/animals/sheep_walk_west.png",
+          "frames": 7
+        }
+      }
+    },
+    "pig": {
+      "size": 64,
+      "dirs": {
+        "south": {
+          "idle": "assets/animals/pig/south.png",
+          "walk": "assets/animals/pig_walk_south.png",
+          "frames": 7
+        },
+        "north": {
+          "idle": "assets/animals/pig/north.png",
+          "walk": "assets/animals/pig_walk_north.png",
+          "frames": 7
+        },
+        "east": {
+          "idle": "assets/animals/pig/east.png",
+          "walk": "assets/animals/pig_walk_east.png",
+          "frames": 7
+        },
+        "west": {
+          "idle": "assets/animals/pig/west.png",
+          "walk": "assets/animals/pig_walk_west.png",
+          "frames": 7
+        }
+      }
+    }
+  },
+  "note": "PixelLab 1단계 그림. 타일·작물은 32×32 (작물은 흙 받침 포함, 타일과 같은 자리). 동물 걷기는 7프레임."
+}

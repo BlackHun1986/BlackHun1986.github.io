@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#7CC35A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>농장 타이쿤 — 동물도 기르고 채소도 키우는 우리 농장</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <a id="hubBtn" class="pill" href="../" aria-label="우리 아이 앱으로 가기"><img alt="" src="assets/ui/ui_home.png" /><span>우리 아이 앱</span></a>
+      <button id="kidBtn" class="pill kid" type="button" aria-label="아이 바꾸기"><span id="kidName"></span> 농장</button>
+      <div class="spacer"></div>
+      <div class="counter" aria-label="동전"><img alt="" src="assets/ui/ui_coin.png" /><b id="coinNum">0</b></div>
+      <div class="counter" aria-label="별"><img alt="" src="assets/ui/ui_star.png" /><b id="starNum">0</b></div>
+      <button id="soundBtn" class="pill sound" type="button">소리</button>
+    </header>
+
+    <main id="stage" class="stage">
+      <canvas id="farm" aria-label="농장"></canvas>
+      <button id="camReset" class="cam-reset" type="button" aria-label="농장 가운데로">가운데</button>
+      <div id="toast" class="toast" role="status"></div>
+      <div id="clearAsk" class="celebrate" hidden>
+        <div class="celebrate-card">
+          <img id="clearAskIcon" alt="" src="assets/ui/ui_sickle.png" style="width:64px;height:64px;image-rendering:pixelated" />
+          <div id="clearAskText" class="celebrate-title">개간할까요?</div>
+          <button type="button" id="clearAskGo" class="card-btn clear-go">개간하기 🪙8</button>
+          <button type="button" id="clearAskNo" class="card-btn">그만두기</button>
+        </div>
+      </div>
+      <div id="celebrate" class="celebrate" hidden>
+        <div class="celebrate-card">
+          <img id="celebrateImg" alt="">
+          <div id="celebrateTitle" class="celebrate-title">새 친구가 왔어요!</div>
+          <div id="celebrateName" class="celebrate-name"></div>
+          <button type="button" id="celebrateOk" class="card-btn">좋아요</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="dock">
+      <div class="tools" id="tools">
+        <button type="button" class="tool on" data-tool="seed"><img alt="" src="assets/ui/ui_seed_bag.png" /><span>씨앗</span></button>
+        <button type="button" class="tool" data-tool="water"><img alt="" src="assets/ui/ui_water_can.png" /><span>물</span></button>
+        <button type="button" class="tool" data-tool="feed"><img alt="" src="assets/ui/ui_feed.png" /><span>먹이</span></button>
+        <button type="button" class="tool" data-tool="harvest"><img alt="" src="assets/ui/ui_basket.png" /><span>수확</span></button>
+      </div>
+      <div class="seeds" id="seeds"></div>
+      <div class="actions">
+        <button type="button" class="act" id="shopBtn"><img alt="" src="assets/ui/ui_shop.png" /><span>가게</span></button>
+        <button type="button" class="act" id="sellBtn"><img alt="" src="assets/ui/ui_sell.png" /><span>팔기</span><i class="badge" id="basketNum">0</i></button>
+        <button type="button" class="act" id="orderBtn"><img alt="" src="assets/ui/ui_order.png" /><span>주문</span><i class="badge hot" id="orderBadge" hidden>0</i></button>
+      </div>
+    </footer>
+  </div>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-head"><h2 id="modalTitle"></h2><button type="button" id="modalClose" class="close" aria-label="닫기">✕</button></div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="start" class="modal start" hidden>
+    <div class="modal-card start-card">
+      <h1>농장 타이쿤</h1>
+      <p>누구의 농장이에요?</p>
+      <div class="kids">
+        <button type="button" class="kid-btn" data-kid="aru"><img alt="" src="assets/buildings/bld_house.png" /><span>아루</span></button>
+        <button type="button" class="kid-btn" data-kid="rowoon"><img alt="" src="assets/animals/chicken/south.png" /><span>로운</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
