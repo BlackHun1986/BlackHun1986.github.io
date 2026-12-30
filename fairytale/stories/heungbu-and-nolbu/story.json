@@ -43,14 +43,14 @@
    "title": true,
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-00-d1af674a.mp3",
+     "slow": "audio/ko-slow-00-fixa631e16f.mp3",
      "normal": "audio/ko-normal-00-8f25a56e.mp3",
      "fast": "audio/ko-fast-00-4497ed8a.mp3"
     },
     "en": {
      "slow": "audio/en-slow-00-0895af22.mp3",
-     "normal": "audio/en-normal-00-d5c89821.mp3",
-     "fast": "audio/en-fast-00-33c51777.mp3"
+     "normal": "audio/en-normal-00-fix2be3e4b0.mp3",
+     "fast": "audio/en-fast-00-fix50b3f471.mp3"
     }
    },
    "times": {
@@ -58,7 +58,7 @@
      "slow": [
       [
        0.25,
-       1.222
+       1.194
       ]
      ],
      "normal": [
@@ -84,13 +84,13 @@
      "normal": [
       [
        0.25,
-       1.359
+       1.536
       ]
      ],
      "fast": [
       [
        0.25,
-       1.28
+       1.49
       ]
      ]
     }
@@ -219,11 +219,11 @@
    }
   },
   {
-   "img": "img/p2.webp",
+   "img": "img/p2-fix8c75d7ed.webp",
    "ko": [
-    "어느 봄날, 흥부네 처마 밑에 살던 아기 제비가 다리를 다쳤어요.",
+    "어느 봄날, 흥부의 집 처마 밑에 사는 아기 제비가 다리를 다쳤어요.",
     "흥부와 아내는 부드러운 실로 제비의 다리를 정성껏 감아 주었어요.",
-    "\"제비야, 어서 나아서 훨훨 날아오르렴.\" 제비가 짹짹 고마워했어요."
+    "\"제비야, 어서 건강해져서 하늘 높이 날아오르렴.\" 제비가 짹짹 고마워했어요."
    ],
    "en": [
     "One spring day, a baby swallow under Heungbu's roof hurt its leg.",
@@ -239,9 +239,9 @@
    ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-02-a8e3ae97.mp3",
-     "normal": "audio/ko-normal-02-a98573bf.mp3",
-     "fast": "audio/ko-fast-02-450be58f.mp3"
+     "slow": "audio/ko-slow-02-fixc308ca02.mp3",
+     "normal": "audio/ko-normal-02-fix9ea67d33.mp3",
+     "fast": "audio/ko-fast-02-fixda595388.mp3"
     },
     "en": {
      "slow": "audio/en-slow-02-4f979e54.mp3",
@@ -254,43 +254,43 @@
      "slow": [
       [
        0.25,
-       7.066
+       6.98
       ],
       [
-       7.816,
-       14.833
+       7.73,
+       14.748
       ],
       [
-       15.583,
-       20.815
+       15.498,
+       21.65
       ]
      ],
      "normal": [
       [
        0.25,
-       6.133
+       6.225
       ],
       [
-       6.683,
-       12.592
+       6.775,
+       12.684
       ],
       [
-       13.142,
-       17.54
+       13.235,
+       18.528
       ]
      ],
      "fast": [
       [
        0.25,
-       5.002
+       5.13
       ],
       [
-       5.382,
-       10.33
+       5.51,
+       10.457
       ],
       [
-       10.71,
-       14.516
+       10.837,
+       15.286
       ]
      ]
     },
@@ -361,12 +361,12 @@
    ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-03-f6b25fd2.mp3",
+     "slow": "audio/ko-slow-03-fix6a042df6.mp3",
      "normal": "audio/ko-normal-03-d0af3b6c.mp3",
      "fast": "audio/ko-fast-03-c874cfa5.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-03-648b848d.mp3",
+     "slow": "audio/en-slow-03-fix078dd172.mp3",
      "normal": "audio/en-normal-03-bcf6bb78.mp3",
      "fast": "audio/en-fast-03-3bc8de31.mp3"
     }
@@ -380,11 +380,11 @@
       ],
       [
        8.183,
-       12.631
+       14.028
       ],
       [
-       13.381,
-       20.633
+       14.778,
+       22.03
       ]
      ],
      "normal": [
@@ -424,11 +424,11 @@
       ],
       [
        6.562,
-       12.269
+       11.942
       ],
       [
-       13.019,
-       18.129
+       12.692,
+       17.802
       ]
      ],
      "normal": [
@@ -463,7 +463,7 @@
    }
   },
   {
-   "img": "img/p4.webp",
+   "img": "img/p4-fix675310c2.webp",
    "ko": [
     "흥부 가족이 모두 모여 신나게 톱질을 했어요.",
     "\"쓱싹쓱싹! 우리 모두 힘을 모으자!\"",
@@ -488,7 +488,7 @@
      "fast": "audio/ko-fast-04-7856eb2d.mp3"
     },
     "en": {
-     "slow": "audio/en-slow-04-4814176f.mp3",
+     "slow": "audio/en-slow-04-fix25e41872.mp3",
      "normal": "audio/en-normal-04-4a4bd1a7.mp3",
      "fast": "audio/en-fast-04-72e8b0a3.mp3"
     }
@@ -542,15 +542,15 @@
      "slow": [
       [
        0.25,
-       5.193
+       4.952
       ],
       [
-       5.943,
-       8.997
+       5.702,
+       8.756
       ],
       [
-       9.747,
-       16.182
+       9.506,
+       15.941
       ]
      ],
      "normal": [
@@ -585,7 +585,7 @@
    }
   },
   {
-   "img": "img/p5.webp",
+   "img": "img/p5-fix66c14b53.webp",
    "ko": [
     "소문을 들은 형 놀부가 부러워서 마당으로 뛰어왔어요.",
     "\"흥, 나도 박씨만 있으면 더 큰 부자가 될 거야!\"",
@@ -709,7 +709,7 @@
   {
    "img": "img/p6.webp",
    "ko": [
-    "놀부네 지붕에도 커다란 박이 열렸어요.",
+    "놀부의 집 지붕에도 커다란 박이 열렸어요.",
     "\"금 나와라, 은 나와라! 얼른 톱질해라!\"",
     "그런데 박이 열리자 장난꾸러기 도깨비들이 우르르 뛰어나왔어요."
    ],
@@ -727,9 +727,9 @@
    ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-06-df70b687.mp3",
-     "normal": "audio/ko-normal-06-8247af82.mp3",
-     "fast": "audio/ko-fast-06-b82bca56.mp3"
+     "slow": "audio/ko-slow-06-fix4d34d72a.mp3",
+     "normal": "audio/ko-normal-06-fixb1eb4ab3.mp3",
+     "fast": "audio/ko-fast-06-fix590f3580.mp3"
     },
     "en": {
      "slow": "audio/en-slow-06-902b5ebf.mp3",
@@ -742,43 +742,43 @@
      "slow": [
       [
        0.25,
-       3.759
+       4.065
       ],
       [
-       4.509,
-       9.011
+       4.815,
+       9.316
       ],
       [
-       9.761,
-       16.062
+       10.066,
+       16.368
       ]
      ],
      "normal": [
       [
        0.25,
-       3.161
+       3.56
       ],
       [
-       3.711,
-       7.677
+       4.11,
+       8.077
       ],
       [
-       8.227,
-       13.911
+       8.627,
+       14.311
       ]
      ],
      "fast": [
       [
        0.25,
-       2.695
+       2.827
       ],
       [
-       3.075,
-       6.416
+       3.207,
+       6.419
       ],
       [
-       6.796,
-       11.297
+       6.799,
+       11.3
       ]
      ]
     },
@@ -850,7 +850,7 @@
    "audio": {
     "ko": {
      "slow": "audio/ko-slow-07-90d79816.mp3",
-     "normal": "audio/ko-normal-07-a6b69d1e.mp3",
+     "normal": "audio/ko-normal-07-fix0ab8494e.mp3",
      "fast": "audio/ko-fast-07-1ca6eb7b.mp3"
     },
     "en": {
@@ -878,15 +878,15 @@
      "normal": [
       [
        0.25,
-       5.97
+       6.806
       ],
       [
-       6.52,
-       11.908
+       7.356,
+       12.744
       ],
       [
-       12.458,
-       16.565
+       13.294,
+       17.402
       ]
      ],
      "fast": [
@@ -951,7 +951,7 @@
    }
   },
   {
-   "img": "img/p8.webp",
+   "img": "img/p8-fix80fbb1f3.webp",
    "ko": [
     "흥부는 형의 손을 꼭 잡고 따뜻한 집으로 모셨어요.",
     "\"형님, 괜찮아요! 이제부터 우리 함께 나누며 살아요.\"",
@@ -971,7 +971,7 @@
    ],
    "audio": {
     "ko": {
-     "slow": "audio/ko-slow-08-a79bb8ca.mp3",
+     "slow": "audio/ko-slow-08-fix52bf17d9.mp3",
      "normal": "audio/ko-normal-08-8f7b5f73.mp3",
      "fast": "audio/ko-fast-08-807e9c1c.mp3"
     },
@@ -990,11 +990,11 @@
       ],
       [
        5.403,
-       10.395
+       10.364
       ],
       [
-       11.145,
-       15.899
+       11.114,
+       15.869
       ]
      ],
      "normal": [
