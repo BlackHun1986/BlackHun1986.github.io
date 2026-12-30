@@ -988,7 +988,7 @@ body.choosing #farmSwitchBtn { visibility: hidden; }
  .topbar #kidName { font-size: 16px; line-height: 18px; max-height: 36px; }
  .topbar .money-counter b { font-size: 15px; line-height: 16px; }
 }
-@media (orientation: portrait) and (max-width: 600px) {
+@media (orientation: portrait) and (min-width: 391px) and (max-width: 600px) {
  .topbar .money-counter b { display: block; max-width: 100%; }
  /* 만 단위와 천 단위를 두 줄로 나누고 지갑은 옆에 두지 않아 공간이 충분해요. */
 }
@@ -1015,7 +1015,7 @@ body.choosing #farmSwitchBtn { visibility: hidden; }
 }
 
 /* 휴대폰에서는 큰 금액을 두 줄로 표시하고 아이콘 크기는 유지 */
-@media (orientation: portrait) and (max-width: 600px) {
+@media (orientation: portrait) and (min-width: 391px) and (max-width: 600px) {
  .topbar .money-counter img { height: 32px; }
 }
 
@@ -1221,7 +1221,7 @@ button.farm-close { margin-top: 14px; background: #fff6e3; min-height: 46px; }
  .coin-row { align-items: stretch; }
  .coin-label { flex-wrap: wrap; justify-content: center; }
 }
-@media (orientation: portrait) and (max-width: 600px) {
+@media (orientation: portrait) and (min-width: 391px) and (max-width: 600px) {
  .change-drag {
    grid-template-columns: 76px minmax(0, 1fr) 86px;
  }
@@ -1273,7 +1273,7 @@ button.farm-close { margin-top: 14px; background: #fff6e3; min-height: 46px; }
 .seed:not(.locked) .seed-price { left: 50%; right: auto; transform: translateX(-50%); width: auto; min-width: 0; max-width: calc(100% - 4px); padding: 0 5px; }
 #farmSwitchBtn img { width: 28px; height: 28px; }
 .change-letter .change-customer > img { width: 48px; height: 48px; }
-@media (orientation: portrait) and (max-width: 600px) {
+@media (orientation: portrait) and (min-width: 391px) and (max-width: 600px) {
  .change-customer { justify-content: flex-start; }
  .change-customer > img { width: 36px !important; height: 36px !important; }
 }
@@ -1330,4 +1330,9 @@ button.farm-close { margin-top: 14px; background: #fff6e3; min-height: 46px; }
 .dock .seed.locked .seed-price {
  left: 50%; right: auto; transform: translateX(-50%);
  width: auto; max-width: calc(100% - 4px); padding: 0 4px;
+}
+@media (orientation: portrait) and (min-width: 391px) and (max-width: 600px) {
+ .topbar .money-counter.money-mixed { flex-direction: row; align-items: center; gap: 2px; }
+ .topbar .money-counter.money-mixed img { width: 18px; height: 18px; flex: none; }
+ .topbar .money-counter.money-mixed b { font-size: 11px; line-height: 11px; }
 }

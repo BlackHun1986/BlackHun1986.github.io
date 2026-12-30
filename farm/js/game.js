@@ -278,7 +278,7 @@ function itemInfo(id) {
 const key = (x, y) => x + ',' + y;
 let basePlotCount = 0;
 function plotOwned(i) { return i >= basePlotCount || i < S.plotsOwned; }
-function plotPrice() { return (S.plotsOwned - D.START_PLOTS + 1) * 5; }
+function plotPrice() { return (S.plotsOwned - D.START_PLOTS + 1) * 3; }
 let plotIndex = {};
 let pathSet = new Set();
 let buildingAt = {};
@@ -1144,8 +1144,8 @@ function rockAt(x, y) {
 function clearCost(kind) {
   if (kind === 'expansion') return plotPrice();
   const n = S.clearCount || 0;
-  const base = kind === 'boulder' ? 8 : kind === 'rock' || kind === 'pile' ? 5 : kind === 'tree' ? 7 : kind === 'stump' ? 3 : 4;
-  return base + Math.floor(n / 3);
+  const base = kind === 'boulder' ? 4 : kind === 'rock' || kind === 'pile' ? 2 : kind === 'tree' ? 3 : kind === 'stump' ? 1 : 2;
+  return base + Math.min(3, Math.floor(n / 6));
 }
 function clearKindAt(x, y) {
   if (isCustomerRoute(x, y)) return null;
