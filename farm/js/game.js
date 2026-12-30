@@ -71,7 +71,7 @@ async function loadAssets() {
   // 나중에 들어오는 그림(동작, 우편함, 손님, 땅 꾸미기)은 있으면 불러오고 없으면 넘어가요
   const optional = [];
   ['water', 'plant', 'harvest', 'chop', 'mine', 'sickle', 'feed', 'jump', 'wave', 'build'].forEach(a => ['south', 'north', 'east', 'west'].forEach(d => optional.push('assets/characters/farmer_' + a + '_' + d + '.png')));
-  ['mailbox_closed', 'mailbox_flag', 'envelope', 'letter_open', 'crate_empty', 'crate_full', 'pickup_table'].forEach(n => optional.push('assets/mail/' + n + '.png'));
+  ['b11_mailbox_closed', 'b11_mailbox_new_mail', 'b11_letter_closed', 'b11_letter_open', 'crate_empty', 'crate_full', 'pickup_table'].forEach(n => optional.push('assets/mail/' + n + '.png'));
   ['grandma', 'grandpa', 'baker', 'girl', 'boy'].forEach(c => {
     ['portrait', 'happy', 'happy_s'].forEach(k => optional.push('assets/customers/customer_' + c + '_' + k + '.png'));
     ['south', 'north', 'east', 'west'].forEach(d => { optional.push('assets/customers/customer_' + c + '_walk_' + d + '.png'); optional.push('assets/customers/customer_' + c + '/' + d + '.png'); });
@@ -339,6 +339,7 @@ function applyLayout(name) {
   rebuildWild();
   if (typeof rebuildPlots === 'function') rebuildPlots();
   if (typeof migrateCustomerArea === 'function') migrateCustomerArea();
+  if (typeof migrateCleanLayout === 'function' && window.__layoutCanvasReady) migrateCleanLayout();
 }
 function tileCenter(x, y) { return { x: (x - y) * TW / 2, y: (x + y) * TH / 2 }; }
 
@@ -480,17 +481,82 @@ function layoutBounds() {
   (D.paths || []).forEach(p => add(p[0], p[1], 32, 32, 8));
   (D.buildings || []).forEach(b => {
     const img = IMG[b.sprite];
-    const w = img ? img.width : 64;
-    const h = img ? img.height : 64;
-    add(b.x, b.y, w, h, h);
+    if (img && typeof lyRect === 'function') {
+      // 투명한 여백은 빼고 실제 그림 크기로 카메라를 맞춰요.
+      const base = D[layoutName] && D[layoutName].buildings.find(q => q.id === b.id);
+      const bx = base ? b._base ? b._base[0] : base.x : b.x;
+      const by = base ? b._base ? b._base[1] : base.y : b.y;
+      void bx; void by;
+      const r = lyRect(b.sprite, b.x, b.y);
+      left = Math.min(left, r.x0); right = Math.max(right, r.x1);
+      top = Math.min(top, r.y0); bottom = Math.max(bottom, r.y1);
+    } else {
+      const w = img ? img.width : 64, h = img ? img.height : 64;
+      add(b.x, b.y, w, h, h);
+    }
   });
   if (D.pen) {
     add(D.pen.x0 - 0.5, D.pen.y0 - 0.5, 32, 32, 28);
     add(D.pen.x1 + 0.5, D.pen.y1 + 0.5, 32, 32, 28);
   }
+  if (typeof layoutName !== 'undefined' && layoutName && D[layoutName]) {
+    const L = D[layoutName];
+    [[L.mailbox, MAIL_ART.mailboxNew], [L.pickup, 'assets/mail/pickup_table.png']].forEach(([t, sp]) => {
+      if (!t) return;
+      const r = lyRect(sp, t[0], t[1]);
+      if (r) {
+        left = Math.min(left, r.x0); right = Math.max(right, r.x1);
+        top = Math.min(top, r.y0); bottom = Math.max(bottom, r.y1);
+      }
+    });
+    (L.customerPath || []).forEach(t => {
+      const c = tileCenter(t[0], t[1]);
+      left = Math.min(left, c.x - 18); right = Math.max(right, c.x + 18);
+      top = Math.min(top, c.y - 40); bottom = Math.max(bottom, c.y + 9);
+    });
+    if (L.pond) {
+      const c = tileCenter(L.pond.x, L.pond.y);
+      left = Math.min(left, c.x - L.pond.rx * 1.1); right = Math.max(right, c.x + L.pond.rx * 1.1);
+      top = Math.min(top, c.y - L.pond.ry * 1.1); bottom = Math.max(bottom, c.y + L.pond.ry * 1.1);
+    }
+    (L.decor || []).forEach(d => {
+      if (!/scarecrow/.test(d.sprite)) return;
+      add(d.x, d.y, 44, 52, 52);
+    });
+  }
   // 바깥 꾸미기는 여백에 두고, 놀이 대상이 크게 보이게 범위를 잡아요
   return { left: left - 1, right: right + 1, top: top - 2, bottom: bottom + 2 };
 }
+function placeMapControls() {
+  const box = $('#mapControls'), dock = $('.dock'), top = $('.topbar'), pal = $('#palette');
+  if (!box || !dock || !top || !pal) return;
+  const portrait = window.matchMedia('(orientation: portrait)').matches;
+  if (portrait) {
+    if (box.parentElement !== dock) dock.prepend(box);
+  } else {
+    const spacer = $('.topbar .spacer');
+    if (box.parentElement !== top) top.insertBefore(box, spacer);
+  }
+}
+function restorePaletteControls() {
+  const box = $('#modeBar');
+  ['undoBtn', 'paintDone'].forEach(id => {
+    const el = document.getElementById(id);
+    if (box && el && el.parentElement !== box) box.appendChild(el);
+  });
+  const reset = $('#camReset'), controls = $('#mapControls');
+  if (reset && controls && reset.parentElement !== controls) controls.prepend(reset);
+}
+function syncPaletteControls() {
+  restorePaletteControls();
+  if (!paintMode) return;
+  const pal = $('#palette');
+  if (!pal) return;
+  pal.appendChild($('#undoBtn'));
+  pal.appendChild($('#paintDone'));
+  if (window.matchMedia('(orientation: portrait)').matches) pal.appendChild($('#camReset'));
+}
+
 function chooseLayout(cw, ch) {
   const want = ch > cw * 1.05 ? 'portrait' : 'landscape';
   if (want !== layoutName) applyLayout(want);
@@ -499,7 +565,9 @@ function fitView() {
   const stage = $('#stage');
   const cw = stage.clientWidth, ch = stage.clientHeight;
   if (!cw || !ch) return;
-  const dpr = Math.min(3, window.devicePixelRatio || 1);
+  placeMapControls();
+  if (typeof paintMode !== 'undefined') syncPaletteControls();
+  const dpr = window.devicePixelRatio || 1;
   canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
   canvas.style.width = cw + 'px'; canvas.style.height = ch + 'px';
   chooseLayout(cw, ch);
@@ -511,24 +579,25 @@ function fitView() {
   let k = Math.floor(fit * dpr + 1e-6);
   // 아주 조금만 넘치면(4% 이하) 한 단계 큰 정수 배율을 써서 농장을 더 크게
   if ((k + 1) / dpr <= fit * 1.012) k += 1;
+  // 픽셀 그림이 흐려지지 않게 기기 픽셀의 정수 배율만 써요.
+  // 1배도 들어가지 않는 아주 작은 화면에서만 화면 크기에 맞춰 줄여요.
   let s = k >= 1 ? k / dpr : fit;
-  // 정수 배율이 들어갈 크기보다 12% 넘게 작으면, 반 픽셀 단위로 키워 농장이 화면을 더 채우게
-  if (s < fit * 0.88) {
-    const half = Math.floor(fit * dpr * 2 + 1e-6) / 2;
-    if (half / dpr > s) s = half / dpr;
-  }
   view.fit = fit;
   view.dpr = dpr;
   cam.baseScale = s;
   const cx = (b.left + b.right) / 2, cy = (b.top + b.bottom) / 2;
-  cam.baseOx = Math.round(cw / 2 - cx * s);
-  cam.baseOy = Math.round(ch / 2 - cy * s);
+  cam.baseOx = Math.round((cw / 2 - cx * s) * dpr) / dpr;
+  cam.baseOy = Math.round((ch / 2 - cy * s) * dpr) / dpr;
   applyCamera();
+  if (typeof migrateCleanLayout === 'function' && S && layoutName) {
+    window.__layoutCanvasReady = true;
+    migrateCleanLayout();
+  }
 }
 function snapScale(raw) {
   const dpr = view.dpr || 1;
-  const half = Math.max(1, Math.round(raw * dpr * 2)) / 2;
-  return half / dpr;
+  if (cam.baseScale * dpr < 1 && raw <= cam.baseScale * 1.001) return raw;
+  return Math.max(1, Math.round(raw * dpr)) / dpr;
 }
 function applyCamera() {
   view.scale = snapScale(cam.baseScale * cam.zoom);
@@ -543,17 +612,21 @@ function applyCamera() {
       const minO = need - len - lo * view.scale;
       const maxO = size - need - lo * view.scale;
       let o = base + pan;
-      const low = Math.ceil(minO), high = Math.floor(maxO);
-      if (low <= high) o = Math.max(low, Math.min(high, Math.round(o)));
-      return { pan: o - base, o: Math.round(o) };
+      const d = view.dpr || 1;
+      const snap = v => Math.round(v * d) / d;
+      const low = Math.ceil(minO * d) / d, high = Math.floor(maxO * d) / d;
+      if (low <= high) o = Math.max(low, Math.min(high, snap(o)));
+      o = snap(o);
+      return { pan: o - base, o };
     };
     const ax = axis(cam.panX, cam.baseOx, b.left, b.right, stage.clientWidth);
     const ay = axis(cam.panY, cam.baseOy, b.top, b.bottom, stage.clientHeight);
     cam.panX = ax.pan; cam.panY = ay.pan;
     view.ox = ax.o; view.oy = ay.o;
   } else {
-    view.ox = Math.round(cam.baseOx + cam.panX);
-    view.oy = Math.round(cam.baseOy + cam.panY);
+    const d = view.dpr || 1;
+    view.ox = Math.round((cam.baseOx + cam.panX) * d) / d;
+    view.oy = Math.round((cam.baseOy + cam.panY) * d) / d;
   }
 }
 function resetCamera() {
@@ -563,7 +636,11 @@ function resetCamera() {
 function setZoomStep(dir, px, py) {
   let i = 0, best = 1e9;
   ZOOM_STEPS.forEach((z, idx) => { const d = Math.abs(z - cam.zoom); if (d < best) { best = d; i = idx; } });
-  const ni = Math.max(0, Math.min(ZOOM_STEPS.length - 1, i + dir));
+  let ni = Math.max(0, Math.min(ZOOM_STEPS.length - 1, i + dir));
+  const current = snapScale(cam.baseScale * cam.zoom);
+  while (ni > 0 && ni < ZOOM_STEPS.length - 1 &&
+         Math.abs(snapScale(cam.baseScale * ZOOM_STEPS[ni]) - current) < 1e-6) ni += dir;
+  if (Math.abs(snapScale(cam.baseScale * ZOOM_STEPS[ni]) - current) < 1e-6) return;
   const next = ZOOM_STEPS[ni];
   if (next === cam.zoom) return;
   const stage = $('#stage');
@@ -802,6 +879,63 @@ function rebuildWild() {
     for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) add(d.x + dx, d.y + dy);
   });
   (D.decorSpots || []).forEach(p => add(p[0], p[1]));
+  // 우편함과 수령대까지 농부가 풀밭을 따라 걸어갈 수 있게 이어 줘요.
+  if (S && layoutName && D.mailbox && D.farmerHome) {
+    const blocked = new Set();
+    const block = tiles => tiles.forEach(t => blocked.add(key(Math.round(t[0]), Math.round(t[1]))));
+    (D.buildings || []).forEach(b => block(footprintTiles(b.x, b.y, ...buildingFoot(b))));
+    block(D.water || []);
+    (D.scenery || []).forEach(d => {
+      const k = key(Math.round(d.x), Math.round(d.y));
+      if (/deco_tree/.test(d.sprite) && isClearedTile(Math.round(d.x), Math.round(d.y)) && !(S.stumps || []).includes(k)) return;
+      blocked.add(k);
+    });
+    ((S.decor || [])).forEach((id, i) => { if (D.decorSpots[i]) block([D.decorSpots[i]]); });
+    if (S.paint && S.paint[layoutName]) Object.entries(S.paint[layoutName].ground || {}).forEach(([k, v]) => { if (v === 'water') blocked.add(k); });
+    const mb = mailboxTile(), pk = pickupTile();
+    block([mb, pk]);
+    if (D.pen) {
+      const gate = gateTile();
+      for (let x = D.pen.x0 - 1; x <= D.pen.x1 + 1; x++) for (let y = D.pen.y0 - 1; y <= D.pen.y1 + 1; y++) {
+        if (x === gate[0] && y === gate[1]) continue;
+        blocked.add(key(x, y));
+      }
+    }
+    (D.plots || []).forEach((t, i) => { if (!plotOwned(i)) block([t]); });
+    for (const t of [mb, pk]) for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+      if (!blocked.has(key(t[0] + dx, t[1] + dy))) add(t[0] + dx, t[1] + dy);
+    }
+    const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    for (const target of [mb, pk]) {
+      const goals = new Set(dirs.map(([dx, dy]) => key(target[0] + dx, target[1] + dy)));
+      // 기존 풀밭을 먼저 쓰고, 필요한 곳만 새로 열어요.
+      const start = [Math.round(D.farmerHome.x), Math.round(D.farmerHome.y)];
+      const dist = new Map([[key(...start), 0]]);
+      const prev = new Map();
+      const queue = [{ x: start[0], y: start[1], c: 0 }];
+      let found = null, guard = 0;
+      while (queue.length && guard++ < 5000) {
+        let bi = 0;
+        for (let i = 1; i < queue.length; i++) if (queue[i].c < queue[bi].c) bi = i;
+        const cur = queue.splice(bi, 1)[0], ck = key(cur.x, cur.y);
+        if (cur.c !== dist.get(ck)) continue;
+        if (goals.has(ck) && !blocked.has(ck)) { found = ck; break; }
+        for (const [dx, dy] of dirs) {
+          const nx = cur.x + dx, ny = cur.y + dy, nk = key(nx, ny);
+          if (nx < -8 || nx > 26 || ny < -8 || ny > 28 || blocked.has(nk)) continue;
+          const cost = cur.c + (homeSet.has(nk) ? 1 : 4);
+          if (!dist.has(nk) || cost < dist.get(nk)) {
+            dist.set(nk, cost); prev.set(nk, ck); queue.push({ x: nx, y: ny, c: cost });
+          }
+        }
+      }
+      let k = found;
+      while (k !== undefined && k !== null) {
+        homeSet.add(k);
+        k = prev.get(k);
+      }
+    }
+  }
   wildTrees = [];
   (D.scenery || []).forEach(d => {
     if (!/deco_tree/.test(d.sprite)) return;
@@ -835,6 +969,53 @@ function rebuildWild() {
       })));
     D[layoutName].customerPath.forEach(([x, y]) => homeSet.add(key(x, y)));
     customerRoute().forEach(([x, y]) => homeSet.add(key(x, y)));
+  }
+  if (typeof layoutScene === 'function' && S && layoutName && IMG['assets/buildings/bld_house.png']) {
+    const scene = layoutScene({ noRocks: true, reservePen: true, reserveDecor: true });
+    const kept = [];
+    const f = D.farmerHome || { x: 0, y: 0 };
+    const fc = tileCenter(f.x, f.y);
+    const farmerObj = lyBox(lyObject('farmer-home', 'solid', [{ x0: fc.x - 15, y0: fc.y - 36, x1: fc.x + 15, y1: fc.y + 8 }], [[Math.round(f.x), Math.round(f.y)]]));
+    scene.push(farmerObj);
+    for (const rk of wildRocks) {
+      const o = lyBox(lyObject('rock:' + key(rk.x, rk.y), 'rock', [lyRect(rockSprite(rk), rk.x, rk.y)],
+        rk.kind === 'boulder' ? footprintTiles(rk.x, rk.y, 2, 2) : [[rk.x, rk.y]]));
+      if (scene.some(other => lyConflict(o, other, 1)) || kept.some(other => lyConflict(o, other, 1))) continue;
+      kept.push(o);
+    }
+    const keepKeys = new Set(kept.map(o => o.id));
+    wildRocks = wildRocks.filter(rk => keepKeys.has('rock:' + key(rk.x, rk.y)));
+    // 보이는 곳에 캘 수 있는 바위가 너무 적으면 빈 풀밭에 더해요.
+    const b = layoutBounds();
+    const nearHome = (x, y) => DIRS4.some(([dx, dy]) => homeSet.has(key(x + dx, y + dy)));
+    const visible = rk => {
+      const c = tileCenter(rk.x, rk.y);
+      return c.x > b.left + 20 && c.x < b.right - 20 && c.y > b.top + 30 && c.y < b.bottom - 15;
+    };
+    let count = wildRocks.filter(visible).length;
+    if (count < 3 && IMG['assets/wild/obj_rock.png']) {
+      const candidates = [];
+      for (let x = -7; x <= 25; x++) for (let y = -7; y <= 27; y++) {
+        const k = key(x, y);
+        if (homeSet.has(k) || treeKeys.has(k) || plotIndex[k] !== undefined) continue;
+        if (wildRocks.some(r => r.x === x && r.y === y)) continue;
+        const rk = { x, y, key: k, kind: 'rock' };
+        if (visible(rk) && nearHome(x, y)) candidates.push(rk);
+      }
+      candidates.sort((a, c) => hash2(a.x + 101, a.y + 57) - hash2(c.x + 101, c.y + 57));
+      for (const rk of candidates) {
+        if (count >= 3) break;
+        if (wildRocks.some(r => Math.hypot(r.x - rk.x, r.y - rk.y) < 3)) continue;
+        const o = lyBox(lyObject('rock:' + rk.key, 'rock', [lyRect(rockSprite(rk), rk.x, rk.y)], [[rk.x, rk.y]]));
+        if (scene.some(other => lyConflict(o, other, 1)) || kept.some(other => lyConflict(o, other, 1))) continue;
+        const nearGround = scene.some(other => other.tiles.some(t =>
+          Math.max(Math.abs(t[0] - rk.x), Math.abs(t[1] - rk.y)) <= 1 &&
+          (other.type === 'path' || other.type === 'customer' || other.type === 'field')));
+        if (nearGround) continue;
+        if (lyHudObjects().some(h => o.rects.some(r => lyHit(h.rects[0], r, 0)))) continue;
+        wildRocks.push(rk); kept.push(o); count++;
+      }
+    }
   }
   rebuildOccupancy();
 }
@@ -898,8 +1079,39 @@ function rebuildOccupancy() {
   if (S && layoutName && S.paint && S.paint[layoutName]) {
     Object.entries(S.paint[layoutName].ground || {}).forEach(([k, v]) => { if (v === 'water') occupied.set(k, 'water'); });
   }
-  if (D.mailbox) { const m = mailboxTile(); occupied.set(key(m[0], m[1]), 'building'); const q = pickupTile(); occupied.set(key(q[0], q[1]), 'building'); }
+  if (D.mailbox) {
+    const m = mailboxTile(); occupied.set(key(m[0], m[1]), 'building');
+    const q = pickupTile(); occupied.set(key(q[0], q[1]), 'building');
+    customerRoute().forEach(t => { if (!occupied.has(key(t[0], t[1]))) occupied.set(key(t[0], t[1]), 'customer'); });
+  }
+  // 칸마다 주인 이름을 따로 기록해 중복을 확인할 수 있어요.
+  occupancyOwners = new Map();
+  occupancyDuplicates = [];
+  const own = (tiles, id) => tiles.forEach(t => {
+    const k = key(Math.round(t[0]), Math.round(t[1]));
+    if (occupancyOwners.has(k) && occupancyOwners.get(k) !== id) occupancyDuplicates.push({ tile: k, a: occupancyOwners.get(k), b: id });
+    else occupancyOwners.set(k, id);
+  });
+  (D.buildings || []).forEach(b => own(footprintTiles(b.x, b.y, ...buildingFoot(b)), b.id));
+  if (D.mailbox) { own([mailboxTile()], 'mailbox'); own([pickupTile()], 'pickup'); }
+  own((D.plots || []), 'field');
+  if (D.pen) {
+    const ts = [];
+    for (let x = D.pen.x0 - 1; x <= D.pen.x1 + 1; x++) for (let y = D.pen.y0 - 1; y <= D.pen.y1 + 1; y++) ts.push([x, y]);
+    own(ts, 'pen');
+  }
+  (D.scenery || []).forEach((d, i) => {
+    if (/bld_coop|feed_trough/.test(d.sprite)) return;
+    const x = Math.round(d.x), y = Math.round(d.y);
+    if (/deco_tree/.test(d.sprite) && isClearedTile(x, y) && !(S && (S.stumps || []).includes(key(x, y)))) return;
+    own([[x, y]], 'scenery:' + i);
+  });
+  wildRocks.forEach(rk => {
+    if (!isClearedTile(rk.x, rk.y)) own(rk.kind === 'boulder' ? footprintTiles(rk.x, rk.y, 2, 2) : [[rk.x, rk.y]], 'rock:' + key(rk.x, rk.y));
+  });
 }
+let occupancyOwners = new Map();
+let occupancyDuplicates = [];
 function tileFree(x, y) {
   return !occupied.has(key(Math.round(x), Math.round(y)));
 }
@@ -958,9 +1170,8 @@ function openClearPrompt(x, y) {
   $('#clearAskText').textContent = label;
   const icon = $('#clearAskIcon');
   if (icon) icon.src = kind === 'tree' || kind === 'stump' ? 'assets/ui/ui_axe.png' : (kind === 'rock' || kind === 'pile' || kind === 'boulder') ? 'assets/ui/ui_pickaxe.png' : 'assets/ui/ui_sickle.png';
-  $('#clearAskGo').textContent = '개간할까요? 🪙' + pendingClear.cost;
-  if (kind !== 'grass') $('#clearAskGo').textContent = label.replace('까요?', '기') + ' 🪙' + pendingClear.cost;
-  $('#clearAskGo').textContent = (kind === 'expansion' ? '새 밭 만들기' : kind === 'grass' ? '개간하기' : kind === 'tree' ? '나무 베기' : kind === 'stump' ? '그루터기 치우기' : '바위 치우기') + ' 🪙' + pendingClear.cost;
+  const clearLabel = kind === 'expansion' ? '새 밭 만들기' : kind === 'grass' ? '개간하기' : kind === 'tree' ? '나무 베기' : kind === 'stump' ? '그루터기 치우기' : '바위 치우기';
+  $('#clearAskGo').innerHTML = clearLabel + ' <img class="inline-pixel" alt="" src="assets/ui/ui_coin.png">' + pendingClear.cost;
   box.hidden = false;
   Sound.play('tap');
   return true;
@@ -1117,9 +1328,8 @@ function drawGround() {
         drawTile('tile_wild_grass_' + v, x, y);
       } else if (g === 'flowers') drawTile(paintedGround(x, y) === 'flowers' && IMG['tile_flower_meadow'] ? 'tile_flower_meadow' : 'tile_grass_flowers_plain', x, y);
       else {
-        const tr = grassTransition(x, y);
-        if (tr) drawTileImg(tr, x, y);
-        else drawTile('tile_grass_plain', x, y);
+        // 꾸민 땅이 옆 칸이나 건물 밑으로 번지지 않게 칸 경계 안에만 그려요.
+        drawTile('tile_grass_plain', x, y);
       }
     }
   }
@@ -1406,6 +1616,40 @@ function drawOccluder(o, img, c, alpha) {
 const maskCanvas = document.createElement('canvas');
 const creatureMask = maskCanvas.getContext('2d');
 
+
+let lyGrassScene = [];
+let lyGrassMemo = new Map();
+let lyGrassSig = '';
+function prepareGrassScene() {
+  if (!S || !layoutName) return;
+  const sig = [layoutName, D.buildings.map(b => b.x + ',' + b.y).join(';'),
+    D.mailbox ? mailboxTile().join(',') : '', D.mailbox ? pickupTile().join(',') : '',
+    D.pen.x0,D.pen.y0,D.pen.x1,D.pen.y1,(S.decor||[]).join(','),
+    (S.cleared||[]).length,(S.stumps||[]).length,D.plots.length,
+    JSON.stringify((S.paint && S.paint[layoutName] && S.paint[layoutName].ground)||{}), JSON.stringify((S.layoutFix||{})[layoutName]||{})].join('|');
+  if (sig === lyGrassSig) return;
+  lyGrassSig = sig;
+  lyGrassScene = layoutScene({ reserveDecor: true, reservePen: true });
+  lyGrassMemo = new Map();
+}
+function lyGrassBlocked(x, y, sc) {
+  const k = key(x, y);
+  if (lyGrassMemo.has(k)) return lyGrassMemo.get(k);
+  const r = lyRect('assets/wild/obj_tall_grass.png', x, y, sc);
+  let blocked = !r;
+  if (r) {
+    const o = lyBox(lyObject('grass', 'grass', [r], [[x, y]]));
+    blocked = lyGrassScene.some(other => lyHit(o.box, other.box) && !!lyConflict(o, other));
+    if (!blocked) {
+      const c = tileCenter(D.farmerHome.x, D.farmerHome.y);
+      blocked = lyHit(r, { x0: c.x - 15, y0: c.y - 36, x1: c.x + 15, y1: c.y + 8 });
+    }
+    if (!blocked && lyLabelCache.value) blocked = lyHit(r, lyLabelCache.value);
+  }
+  lyGrassMemo.set(k, blocked);
+  return blocked;
+}
+
 let selectedTile = null;
 function render(t) {
   const s = view.scale;
@@ -1437,6 +1681,7 @@ function render(t) {
     ctx.closePath(); ctx.stroke();
   }
 
+  prepareGrassScene();
   const objs = [];
   D.buildings.forEach(b => objs.push({ d: b.x + b.y + 0.5, kind: 'b', b }));
   (D.scenery || []).forEach(d => {
@@ -1460,18 +1705,14 @@ function render(t) {
     for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) if (homeSet.has(key(x + dx, y + dy))) nearHome = true;
     if (nearHome) continue;
     if (occupied.has(key(x, y))) continue;
+    if (lyGrassBlocked(x, y, 1)) continue;
     objs.push({ d: x + y + 0.15, kind: 'd', item: { sprite: 'assets/wild/obj_tall_grass.png', x, y } });
   }
   D.plots.forEach((pp, i) => {
     if (plotOwned(i)) return;
     objs.push({ d: pp[0] + pp[1] + 0.1, kind: 'd', item: { sprite: 'assets/wild/obj_tall_grass.png', x: pp[0] - 0.15, y: pp[1] - 0.1, scale: 0.42 } });
   });
-  if (D.pond) {
-    for (const [u, v, sc] of [[-0.72, -0.88, 0.40], [0.88, -0.65, 0.34], [0.95, 0.62, 0.32]]) {
-      const { x, y } = pondPoint(D.pond, u, v);
-      objs.push({ d: x + y + 0.1, kind: 'd', item: { sprite: 'assets/wild/obj_tall_grass.png', x, y, scale: sc } });
-    }
-  }
+  // 연못 가장자리에는 작은 풀을 겹쳐 놓지 않아요.
   wildRocks.forEach(rk => {
     if (isClearedTile(rk.x, rk.y)) return;
     const spr = rk.kind === 'boulder' ? 'assets/wild/obj_boulder.png' : rk.kind === 'pile' ? 'assets/wild/obj_rock_pile.png' : 'assets/wild/obj_rock.png';
@@ -1675,7 +1916,7 @@ function render(t) {
           ctx.textAlign = 'center';
           ctx.globalAlpha = 1 - k * 0.6;
           ctx.fillStyle = m.emote.kind === 'heart' ? '#ff5a7a' : '#5a3a8a';
-          ctx.fillText(m.emote.kind === 'heart' ? '♥' : '♪', sx(c.x + 8), sy(gy - 34 - k * 10));
+          ctx.fillText(m.emote.kind === 'heart' ? '좋아' : '즐거워', sx(c.x + 8), sy(gy - 34 - k * 10));
           ctx.globalAlpha = 1;
         }
       }
@@ -1696,29 +1937,29 @@ function render(t) {
   }
   // 생산물은 각 동물 바로 옆 땅에 놓고, 앞의 울타리에 가려지지 않게 해요
   movers.map((m, i) => i).sort((a, b) => (movers[a].x + movers[a].y) - (movers[b].x + movers[b].y)).forEach(i => drawProduct(i, t));
-  if (S.plotsOwned < D.plots.length) {
-    const next = D.plots[S.plotsOwned];
-    const nextGroup = Math.floor((S.plotsOwned - D.START_PLOTS) / 3);
-    const end = Math.min(D.plots.length, D.START_PLOTS + (nextGroup + 1) * 3);
-    const locked = D.plots.slice(S.plotsOwned, end);
-    let ax = 0, ay = 0;
-    locked.forEach(pp => { ax += pp[0]; ay += pp[1]; });
-    ax /= locked.length; ay /= locked.length;
-    const c = tileCenter(locked.length > 1 ? ax : next[0], locked.length > 1 ? ay : next[1]);
-    const lk = IMG['assets/ui/ui_lock.png'];
-    const price = plotPrice();
-    const label = String(price);
-    const bw = 34, bh = 16;
-    const X = Math.round(sx(c.x) - bw * s / 2);
-    const Y = Math.round(sy(c.y) - bh * s / 2);
-    ctx.fillStyle = '#fff6e3'; ctx.strokeStyle = '#5e3b1e'; ctx.lineWidth = Math.max(1, s);
-    ctx.beginPath(); ctx.roundRect(X, Y, bw * s, bh * s, 4 * s); ctx.fill(); ctx.stroke();
-    if (lk) ctx.drawImage(lk, X + Math.round(2 * s), Y + Math.round(2 * s), 12 * s, 12 * s);
-    ctx.fillStyle = '#5e3b1e';
-    ctx.font = Math.round(9 * s) + 'px Jua, sans-serif';
-    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    ctx.fillText(label, X + Math.round(15 * s), Y + bh * s / 2 + s);
-    ctx.textBaseline = 'alphabetic';
+  {
+    const lr = lockLabelRect();
+    if (lr) {
+      const lk = IMG['assets/ui/ui_lock.png'];
+      const dpr = view.dpr || 1;
+      const X = Math.round(sx(lr.x0) * dpr) / dpr;
+      const Y = Math.round(sy(lr.y0) * dpr) / dpr;
+      ctx.save();
+      ctx.fillStyle = '#5e3b1e';
+      ctx.fillRect(X + 2, Y, lr.w - 4, lr.h);
+      ctx.fillRect(X, Y + 2, lr.w, lr.h - 4);
+      ctx.fillStyle = '#fff6e3';
+      ctx.fillRect(X + 2, Y + 2, lr.w - 4, lr.h - 4);
+      if (lk) {
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(lk, 6, 2, 20, 27, X + 4, Y + 2, lr.lockW, lr.lockH);
+      }
+      ctx.fillStyle = '#5e3b1e';
+      ctx.font = lr.font + 'px Jua, sans-serif';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(String(plotPrice()), X + lr.lockW + 7, Y + lr.h / 2 + 1);
+      ctx.restore();
+    }
   }
   drawClearFx();
   drawMailbox();
@@ -1757,6 +1998,14 @@ function onCanvasTap(ev) {
   const tapTile = screenToTile(px, py);
   if (moveState.active) return; // 옮기는 중에는 손가락을 뗄 때 내려놓아요
   if (paintMode) { paintTile(tapTile.x, tapTile.y, paintSel); return; }
+  {
+    const lr = lockLabelRect();
+    if (lr && px >= sx(lr.x0) && px <= sx(lr.x1) && py >= sy(lr.y0) && py <= sy(lr.y1)) {
+      const next = D.plots[S.plotsOwned];
+      openClearPrompt(next[0], next[1]);
+      return;
+    }
+  }
   // 눈앞에 보이는 동물 생산물은 농부가 옆에 있어도 바로 받아요
   {
     const direct = bubbles.filter(b => px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h);
@@ -1769,7 +2018,7 @@ function onCanvasTap(ev) {
   if (penLevel() < D.PEN_MAX_STEPS) {
     const [ax, ay] = penPlusTile();
     const ac = tileCenter(ax, ay);
-    if (Math.hypot(px - sx(ac.x), py - sy(ac.y)) < 16 * view.scale) { tapFeedback(ax, ay); doPenExpand(); return; }
+    if (Math.hypot(px - sx(ac.x + penExpandOffset()[0]), py - sy(ac.y + penExpandOffset()[1])) < Math.max(16 * view.scale, 16)) { tapFeedback(ax, ay); doPenExpand(); return; }
   }
   {
     const mb = mailboxTile(), pk = pickupTile();
@@ -2012,9 +2261,9 @@ function refreshHud() {
   $('#starNum').textContent = S.stars;
   $('#kidName').textContent = (D.kids.find(k => k.id === kid) || {}).name || '';
   const total = Object.values(S.inv).reduce((a, b) => a + b, 0);
-  $('#basketNum').textContent = total;
+  $('#basketNum .badge-count').textContent = total;
   const ready = S.mail ? S.mail.letters.length + S.mail.accepted.filter(L => Object.entries(L.need).every(([id, q]) => (S.inv[id] || 0) >= q)).length : 0;
-  $('#orderBadge').hidden = ready === 0; $('#orderBadge').textContent = ready;
+  $('#orderBadge').hidden = ready === 0; $('#orderBadge .badge-count').textContent = ready;
   $$('.tool').forEach(b => b.classList.toggle('on', b.dataset.tool === tool));
   $$('.seed').forEach(b => {
     const c = CROP[b.dataset.crop];
@@ -2023,7 +2272,9 @@ function refreshHud() {
     b.classList.toggle('on', tool === 'seed' && seedSel === c.id && !locked);
     b.querySelector('.seed-price').textContent = locked ? '별 ' + c.stars : c.seed;
   });
-  $('#soundBtn').textContent = Sound.on ? '소리' : '조용';
+  const soundLabel = $('#soundBtn span');
+  if (soundLabel) soundLabel.textContent = Sound.on ? '소리' : '조용';
+  $('#soundBtn').setAttribute('aria-label', Sound.on ? '소리 끄기' : '소리 켜기');
   $('#soundBtn').classList.toggle('off', !Sound.on);
 }
 function buildSeedBar() {
@@ -2305,6 +2556,7 @@ function chooseKid(k) {
   moveReturn = null;
   if (paintMode) setPaintMode(false);
   resetFarmer();
+  if (S && Object.keys(placesStore()).length) lyPlaceFarmerSafely();
   setTimeout(() => farmerReact('wave'), 400);
   if (S.music) Music.start(); else Music.stop();
   const mb = $('#musicBtn'); if (mb) mb.classList.toggle('on', !!S.music);
@@ -2608,7 +2860,7 @@ function movedObjectHitsCustomers(kind, id, x, y, route = customerRoute()) {
     return !!b && spriteHitsCustomers(b.sprite, x, y, 1, route);
   }
   if (kind === 'mailbox') {
-    if (spriteHitsCustomers('assets/mail/mailbox_flag.png', x, y, 1, route)) return true;
+    if (spriteHitsCustomers('assets/mail/b11_mailbox_new_mail.png', x, y, 1, route)) return true;
     const c = tileCenter(x, y), cor = customerCorridor(route);
     if (!cor) return false;
     for (let yy = -34; yy < -14; yy += 2) for (let xx = -10; xx < 10; xx += 2) {
@@ -2742,6 +2994,882 @@ function migrateCustomerArea() {
   save();
 }
 
+
+// ---------------------------------------------------------------- 겹침 없는 농장 배치
+const MAIL_ART = {
+  closed: 'assets/mail/b11_letter_closed.png',
+  open: 'assets/mail/b11_letter_open.png',
+  mailbox: 'assets/mail/b11_mailbox_closed.png',
+  mailboxNew: 'assets/mail/b11_mailbox_new_mail.png',
+};
+function lyRect(sprite, x, y, sc = 1) {
+  const im = IMG[sprite];
+  if (!im) return null;
+  const f = spriteFoot(im, 0, 0, im.width, im.height), top = spriteTop(im), c = tileCenter(x, y);
+  const left = c.x - im.width * sc / 2;
+  const base = c.y + TH / 2;
+  const imageTop = base - (f.foot + 1) * sc;
+  return { x0: left + f.minX * sc, y0: imageTop + top * sc, x1: left + (f.maxX + 1) * sc, y1: base,
+    im, left, top: imageTop, sc };
+}
+function lyFence(x, y, flip) {
+  const im = IMG[flip ? 'assets/buildings/bld_fence_b.png' : 'assets/buildings/bld_fence.png'];
+  if (!im) return null;
+  const c = tileCenter(x, y), f = spriteFoot(im, 0, 0, im.width, im.height);
+  const left = c.x - im.width / 2, top = c.y + TH / 2 + 4 - im.height;
+  return { x0: left + f.minX, y0: top + spriteTop(im), x1: left + f.maxX + 1, y1: top + f.foot + 1,
+    im, left, top, sc: 1 };
+}
+function lyHit(a, b, gap = 0) {
+  return a.x0 < b.x1 + gap && b.x0 < a.x1 + gap && a.y0 < b.y1 + gap && b.y0 < a.y1 + gap;
+}
+const lyMaskCache = new WeakMap();
+function lyMask(im) {
+  let m = lyMaskCache.get(im);
+  if (m) return m;
+  const cv = document.createElement('canvas');
+  cv.width = im.width; cv.height = im.height;
+  const g = cv.getContext('2d', { willReadFrequently: true });
+  g.drawImage(im, 0, 0);
+  const d = g.getImageData(0, 0, cv.width, cv.height).data;
+  m = new Uint8Array(im.width * im.height);
+  for (let i = 0; i < m.length; i++) m[i] = d[i * 4 + 3] > 24 ? 1 : 0;
+  lyMaskCache.set(im, m);
+  return m;
+}
+function lyTileRectHit(t, r, crop = false) {
+  const c = tileCenter(t[0], t[1]);
+  const top = crop ? 12 : 8;
+  if (r.x1 <= c.x - 16 || r.x0 >= c.x + 16 || r.y1 <= c.y - top || r.y0 >= c.y + 8) return false;
+  // 위쪽이 조금 높은 작물까지 포함해요.
+  const shapes = [[c.x, c.y - 8], [c.x + 16, c.y], [c.x, c.y + 8], [c.x - 16, c.y]];
+  const rect = [[r.x0, r.y0], [r.x1, r.y0], [r.x1, r.y1], [r.x0, r.y1]];
+  const polys = crop ? shapes.concat([[c.x, c.y - 12]]) : shapes;
+  for (const [ax, ay] of [[0.5, 1], [0.5, -1]]) {
+    const p = polys.map(q => q[0] * ax + q[1] * ay);
+    const q = rect.map(v => v[0] * ax + v[1] * ay);
+    if (Math.max(...p) <= Math.min(...q) || Math.max(...q) <= Math.min(...p)) return false;
+  }
+  return true;
+}
+const lyPathCache = new Map();
+function lyPathHit(t, r) {
+  if (!r.im) return lyTileRectHit(t, r, false);
+  const c = tileCenter(t[0], t[1]);
+  if (r.x1 <= c.x - 16 || r.x0 >= c.x + 16 || r.y1 <= c.y - 8 || r.y0 >= c.y + 8) return false;
+  const dx = c.x - r.left, dy = c.y - r.top;
+  const ck = r.im.src + '|' + Math.round(dx * 10) + ',' + Math.round(dy * 10) + '|' + r.sc;
+  if (lyPathCache.has(ck)) return lyPathCache.get(ck);
+  const m = lyMask(r.im);
+  let count = 0;
+  for (let yy = -8; yy <= 8 && count < 3; yy++) for (let xx = -16; xx <= 16 && count < 3; xx++) {
+    if (Math.abs(xx) / 16 + Math.abs(yy) / 8 > 0.92) continue;
+    const ix = Math.floor((dx + xx) / r.sc), iy = Math.floor((dy + yy) / r.sc);
+    if (ix >= 0 && iy >= 0 && ix < r.im.width && iy < r.im.height && m[iy * r.im.width + ix]) count++;
+  }
+  const hit = count >= 3;
+  if (lyPathCache.size > 30000) lyPathCache.clear();
+  lyPathCache.set(ck, hit);
+  return hit;
+}
+function lyObject(id, type, rects = [], tiles = [], ground = []) {
+  return { id, type, rects: rects.filter(Boolean), tiles, ground };
+}
+let lyCustomerBox = null;
+function lyCustomer() {
+  if (lyCustomerBox) return lyCustomerBox;
+  // 모든 손님의 서 있는 모습과 걷기 동작을 포함하는 범위
+  let x0 = -14, x1 = 14, y0 = -40, loaded = false;
+  for (const cu of CUSTOMERS_IDS) {
+    for (const dir of ['south', 'north', 'east', 'west']) {
+      const r = lyRect('assets/customers/customer_' + cu + '/' + dir + '.png', 0, 0);
+      if (r) { loaded = true; x0 = Math.min(x0, r.x0); x1 = Math.max(x1, r.x1); y0 = Math.min(y0, r.y0); }
+    }
+  }
+  const out = [x0, y0, x1, 8];
+  if (loaded) lyCustomerBox = out;
+  return out;
+}
+const CUSTOMERS_IDS = ['grandma', 'grandpa', 'baker', 'girl', 'boy'];
+
+function lyPenObject(pen, full = false) {
+  let p = { ...pen };
+  const rects = [], tiles = [], ground = [];
+  const reserve = full;
+  if (reserve) {
+    const remaining = D.PEN_MAX_STEPS - penLevel();
+    for (let i = penLevel(); remaining > 0 && i < D.PEN_MAX_STEPS; i++) {
+      const dir = (D.penSteps || [])[i];
+      if (dir === 'east') p.x1++;
+      else if (dir === 'west') p.x0--;
+      else if (dir === 'south') p.y1++;
+      else if (dir === 'north') p.y0--;
+    }
+  }
+  for (let x = p.x0 - 1; x <= p.x1 + 1; x++) for (let y = p.y0 - 1; y <= p.y1 + 1; y++) {
+    tiles.push([x, y]);
+    if (x >= p.x0 && x <= p.x1 && y >= p.y0 && y <= p.y1) ground.push({ t: [x, y], kind: 'pen' });
+  }
+  // 현재 울타리와 앞으로 넓어질 울타리를 모두 포함해요.
+  const pens = [pen];
+  if (p.x1 !== pen.x1 || p.x0 !== pen.x0 || p.y1 !== pen.y1 || p.y0 !== pen.y0) pens.push(p);
+  pens.forEach((q, pi) => {
+    for (let x = q.x0; x <= q.x1; x++) {
+      if (pi === 0 || true) {
+        if (pi === 0) {
+          rects.push(lyFence(x, q.y0 - .5, false));
+          rects.push(lyFence(x, q.y1 + .5, false));
+        } else if (x < pen.x0 || x > pen.x1 || q.y0 !== pen.y0 || q.y1 !== pen.y1) {
+          if (q.y0 !== pen.y0) rects.push(lyFence(x, q.y0 - .5, false));
+          if (q.y1 !== pen.y1) rects.push(lyFence(x, q.y1 + .5, false));
+          if (x < pen.x0 || x > pen.x1) {
+            if (q.y0 === pen.y0) rects.push(lyFence(x, q.y0 - .5, false));
+            if (q.y1 === pen.y1) rects.push(lyFence(x, q.y1 + .5, false));
+          }
+        }
+      }
+    }
+    for (let y = q.y0; y <= q.y1; y++) {
+      if (pi === 0 || q.x0 !== pen.x0) rects.push(lyFence(q.x0 - .5, y, true));
+      if (pi === 0 || q.x1 !== pen.x1) rects.push(lyFence(q.x1 + .5, y, true));
+    }
+  });
+  (D.scenery || []).forEach(d => {
+    if (!/bld_coop|feed_trough/.test(d.sprite)) return;
+    rects.push(lyRect(d.sprite, d.x + pen.x0 - D.pen.x0, d.y + pen.y0 - D.pen.y0, d.scale || 1));
+  });
+  const o = lyObject('pen', 'pen', rects, tiles, ground);
+  const g = D.gate || { side: 'west', at: pen.y0 };
+  if (g.side === 'west') o.gate = [pen.x0 - 1, g.at + pen.y0 - D.pen.y0];
+  else if (g.side === 'east') o.gate = [pen.x1 + 1, g.at + pen.y0 - D.pen.y0];
+  else if (g.side === 'north') o.gate = [g.at + pen.x0 - D.pen.x0, pen.y0 - 1];
+  else o.gate = [g.at + pen.x0 - D.pen.x0, pen.y1 + 1];
+  return o;
+}
+
+function lyMovable(kind, id, x, y, fullPen = true) {
+  if (kind === 'building') {
+    const b = D.buildings.find(v => v.id === id);
+    if (!b) return null;
+    return lyObject('b:' + id, 'solid', [lyRect(b.sprite, x, y)], footprintTiles(x, y, ...buildingFoot(b)));
+  }
+  if (kind === 'mailbox') {
+    const a = lyRect(MAIL_ART.mailbox, x, y), b = lyRect(MAIL_ART.mailboxNew, x, y);
+    return lyObject('mailbox', 'solid', [a, b], [[x, y]]);
+  }
+  if (kind === 'pickup') {
+    const o = lyObject('pickup', 'pickup', [lyRect('assets/mail/pickup_table.png', x, y)], [[x, y]]);
+    const route = customerRouteAt([x, y]);
+    const cb = lyCustomer();
+    o.lane = lyObject('customer', 'customer', route.map(t => {
+      const c = tileCenter(t[0], t[1]);
+      return { x0: c.x + cb[0], y0: c.y + cb[1], x1: c.x + cb[2], y1: c.y + cb[3] };
+    }), route.map(t => t.slice()), route.map(t => ({ t: t.slice(), kind: 'customer' })));
+    return o;
+  }
+  if (kind === 'pen') {
+    return lyPenObject({ x0: x, y0: y, x1: x + D.pen.x1 - D.pen.x0, y1: y + D.pen.y1 - D.pen.y0 }, fullPen);
+  }
+  return null;
+}
+
+function layoutScene(opts = {}) {
+  if (!S || !layoutName || !D.pen) return [];
+  const out = [];
+  fullPush: {
+    (D.buildings || []).forEach(b => out.push(lyMovable('building', b.id, b.x, b.y)));
+    if (D.mailbox) {
+      out.push(lyMovable('mailbox', 'mailbox', ...mailboxTile()));
+      const pk = lyMovable('pickup', 'pickup', ...pickupTile());
+      out.push(pk);
+      if (pk.lane) out.push(pk.lane);
+    }
+    out.push(lyPenObject(D.pen, !!opts.reservePen));
+  }
+  (D.scenery || []).forEach((d, i) => {
+    if (/bld_coop|feed_trough/.test(d.sprite)) return;
+    const x = Math.round(d.x), y = Math.round(d.y);
+    let sprite = d.sprite;
+    if (/deco_tree/.test(d.sprite) && isClearedTile(x, y)) {
+      if (!((S.stumps || []).includes(key(x, y)))) return;
+      sprite = 'assets/wild/obj_stump.png';
+    }
+    out.push(lyObject('s:' + i, 'scenery', [lyRect(sprite, d.x, d.y, d.scale || 1)], [[x, y]]));
+  });
+  (D.decorSpots || []).forEach((sp, i) => {
+    const id = (S.decor || [])[i];
+    if (!id && !opts.reserveDecor) return;
+    const sprites = id ? ['assets/decor/deco_' + id + '.png'] : ['assets/decor/deco_tree.png'];
+    out.push(lyObject('decor:' + i, 'scenery', sprites.map(spriteName => lyRect(spriteName, sp[0], sp[1])), [[Math.round(sp[0]), Math.round(sp[1])]]));
+  });
+  if (!opts.noRocks) wildRocks.forEach(rk => {
+    if (isClearedTile(rk.x, rk.y)) return;
+    out.push(lyObject('rock:' + key(rk.x, rk.y), 'rock', [lyRect(rockSprite(rk), rk.x, rk.y)],
+      rk.kind === 'boulder' ? footprintTiles(rk.x, rk.y, 2, 2) : [[rk.x, rk.y]]));
+  });
+  const base = (D.plots || []).slice(0, basePlotCount).map(p => [p[0], p[1]]);
+  out.push(lyObject('field', 'field', [], base, base.map(t => ({ t, kind: 'field' }))));
+  (D.plots || []).slice(basePlotCount).forEach(p => out.push(lyObject('extra:' + key(p[0], p[1]), 'field', [], [[p[0], p[1]]], [{ t: [p[0], p[1]], kind: 'field' }])));
+  if (D.pond) {
+    const c = tileCenter(D.pond.x, D.pond.y);
+    out.push(lyObject('pond', 'pond', [{ x0: c.x - D.pond.rx * 1.08, y0: c.y - D.pond.ry * 1.08, x1: c.x + D.pond.rx * 1.08, y1: c.y + D.pond.ry * 1.08 }],
+      (D.water || []).map(p => p.slice())));
+  }
+  const paths = (D.paths || []).map(p => p.slice());
+  out.push(lyObject('path', 'path', [], paths, paths.map(t => ({ t, kind: 'path' }))));
+  if (S.paint && S.paint[layoutName]) {
+    Object.entries(S.paint[layoutName].ground || {}).forEach(([k, v]) => {
+      const t = k.split(',').map(Number);
+      if (v === 'water') out.push(lyObject('paint:' + k, 'painted', [], [t], [{ t, kind: 'field' }]));
+      else if (v === 'dirt' || v === 'stone' || v === 'sand' || v === 'flowers') out.push(lyObject('paint:' + k, 'path', [], [t], [{ t, kind: 'path' }]));
+    });
+  }
+  out.forEach(lyBox);
+  return out;
+}
+function lyBox(o) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  o.rects.forEach(r => { x0 = Math.min(x0, r.x0); y0 = Math.min(y0, r.y0); x1 = Math.max(x1, r.x1); y1 = Math.max(y1, r.y1); });
+  o.ground.forEach(g => { const c = tileCenter(g.t[0], g.t[1]); x0 = Math.min(x0, c.x - 16); y0 = Math.min(y0, c.y - 12); x1 = Math.max(x1, c.x + 16); y1 = Math.max(y1, c.y + 8); });
+  o.box = { x0, y0, x1, y1 };
+  o.tileSet = new Set(o.tiles.map(t => key(t[0], t[1])));
+  return o;
+}
+function lyGroundPair(solid, ground) {
+  for (const g of ground.ground) {
+    if (solid.type === 'pen' && ground.type === 'path') {
+      const gate = gateTile();
+      if (g.t[0] === gate[0] && g.t[1] === gate[1]) continue;
+    }
+    if (solid.tileSet && solid.tileSet.has(key(g.t[0], g.t[1]))) return 'footprint';
+    for (const r of solid.rects) {
+      if (g.kind === 'path') {
+        if (lyPathHit(g.t, r)) return 'path';
+      } else if (g.kind === 'customer') {
+        if (lyPathHit(g.t, r)) return 'path';
+      } else if (lyTileRectHit(g.t, r, g.kind === 'field')) return 'ground';
+    }
+  }
+  return null;
+}
+function lyConflict(a, b, gap = 0) {
+  if (!a || !b || a.id === b.id) return null;
+  // 우리 문으로 들어오는 길만은 문 칸을 함께 써요.
+  if ((a.type === 'pen' && b.type === 'path') || (b.type === 'pen' && a.type === 'path')) {
+    const pen = a.type === 'pen' ? a : b;
+    const path = a.type === 'pen' ? b : a;
+    const g = pen.gate;
+    if (g && path.tiles.some(t => t[0] === g[0] && t[1] === g[1])) {
+      const filtered = lyBox(lyObject(path.id, 'path', path.rects,
+        path.tiles.filter(t => t[0] !== g[0] || t[1] !== g[1]),
+        path.ground.filter(q => q.t[0] !== g[0] || q.t[1] !== g[1])));
+      return lyConflict(pen, filtered, gap);
+    }
+  }
+
+  if (!a.box) lyBox(a);
+  if (!b.box) lyBox(b);
+  const pa = a.type === 'path', pb = b.type === 'path';
+  if (pa && pb) return null;
+  // 길 위의 문과 연결된 길은 괜찮아요.
+  if ((a.type === 'field' || a.type === 'painted') && (b.type === 'field' || b.type === 'painted')) {
+    return a.tiles.some(t => b.tileSet.has(key(t[0], t[1]))) ? 'footprint' : null;
+  }
+  if ((a.type === 'field' || pa || a.type === 'painted') && (pb || b.type === 'field' || b.type === 'painted')) 
+    return a.tiles.some(t => b.tileSet.has(key(t[0], t[1]))) ? 'footprint' : null;
+
+  const solidA = a.rects.length > 0 || a.type === 'pen';
+  const solidB = b.rects.length > 0 || b.type === 'pen';
+
+  if (!lyHit(a.box, b.box, 2)) {
+    // 그림이 떨어져 있어도 바닥 칸이 겹칠 수 있어요.
+    for (const t of a.tiles) if (b.tileSet.has(key(t[0], t[1]))) {
+      if ((pa || pb)) {
+        const gate = gateTile();
+        if (t[0] === gate[0] && t[1] === gate[1] && (a.type === 'pen' || b.type === 'pen')) continue;
+      }
+      return 'footprint';
+    }
+    if (gap > 0 && solidA && solidB && a.type !== 'customer' && b.type !== 'customer') {
+      for (const t of a.tiles) for (const dx of [-1, 0, 1]) for (const dy of [-1, 0, 1])
+        if (b.tileSet.has(key(t[0] + dx, t[1] + dy))) return 'gap';
+    }
+    return null;
+  }
+  if (solidA && solidB) {
+    for (const r of a.rects) for (const q of b.rects) if (lyHit(r, q, 0)) return 'sprite';
+    for (const t of a.tiles) if (b.tileSet.has(key(t[0], t[1]))) return 'footprint';
+    if (gap > 0 && a.type !== 'customer' && b.type !== 'customer') {
+      for (const t of a.tiles) for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++)
+        if (b.tileSet.has(key(t[0] + dx, t[1] + dy))) return 'gap';
+    }
+  }
+  if (solidA && b.ground.length) { const h = lyGroundPair(a, b); if (h) return h; }
+  if (solidB && a.ground.length) { const h = lyGroundPair(b, a); if (h) return h; }
+  if (!solidA || !solidB) {
+    for (const t of a.tiles) if (b.tileSet.has(key(t[0], t[1]))) return 'footprint';
+  }
+  return null;
+}
+function layoutConflicts(opts = {}) {
+  const scene = layoutScene(opts);
+  const out = [];
+  for (let i = 0; i < scene.length; i++) for (let j = i + 1; j < scene.length; j++) {
+    const a = scene[i], b = scene[j];
+    // 잔디나 물건이 아닌 꾸밈 바닥끼리의 연결은 허용하지 않아도 되지만,
+    // 같은 종류의 길은 하나로 묶여 있어요.
+    const why = lyConflict(a, b, 0);
+    if (why) out.push({ a: a.id, b: b.id, why });
+  }
+  return out;
+}
+
+function lyCandidates(x, y, radius = 40) {
+  const out = [];
+  for (let tx = -6; tx <= 24; tx++) for (let ty = -6; ty <= 26; ty++) {
+    const d = Math.hypot(tx - x, ty - y);
+    if (d <= radius) out.push({ x: tx, y: ty, d });
+  }
+  out.sort((a, b) => a.d - b.d || a.y - b.y || a.x - b.x);
+  return out;
+}
+function lyScreenContains(o, margin = 2) {
+  const cw = canvas.clientWidth, ch = canvas.clientHeight;
+  if (!cw || !ch) return true;
+  const b = (o.box || lyBox(o).box);
+  // 기본 카메라 기준으로 화면 안인지 확인해요.
+  const s = cam.baseScale || view.scale;
+  return cam.baseOx + b.x0 * s >= margin && cam.baseOy + b.y0 * s >= margin &&
+    cam.baseOx + b.x1 * s <= cw - margin && cam.baseOy + b.y1 * s <= ch - margin;
+}
+function lyPlaceConflicts(o, scene, exclude) {
+  lyBox(o);
+  for (const other of scene) {
+    if (exclude.has(other.id)) continue;
+    if (lyConflict(o, other, o.type === 'pen' ? 0 : 1)) return true;
+    if (o.lane) {
+      lyBox(o.lane);
+      if (lyConflict(o.lane, other, 0)) return true;
+    }
+  }
+  return false;
+}
+function lySetPosition(kind, id, x, y) {
+  const pl = placesStore();
+  if (kind === 'pen') pl.pen = [x - D[layoutName].pen.x0, y - D[layoutName].pen.y0];
+  else pl[id] = [x, y];
+  applySavedPlaces();
+  if (kind === 'pen') rebuildWild();
+}
+
+
+// 옮긴 건물 때문에 자리를 비워 준 꾸밈과 길
+function lyFixStore(create = false) {
+  if (!S || !layoutName) return null;
+  if (!S.layoutFix || typeof S.layoutFix !== 'object') {
+    if (!create) return null;
+    S.layoutFix = {};
+  }
+  if (!S.layoutFix[layoutName] || typeof S.layoutFix[layoutName] !== 'object') {
+    if (!create) return null;
+    S.layoutFix[layoutName] = { scenery: {}, decor: {}, removedPaths: [] };
+  }
+  const f = S.layoutFix[layoutName];
+  f.scenery = f.scenery || {}; f.decor = f.decor || {};
+  f.removedPaths = Array.isArray(f.removedPaths) ? f.removedPaths : [];
+  return f;
+}
+const lyValidPos = v => Array.isArray(v) && v.length >= 2 && Number.isFinite(v[0]) && Number.isFinite(v[1]);
+function lyApplyFixes() {
+  if (!S || !layoutName) return;
+  const L = D[layoutName], f = lyFixStore(false);
+  (D.scenery || []).forEach((d, i) => {
+    if (/bld_coop|feed_trough/.test(d.sprite)) return;
+    if (!d._fixedBase) d._fixedBase = [d.x, d.y];
+    const v = f && f.scenery[i];
+    const p = lyValidPos(v) ? v : d._fixedBase;
+    d.x = p[0]; d.y = p[1];
+  });
+  D.decorSpots = (L.decorSpots || []).map((p, i) => {
+    const v = f && f.decor[i];
+    return lyValidPos(v) ? [v[0], v[1]] : p.slice();
+  });
+  const removed = new Set(f ? f.removedPaths : []);
+  D.paths = (L.paths || []).filter(p => !removed.has(key(p[0], p[1]))).map(p => p.slice());
+  pathSet = new Set(D.paths.map(p => key(p[0], p[1])));
+}
+function lyHits(o, other, gap = 0) {
+  if (!o.box) lyBox(o);
+  if (lyConflict(o, other, gap)) return true;
+  if (o.lane) {
+    if (!o.lane.box) lyBox(o.lane);
+    if (lyConflict(o.lane, other, 0)) return true;
+  }
+  return false;
+}
+function lyPathTile(t) {
+  return lyBox(lyObject('path-tile', 'path', [], [t.slice()], [{ t: t.slice(), kind: 'path' }]));
+}
+// 건물 사이에 놓인 나무·꽃은 가까운 빈곳으로 옮겨서 건물을 옮길 수 있게 해요.
+function lyDisplacementPlan(kind, id, x, y, opts = {}) {
+  const candidate = lyMovable(kind, id, x, y, true);
+  if (!candidate) return null;
+  lyBox(candidate);
+  if (candidate.lane) lyBox(candidate.lane);
+  if (!lyScreenContains(candidate, 0) || (candidate.lane && !lyScreenContains(candidate.lane, 0))) return null;
+  const oid = candidate.id;
+  const scene = layoutScene({ noRocks: false, reservePen: true, reserveDecor: !opts.ignoreEmptyDecor });
+  const fixed = [];
+  const displaced = [];
+  const removedPaths = [];
+  for (const other of scene) {
+    if (other.id === oid || (kind === 'pickup' && other.id === 'customer')) continue;
+    if (other.id === 'path' && opts.trimPaths) {
+      if (lyHits(candidate, other, 0)) {
+        const keep = [];
+        for (const t of other.tiles) {
+          if (lyHits(candidate, lyPathTile(t), 0)) removedPaths.push(key(t[0], t[1]));
+          else keep.push(t);
+        }
+        fixed.push(lyBox(lyObject('path', 'path', [], keep, keep.map(t => ({ t, kind: 'path' })))));
+      } else fixed.push(other);
+      continue;
+    }
+    if (other.type === 'rock') {
+      if (!lyHits(candidate, other, 0)) fixed.push(other);
+      continue;
+    }
+    if (other.type === 'scenery') {
+      if (lyHits(candidate, other, 0)) displaced.push(other);
+      else fixed.push(other);
+      continue;
+    }
+    if (lyHits(candidate, other, 0)) return null;
+    fixed.push(other);
+  }
+  fixed.push(candidate);
+  if (candidate.lane) fixed.push(candidate.lane);
+  const moves = { scenery: {}, decor: {} };
+  // 큰 꾸밈부터 옮겨요.
+  const area = o => Math.max(1, o.box.x1 - o.box.x0) * Math.max(1, o.box.y1 - o.box.y0);
+  displaced.sort((a, b) => area(b) - area(a));
+  for (const old of displaced) {
+    const isDecor = old.id.startsWith('decor:');
+    const i = +old.id.split(':')[1];
+    const [ox, oy] = old.tiles[0];
+    let sprites = [], sc = 1;
+    if (isDecor) {
+      const did = (S.decor || [])[i];
+      sprites = did ? ['assets/decor/deco_' + did + '.png'] : ['assets/decor/deco_tree.png'];
+    } else {
+      const d = D.scenery[i];
+      sc = d.scale || 1;
+      sprites = [/deco_tree/.test(d.sprite) && isClearedTile(ox, oy) ? 'assets/wild/obj_stump.png' : d.sprite];
+    }
+    let placed = null;
+    for (const c of lyCandidates(ox, oy, 32)) {
+      const k = key(c.x, c.y);
+      if (!isDecor && /deco_tree/.test(D.scenery[i].sprite) && isClearedTile(c.x, c.y)) continue;
+      if (((S.stumps || []).includes(k))) continue;
+      const next = lyBox(lyObject(old.id, 'scenery', sprites.map(sp => lyRect(sp, c.x, c.y, sc)), [[c.x, c.y]]));
+      if (!lyScreenContains(next, 2)) continue;
+      if (fixed.some(other => lyConflict(next, other, 0))) continue;
+      placed = next;
+      break;
+    }
+    if (!placed) return null;
+    fixed.push(placed);
+    moves[isDecor ? 'decor' : 'scenery'][i] = placed.tiles[0].slice();
+  }
+  return { ...moves, removedPaths };
+}
+function lyCommitDisplacement(plan) {
+  if (!plan) return;
+  if (!Object.keys(plan.scenery).length && !Object.keys(plan.decor).length && !plan.removedPaths.length) return;
+  const f = lyFixStore(true);
+  Object.entries(plan.scenery).forEach(([i, p]) => {
+    const d = D.scenery[+i];
+    const old = key(Math.round(d.x), Math.round(d.y)), nk = key(p[0], p[1]);
+    if (/deco_tree/.test(d.sprite) && (S.stumps || []).includes(old)) {
+      S.stumps = S.stumps.filter(v => v !== old).concat([nk]);
+      S.cleared = S.cleared || [];
+      if (!S.cleared.includes(nk)) S.cleared.push(nk);
+    }
+    f.scenery[i] = p.slice();
+  });
+  Object.entries(plan.decor).forEach(([i, p]) => { f.decor[i] = p.slice(); });
+  plan.removedPaths.forEach(k => { if (!f.removedPaths.includes(k)) f.removedPaths.push(k); });
+  lyApplyFixes();
+}
+
+// 예전 저장은 새 배치에 맞춰 한 번만 정리해요. 직접 옮긴 물건은 가장 가까운 빈자리로 보내요.
+let lyMigrating = false;
+function migrateCleanLayout() {
+  if (!S || !layoutName || lyMigrating) return;
+  if (!S.cleanLayoutV3 || typeof S.cleanLayoutV3 !== 'object') S.cleanLayoutV3 = {};
+  if (S.cleanLayoutV3[layoutName]) return;
+  if (!IMG['assets/buildings/bld_house.png'] || !IMG[MAIL_ART.mailbox]) return;
+  lyMigrating = true;
+  try {
+    const pl = placesStore();
+    const log = [];
+    // 저장값이 잘못된 경우 기본 자리 사용
+    Object.keys(pl).forEach(k => {
+      const v = pl[k];
+      if (!Array.isArray(v) || v.length < 2 || !Number.isFinite(+v[0]) || !Number.isFinite(+v[1])) delete pl[k];
+      else {
+        const q = [Math.round(+v[0]), Math.round(+v[1])];
+        const outside = k === 'pen' ? (Math.abs(q[0]) > 32 || Math.abs(q[1]) > 32) :
+          (q[0] < -6 || q[0] > 24 || q[1] < -6 || q[1] > 26);
+        if (outside) {
+          delete pl[k];
+          log.push({ id: k, from: q, fallback: 'default' });
+        } else pl[k] = q;
+      }
+    });
+
+    // 새로 배치된 땅과 겹치는 이전 꾸밈은 먼저 다른 곳으로 옮길 수 있도록 따로 보관해요.
+    const st = paintStore();
+    const oldFields = { ...st.fields };
+    const oldGround = { ...st.ground };
+    st.fields = {}; st.ground = {};
+    applySavedPlaces();
+    rebuildPlots();
+    rebuildWild();
+    fitView(); // 잘못된 위치를 정리한 뒤 화면 기준을 다시 계산해요.
+
+    const movable = [];
+    if (pl.pen) movable.push(['pen', 'pen']);
+    D.buildings.forEach(b => { if (pl[b.id]) movable.push(['building', b.id]); });
+    if (pl.mailbox) movable.push(['mailbox', 'mailbox']);
+    if (pl.pickup) movable.push(['pickup', 'pickup']);
+
+    const defaults = () => {
+      const list = [['pen', 'pen']];
+      D.buildings.forEach(b => list.push(['building', b.id]));
+      list.push(['mailbox', 'mailbox'], ['pickup', 'pickup']);
+      return list.filter(([kind, id]) => kind === 'pen' ? !pl.pen : !pl[id]);
+    };
+    const current = (kind, id) => {
+      if (kind === 'pen') return [D.pen.x0, D.pen.y0];
+      if (kind === 'mailbox') return mailboxTile();
+      if (kind === 'pickup') return pickupTile();
+      const b = D.buildings.find(v => v.id === id);
+      return [b.x, b.y];
+    };
+    const resolve = (kind, id, forceOnlyIfConflict = true) => {
+      const [x, y] = current(kind, id);
+      const scene = layoutScene({ noRocks: true, reservePen: true, reserveDecor: true });
+      const oid = kind === 'building' ? 'b:' + id : kind;
+      const ex = new Set([oid]);
+      if (kind === 'pickup') ex.add('customer');
+      const obj = lyMovable(kind, id, x, y, true);
+      const actualBad = scene.some(other => !ex.has(other.id) && lyHits(obj, other, 0));
+      if (forceOnlyIfConflict && !actualBad) return true;
+
+      const candidates = lyCandidates(x, y).filter(c => !(c.x === x && c.y === y));
+      let strict = null;
+      for (const c of candidates) {
+        const candidate = lyMovable(kind, id, c.x, c.y, true);
+        lyBox(candidate);
+        if (candidate.lane) lyBox(candidate.lane);
+        if (!lyScreenContains(candidate) || (candidate.lane && !lyScreenContains(candidate.lane))) continue;
+        if (lyPlaceConflicts(candidate, scene, ex)) continue;
+        strict = c;
+        break;
+      }
+      // 빈자리가 너무 멀면 가까운 곳에 놓고 나무와 꽃을 비켜 줘요.
+      // 길은 다른 자리가 없을 때만 정리해요.
+      let flexible = null, flexiblePlan = null;
+      const nearby = [ { x, y, d: 0 }, ...candidates ];
+      for (const trimPaths of [false, true]) {
+        if (trimPaths && (flexible || strict)) break;
+        for (const c of nearby) {
+          if (strict && c.d >= Math.min(strict.d, 5)) break;
+          if (strict && c.d >= strict.d) break;
+          const candidate = lyMovable(kind, id, c.x, c.y, true);
+          lyBox(candidate);
+          if (candidate.lane) lyBox(candidate.lane);
+          if (!lyScreenContains(candidate) || (candidate.lane && !lyScreenContains(candidate.lane))) continue;
+          const hard = scene.some(other => {
+            if (ex.has(other.id) || other.type === 'scenery' || (trimPaths && other.id === 'path')) return false;
+            return lyHits(candidate, other, 0);
+          });
+          if (hard) continue;
+          const plan = lyDisplacementPlan(kind, id, c.x, c.y, { trimPaths });
+          if (plan) { flexible = c; flexiblePlan = plan; break; }
+        }
+        if (!trimPaths && !flexible && strict) break;
+      }
+      const chosen = flexible || strict;
+      if (!chosen) return false;
+      if (flexiblePlan) lyCommitDisplacement(flexiblePlan);
+      lySetPosition(kind, id, chosen.x, chosen.y);
+      log.push({ id, from: [x, y], to: [chosen.x, chosen.y] });
+      return true;
+    };
+
+    // 아이가 옮긴 물건을 우선해서 자리를 확인하고, 안 되면 기본 물건을 조금 옮겨요.
+    for (const [kind, id] of movable) {
+      if (!resolve(kind, id)) {
+        // 자리를 못 찾으면 이 물건을 기본 자리로 돌리지 않고,
+        // 충돌하는 기본 배치 물건을 옮길 수 있도록 남겨 둬요.
+        log.push({ id, unresolved: true });
+      }
+    }
+    for (const [kind, id] of defaults()) {
+      const scene = layoutScene({ noRocks: true, reservePen: true, reserveDecor: true });
+      const oid = kind === 'building' ? 'b:' + id : kind;
+      const me = scene.find(o => o.id === oid);
+      if (!me) continue;
+      const others = scene.filter(o => o !== me && !(o.id === 'customer' && id === 'pickup'));
+      const lane = id === 'pickup' ? scene.find(o => o.id === 'customer') : null;
+      const conflict = others.some(o => lyConflict(me, o) || (lane && lyConflict(lane, o)));
+      if (conflict) resolve(kind, id, false);
+    }
+
+    // 남아 있는 충돌은 직접 옮긴 물건을 다시 한 번 정리해요.
+    for (const [kind, id] of movable) resolve(kind, id, true);
+
+    // 그래도 겹치면 겹친 물건을 새 기본 자리로 돌려요.
+    // 기본 자리를 막고 있는 물건도 차근차근 돌려 겹침이 남지 않게 해요.
+    const allMovable = [['pen', 'pen']].concat(D.buildings.map(b => ['building', b.id]), [['mailbox', 'mailbox'], ['pickup', 'pickup']]);
+    const resetOne = (kind, id) => {
+      if (kind === 'pen') delete pl.pen; else delete pl[id];
+      applySavedPlaces();
+    };
+    let remaining = layoutConflicts({ noRocks: true, reservePen: true, reserveDecor: true });
+    const tried = new Set();
+    for (let guard = 0; remaining.length && guard < 10; guard++) {
+      const conflictIds = new Set(remaining.flatMap(c => [c.a, c.b]));
+      let changed = false;
+      for (const [kind, id] of allMovable) {
+        const oid = kind === 'building' ? 'b:' + id : kind;
+        const hit = conflictIds.has(oid) || (kind === 'pickup' && conflictIds.has('customer'));
+        const saved = kind === 'pen' ? pl.pen : pl[id];
+        if (hit && saved && !tried.has(id)) {
+          const from = current(kind, id);
+          tried.add(id);
+          resetOne(kind, id);
+          log.push({ id, from, to: current(kind, id), fallback: 'default' });
+          changed = true;
+          break;
+        }
+      }
+      remaining = layoutConflicts({ noRocks: true, reservePen: true, reserveDecor: true });
+      if (!changed) break;
+    }
+    if (remaining.length) {
+      // 마지막 안전장치: 정리된 새 기본 배치로 맞춰요. 코인·작물·산 물건은 그대로예요.
+      allMovable.forEach(([kind, id]) => { if (kind === 'pen') delete pl.pen; else delete pl[id]; });
+      if (S.layoutFix) delete S.layoutFix[layoutName];
+      applySavedPlaces();
+      log.push({ id: 'layout', fallback: 'default-layout' });
+    }
+    // 이후 해결된 물건의 임시 실패 기록은 지워요.
+    for (let i = log.length - 1; i >= 0; i--) if (log[i].unresolved) log.splice(i, 1);
+
+    rebuildWild();
+
+    // 직접 만든 밭과 칠한 땅 보존
+    const entries = [];
+    Object.keys(oldFields).forEach(k => entries.push({ k, field: true }));
+    Object.keys(oldGround).forEach(k => entries.push({ k, ground: oldGround[k] }));
+    const extras = (S.extraPlots && S.extraPlots[layoutName]) || {};
+    const newExtras = {};
+    // 먼저 충돌이 없는 원래 자리를 유지해요.
+    const blockedAt = (x, y, kind, scene) => {
+      const k = key(x, y);
+      const tile = { x, y };
+      void tile;
+      const type = kind === 'field' || kind === 'water' ? 'field' : (['dirt', 'stone', 'sand', 'flowers'].includes(kind) ? 'path' : 'plain');
+      if (type === 'plain') {
+        return scene.some(o => (o.type === 'solid' || o.type === 'pen' || o.type === 'pickup' || o.type === 'customer' || o.type === 'pond') &&
+          o.tiles.some(t => key(t[0], t[1]) === k));
+      }
+      const o = lyObject('migration', type === 'field' ? 'field' : 'path', [], [[x, y]], [{ t: [x, y], kind: type === 'field' ? 'field' : 'path' }]);
+      lyBox(o);
+      return scene.some(other => {
+        if (other.type === 'path' && type === 'path') return false;
+        return !!lyConflict(o, other, 0);
+      }) || (st.fields[k] || st.ground[k]);
+    };
+    const pending = [];
+    let scene = layoutScene({ noRocks: false, reservePen: true, reserveDecor: true });
+    const put = (e, x, y) => {
+      const k = key(x, y);
+      if (e.field) {
+        st.fields[k] = true;
+        newExtras[k] = extras[e.k] || { crop: null, prog: 0, watered: false, t: 0 };
+      } else st.ground[k] = e.ground;
+      const kind = e.field ? 'field' : e.ground;
+      if (kind === 'field' || kind === 'water') scene.push(lyBox(lyObject('saved:' + k, 'field', [], [[x, y]], [{ t: [x, y], kind: 'field' }])));
+      else if (['dirt', 'stone', 'sand', 'flowers'].includes(kind)) scene.push(lyBox(lyObject('saved:' + k, 'path', [], [[x, y]], [{ t: [x, y], kind: 'path' }])));
+      if (k !== e.k) log.push({ id: e.field ? 'field' : 'paint:' + e.ground, from: e.k.split(',').map(Number), to: [x, y] });
+    };
+    for (const e of entries) {
+      const [x, y] = e.k.split(',').map(Number);
+      const kind = e.field ? 'field' : e.ground;
+      if (Number.isFinite(x) && Number.isFinite(y) && !blockedAt(x, y, kind, scene)) put(e, x, y);
+      else pending.push(e);
+    }
+    for (const e of pending) {
+      let [x, y] = e.k.split(',').map(Number);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) { x = Math.round(D.farmerHome.x); y = Math.round(D.farmerHome.y); }
+      const kind = e.field ? 'field' : e.ground;
+      let done = false;
+      for (const c of lyCandidates(x, y)) {
+        const cc = tileCenter(c.x, c.y);
+        const test = lyBox(lyObject('t', 'field', [], [[c.x, c.y]], [{ t: [c.x, c.y], kind: 'field' }]));
+        void cc;
+        if (!lyScreenContains(test)) continue;
+        if (blockedAt(c.x, c.y, kind, scene)) continue;
+        put(e, c.x, c.y); done = true; break;
+      }
+      if (!done && e.field) {
+        const ps = extras[e.k];
+        if (ps && ps.crop) S.inv[ps.crop] = (S.inv[ps.crop] || 0) + 1;
+        S.coins += GROUND_TYPES.field.cost;
+      }
+    }
+    if (!S.extraPlots) S.extraPlots = {};
+    S.extraPlots[layoutName] = newExtras;
+    // 이전 되돌리기 기록으로 겹침이 되살아나지 않게 해요.
+    st.undo = [];
+    S.cleanLayoutV3[layoutName] = true;
+    if (log.length) {
+      if (!S.layoutMigrationLog || typeof S.layoutMigrationLog !== 'object') S.layoutMigrationLog = {};
+      S.layoutMigrationLog[layoutName] = log;
+    }
+    applySavedPlaces();
+    rebuildPlots();
+    rebuildWild();
+    refreshGates();
+    resetFarmer();
+    lyPlaceFarmerSafely();
+    save();
+  } finally {
+    lyMigrating = false;
+  }
+}
+
+function lyFarmerAt(x, y) {
+  const c = tileCenter(x, y);
+  return lyBox(lyObject('farmer', 'farmer', [{ x0: c.x - 11, y0: c.y - 31, x1: c.x + 11, y1: c.y + 4 }], [[Math.round(x), Math.round(y)]]));
+}
+function lyPlaceFarmerSafely() {
+  if (!S || !layoutName || !IMG['assets/buildings/bld_house.png']) return;
+  const scene = layoutScene({ reserveDecor: false }).filter(o => o.rects.length && o.type !== 'pond');
+  const blocked = (x, y) => {
+    const f = lyFarmerAt(x, y);
+    return !farmerWalkable(x, y) || scene.some(o => o.type === 'customer' ?
+      o.tileSet.has(key(Math.round(x), Math.round(y))) :
+      o.rects.some(r => lyHit(f.rects[0], r, 0)));
+  };
+  if (!blocked(farmer.x, farmer.y)) return;
+  for (const c of lyCandidates(Math.round(farmer.x), Math.round(farmer.y), 30)) {
+    const f = lyFarmerAt(c.x, c.y);
+    if (!lyScreenContains(f, 2) || blocked(c.x, c.y)) continue;
+    farmer.x = farmer.tx = farmer.hx = c.x;
+    farmer.y = farmer.ty = farmer.hy = c.y;
+    farmer.moving = false;
+    return;
+  }
+}
+
+function lyHudObjects() {
+  const out = [];
+  const cr = canvas.getBoundingClientRect();
+  const scale = cam.baseScale || view.scale;
+  ['modeBar', 'camReset', 'moveCancel'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el || el.hidden) return;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    if (el.closest('.dock, .topbar')) return;
+    out.push(lyBox(lyObject('hud:' + id, 'hud', [{
+      x0: (r.left - cr.left - cam.baseOx) / scale,
+      y0: (r.top - cr.top - cam.baseOy) / scale,
+      x1: (r.right - cr.left - cam.baseOx) / scale,
+      y1: (r.bottom - cr.top - cam.baseOy) / scale
+    }], [])));
+  });
+  return out;
+}
+
+// 잠긴 밭 표시는 빈 잔디 위에 놓아요.
+let lyLabelCache = { sig: '', value: null };
+function lockLabelRect() {
+  if (!S || S.plotsOwned >= basePlotCount) return null;
+  const s = view.scale, dpr = view.dpr || 1;
+  // 기기 픽셀 기준 정수 배율
+  const deviceScale = s >= 1.5 ? Math.max(1, Math.round(dpr)) : Math.max(1, Math.floor(dpr / 2));
+  const unit = deviceScale / dpr;
+  const iconCss = 32 * unit;
+  const lockW = 20 * unit, lockH = 27 * unit;
+  const price = String(plotPrice());
+  const font = Math.max(12, Math.round(iconCss * 0.5));
+  const w = Math.round(lockW + 8 + price.length * font * 0.62 + 6);
+  const h = Math.round(lockH + 4);
+  const ww = w / s, wh = h / s;
+
+  const nextGroup = Math.floor((S.plotsOwned - D.START_PLOTS) / 3);
+  const end = Math.min(basePlotCount, D.START_PLOTS + (nextGroup + 1) * 3);
+  const locked = D.plots.slice(S.plotsOwned, Math.max(S.plotsOwned + 1, end));
+  const ax = locked.reduce((a, p) => a + p[0], 0) / locked.length;
+  const ay = locked.reduce((a, p) => a + p[1], 0) / locked.length;
+  const anchor = tileCenter(ax, ay);
+  const sig = [layoutName, S.plotsOwned, s, dpr, ww, wh,
+    D.buildings.map(b => b.x + ',' + b.y).join(';'),
+    mailboxTile().join(','), pickupTile().join(','),
+    D.pen.x0, D.pen.y0, D.pen.x1, D.pen.y1,
+    D.plots.length, (S.decor || []).join(','),
+    Object.keys((S.paint && S.paint[layoutName] && S.paint[layoutName].ground) || {}).join(';'),
+    (S.cleared || []).length, (S.stumps || []).length,
+    cam.baseOx, cam.baseOy, canvas.clientWidth, canvas.clientHeight, JSON.stringify((S.layoutFix || {})[layoutName] || {}), paintMode].join('|');
+  if (lyLabelCache.sig === sig) return lyLabelCache.value;
+
+  const scene = layoutScene({ reservePen: true, reserveDecor: true });
+  scene.push(...lyHudObjects());
+  const plus = penPlusTileSafe();
+  const candidates = [];
+  for (let dx = -112; dx <= 112; dx += 8) for (let dy = -80; dy <= 80; dy += 8) {
+    const x = Math.round(anchor.x + dx), y = Math.round(anchor.y + dy);
+    candidates.push({ x, y, d: Math.hypot(dx, dy * 1.1) });
+  }
+  for (let dx = -192; dx <= 192; dx += 8) for (let dy = -144; dy <= 144; dy += 8) {
+    if (Math.abs(dx) <= 112 && Math.abs(dy) <= 80) continue;
+    candidates.push({ x: Math.round(anchor.x + dx), y: Math.round(anchor.y + dy), d: Math.hypot(dx, dy * 1.1) });
+  }
+  candidates.sort((a, b) => a.d - b.d);
+  let value = null;
+  for (const c of candidates) {
+    const r = { x0: c.x - ww / 2, y0: c.y - wh / 2, x1: c.x + ww / 2, y1: c.y + wh / 2 };
+    const o = lyBox(lyObject('label', 'label', [r], []));
+    if (!lyScreenContains(o, 4)) continue;
+    let bad = false;
+    if (plus) {
+      const p = tileCenter(plus[0], plus[1]);
+      if (lyHit(r, { x0: p.x - 12, y0: p.y - 12, x1: p.x + 12, y1: p.y + 12 })) bad = true;
+    }
+    const f = tileCenter(D.farmerHome.x, D.farmerHome.y);
+    if (!bad && lyHit(r, { x0: f.x - 15, y0: f.y - 36, x1: f.x + 15, y1: f.y + 8 })) bad = true;
+    for (let i = 0; i < scene.length && !bad; i++) {
+      const other = scene[i];
+      if (!lyHit(r, other.box, 1)) continue;
+      if (other.rects.some(q => lyHit(r, q, 1))) { bad = true; break; }
+      if (other.ground.some(g => lyTileRectHit(g.t, r, g.kind === 'field'))) { bad = true; break; }
+    }
+    if (!bad) { value = { ...r, iconCss, lockW, lockH, font, w, h }; break; }
+  }
+  lyLabelCache = { sig, value };
+  return value;
+}
+function penPlusTileSafe() {
+  if (!D.pen || penLevel() >= D.PEN_MAX_STEPS) return null;
+  return penPlusTile();
+}
+
 // 저장된 건물·우편함·우리 위치를 적용해요
 let penOffset = [0, 0];
 function applySavedPlaces() {
@@ -2766,6 +3894,7 @@ function applySavedPlaces() {
   } else {
     (D.scenery || []).forEach(d => { if (d._base && /bld_coop|feed_trough/.test(d.sprite)) { d.x = d._base[0]; d.y = d._base[1]; } });
   }
+  if (typeof lyApplyFixes === 'function') lyApplyFixes();
   buildingAt = {}; D.buildings.forEach(b => buildingAt[key(b.x, b.y)] = b);
 }
 function mailboxTile() {
@@ -3190,7 +4319,7 @@ function flyDom(imgSrc, wx, wy, targetSel, delay = 0) {
   layer.appendChild(img);
   const x1 = tr.left + tr.width / 2 - lr.left, y1 = tr.top + tr.height / 2 - lr.top;
   setTimeout(() => {
-    img.style.transform = 'translate(' + (x1 - x0) + 'px,' + (y1 - y0) + 'px) scale(.6)';
+    img.style.transform = 'translate(' + (x1 - x0) + 'px,' + (y1 - y0) + 'px)';
     img.style.opacity = '0.2';
   }, 20 + delay);
   setTimeout(() => { img.remove(); bumpEl(targetSel); }, 760 + delay);
@@ -3376,6 +4505,14 @@ function penExpandCheck() {
   const penOff = penOffset || [0, 0];
   const expandedPen = { x0: expanded.x0 + penOff[0], y0: expanded.y0 + penOff[1], x1: expanded.x1 + penOff[0], y1: expanded.y1 + penOff[1] };
   if (fenceHitsCustomers(expandedPen)) return { ok: false, why: 'blocked' };
+  {
+    const candidate = lyBox(lyPenObject(expandedPen, false));
+    const scene = layoutScene({ reserveDecor: true });
+    for (const other of scene) {
+      if (other.id === 'pen') continue;
+      if (lyConflict(candidate, other, 0)) return { ok: false, why: 'blocked' };
+    }
+  }
   for (const [x, y] of tiles) {
     const k = key(x, y);
     if (isCustomerRoute(x, y)) return { ok: false, why: 'blocked', tile: [x, y] };
@@ -3458,7 +4595,9 @@ function paintBlockReason(x, y) {
   if (!inGrid(x, y) || x < -6 || x > 24 || y < -6 || y > 26) return 'outside';
   const k = key(x, y);
   const tag = occupied.get(k);
-  if (tag === 'building' || tag === 'fence' || tag === 'tree' || tag === 'rock' || tag === 'water') return 'occupied';
+  if (tag === 'building' || tag === 'fence' || tag === 'tree' || tag === 'rock' || tag === 'water' || tag === 'customer') return 'occupied';
+  if ((D.scenery || []).some(d => Math.round(d.x) === x && Math.round(d.y) === y && !( /deco_tree/.test(d.sprite) && isClearedTile(x, y) && !(S.stumps || []).includes(k) ))) return 'occupied';
+  if ((D.decorSpots || []).some((d, i) => (S.decor || [])[i] && d[0] === x && d[1] === y)) return 'occupied';
   if (isFenceTile(x, y) || gateSet.has(k)) return 'occupied';
   if (insidePen(x, y)) return 'occupied';
   const mb = mailboxTile(), pk = pickupTile();
@@ -3498,6 +4637,21 @@ function paintTile(x, y, type) {
     toast('손님을 가리지 않게 다른 곳에 밭을 만들어요');
     shakeTiles.set(k, performance.now()); Sound.play('nope2'); return false;
   }
+  if (type !== 'grass') {
+    const isField = type === 'field' || type === 'water';
+    const o = lyBox(lyObject('paint-new', isField ? 'field' : 'path', [], [[x, y]], [{ t: [x, y], kind: isField ? 'field' : 'path' }]));
+    const scene = layoutScene({ reservePen: true, reserveDecor: true });
+    const conflict = scene.some(other => {
+      // 같은 칸에 칠한 땅은 새 종류로 바꿀 수 있어요.
+      if (other.id === 'extra:' + k || other.id === 'paint:' + k) return false;
+      if (!isField && other.type === 'path') return false;
+      return !!lyConflict(o, other, 0);
+    });
+    if (conflict) {
+      toast('다른 물건과 겹치지 않는 빈 땅에 꾸며요');
+      shakeTiles.set(k, performance.now()); Sound.play('nope2'); return false;
+    }
+  }
   if (type === 'field') {
     if (totalPlotsOwned() >= D.MAX_PLOTS + 6) { toast('밭이 너무 많아요'); Sound.play('nope'); return false; }
     if (S.coins < GROUND_TYPES.field.cost) { toast('동전이 모자라요'); Sound.play('nope'); return false; }
@@ -3534,6 +4688,26 @@ function undoPaint() {
   const st = paintStore();
   const u = st.undo.pop();
   if (!u) { Sound.play('nope2'); return; }
+  {
+    const [ux, uy] = u.k.split(',').map(Number);
+    const restore = u.field ? 'field' : u.ground;
+    if (restore === 'field' || restore === 'water' || restore === 'dirt' || restore === 'stone' || restore === 'sand' || restore === 'flowers') {
+      const field = restore === 'field' || restore === 'water';
+      const k = key(ux, uy);
+      const o = lyBox(lyObject('undo', field ? 'field' : 'path', [], [[ux, uy]], [{ t: [ux, uy], kind: field ? 'field' : 'path' }]));
+      const blocked = layoutScene({ reservePen: true, reserveDecor: true }).some(other => {
+        if (other.id === 'extra:' + k || other.id === 'paint:' + k) return false;
+        if (!field && other.type === 'path') return false;
+        return !!lyConflict(o, other, 0);
+      });
+      if (blocked) {
+        toast('지금은 다른 물건이 있어서 되돌릴 수 없어요');
+        st.undo.push(u);
+        Sound.play('nope2');
+        return;
+      }
+    }
+  }
   const [ux, uy] = u.k.split(',').map(Number);
   if (isCustomerRoute(ux, uy) || (u.field && fieldHitsCustomers(ux, uy))) {
     if (u.coins) S.coins -= u.coins;
@@ -3550,20 +4724,23 @@ function undoPaint() {
 }
 function buildPalette() {
   const pal = $('#palette'); if (!pal) return;
+  restorePaletteControls();
   pal.innerHTML = '';
   Object.entries(GROUND_TYPES).forEach(([id, g]) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'pal' + (paintSel === id ? ' on' : ''); b.dataset.ground = id;
-    b.innerHTML = '<img alt="" src="assets/tiles/' + g.tile + '.png"><span>' + g.name + '</span>' + (g.cost ? '<small>🪙' + g.cost + '</small>' : '');
+    b.innerHTML = '<img alt="" src="assets/tiles/' + g.tile + '.png"><span>' + g.name + '</span>' + (g.cost ? '<small>' + g.cost + '코인</small>' : '');
     b.addEventListener('click', () => { paintSel = id; Sound.play('tap'); buildPalette(); });
     pal.appendChild(b);
   });
+  if (paintMode) syncPaletteControls();
 }
 function updatePaintUi() {
   const pal = $('#palette'), pb = $('#paintBtn'), ub = $('#undoBtn'), pd = $('#paintDone');
   if (!pal) return;
   pal.hidden = !paintMode;
   ub.hidden = !paintMode; pd.hidden = !paintMode;
+  syncPaletteControls();
   pb.classList.toggle('on', paintMode);
   pb.hidden = paintMode;
 }
@@ -3605,7 +4782,73 @@ function moveFootprint(kind, id, x, y) {
   }
   return [[x, y]];
 }
+let lyMoveCache = { sig: '', plan: null };
+function lyMoveSignature(kind, id, x, y) {
+  return JSON.stringify([layoutName, kind, id, x, y, D.buildings.map(b => [b.x, b.y]),
+    mailboxTile(), pickupTile(), D.pen, D.plots.length, S.decor || [],
+    S.layoutFix && S.layoutFix[layoutName], S.paint && S.paint[layoutName] && S.paint[layoutName].ground,
+    S.cleared || [], S.stumps || [], S.paint && S.paint[layoutName] && S.paint[layoutName].fields,
+    cam.baseOx, cam.baseOy, cam.baseScale]);
+}
+function lyInteractivePlan(kind, id, x, y) {
+  if (!S || !IMG['assets/buildings/bld_house.png']) return null;
+  if (kind === 'pickup' && delivery) return null;
+  const sig = lyMoveSignature(kind, id, x, y);
+  if (lyMoveCache.sig === sig) return lyMoveCache.plan;
+  let plan = null;
+  const tiles = moveFootprint(kind, id, x, y);
+  let allowed = tiles.every(([tx, ty]) => tx >= -6 && tx <= 24 && ty >= -6 && ty <= 26);
+  const ownTiles = new Set();
+  if (kind === 'building') {
+    const b = D.buildings.find(v => v.id === id);
+    if (b) footprintTiles(b.x, b.y, ...buildingFoot(b)).forEach(t => ownTiles.add(key(t[0], t[1])));
+  } else if (kind === 'pen') {
+    moveFootprint('pen', 'pen', D.pen.x0, D.pen.y0).forEach(t => ownTiles.add(key(t[0], t[1])));
+  } else {
+    const t = kind === 'mailbox' ? mailboxTile() : pickupTile();
+    ownTiles.add(key(t[0], t[1]));
+  }
+  // 아직 개간하지 않은 땅에는 놓지 않아요.
+  if (allowed) allowed = tiles.every(([tx, ty]) => {
+    const k = key(tx, ty);
+    if (ownTiles.has(k)) return true;
+    if (isWildTile(tx, ty)) return false;
+    return !((S.stumps || []).includes(k));
+  });
+  if (allowed) {
+    plan = lyDisplacementPlan(kind, id, x, y, { trimPaths: false });
+    if (plan && tiles.some(([tx, ty]) => isCustomerRoute(tx, ty))) plan = null;
+    if (plan) {
+      // 바위는 물건을 옮겨서 없애지 않고 직접 캐도록 해요.
+      const candidate0 = lyMovable(kind, id, x, y, true);
+      if (layoutScene().some(o => o.type === 'rock' && lyHits(candidate0, o, 0))) plan = null;
+    }
+    if (plan) {
+      const freed = new Set();
+      Object.keys(plan.scenery).forEach(i => { const d = D.scenery[+i]; freed.add(key(Math.round(d.x), Math.round(d.y))); });
+      Object.keys(plan.decor).forEach(i => { const d = D.decorSpots[+i]; freed.add(key(Math.round(d[0]), Math.round(d[1]))); });
+      const scene = layoutScene();
+      const candidate = lyMovable(kind, id, x, y, true);
+      scene.filter(o => o.type === 'rock' && lyHits(candidate, o, 0)).forEach(o => o.tiles.forEach(t => freed.add(key(t[0], t[1]))));
+      // 바위는 이미 차지한 칸이라 옮길 건물로 지워도 되는지 확인해요.
+      const reachOwn = new Set([...ownTiles, ...freed]);
+      const saved = new Map();
+      freed.forEach(k => { if (occupied.has(k)) { saved.set(k, occupied.get(k)); occupied.delete(k); } });
+      try {
+        if (!reachabilityOk(kind, id, x, y, tiles, reachOwn)) plan = null;
+      } finally {
+        saved.forEach((v, k) => occupied.set(k, v));
+      }
+    }
+  }
+  lyMoveCache = { sig, plan };
+  return plan;
+}
 function placementValid(kind, id, x, y) {
+  if (placementValidBase(kind, id, x, y)) return true;
+  return !!lyInteractivePlan(kind, id, x, y);
+}
+function placementValidBase(kind, id, x, y) {
   const tiles = moveFootprint(kind, id, x, y);
   const own = new Set();
   if (kind === 'building') {
@@ -3642,6 +4885,14 @@ function placementValid(kind, id, x, y) {
     if (((S && S.stumps) || []).includes(k)) return false;
   }
   if (movedObjectHitsCustomers(kind, id, x, y, route)) return false;
+  {
+    const scene = layoutScene({ reservePen: true, reserveDecor: true });
+    const oid = kind === 'building' ? 'b:' + id : kind;
+    const ex = new Set([oid]);
+    if (kind === 'pickup') ex.add('customer');
+    const candidate = lyMovable(kind, id, x, y, true);
+    if (candidate && lyPlaceConflicts(candidate, scene, ex)) return false;
+  }
   return reachabilityOk(kind, id, x, y, tiles, own);
 }
 // 옮긴 뒤에도 입구에서 우편함, 밭, 우리 문에 갈 수 있어야 해요
@@ -3705,12 +4956,22 @@ function cancelMove() {
   $('#moveCancel').hidden = true;
   Sound.play('plop');
 }
+function lyFarmerBlockedAfterMove() {
+  if (!farmer.ready) return false;
+  const f = lyFarmerAt(farmer.x, farmer.y);
+  return layoutScene().some(o => (o.type === 'solid' || o.type === 'pickup' || o.type === 'scenery') &&
+    o.rects.some(r => lyHit(f.rects[0], r, 0)));
+}
+
 function dropMove() {
   if (!moveState.active) return;
   const { kind, id, x, y, ox, oy, valid } = moveState;
   moveState.active = false;
   $('#moveCancel').hidden = true;
   if (!valid || (x === ox && y === oy)) { beginMoveReturn(); Sound.play('plop'); return; }
+  const displacement = placementValidBase(kind, id, x, y) ? null : lyInteractivePlan(kind, id, x, y);
+  if (displacement) lyCommitDisplacement(displacement);
+  lyMoveCache = { sig: '', plan: null };
   const pl = placesStore();
   if (kind === 'building') {
     const b = D.buildings.find(b => b.id === id);
@@ -3729,6 +4990,7 @@ function dropMove() {
   burst(x, y, 'dust', 10);
   squashAt('move:' + id);
   Sound.play('thud');
+  if (lyFarmerBlockedAfterMove()) lyPlaceFarmerSafely();
   save();
 }
 function drawMoveOverlay() {
@@ -3885,11 +5147,11 @@ function renderMail() {
   if (openLetterId) {
     const L = S.mail.letters.find(l => l.id === openLetterId);
     if (L) {
-      body.innerHTML = '<div class="letter letter-anim"><img class="letter-paper" alt="" src="assets/mail/letter_open.png"><div class="letter-from"><img alt="" src="' + customerImg(L.customer) + '"><b>' +
+      body.innerHTML = '<div class="letter letter-anim"><img class="letter-paper" alt="" src="assets/mail/b11_letter_open.png"><div class="letter-from"><img alt="" src="' + customerImg(L.customer) + '"><b>' +
         ((CUSTOMERS.find(c => c.id === L.customer) || {}).name || '') + '의 편지</b></div>' +
         needsHtml(L, false) + '<div class="letter-text">' + letterText(L) + '</div>' +
         '<div class="letter-price-note">오늘 편지의 가격이에요 · 바로 팔기보다 동전을 더 받아요</div>' +
-        '<div class="letter-thanks"><span class="thanks-label">고마워요</span><span><img alt="" src="assets/ui/ui_star.png">별</span><span><i class="heart-icon">♥</i>하트 1</span>' +
+        '<div class="letter-thanks"><span class="thanks-label">고마워요</span><span><img alt="" src="assets/ui/ui_star.png">별 1</span><span><img class="b14-icon heart-pixel" alt="" src="assets/ui/ui_heart.png">하트 1</span>' +
         (thanksWood() ? '<span><img alt="" src="assets/wild/obj_wood_log.png">나무 1</span>' : '') + '</div>' +
         '<div class="letter-actions"><button type="button" class="card-btn" data-accept="' + L.id + '">좋아요, 준비할게요</button>' +
         '<button type="button" class="card-btn" data-decline="' + L.id + '">다음에 할게요</button></div></div>';
@@ -3901,7 +5163,7 @@ function renderMail() {
   let h = '<div class="mail-list">';
   if (!S.mail.letters.length && !S.mail.accepted.length) h += '<div class="empty">아직 편지가 없어요.<br>조금만 기다리면 편지가 와요!</div>';
   S.mail.letters.forEach(L => {
-    h += '<div class="mail-card"><img class="who" alt="" src="' + customerImg(L.customer) + '"><div><img class="letter-icon" alt="" src="assets/mail/envelope.png"> 새 편지</div>' +
+    h += '<div class="mail-card"><img class="who" alt="" src="' + customerImg(L.customer) + '"><div><img class="letter-icon" alt="" src="assets/mail/b11_letter_closed.png"> 새 편지</div>' +
       '<button type="button" class="card-btn" data-openletter="' + L.id + '">편지 열기</button></div>';
   });
   S.mail.accepted.forEach(L => {
@@ -4073,7 +5335,7 @@ function renderDelivery() {
         (second ? '<b class="plus">+</b><div class="sum-group single-group">' + second + '</div>' : '') + '</div>';
     } else if (P.kind === 'change') {
       title.textContent = '거스름돈은 얼마일까?';
-      q = '<span class="big-coin">' + P.pay + '</span> 동전을 받았어요. 물건값은 ' + P.total + '코인!';
+      q = '<span class="big-coin"><img alt="" src="assets/ui/ui_coin.png">' + P.pay + '</span> 동전을 받았어요. 물건값은 ' + P.total + '코인!';
       visual = coinGroupsHtml(L);
     } else {
       title.textContent = '얼마 받으면 될까?';
@@ -4084,7 +5346,7 @@ function renderDelivery() {
     if (hard && P.kind !== 'sum' && P.kind !== 'single') {
       answers = '<div class="num-show" id="numShow">' + (delivery.typed || (delivery.reveal ? P.answer : '')) + '</div><div class="numpad">' +
         [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(n => '<button type="button" data-digit="' + n + '">' + n + '</button>').join('') +
-        '<button type="button" data-digit="del">←</button><button type="button" data-digit="ok">확인</button></div>';
+        '<button type="button" data-digit="del" aria-label="지우기"><img class="b14-icon" alt="" src="assets/ui/ui_backspace.png"><span>지움</span></button><button type="button" data-digit="ok">확인</button></div>';
     } else {
       answers = '<div class="answers">' + P.choices.map(c => '<button type="button" data-answer="' + c + '" class="' + (delivery.reveal && c === P.answer ? 'correct' : '') + '">' + c + '</button>').join('') + '</div>';
     }
@@ -4124,7 +5386,7 @@ function answerMath(v) {
   if (v === d.problem.answer) {
     Sound.play('fanfare'); confettiBurst(50);
     d.locked = true; d.reveal = true;
-    d.msg = '정답이에요! 잘했어요 ★';
+    d.msg = '정답이에요! 잘했어요';
     document.querySelectorAll('#modalBody [data-answer]').forEach(b => { if (+b.dataset.answer === v) b.classList.add('correct'); });
     const msg = $('#mathMsg'); if (msg) msg.textContent = d.msg;
     setTimeout(() => continueAfterQuestion(d), 650);
@@ -4396,7 +5658,7 @@ function showReward(total, stars, wood) {
   }
   el.innerHTML = '<div class="reward-coins"><img alt="" src="assets/ui/ui_coin.png"><b>동전 +' + total + '</b></div>' +
     '<div class="reward-thanks"><small>고마워요</small><span><img alt="" src="assets/ui/ui_star.png">별 +' + stars + '</span>' +
-    '<span><i class="heart-icon">♥</i>하트 +1</span>' +
+    '<span><img class="b14-icon heart-pixel" alt="" src="assets/ui/ui_heart.png">하트 +1</span>' +
     (wood ? '<span><img alt="" src="assets/wild/obj_wood_log.png">나무 +' + wood + '</span>' : '') + '</div>';
   el.hidden = false;
   clearTimeout(rewardTimer);
@@ -4506,17 +5768,12 @@ function drawMailbox() {
   const pm = movePreview('mailbox', 'mailbox');
   const mb = [mb0[0] + pm.dx, mb0[1] + pm.dy];
   const flag = S.mail && S.mail.letters.length > 0;
-  const img = IMG[flag ? 'assets/mail/mailbox_flag.png' : 'assets/mail/mailbox_closed.png'];
+  const img = IMG[flag ? 'assets/mail/b11_mailbox_new_mail.png' : 'assets/mail/b11_mailbox_closed.png'];
   const c = tileCenter(mb[0], mb[1]);
   c.y -= pm.lift;
   if (img) {
     drawGroundShadow(c.x, c.y + TH / 2, 14, view.scale, 0.25);
     drawAnchored(img, c.x, c.y + TH / 2, 1);
-  }
-  if (flag) {
-    const bob = Math.sin(performance.now() / 220) * 3;
-    const env = IMG['assets/mail/envelope.png'];
-    if (env) ctx.drawImage(env, Math.round(sx(c.x) - 10 * view.scale), Math.round(sy(c.y - 34 + bob) ), 20 * view.scale, 20 * view.scale);
   }
   const pk0 = pickupTile();
   const ppv = movePreview('pickup', 'pickup');
@@ -4534,7 +5791,8 @@ function drawMailbox() {
     ids.forEach((id, i) => {
       const im = IMG[itemInfo(id).img];
       if (im) {
-        const s = view.scale, w = 12 * s;
+        const dpr = view.dpr || 1;
+        const s = view.scale, w = im.width * Math.max(1, Math.floor(s * dpr / 2)) / dpr;
         ctx.drawImage(im, Math.round(sx(pc.x + (i - (ids.length - 1) / 2) * 10) - w / 2), Math.round(sy(pc.y - 40 + Math.sin(performance.now() / 180 + i) * 1.5)), Math.round(w), Math.round(w));
       }
     });
@@ -4542,20 +5800,58 @@ function drawMailbox() {
 }
 
 
+function penExpandOffset() {
+  const dir = (D.penSteps || [])[Math.min(penLevel(), D.PEN_MAX_STEPS - 1)];
+  if (dir === 'east') return [0.75, 0];
+  if (dir === 'west') return [-0.75, 0];
+  if (dir === 'north') return [0, -0.75];
+  if (dir === 'south') return [0, 0.75];
+  return [0, 0];
+}
+function drawOverlayPixel(im, x, y, scale) {
+  const d = view.dpr || 1;
+  const left = Math.round((x - im.width * scale / 2) * d) / d;
+  const top = Math.round((y - im.height * scale / 2) * d) / d;
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(im, left, top, im.width * scale, im.height * scale);
+}
+
 let progressRing = null; // { pi, until }
 function showProgressRing(pi) { progressRing = { pi, until: performance.now() + 2600 }; }
 function drawWorldOverlays(t) {
   const s = view.scale;
-  // 목마른 작물: 작은 물방울
+  // 목마른 작물: PixelLab 물방울
   D.plots.forEach((pp, i) => {
     const p = S.plots[i];
     if (!p || !p.crop || !plotOwned(i) || plotStage(p) === 3 || !plotThirsty(p)) return;
     const c = tileCenter(pp[0], pp[1]);
-    const bob = Math.sin(t / 260 + i) * 1.5;
-    const x = Math.round(sx(c.x + 10)), y = Math.round(sy(c.y - 20 + bob));
-    ctx.fillStyle = '#5ab4ee';
-    ctx.beginPath(); ctx.arc(x, y, 3.2 * s, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#dff4ff'; ctx.fillRect(x - Math.round(s), y - Math.round(s), Math.max(1, Math.round(s)), Math.max(1, Math.round(s)));
+    const d = view.dpr || 1;
+    const dev = s * d;
+    // 자기 밭 안에만 보이도록 16px 이하로 줄이고, 정수 배율로 키워요.
+    let im = IMG['assets/ui/ui_water_drop_16.png'];
+    let k = Math.floor(dev + 1e-6);
+    if (k >= 2 && k % 2 === 0 && IMG['assets/ui/ui_water_drop.png']) {
+      im = IMG['assets/ui/ui_water_drop.png'];
+      k /= 2;
+    }
+    if (im) {
+      // 모든 물방울이 같이 움직여 이웃 사이 간격을 유지해요.
+      const bob = Math.round(Math.sin(t / 260) * Math.max(0, Math.min(dev, 2)) * 0.5);
+      const scale = (k < 1 ? dev : k) / d;
+      const size = im.width * scale * d;
+      if (k < 1) {
+        // 1배보다 작은 아주 작은 화면에서는 위치도 밭 중심에 정확히 맞춰요.
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(im, sx(c.x) - im.width * scale / 2, sy(c.y) - im.height * scale / 2, im.width * scale, im.height * scale);
+        return;
+      }
+      const originX = Math.round(view.ox * d - size / 2);
+      const originY = Math.round(view.oy * d - size / 2);
+      const left = (originX + Math.round(c.x * dev)) / d;
+      const top = (originY + Math.round(c.y * dev) + bob) / d;
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(im, left, top, im.width * scale, im.height * scale);
+    }
   });
   if (progressRing && performance.now() < progressRing.until) {
     const pp = D.plots[progressRing.pi];
@@ -4585,13 +5881,16 @@ function drawWorldOverlays(t) {
     const cost = penExpandCost();
     const afford = S.coins >= cost.coins && (S.wood || 0) >= cost.wood && penExpandCheck().ok;
     const bob = Math.sin(t / 300) * 2;
-    const cx = sx(c.x), cy = sy(c.y) + bob;
-    ctx.fillStyle = afford ? '#7ed957' : '#f3e6c8';
-    ctx.strokeStyle = '#5e3b1e'; ctx.lineWidth = Math.max(1, s);
-    ctx.beginPath(); ctx.arc(cx, cy, 10 * s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#3f6b2a';
-    ctx.fillRect(cx - 6 * s, cy - 1.5 * s, 12 * s, 3 * s);
-    ctx.fillRect(cx - 1.5 * s, cy - 6 * s, 3 * s, 12 * s);
+    const im = IMG['assets/ui/ui_expand.png'];
+    if (im) {
+      ctx.save();
+      ctx.globalAlpha = afford ? 1 : 0.72;
+      const d = view.dpr || 1;
+      // 낮은 배율에서도 아이가 누르기 쉬운 크기를 유지해요.
+      const k = Math.max(1, Math.round(s * d * 0.75));
+      drawOverlayPixel(im, sx(c.x + penExpandOffset()[0]), sy(c.y + penExpandOffset()[1]) + bob, k / d);
+      ctx.restore();
+    }
   }
   shakeTiles.forEach((t0, k) => {
     const age = (performance.now() - t0) / 400;
@@ -4689,6 +5988,16 @@ function terrainKind(x, y) {
   return null;
 }
 function grassTransition(x, y) {
+  // 손님 자리가 지저분하게 번지지 않도록 손님 길 주변은 원래 풀밭으로 둬요.
+  let nearCustomer = false, otherTerrain = false;
+  for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+    if (!dx && !dy) continue;
+    const nx = x + dx, ny = y + dy;
+    if (isCustomerRoute(nx, ny)) nearCustomer = true;
+    else if (terrainKind(nx, ny)) otherTerrain = true;
+  }
+  if (nearCustomer && !otherTerrain) return null;
+
   // 모서리 기준: 위(x-1,y-1), 오른쪽(x+1,y-1), 아래(x+1,y+1), 왼쪽(x-1,y+1)
   // 그림의 비트 순서: 위 꼭짓점, 오른쪽 꼭짓점, 왼쪽 꼭짓점, 아래 꼭짓점 (아래/왼쪽 비트가 서로 바뀌어 있음)
   const corners = [
@@ -4793,6 +6102,21 @@ async function init() {
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 
   window.__farm = {
+    layoutScene: opts => layoutScene(opts || {}).map(o => ({
+      id: o.id, type: o.type, tiles: o.tiles,
+      rects: o.rects.map(r => ({ x0: r.x0, y0: r.y0, x1: r.x1, y1: r.y1 })),
+      ground: o.ground
+    })),
+    layoutConflicts: opts => layoutConflicts(opts || {}),
+    occupancyDuplicates: () => occupancyDuplicates.slice(),
+    lockLabel: () => lockLabelRect(),
+    unlockAllForTest: () => {
+      S.plotsOwned = basePlotCount;
+      S.penGrow[layoutName] = D.PEN_MAX_STEPS;
+      const base = grownPen(D[layoutName].pen, D.PEN_MAX_STEPS);
+      D.pen = { x0: base.x0 + penOffset[0], y0: base.y0 + penOffset[1], x1: base.x1 + penOffset[0], y1: base.y1 + penOffset[1] };
+      rebuildPlots(); rebuildWild(); refreshGates(); refreshHud();
+    },
     debug: () => ({ farmer: { x: farmer.x, y: farmer.y }, jobs: jobs.map(j => j.type), current: currentJob && { type: currentJob.type, phase: currentJob.phase, path: currentJob.path, pi: currentJob.pi }, mb: mailboxTile(), pk: pickupTile(), mail: JSON.parse(JSON.stringify(S.mail)), move: { ...moveState }, pen: { ...D.pen }, gate: gateTile(), actions: actionLog.slice(), paintMode, wood: S.wood }),
     walkable: (x, y) => farmerWalkable(x, y),
     planPath: (x, y, adj) => planPath(x, y, adj),
@@ -4836,6 +6160,10 @@ async function init() {
     movableAt: (x, y) => movableAt(x, y),
     movePreview: (kind, id) => movePreview(kind, id),
     paintBlockReason: (x, y) => paintBlockReason(x, y),
+    visualFree: (x, y) => {
+      const o = lyBox(lyObject('test-free', 'field', [], [[x, y]], [{ t: [x, y], kind: 'field' }]));
+      return !layoutScene({ reservePen: true, reserveDecor: true }).some(other => lyConflict(o, other, 0));
+    },
     moveFootprint: (kind, id, x, y) => moveFootprint(kind, id, x, y),
     buildings: () => D.buildings.map(b => ({ id: b.id, x: b.x, y: b.y })),
     penExpandCheck: () => penExpandCheck(),
@@ -4906,5 +6234,61 @@ async function init() {
     reset: () => { D.kids.forEach(k => localStorage.removeItem(SAVE_PREFIX + k.id)); localStorage.removeItem(SAVE_PREFIX + 'last'); },
   };
 }
+
+// ---------------------------------------------------------------- 화면 속 픽셀 그림은 정수 배율로
+(function () {
+  function normalize(im) {
+    if (!(im instanceof HTMLImageElement) || !im.isConnected || !im.naturalWidth || !im.naturalHeight) return;
+    if (!im.hasAttribute('data-pixel-original')) im.setAttribute('data-pixel-original', im.getAttribute('style') || '');
+    else {
+      const original = im.getAttribute('data-pixel-original');
+      im.setAttribute('style', original);
+    }
+    const cs = getComputedStyle(im);
+    const w = parseFloat(cs.width), h = parseFloat(cs.height);
+    if (!w || !h) return;
+    const nw = im.naturalWidth, nh = im.naturalHeight;
+    const ratio = Math.min(w / nw, h / nh);
+    const dpr = window.devicePixelRatio || 1;
+    let scale;
+    const mail = /assets\/mail\/b11_/.test(im.getAttribute('src') || '');
+    if (ratio >= 0.78 || mail) {
+      scale = Math.max(1, Math.round(ratio + 0.08));
+      // 원래 상자보다 크게 늘어나 팝업을 넘치지 않도록 해요.
+      if (scale > ratio * 1.28 && scale > 1) scale -= 1;
+    } else if (dpr >= 2 && Number.isInteger(dpr)) {
+      // 작은 가격 아이콘도 기기 픽셀에서는 정수 배율로 그려요.
+      scale = Math.max(1, Math.round(ratio * dpr)) / dpr;
+    } else {
+      scale = 1;
+    }
+    im.style.setProperty('width', (nw * scale) + 'px', 'important');
+    im.style.setProperty('height', (nh * scale) + 'px', 'important');
+    im.style.setProperty('max-width', 'none', 'important');
+    im.style.setProperty('max-height', 'none', 'important');
+    im.style.setProperty('object-fit', 'fill', 'important');
+    im.style.setProperty('image-rendering', 'pixelated', 'important');
+    im.style.setProperty('flex-shrink', '0', 'important');
+  }
+  const all = () => document.querySelectorAll('img').forEach(normalize);
+  document.addEventListener('load', e => { if (e.target instanceof HTMLImageElement) normalize(e.target); }, true);
+  const observer = new MutationObserver(records => {
+    const pending = new Set();
+    for (const r of records) {
+      if (r.type === 'attributes') {
+        if (r.target instanceof HTMLImageElement) pending.add(r.target);
+      } else r.addedNodes.forEach(n => {
+        if (n instanceof HTMLImageElement) pending.add(n);
+        else if (n instanceof Element) n.querySelectorAll('img').forEach(im => pending.add(im));
+      });
+    }
+    pending.forEach(normalize);
+  });
+  observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+  window.addEventListener('resize', all);
+  all();
+})();
+
+
 init();
 })();

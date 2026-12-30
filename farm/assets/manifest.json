@@ -553,6 +553,61 @@
       "w": 32,
       "h": 32,
       "anchor": "bottom"
+    },
+    "assets/ui/ui_heart.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/ui/ui_music.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/ui/ui_sound.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/ui/ui_settings.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/ui/ui_close.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/ui/ui_expand.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/ui/ui_water_drop_16.png": {
+      "w": 16,
+      "h": 16,
+      "anchor": "bottom"
+    },
+    "assets/ui/ui_water_drop.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/ui/ui_notification_badge.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/ui/ui_paint.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/ui/ui_backspace.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
     }
   },
   "animals": {
