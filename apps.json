@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T13:03:21Z",
+  "generated": "2026-12-30T00:52:48Z",
   "apps": [
     {
       "id": "sticker",
@@ -128,8 +128,8 @@
       "theme_color": "#f3c27a",
       "background_color": "#f6deb0",
       "order": 109,
-      "version": "d6082f951c67b48a1ee56bc627c762a34449a73c",
-      "updatedAt": "2026-12-29T13:03:21Z"
+      "version": "75b2e72d3f63402d1f0a977f2b409bffdf254c86",
+      "updatedAt": "2026-12-30T00:52:48Z"
     },
     {
       "id": "insect",
@@ -143,6 +143,19 @@
       "order": 110,
       "version": "d6082f951c67b48a1ee56bc627c762a34449a73c",
       "updatedAt": "2026-12-29T13:03:21Z"
+    },
+    {
+      "id": "farm",
+      "name": "농장 타이쿤",
+      "short_name": "농장 타이쿤",
+      "description": "씨앗을 심고 물을 주고 거두고, 닭·소·양·돼지·오리를 길러서 가판대에 팔아요. 주문서를 채우면 별이 쌓여요",
+      "url": "/farm/",
+      "icon": "/farm/icons/icon-192.png",
+      "theme_color": "#7CC35A",
+      "background_color": "#9fd47a",
+      "order": 111,
+      "version": "1c15b1bcb1026186e9547c721c4380aa82eb935b",
+      "updatedAt": "2026-12-30T00:52:48Z"
     }
   ]
 }
