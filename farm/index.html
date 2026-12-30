@@ -16,9 +16,10 @@
   <div id="app" class="app">
     <header class="topbar">
       <a id="hubBtn" class="pill" href="../" aria-label="우리 아이 앱으로 가기"><img alt="" src="assets/ui/ui_home.png" /><span>우리 아이 앱</span></a>
-      <button id="kidBtn" class="pill kid" type="button" aria-label="아이 바꾸기"><span id="kidName"></span><span class="kid-suffix"> 농장</span></button>
+      <button id="kidBtn" class="pill kid" type="button" aria-label="농장 이름 바꾸기"><span id="kidName"></span></button>
+      <button id="farmSwitchBtn" class="pill farm-switch-top" type="button" data-farm-switch aria-label="농장 바꾸기"><img alt="" src="assets/ui/ui_home.png" /><span>농장 바꾸기</span></button>
       <div class="spacer"></div>
-      <div class="counter" aria-label="동전"><img alt="" src="assets/ui/ui_coin.png" /><b id="coinNum">0</b></div>
+      <div class="counter money-counter" aria-label="돈"><img class="money-counter-icon" alt="" data-money-art="wallet" src="assets/ui/money_wallet.png" /><b id="coinNum">0원</b></div>
       <div class="counter" aria-label="별"><img alt="" src="assets/ui/ui_star.png" /><b id="starNum">0</b></div>
       <button id="soundBtn" class="pill sound top-icon" type="button" aria-label="소리"><img class="b14-icon" alt="" src="assets/ui/ui_sound.png" /><span>소리</span></button>
       <button id="musicBtn" class="pill music top-icon" type="button" aria-label="배경 음악"><img class="b14-icon" alt="" src="assets/ui/ui_music.png" /><span>음악</span></button>
@@ -34,7 +35,7 @@
         <div class="celebrate-card">
           <img id="clearAskIcon" alt="" src="assets/ui/ui_sickle.png" style="width:64px;height:64px;image-rendering:pixelated" />
           <div id="clearAskText" class="celebrate-title">개간할까요?</div>
-          <button type="button" id="clearAskGo" class="card-btn clear-go">개간하기 <img class="inline-pixel" alt="" src="assets/ui/ui_coin.png">8</button>
+          <button type="button" id="clearAskGo" class="card-btn clear-go">개간하기 <img class="inline-pixel" alt="" src="assets/ui/ui_coin.png">8천원</button>
           <button type="button" id="clearAskNo" class="card-btn">그만두기</button>
         </div>
       </div>
@@ -83,12 +84,31 @@
   </div>
 
   <div id="start" class="modal start" hidden>
-    <div class="modal-card start-card">
+    <div class="modal-card start-card" role="dialog" aria-modal="true" aria-labelledby="farmSwitchTitle">
       <h1>농장 타이쿤</h1>
-      <p>누구의 농장이에요?</p>
-      <div class="kids">
-        <button type="button" class="kid-btn" data-kid="aru"><img alt="" src="assets/buildings/bld_house.png" /><span>아루</span></button>
-        <button type="button" class="kid-btn" data-kid="rowoon"><img alt="" src="assets/animals/chicken/south.png" /><span>로운</span></button>
+      <p id="farmSwitchTitle">어느 농장에서 놀까요?</p>
+      <div class="kids" id="farmChoices"></div>
+      <button type="button" id="addFarm" class="add-farm">+ 농장 추가</button>
+      <div id="farmLimit" class="farm-limit"></div>
+      <button type="button" id="farmSwitchClose" class="close farm-close"><img class="b14-icon" alt="" src="assets/ui/ui_close.png" /><span>돌아가기</span></button>
+    </div>
+  </div>
+
+  <div id="renameModal" class="modal" hidden>
+    <div class="modal-card rename-card" role="dialog" aria-modal="true" aria-labelledby="renameTitle">
+      <div class="modal-head"><h2 id="renameTitle">농장 이름 바꾸기</h2></div>
+      <div class="modal-body rename-body">
+        <div class="rename-preview"><div id="farmNamePreview">우리 농장</div></div>
+        <label class="rename-label" for="farmNameInput"><img alt="" src="assets/ui/ui_paint.png" /><span>농장 이름</span><small id="farmNameCount">0/10</small></label>
+        <div class="rename-input-row"><input id="farmNameInput" type="text" lang="ko" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" /><button type="button" id="farmNameClear" aria-label="입력한 이름 지우기"><img class="b14-icon" alt="" src="assets/ui/ui_backspace.png" /></button></div>
+        <div id="renameNote" class="rename-note"></div>
+        <div class="rename-suggest-label">이런 이름도 좋아요</div>
+        <div id="farmSuggestions" class="farm-suggestions"></div>
+        <div class="rename-actions">
+          <button type="button" id="renameCancel" class="card-btn rename-cancel"><img class="b14-icon" alt="" src="assets/ui/ui_close.png" /><span>취소</span></button>
+          <button type="button" id="renameConfirm" class="card-btn rename-confirm"><svg class="pixel-check" aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#4a3222" d="M13 2h2v3h-1v2h-2v2h-2v2H8v2H6v1H4v-2H2v-2H0V7h2v1h2v2h2V8h2V6h2V4h2z"/></svg><span>확인</span></button>
+        </div>
+        <div class="rename-switch-row" id="renameSwitch"><button type="button" id="renameSwitchBtn" class="card-btn farm-switch-secondary" data-farm-switch><img alt="" src="assets/ui/ui_home.png" /><span>농장 바꾸기 · 새 농장 추가</span></button></div>
       </div>
     </div>
   </div>
@@ -96,14 +116,11 @@
   <div id="parentSet" class="modal" hidden>
     <div class="modal-card parent-card" role="dialog" aria-modal="true">
       <div class="modal-head"><h2>부모님 설정</h2><button type="button" id="parentClose" class="close" aria-label="닫기"><img class="b14-icon" alt="" src="assets/ui/ui_close.png" /><span>닫기</span></button></div>
-      <div class="modal-body">
-        <div class="parent-label"><span id="parentKid"></span>의 수학 난이도</div>
-        <div class="math-levels">
-          <button type="button" class="card-btn" data-math="easy">쉬움</button>
-          <button type="button" class="card-btn" data-math="normal">보통</button>
-          <button type="button" class="card-btn" data-math="hard">어려움</button>
-        </div>
+      <div class="modal-body" id="parentSettingsBody">
+        <div id="parentFarmSettings" class="parent-farms"></div>
         <div class="parent-note" id="mathNote"></div>
+        <button type="button" class="card-btn farm-switch-secondary parent-switch" data-farm-switch><img alt="" src="assets/ui/ui_home.png" /><span>농장 바꾸기</span></button>
+        <div id="parentDelete" class="parent-delete"></div>
       </div>
     </div>
   </div>

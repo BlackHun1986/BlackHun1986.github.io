@@ -151,6 +151,9 @@ function load(k) {
   const okItem = id => D.artCrops.includes(id) || D.animals.some(a => a.product === id && D.artAnimals.includes(a.id));
   S.orders = (S.orders || []).map(o => (o && o.need && Object.keys(o.need).every(okItem)) ? o : makeOrder());
   if (!S.orders || S.orders.length < 2) S.orders = [makeOrder(), makeOrder()];
+  migrateMoney(S);
+  S.farmName = cleanFarmName(S.farmName) || defaultFarmName(k);
+  S.currencyUnit = 1000;
   catchUp();
 }
 function save() {
@@ -558,6 +561,7 @@ function syncPaletteControls() {
 }
 
 function chooseLayout(cw, ch) {
+  if (renameIsOpen() && renameLayout && Math.abs(window.innerWidth - renameWidth) <= 120) return;
   const want = ch > cw * 1.05 ? 'portrait' : 'landscape';
   if (want !== layoutName) applyLayout(want);
 }
@@ -1171,7 +1175,7 @@ function openClearPrompt(x, y) {
   const icon = $('#clearAskIcon');
   if (icon) icon.src = kind === 'tree' || kind === 'stump' ? 'assets/ui/ui_axe.png' : (kind === 'rock' || kind === 'pile' || kind === 'boulder') ? 'assets/ui/ui_pickaxe.png' : 'assets/ui/ui_sickle.png';
   const clearLabel = kind === 'expansion' ? '새 밭 만들기' : kind === 'grass' ? '개간하기' : kind === 'tree' ? '나무 베기' : kind === 'stump' ? '그루터기 치우기' : '바위 치우기';
-  $('#clearAskGo').innerHTML = clearLabel + ' <img class="inline-pixel" alt="" src="assets/ui/ui_coin.png">' + pendingClear.cost;
+  $('#clearAskGo').innerHTML = clearLabel + moneyIcon('bill_1000', 'inline-pixel') + formatMoney(pendingClear.cost);
   box.hidden = false;
   Sound.play('tap');
   return true;
@@ -1209,7 +1213,7 @@ function doClear() {
   if (!pendingClear) return;
   const job = { ...pendingClear };
   const { cost } = job;
-  if (S.coins < cost) { Sound.play('nope'); toast('동전이 모자라요'); closeClearPrompt(); return; }
+  if (S.coins < cost) { Sound.play('nope'); toast('돈이 모자라요'); closeClearPrompt(); return; }
   closeClearPrompt();
   const act = job.kind === 'tree' || job.kind === 'stump' ? 'chop' : (job.kind === 'rock' || job.kind === 'pile' || job.kind === 'boulder') ? 'mine' : 'sickle';
   enqueueJob({ type: 'clear', id: 'clear' + job.x + ',' + job.y, tx: job.x, ty: job.y, action: act, dur: 0.9, apply() { applyClear(job); } });
@@ -1217,7 +1221,7 @@ function doClear() {
 function applyClear(pendingClear) {
   if (!pendingClear) return;
   const { x, y, kind, cost } = pendingClear;
-  if (S.coins < cost) { Sound.play('nope'); toast('동전이 모자라요'); closeClearPrompt(); return; }
+  if (S.coins < cost) { Sound.play('nope'); toast('돈이 모자라요'); closeClearPrompt(); return; }
   S.coins -= cost;
   S.clearCount = (S.clearCount || 0) + 1;
   S.cleared = S.cleared || [];
@@ -1806,6 +1810,7 @@ function render(t) {
         const id = 'b:' + o.b.id + ':' + o.b.x + ',' + o.b.y;
         const alpha = o._occ ? fadeToward(id, fadeWant.get(o._fadeId) || 1) : 1;
         drawOccluder(o, img, c, alpha);
+        if (o.b.id === 'order_board') drawFarmSign(img, c, alpha);
       }
     } else if (o.kind === 'd') {
       const pv = /bld_coop|feed_trough/.test(o.item.sprite || '') ? movePreview('pen', 'pen') : { dx: 0, dy: 0, lift: 0 };
@@ -1950,14 +1955,31 @@ function render(t) {
       ctx.fillRect(X, Y + 2, lr.w, lr.h - 4);
       ctx.fillStyle = '#fff6e3';
       ctx.fillRect(X + 2, Y + 2, lr.w - 4, lr.h - 4);
-      if (lk) {
+      if (lr.lines) {
         ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(lk, 6, 2, 20, 27, X + 4, Y + 2, lr.lockW, lr.lockH);
+        ctx.font = lr.font + 'px Jua, sans-serif';
+        ctx.textBaseline = 'middle';
+        if (lr.stacked) {
+          if (lk) ctx.drawImage(lk, 6, 2, 20, 27, X + (lr.w - lr.lockW) / 2, Y + 2, lr.lockW, lr.lockH);
+          ctx.fillStyle = '#5e3b1e';
+          ctx.textAlign = 'center';
+          lr.lines.forEach((line, i) => ctx.fillText(line, X + lr.w / 2, Y + lr.lockH + 3 + lr.font * (i + .5)));
+        } else {
+          if (lk) ctx.drawImage(lk, 6, 2, 20, 27, X + 3, Y + (lr.h - lr.lockH) / 2, lr.lockW, lr.lockH);
+          ctx.fillStyle = '#5e3b1e';
+          ctx.textAlign = 'left';
+          lr.lines.forEach((line, i) => ctx.fillText(line, X + lr.lockW + 5, Y + lr.h / 2 + lr.font * (i - (lr.lines.length - 1) / 2)));
+        }
+      } else {
+        if (lk) {
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(lk, 6, 2, 20, 27, X + 4, Y + 2, lr.lockW, lr.lockH);
+        }
+        ctx.fillStyle = '#5e3b1e';
+        ctx.font = lr.font + 'px Jua, sans-serif';
+        ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillText(formatMoney(plotPrice()), X + lr.lockW + 7, Y + lr.h / 2 + 1);
       }
-      ctx.fillStyle = '#5e3b1e';
-      ctx.font = lr.font + 'px Jua, sans-serif';
-      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      ctx.fillText(String(plotPrice()), X + lr.lockW + 7, Y + lr.h / 2 + 1);
       ctx.restore();
     }
   }
@@ -2004,6 +2026,13 @@ function onCanvasTap(ev) {
       const next = D.plots[S.plotsOwned];
       openClearPrompt(next[0], next[1]);
       return;
+    }
+  }
+  {
+    const board = D.buildings.find(b => b.id === 'order_board');
+    const sign = board && farmSignRect(board.x, board.y);
+    if (sign && px >= sx(sign.x0) && px <= sx(sign.x1) && py >= sy(sign.y0) && py <= sy(sign.y1)) {
+      return openRename();
     }
   }
   // 눈앞에 보이는 동물 생산물은 농부가 옆에 있어도 바로 받아요
@@ -2129,7 +2158,7 @@ function onCanvasTap(ev) {
     if (b) {
       tapFeedback(b.x, b.y);
       if (b.id === 'market') return openModal('basket');
-      if (b.id === 'order_board') return openMailbox();
+      if (b.id === 'order_board') return openRename();
       if (b.id === 'barn') return openModal('shop', 'animals');
       Sound.play('tap'); return;
     }
@@ -2149,7 +2178,7 @@ function tapPlot(pi) {
   if (tool === 'seed') {
     if (p.crop) { Sound.play('tap'); showProgressRing(pi); if (plotThirsty(p)) toast('물을 주면 더 잘 자라요'); return; }
     if (!cropUnlocked(seedSel)) { Sound.play('nope'); toast('아직 열리지 않은 씨앗이에요'); return; }
-    if (S.coins < CROP[seedSel].seed) { Sound.play('nope'); toast('동전이 모자라요. 우편함 편지를 준비해 볼까요?'); return; }
+    if (S.coins < CROP[seedSel].seed) { Sound.play('nope'); toast('돈이 모자라요. 우편함 편지를 준비해 볼까요?'); return; }
     const crop = seedSel;
     enqueueJob({ type: 'plant', id: 'plot' + pi, tx: pp[0], ty: pp[1], action: 'plant', dur: 0.9, apply() {
       const q = S.plots[pi];
@@ -2257,9 +2286,11 @@ function toast(msg) {
 var coinDisplayRolling = null;
 function refreshHud() {
   if (!S) return;
-  if (!(coinDisplayRolling && coinDisplayRolling.to === S.coins)) $('#coinNum').textContent = S.coins;
+  if (!(coinDisplayRolling && coinDisplayRolling.to === S.coins)) setHudMoney(S.coins);
   $('#starNum').textContent = S.stars;
-  $('#kidName').textContent = (D.kids.find(k => k.id === kid) || {}).name || '';
+  $('#kidName').textContent = farmName();
+  $('#kidBtn').title = farmName() + ' · 이름 바꾸기';
+  $('#kidBtn').setAttribute('aria-label', farmName() + ', 농장 이름 바꾸기');
   const total = Object.values(S.inv).reduce((a, b) => a + b, 0);
   $('#basketNum .badge-count').textContent = total;
   const ready = S.mail ? S.mail.letters.length + S.mail.accepted.filter(L => Object.entries(L.need).every(([id, q]) => (S.inv[id] || 0) >= q)).length : 0;
@@ -2270,7 +2301,7 @@ function refreshHud() {
     const locked = !cropUnlocked(c.id) || !D.artCrops.includes(c.id);
     b.classList.toggle('locked', locked);
     b.classList.toggle('on', tool === 'seed' && seedSel === c.id && !locked);
-    b.querySelector('.seed-price').textContent = locked ? '별 ' + c.stars : c.seed;
+    b.querySelector('.seed-price').textContent = locked ? '별 ' + c.stars : formatMoney(c.seed);
   });
   const soundLabel = $('#soundBtn span');
   if (soundLabel) soundLabel.textContent = Sound.on ? '소리' : '조용';
@@ -2327,7 +2358,7 @@ function renderModal() {
       if (!open && i !== next) return;
       const locked = !open;
       h += '<div class="card ' + (locked ? 'locked silhouette' : '') + '"><img alt="" src="' + itemInfo(c.id).img + '"><div class="card-name">' + c.name + '</div>' +
-        '<div class="card-sub">' + (locked ? '별 ' + c.stars + '개' : '씨앗 ' + c.seed + ' · 편지 ' + MAIL_PRICE_BASE[c.id] + '동전') + '</div>' +
+        '<div class="card-sub">' + (locked ? '별 ' + c.stars + '개' : '씨앗 ' + formatMoney(c.seed) + '<br>편지 ' + formatMoney(MAIL_PRICE_BASE[c.id])) + '</div>' +
         '<button type="button" class="card-btn" data-buy="crop" data-id="' + c.id + '" ' + (locked ? 'disabled' : '') + '>' + (locked ? '잠김' : '고르기') + '</button></div>';
     }); }
     if (shopTab === 'animals') {
@@ -2339,7 +2370,7 @@ function renderModal() {
       const cnt = S.animals.filter(x => x.type === a.id).length;
       const full = S.animals.length >= animalCap();
       h += '<div class="card ' + (locked ? 'locked silhouette' : '') + '"><img alt="" src="assets/animals/' + a.id + '/south.png"><div class="card-name">' + a.name + (cnt ? ' ×' + cnt : '') + '</div>' +
-        '<div class="card-sub">' + (locked ? '별 ' + a.stars + '개' : a.pname + ' · 동전 ' + a.price) + '</div>' +
+        '<div class="card-sub">' + (locked ? '별 ' + a.stars + '개' : a.pname + ' · ' + formatMoney(a.price)) + '</div>' +
         '<button type="button" class="card-btn" data-buy="animal" data-id="' + a.id + '" ' + (locked || full ? 'disabled' : '') + '>' + (locked ? '잠김' : full ? '가득' : '사기') + '</button></div>';
     }); }
     if (shopTab === 'plots') {
@@ -2347,7 +2378,7 @@ function renderModal() {
       const price = plotPrice();
       const next = D.plots[S.plotsOwned];
       h += '<div class="card wide plot-card"><img alt="" src="' + (!full && next ? 'assets/tiles/tile_wild_grass_1.png' : 'assets/tiles/tile_soil_dry.png') + '"><div class="card-name">밭 ' + S.plotsOwned + ' / ' + D.MAX_PLOTS + '칸</div>' +
-        '<div class="card-sub">' + (full ? '밭을 다 넓혔어요!' : '풀숲을 개간하면 새 밭이 돼요 · 동전 ' + price) + '</div>' +
+        '<div class="card-sub">' + (full ? '밭을 다 넓혔어요!' : '풀숲을 개간하면 새 밭이 돼요 · ' + formatMoney(price)) + '</div>' +
         '<button type="button" class="card-btn" data-buy="plot" ' + (full ? 'disabled' : '') + '>' + (full ? '끝' : '개간하고 밭 늘리기') + '</button></div>';
     }
     if (shopTab === 'decor') {
@@ -2361,7 +2392,7 @@ function renderModal() {
         const cnt = (S.decor || []).filter(x => x === d.id).length;
         const full = placed >= spots;
         h += '<div class="card ' + (locked ? 'locked silhouette' : '') + '"><img alt="" src="assets/decor/deco_' + d.id + '.png"><div class="card-name">' + d.name + (cnt ? ' ×' + cnt : '') + '</div>' +
-          '<div class="card-sub">' + (locked ? '별 ' + d.stars + '개' : '동전 ' + d.price) + '</div>' +
+          '<div class="card-sub">' + (locked ? '별 ' + d.stars + '개' : formatMoney(d.price)) + '</div>' +
           '<button type="button" class="card-btn" data-buy="decor" data-id="' + d.id + '" ' + (locked || full ? 'disabled' : '') + '>' + (locked ? '잠김' : full ? '가득' : '놓기') + '</button></div>';
       });
     }
@@ -2370,7 +2401,7 @@ function renderModal() {
   } else if (kind === 'basket') {
     title.textContent = '내 바구니';
     const ids = Object.keys(S.inv).filter(k => S.inv[k] > 0);
-    let h = '<div class="basket-note">편지로 보내면 동전을 더 받고, 별과 하트도 받아요!</div><div class="basket-grid">';
+    let h = '<div class="basket-note">편지로 보내면 돈을 더 받고, 별과 하트도 받아요!</div><div class="basket-grid">';
     if (!ids.length) h += '<div class="empty">바구니가 비었어요.<br>작물을 거두고<br>동물 생산물을 받아 보세요!</div>';
     ids.forEach(id => {
       const it = itemInfo(id);
@@ -2382,18 +2413,18 @@ function renderModal() {
   } else if (kind === 'sell') {
     title.textContent = '남는 물건 팔기';
     const ids = Object.keys(S.inv).filter(k => S.inv[k] > 0);
-    let h = '<div class="basket-note">바로 팔면 편지보다 동전을 적게 받아요. 편지에 필요한 물건은 남겨 둬요.</div><div class="cards">';
+    let h = '<div class="basket-note">바로 팔면 편지보다 돈을 적게 받아요. 편지에 필요한 물건은 남겨 둬요.</div><div class="cards">';
     if (!ids.length) h += '<div class="empty">바구니가 비었어요.<br>작물을 거두고<br>동물 생산물을 받아 보세요!</div>';
     ids.forEach(id => {
       const it = itemInfo(id);
       const extra = extraInventory(id);
       h += '<div class="card"><img alt="" src="' + it.img + '"><div class="card-name">' + it.name + ' ×' + S.inv[id] + '</div>' +
-        '<div class="card-sub">하나 ' + it.sell + ' 동전 · 남는 것 ' + extra + '</div>' +
+        '<div class="card-sub">하나 ' + formatMoney(it.sell) + ' · 남는 것 ' + extra + '</div>' +
         '<button type="button" class="card-btn" data-sell="' + id + '" ' + (extra && !delivery ? '' : 'disabled') + '>하나 팔기</button></div>';
     });
     h += '</div>';
     const sum = ids.reduce((a, id) => a + itemInfo(id).sell * extraInventory(id), 0);
-    h += '<div class="modal-foot sell-foot"><button type="button" class="subtle-btn" id="goBasket">바구니로</button><button type="button" class="card-btn" id="sellAll" ' + (sum && !delivery ? '' : 'disabled') + '>남는 것 모두 팔기 · ' + sum + '</button></div>';
+    h += '<div class="modal-foot sell-foot"><button type="button" class="subtle-btn" id="goBasket">바구니로</button><button type="button" class="card-btn" id="sellAll" ' + (sum && !delivery ? '' : 'disabled') + '>남는 것 모두 팔기 · ' + formatMoney(sum) + '</button></div>';
     body.innerHTML = h;
   } else if (kind === 'orders') {
     title.textContent = '주문서';
@@ -2403,7 +2434,7 @@ function renderModal() {
       h += '<div class="order ' + (done ? 'done' : '') + '"><div class="order-needs">' +
         Object.entries(o.need).map(([k, q]) => { const it = itemInfo(k); const have = Math.min(q, S.inv[k] || 0);
           return '<div class="need ' + (have >= q ? 'ok' : '') + '"><img alt="" src="' + it.img + '"><span>' + it.name + '</span><b>' + have + '/' + q + '</b></div>'; }).join('') +
-        '</div><div class="order-reward"><img alt="" src="assets/ui/ui_coin.png"><b>' + o.reward + '</b><img alt="" src="assets/ui/ui_star.png"><b>' + o.stars + '</b></div>' +
+        '</div><div class="order-reward">' + moneyIcon('stack_of_bills') + '<b>' + formatMoney(o.reward) + '</b><img alt="" src="assets/ui/ui_star.png"><b>' + o.stars + '</b></div>' +
         '<button type="button" class="card-btn" data-order="' + i + '" ' + (done ? '' : 'disabled') + '>' + (done ? '주기' : '모으는 중') + '</button></div>';
     });
     h += '</div>';
@@ -2479,11 +2510,14 @@ function onModalClick(ev) {
   if (t.id === 'goBasket') { openModal('basket'); return; }
   if (t.dataset.hint) { if (delivery) { delivery.hint = true; renderDelivery(); } return; }
   if (t.dataset.pack) { packOne(t.dataset.pack); return; }
+  if (t.id === 'changeSource') { changeBill(1); return; }
+  if (t.dataset.change === 'undo') { changeBill(-1); return; }
+  if (t.dataset.change === 'submit') { if (delivery && delivery.given > 0) answerMath(delivery.given); return; }
   if (t.dataset.answer !== undefined) { answerMath(+t.dataset.answer); return; }
   if (t.dataset.digit !== undefined) {
     const d = t.dataset.digit;
     if (d === 'ok') { if (delivery && delivery.typed) answerMath(+delivery.typed); return; }
-    if (!delivery) return;
+    if (!delivery || delivery.locked) return;
     delivery.typed = d === 'del' ? (delivery.typed || '').slice(0, -1) : ((delivery.typed || '') + d).slice(0, 3);
     Sound.play('tap'); renderDelivery(); return;
   }
@@ -2493,7 +2527,7 @@ function onModalClick(ev) {
     const a = ANIMAL[t.dataset.id];
     if (!animalUnlocked(a.id)) return;
     if (S.animals.length >= animalCap()) { Sound.play('nope'); toast('우리가 꽉 찼어요. 울타리를 넓혀 보세요'); return; }
-    if (S.coins < a.price) { Sound.play('nope'); toast('동전이 모자라요'); return; }
+    if (S.coins < a.price) { Sound.play('nope'); toast('돈이 모자라요'); return; }
     S.coins -= a.price; S.animals.push({ type: a.id, fedAt: 0, ready: false });
     Sound.play('buy'); save(); refreshHud(); renderModal(); return;
   }
@@ -2501,7 +2535,7 @@ function onModalClick(ev) {
     const price = plotPrice();
     const nextPlot = D.plots[S.plotsOwned];
     if (!nextPlot) return;
-    if (S.coins < price) { Sound.play('nope'); toast('동전이 모자라요'); return; }
+    if (S.coins < price) { Sound.play('nope'); toast('돈이 모자라요'); return; }
     S.coins -= price; S.plotsOwned++; S.clearCount = (S.clearCount || 0) + 1;
     spawnClearFx(nextPlot[0], nextPlot[1], 'grass');
     Sound.play('buy'); save(); refreshHud(); renderModal(); return;
@@ -2513,7 +2547,7 @@ function onModalClick(ev) {
     const spot = (D.decorSpots || [])[S.decor.length];
     if (spot && isWildTile(Math.round(spot[0]), Math.round(spot[1]))) { Sound.play('nope'); toast('먼저 그 땅을 개간해요'); return; }
     if (spot && !tileFree(spot[0], spot[1])) { Sound.play('nope'); toast('그 자리에는 이미 다른 것이 있어요'); return; }
-    if (S.coins < d.price) { Sound.play('nope'); toast('동전이 모자라요'); return; }
+    if (S.coins < d.price) { Sound.play('nope'); toast('돈이 모자라요'); return; }
     S.coins -= d.price; S.decor.push(d.id); Sound.play('buy'); save(); refreshHud(); renderModal(); return;
   }
   if (t.dataset.sell) {
@@ -2532,12 +2566,12 @@ function onModalClick(ev) {
     for (const [k, q] of Object.entries(o.need)) S.inv[k] -= q;
     S.coins += o.reward; S.stars += o.stars;
     S.orders[i] = makeOrder();
-    Sound.play('star'); toast('주문 완료! 동전 ' + o.reward + '개와 별 ' + o.stars + '개');
+    Sound.play('star'); toast('주문 완료! ' + formatMoney(o.reward) + ' · 별 ' + o.stars + '개');
     save(); refreshHud(); renderModal(); checkUnlocks(); return;
   }
 }
 
-function showStart() { $('#start').hidden = false; document.body.classList.add('choosing'); }
+function showStart() { renderFarmSwitcher(); $('#start').hidden = false; document.body.classList.add('choosing'); }
 function chooseKid(k) {
   load(k);
   lastStars = S.stars;
@@ -3151,7 +3185,9 @@ function lyMovable(kind, id, x, y, fullPen = true) {
   if (kind === 'building') {
     const b = D.buildings.find(v => v.id === id);
     if (!b) return null;
-    return lyObject('b:' + id, 'solid', [lyRect(b.sprite, x, y)], footprintTiles(x, y, ...buildingFoot(b)));
+    const rects = [lyRect(b.sprite, x, y)];
+    if (id === 'order_board') rects.push(farmSignRect(x, y));
+    return lyObject('b:' + id, 'solid', rects, footprintTiles(x, y, ...buildingFoot(b)));
   }
   if (kind === 'mailbox') {
     const a = lyRect(MAIL_ART.mailbox, x, y), b = lyRect(MAIL_ART.mailboxNew, x, y);
@@ -3660,7 +3696,7 @@ function migrateCleanLayout() {
       if (!changed) break;
     }
     if (remaining.length) {
-      // 마지막 안전장치: 정리된 새 기본 배치로 맞춰요. 코인·작물·산 물건은 그대로예요.
+      // 마지막 안전장치: 정리된 새 기본 배치로 맞춰요. 돈·작물·산 물건은 그대로예요.
       allMovable.forEach(([kind, id]) => { if (kind === 'pen') delete pl.pen; else delete pl[id]; });
       if (S.layoutFix) delete S.layoutFix[layoutName];
       applySavedPlaces();
@@ -3807,9 +3843,13 @@ function lockLabelRect() {
   const unit = deviceScale / dpr;
   const iconCss = 32 * unit;
   const lockW = 20 * unit, lockH = 27 * unit;
-  const price = String(plotPrice());
+  const price = formatMoney(plotPrice());
   const font = Math.max(12, Math.round(iconCss * 0.5));
-  const w = Math.round(lockW + 8 + price.length * font * 0.62 + 6);
+  ctx.save();
+  ctx.font = font + 'px Jua, sans-serif';
+  const priceWidth = ctx.measureText(price).width;
+  ctx.restore();
+  const w = Math.ceil(lockW + 8 + priceWidth + 6);
   const h = Math.round(lockH + 4);
   const ww = w / s, wh = h / s;
 
@@ -3843,24 +3883,59 @@ function lockLabelRect() {
   }
   candidates.sort((a, b) => a.d - b.d);
   let value = null;
-  for (const c of candidates) {
-    const r = { x0: c.x - ww / 2, y0: c.y - wh / 2, x1: c.x + ww / 2, y1: c.y + wh / 2 };
-    const o = lyBox(lyObject('label', 'label', [r], []));
-    if (!lyScreenContains(o, 4)) continue;
-    let bad = false;
-    if (plus) {
-      const p = tileCenter(plus[0], plus[1]);
-      if (lyHit(r, { x0: p.x - 12, y0: p.y - 12, x1: p.x + 12, y1: p.y + 12 })) bad = true;
+  // 넓은 금액표가 들어갈 곳이 없으면 두 줄 또는 더 작은 모양으로 놓아요.
+  const priceN = plotPrice();
+  const priceLines = priceN >= 10
+    ? (priceN % 10 ? [Math.floor(priceN / 10) + '만', (priceN % 10) + '천원'] : [price])
+    : [price];
+  const variants = [{ lockW, lockH, font, w, h, lines: null }];
+  const measureLines = (lines, fs) => {
+    ctx.save(); ctx.font = fs + 'px Jua, sans-serif';
+    const m = Math.max(...lines.map(l => ctx.measureText(l).width));
+    ctx.restore(); return m;
+  };
+  for (const fs of [...new Set([font, 12])]) {
+    const lw = Math.round(12 * unit), lh = Math.round(16 * unit);
+    variants.push({
+      lockW: lw, lockH: lh, font: fs, lines: priceLines,
+      w: Math.ceil(lw + 6 + measureLines(priceLines, fs) + 5),
+      h: Math.max(lh + 6, fs * 2 + 5)
+    });
+    variants.push({
+      lockW: lw, lockH: lh, font: fs, lines: priceLines, stacked: true,
+      w: Math.ceil(Math.max(lw, measureLines(priceLines, fs)) + 8),
+      h: lh + fs * 2 + 6
+    });
+    // 한 줄 금액만 가운데 표시하고 자물쇠를 위에 놓는 모양
+    ctx.save(); ctx.font = fs + 'px Jua, sans-serif';
+    const one = ctx.measureText(price).width; ctx.restore();
+    variants.push({
+      lockW: lw, lockH: lh, font: fs, lines: [price], stacked: true,
+      w: Math.ceil(Math.max(lw, one) + 8), h: lh + fs + 7
+    });
+  }
+  for (const v of variants) {
+    const ww = v.w / s, wh = v.h / s;
+    for (const c of candidates) {
+      const r = { x0: c.x - ww / 2, y0: c.y - wh / 2, x1: c.x + ww / 2, y1: c.y + wh / 2 };
+      const o = lyBox(lyObject('label', 'label', [r], []));
+      if (!lyScreenContains(o, 4)) continue;
+      let bad = false;
+      if (plus) {
+        const p = tileCenter(plus[0], plus[1]);
+        if (lyHit(r, { x0: p.x - 12, y0: p.y - 12, x1: p.x + 12, y1: p.y + 12 })) bad = true;
+      }
+      const f = tileCenter(D.farmerHome.x, D.farmerHome.y);
+      if (!bad && lyHit(r, { x0: f.x - 15, y0: f.y - 36, x1: f.x + 15, y1: f.y + 8 })) bad = true;
+      for (let i = 0; i < scene.length && !bad; i++) {
+        const other = scene[i];
+        if (!lyHit(r, other.box, 1)) continue;
+        if (other.rects.some(q => lyHit(r, q, 1))) { bad = true; break; }
+        if (other.ground.some(g => lyTileRectHit(g.t, r, g.kind === 'field'))) { bad = true; break; }
+      }
+      if (!bad) { value = { ...r, iconCss, ...v }; break; }
     }
-    const f = tileCenter(D.farmerHome.x, D.farmerHome.y);
-    if (!bad && lyHit(r, { x0: f.x - 15, y0: f.y - 36, x1: f.x + 15, y1: f.y + 8 })) bad = true;
-    for (let i = 0; i < scene.length && !bad; i++) {
-      const other = scene[i];
-      if (!lyHit(r, other.box, 1)) continue;
-      if (other.rects.some(q => lyHit(r, q, 1))) { bad = true; break; }
-      if (other.ground.some(g => lyTileRectHit(g.t, r, g.kind === 'field'))) { bad = true; break; }
-    }
-    if (!bad) { value = { ...r, iconCss, lockW, lockH, font, w, h }; break; }
+    if (value) break;
   }
   lyLabelCache = { sig, value };
   return value;
@@ -4547,7 +4622,7 @@ function doPenExpand() {
   const cost = penExpandCost();
   if (S.coins < cost.coins || (S.wood || 0) < cost.wood) {
     Sound.play('nope');
-    toast('동전 ' + cost.coins + '개와 나무 ' + cost.wood + '개가 필요해요');
+    toast(formatMoney(cost.coins) + ' · 나무 ' + cost.wood + '개가 필요해요');
     return false;
   }
   const spot = penPlusTile();
@@ -4654,7 +4729,7 @@ function paintTile(x, y, type) {
   }
   if (type === 'field') {
     if (totalPlotsOwned() >= D.MAX_PLOTS + 6) { toast('밭이 너무 많아요'); Sound.play('nope'); return false; }
-    if (S.coins < GROUND_TYPES.field.cost) { toast('동전이 모자라요'); Sound.play('nope'); return false; }
+    if (S.coins < GROUND_TYPES.field.cost) { toast('돈이 모자라요'); Sound.play('nope'); return false; }
   }
   const undo = { k, ground: st.ground[k] || null, field: !!st.fields[k], coins: 0 };
   if (wasField && type !== 'field') {
@@ -4729,7 +4804,7 @@ function buildPalette() {
   Object.entries(GROUND_TYPES).forEach(([id, g]) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'pal' + (paintSel === id ? ' on' : ''); b.dataset.ground = id;
-    b.innerHTML = '<img alt="" src="assets/tiles/' + g.tile + '.png"><span>' + g.name + '</span>' + (g.cost ? '<small>' + g.cost + '코인</small>' : '');
+    b.innerHTML = '<img alt="" src="assets/tiles/' + g.tile + '.png"><span>' + g.name + '</span>' + (g.cost ? '<small>' + formatMoney(g.cost) + '</small>' : '');
     b.addEventListener('click', () => { paintSel = id; Sound.play('tap'); buildPalette(); });
     pal.appendChild(b);
   });
@@ -5123,7 +5198,7 @@ function customerImg(id, kind) {
   return IMG[base + '_portrait.png'] ? base + '_portrait.png' : base + '_happy_s.png';
 }
 function priceTagHtml(id, price) {
-  return '<span class="price-tag"><img alt="" src="assets/ui/ui_coin.png">' + price + '</span>';
+  return '<span class="price-tag">' + moneyIcon('bill_1000') + formatMoney(price) + '</span>';
 }
 function needsHtml(L, showHave) {
   return '<div class="letter-needs">' + Object.entries(L.need).map(([id, q]) => {
@@ -5150,7 +5225,7 @@ function renderMail() {
       body.innerHTML = '<div class="letter letter-anim"><img class="letter-paper" alt="" src="assets/mail/b11_letter_open.png"><div class="letter-from"><img alt="" src="' + customerImg(L.customer) + '"><b>' +
         ((CUSTOMERS.find(c => c.id === L.customer) || {}).name || '') + '의 편지</b></div>' +
         needsHtml(L, false) + '<div class="letter-text">' + letterText(L) + '</div>' +
-        '<div class="letter-price-note">오늘 편지의 가격이에요 · 바로 팔기보다 동전을 더 받아요</div>' +
+        '<div class="letter-price-note">오늘 편지의 가격이에요 · 바로 팔기보다 돈을 더 받아요</div>' +
         '<div class="letter-thanks"><span class="thanks-label">고마워요</span><span><img alt="" src="assets/ui/ui_star.png">별 1</span><span><img class="b14-icon heart-pixel" alt="" src="assets/ui/ui_heart.png">하트 1</span>' +
         (thanksWood() ? '<span><img alt="" src="assets/wild/obj_wood_log.png">나무 1</span>' : '') + '</div>' +
         '<div class="letter-actions"><button type="button" class="card-btn" data-accept="' + L.id + '">좋아요, 준비할게요</button>' +
@@ -5242,7 +5317,7 @@ function payProblem(L, rng = Math.random) {
   const totalPrice = ids.reduce((a, id) => a + L.need[id] * L.prices[id], 0);
   return { kind: 'pay', answer: totalPrice, choices: makeChoices(totalPrice, rng), groups: ids.map(id => ({ id, q: L.need[id], price: L.prices[id] })) };
 }
-// 동전은 계산한 금액만 받아요. 감사 선물은 나무 한 개로, 세 번마다 받아요.
+// 돈은 계산한 금액만 받아요. 감사 선물은 나무 한 개로, 세 번마다 받아요.
 function thanksWood() { return ((S.deliveries || 0) + 1) % 3 === 0 ? 1 : 0; }
 function customerName(id) { return (CUSTOMERS.find(c => c.id === id) || {}).name || '손님'; }
 
@@ -5278,6 +5353,7 @@ function dismissModal() {
 }
 function renderDelivery() {
   const m = $('#modal'); if (m.hidden || m.dataset.kind !== 'deliver' || !delivery) return;
+  if (delivery.phase === 'payment' && delivery.problem.kind === 'change') { renderChange(); return; }
   const body = $('#modalBody'); const title = $('#modalTitle');
   const L = delivery.letter;
   const P = delivery.problem;
@@ -5335,20 +5411,21 @@ function renderDelivery() {
         (second ? '<b class="plus">+</b><div class="sum-group single-group">' + second + '</div>' : '') + '</div>';
     } else if (P.kind === 'change') {
       title.textContent = '거스름돈은 얼마일까?';
-      q = '<span class="big-coin"><img alt="" src="assets/ui/ui_coin.png">' + P.pay + '</span> 동전을 받았어요. 물건값은 ' + P.total + '코인!';
+      q = '<span class="big-coin">' + paidBillsHtml(P) + '</span>';
       visual = coinGroupsHtml(L);
     } else {
       title.textContent = '얼마 받으면 될까?';
-      q = P.groups.map(g => '<span class="pay-part"><img alt="" src="' + itemInfo(g.id).img + '">' + g.price + '코인 × ' + g.q + '개</span>').join('<span class="plus">+</span>');
+      q = P.groups.map(g => '<span class="pay-part"><img alt="" src="' + itemInfo(g.id).img + '">' + formatMoney(g.price) + ' × ' + g.q + '개</span>').join('<span class="plus">+</span>');
       visual = coinGroupsHtml(L);
     }
     let answers;
     if (hard && P.kind !== 'sum' && P.kind !== 'single') {
-      answers = '<div class="num-show" id="numShow">' + (delivery.typed || (delivery.reveal ? P.answer : '')) + '</div><div class="numpad">' +
+      const typedValue = delivery.typed ? Number(delivery.typed) : (delivery.reveal ? P.answer : null);
+      answers = '<div class="num-show" id="numShow">' + (typedValue === null ? '<span class="unit-hint">천 원 단위로 입력해요</span>' : formatMoney(typedValue)) + '</div><div class="numpad">' +
         [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(n => '<button type="button" data-digit="' + n + '">' + n + '</button>').join('') +
         '<button type="button" data-digit="del" aria-label="지우기"><img class="b14-icon" alt="" src="assets/ui/ui_backspace.png"><span>지움</span></button><button type="button" data-digit="ok">확인</button></div>';
     } else {
-      answers = '<div class="answers">' + P.choices.map(c => '<button type="button" data-answer="' + c + '" class="' + (delivery.reveal && c === P.answer ? 'correct' : '') + '">' + c + '</button>').join('') + '</div>';
+      answers = '<div class="answers ' + (P.kind === 'pay' ? 'money-answers' : '') + '">' + P.choices.map(c => '<button type="button" data-answer="' + c + '" class="' + (delivery.reveal && c === P.answer ? 'correct' : '') + '">' + (P.kind === 'pay' ? formatMoney(c) : c) + '</button>').join('') + '</div>';
     }
     const showVisual = (P.kind !== 'sum' && !(P.kind === 'single' && hard)) || delivery.hint || delivery.reveal || mathLevel() === 'easy';
     body.innerHTML = '<div class="letter math-letter ' + (delivery.reveal ? 'revealing' : '') + '">' +
@@ -5362,13 +5439,21 @@ function renderDelivery() {
 }
 function coinGroupsHtml(L) {
   let n = 0;
-  return '<div class="math-visual">' + Object.entries(L.need).map(([id, q]) => {
+  const total = Object.entries(L.need).reduce((a, [id, q]) => a + q * L.prices[id], 0);
+  const compact = total > 16 || Object.keys(L.need).length > 2 && total > 10;
+  return '<div class="math-visual' + (compact ? ' compact-money' : '') + '">' + Object.entries(L.need).map(([id, q]) => {
     let groups = '';
     for (let i = 0; i < q; i++) {
-      groups += '<span class="coin-unit"><span class="coins">' +
-        Array.from({ length: L.prices[id] }, () => '<img alt="" class="count-coin" style="--n:' + (++n) + '" src="assets/ui/ui_coin.png">').join('') + '</span></span>';
+      if (compact) {
+        groups += '<span class="coin-unit compact-money-unit count-bill" style="--n:' + (++n) + '">' +
+          moneyIcon('stack_of_bills') + '<b>' + formatMoney(L.prices[id]) + '</b></span>';
+      } else {
+        groups += '<span class="coin-unit"><span class="coins">' +
+          Array.from({ length: L.prices[id] }, () => '<span class="bill-mini-count count-bill" style="--n:' + (++n) + '" title="1천원">' +
+            moneyIcon('bill_1000', 'count-coin') + '<b>1</b></span>').join('') + '</span></span>';
+      }
     }
-    return '<div class="coin-row"><div class="coin-label"><img alt="" src="' + itemInfo(id).img + '"><b>' + itemInfo(id).name + ' ' + q + '개</b><span class="price-tag"><img alt="" src="assets/ui/ui_coin.png">' + L.prices[id] + '</span></div><div class="coin-units">' + groups + '</div></div>';
+    return '<div class="coin-row"><div class="coin-label"><img alt="" src="' + itemInfo(id).img + '"><b>' + itemInfo(id).name + ' ' + q + '개</b>' + priceTagHtml(id, L.prices[id]) + '</div><div class="coin-units">' + groups + '</div></div>';
   }).join('') + '</div>';
 }
 function continueAfterQuestion(d) {
@@ -5376,6 +5461,15 @@ function continueAfterQuestion(d) {
   d.tries = 0; d.hint = false; d.reveal = false; d.msg = ''; d.typed = ''; d.locked = false;
   if (d.phase === 'question') beginCustomerVisit();
   else if (d.phase === 'payment') {
+    if (d.problem.kind === 'pay') {
+      const change = makeChangeProblem(d.problem.answer);
+      if (change) {
+        d.problem = change; d.given = 0;
+        showDelivery();
+        speak('거스름돈은 얼마일까요?');
+        return;
+      }
+    }
     closeModal();
     finishDeliveryPay();
   }
@@ -5395,13 +5489,15 @@ function answerMath(v) {
     Sound.play('nope2');
     d.hint = true; d.typed = '';
     if (d.tries >= 2) {
-      d.msg = '같이 세어 봐요. 답은 ' + d.problem.answer + '이에요!';
-      d.bonus = false;
+      const isMoney = d.problem.kind === 'pay' || d.problem.kind === 'change';
+      const shown = isMoney ? formatMoney(d.problem.answer) : String(d.problem.answer);
+      d.msg = '같이 세어 봐요. 답은 ' + shown + '이에요!';
+      if (d.problem.kind !== 'change') d.bonus = false;
       d.locked = true; d.reveal = true;
-      speak('답은 ' + d.problem.answer + '이에요');
+      speak('답은 ' + shown + '이에요');
       const countStep = Math.min(150, 1400 / Math.max(1, d.problem.answer));
       for (let i = 0; i < Math.min(d.problem.answer, 12); i++) setTimeout(() => { if (delivery === d) Sound.play('pop'); }, i * countStep);
-      setTimeout(() => continueAfterQuestion(d), 2400);
+      setTimeout(() => continueAfterQuestion(d), d.problem.kind === 'change' ? 3200 : 2400);
     } else {
       d.msg = '다시 해볼까?';
       speak('다시 해볼까?');
@@ -5561,7 +5657,7 @@ function openPayment() {
     delivery.tries = 0; delivery.hint = false; delivery.reveal = false; delivery.msg = ''; delivery.typed = ''; delivery.locked = false;
   }
   showDelivery();
-  speak(delivery.problem.kind === 'change' ? '거스름돈은 얼마일까?' : '얼마 받으면 될까?');
+  speak(delivery.problem.kind === 'change' ? '거스름돈은 얼마일까요?' : '얼마 받으면 될까?');
 }
 function updateVisitors(dt) {
   visitors.forEach(v => {
@@ -5569,7 +5665,7 @@ function updateVisitors(dt) {
       v.t += dt;
       if (v.t > 0.9) {
         v.state = 'waiting'; v.dir = 'south';
-        const otherOpen = !$('#modal').hidden;
+        const otherOpen = !$('#modal').hidden || renameIsOpen();
         if (!otherOpen && $('#celebrate').hidden && $('#parentSet').hidden && $('#start').hidden) openPayment();
         else v.pendingPayment = true;
       }
@@ -5577,7 +5673,7 @@ function updateVisitors(dt) {
     }
     if (v.state === 'waiting') {
       v.t += dt;
-      if (v.pendingPayment && $('#modal').hidden && $('#celebrate').hidden && $('#parentSet').hidden && $('#start').hidden) {
+      if (v.pendingPayment && $('#modal').hidden && !renameIsOpen() && $('#celebrate').hidden && $('#parentSet').hidden && $('#start').hidden) {
         v.pendingPayment = false; openPayment();
       }
       return;
@@ -5621,7 +5717,7 @@ function rollCoins(from, to) {
   r.timer = setInterval(() => {
     const k = Math.min(1, (performance.now() - r.start) / 800);
     if (!S || coinRoll !== r || S.coins !== to) { clearInterval(r.timer); if (coinRoll === r) { coinRoll = null; coinDisplayRolling = null; } refreshHud(); return; }
-    $('#coinNum').textContent = Math.round(from + (to - from) * k);
+    setHudMoney(Math.round(from + (to - from) * k));
     if (k >= 1) { clearInterval(r.timer); coinRoll = null; coinDisplayRolling = null; }
   }, 40);
 }
@@ -5632,7 +5728,7 @@ function flyPaymentBadge(c, total) {
   const lr = layer.getBoundingClientRect(), tr = target.getBoundingClientRect();
   const badge = document.createElement('div');
   badge.className = 'payment-fly';
-  badge.innerHTML = '<img alt="" src="assets/ui/ui_coin.png"><b>+' + total + '</b>';
+  badge.innerHTML = moneyIcon('stack_of_bills') + '<b>+' + formatMoney(total) + '</b>';
   const x0 = sx(c.x), y0 = sy(c.y - 12);
   badge.style.left = x0 + 'px'; badge.style.top = y0 + 'px';
   layer.appendChild(badge);
@@ -5656,7 +5752,7 @@ function showReward(total, stars, wood) {
     el.id = 'deliveryReward'; el.setAttribute('role', 'status');
     $('#stage').appendChild(el);
   }
-  el.innerHTML = '<div class="reward-coins"><img alt="" src="assets/ui/ui_coin.png"><b>동전 +' + total + '</b></div>' +
+  el.innerHTML = '<div class="reward-coins">' + moneyIcon('stack_of_bills') + '<b>+' + formatMoney(total) + '</b></div>' +
     '<div class="reward-thanks"><small>고마워요</small><span><img alt="" src="assets/ui/ui_star.png">별 +' + stars + '</span>' +
     '<span><img class="b14-icon heart-pixel" alt="" src="assets/ui/ui_heart.png">하트 +1</span>' +
     (wood ? '<span><img alt="" src="assets/wild/obj_wood_log.png">나무 +' + wood + '</span>' : '') + '</div>';
@@ -5689,7 +5785,7 @@ function finishDeliveryPay() {
   const c = v ? tileCenter(v.x, v.y) : tileCenter(pk[0], pk[1]);
   const coinCount = Math.min(20, Math.max(1, total));
   for (let i = 0; i < coinCount; i++) {
-    flyDom('assets/ui/ui_coin.png', c.x + (i % 5 - 2) * 3, c.y - 20 + Math.floor(i / 5) * 2, '#coinNum', i * Math.min(80, 800 / coinCount));
+    flyDom(moneyArt('bill_1000'), c.x + (i % 5 - 2) * 3, c.y - 20 + Math.floor(i / 5) * 2, '#coinNum', i * Math.min(80, 800 / coinCount));
   }
   flyPaymentBadge(c, total);
   flyDom('assets/ui/ui_star.png', c.x - 10, c.y - 35, '#starNum', 250);
@@ -6032,6 +6128,699 @@ function grassTransition(x, y) {
   return IMG['assets/tiles/transitions_grass_' + set + '/transition_' + String(idx).padStart(2, '0') + '.png'] || null;
 }
 
+// ---------------------------------------------------------------- 농장 프로필과 돈
+const FARM_LIST_KEY = SAVE_PREFIX + 'farms';
+let farmIds = [];
+const DIFFICULTY_NAMES = { easy: '쉬움', normal: '보통', hard: '어려움' };
+
+function escapeFarm(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function nameChars(v) {
+  if (typeof Intl !== 'undefined' && Intl.Segmenter) return Array.from(new Intl.Segmenter('ko', { granularity: 'grapheme' }).segment(v), x => x.segment);
+  return Array.from(v);
+}
+function limitFarmName(v) {
+  return nameChars(String(v || '').replace(/[\u0000-\u001f\u007f]/g, '')).slice(0, 10).join('');
+}
+function cleanFarmName(v) {
+  return limitFarmName(typeof v === 'string' ? v.trim().replace(/\s+/g, ' ') : '').trim();
+}
+function defaultFarmName(k = kid) {
+  return farmIds.length > 1 && farmIds[1] === k ? '새 농장' : '우리 농장';
+}
+function farmName(k = kid) {
+  if (k === kid && S) return S.farmName || defaultFarmName(k);
+  const s = readFarm(k);
+  return (s && cleanFarmName(s.farmName)) || defaultFarmName(k);
+}
+function readFarm(k) {
+  try {
+    const raw = localStorage.getItem(SAVE_PREFIX + k);
+    const s = raw ? JSON.parse(raw) : null;
+    return s && typeof s === 'object' && !Array.isArray(s) ? s : null;
+  } catch (e) { return null; }
+}
+function storeFarmIds() {
+  try { localStorage.setItem(FARM_LIST_KEY, JSON.stringify({ v: 1, ids: farmIds })); } catch (e) {}
+}
+function nonemptyObject(o) { return !!o && typeof o === 'object' && Object.keys(o).length > 0; }
+function legacyHasProgress(s) {
+  if (!s || typeof s !== 'object' || Array.isArray(s)) return false;
+  if (typeof s.coins === 'number' && s.coins !== D.START_COINS) return true;
+  if (['stars', 'hearts', 'deliveries', 'wood', 'clearCount'].some(k => Number(s[k]) > 0)) return true;
+  if (s.plotsOwned !== undefined && Number(s.plotsOwned) > D.START_PLOTS) return true;
+  if ((Array.isArray(s.plots) ? s.plots : []).some(p => p && p.crop)) return true;
+  if (Array.isArray(s.animals) && (s.animals.length > 1 || s.animals.some(a => a && (a.fedAt || a.ready || a.type !== 'chicken')))) return true;
+  if (s.inv && Object.values(s.inv).some(v => Number(v) > 0)) return true;
+  if (['decor', 'cleared', 'stumps'].some(k => Array.isArray(s[k]) && s[k].length > 0)) return true;
+  if (s.penGrow && Object.values(s.penGrow).some(v => Number(v) > 0)) return true;
+  if (s.places && Object.values(s.places).some(nonemptyObject)) return true;
+  if (s.extraPlots && Object.values(s.extraPlots).some(nonemptyObject)) return true;
+  if (s.paint && Object.values(s.paint).some(p => p && (nonemptyObject(p.ground) || nonemptyObject(p.fields)))) return true;
+  if (s.mail && Array.isArray(s.mail.accepted) && s.mail.accepted.length) return true;
+  if (s.farmName && cleanFarmName(s.farmName)) return true;
+  if (['normal', 'hard'].includes(s.math)) return true;
+  if (nonemptyObject(s.field)) return true;
+  return false;
+}
+function migrateMoney(s) {
+  let changed = false;
+  if (s.currencyUnit !== 1000) {
+    const n = Number(s.coins);
+    s.coins = s.coins === undefined || s.coins === null || !Number.isFinite(n) ? D.START_COINS : Math.max(0, Math.round(n));
+    s.currencyUnit = 1000;
+    changed = true;
+  }
+  return changed;
+}
+function initFarms() {
+  let reg = null;
+  try { reg = JSON.parse(localStorage.getItem(FARM_LIST_KEY) || 'null'); } catch (e) {}
+  if (reg && Array.isArray(reg.ids)) {
+    farmIds = [...new Set(reg.ids.filter(k => typeof k === 'string' && /^[a-z0-9_-]+$/i.test(k) && k !== 'last' && k !== 'farms'))].slice(0, 2);
+  }
+  if (!farmIds.length) {
+    // 이전 기기에 저장된 농장 중 진행한 농장만 남겨요.
+    const legacy = [['aru', '아루 농장'], ['rowoon', '로운 농장']];
+    farmIds = [];
+    legacy.forEach(([k, name]) => {
+      const s = readFarm(k);
+      if (!legacyHasProgress(s)) return;
+      farmIds.push(k);
+      s.farmName = cleanFarmName(s.farmName) || name;
+      migrateMoney(s);
+      try { localStorage.setItem(SAVE_PREFIX + k, JSON.stringify(s)); } catch (e) {}
+    });
+    if (!farmIds.length) farmIds = ['farm1'];
+    storeFarmIds();
+  }
+  farmIds.forEach(k => {
+    const s = readFarm(k);
+    if (!s) return;
+    let changed = migrateMoney(s);
+    const clean = cleanFarmName(s.farmName) || defaultFarmName(k);
+    if (s.farmName !== clean) { s.farmName = clean; changed = true; }
+    if (changed) try { localStorage.setItem(SAVE_PREFIX + k, JSON.stringify(s)); } catch (e) {}
+  });
+}
+
+function formatMoney(value) {
+  let n = Math.round(Number(value) || 0);
+  const sign = n < 0 ? '-' : '';
+  n = Math.abs(n);
+  if (n === 0) return '0원';
+  if (n < 10) return sign + n + '천원';
+  const man = Math.floor(n / 10), rest = n % 10;
+  return sign + man + '만 ' + (rest ? rest + '천원' : '원');
+}
+const MONEY_FALLBACK = 'assets/ui/ui_coin.png';
+function moneyArt(name) {
+  const p = 'assets/ui/money_' + name + '.png';
+  return IMG[p] ? p : MONEY_FALLBACK;
+}
+function moneyIcon(name = 'bill_1000', cls = '') {
+  const src = moneyArt(name);
+  return '<img alt="" draggable="false" ' + (cls ? 'class="' + cls + '" ' : '') + 'src="' + src + '">';
+}
+function smallMoneyIcon() {
+  // 작은 가격표에는 31픽셀 지갑보다 지폐가 어울리지만, 없으면 기존 그림을 써요.
+  return moneyIcon('bill_1000');
+}
+function billHtml(unit, cls = '', style = '') {
+  const name = unit === 10 ? 'bill_10000' : unit === 5 ? 'bill_5000' : 'bill_1000';
+  const label = formatMoney(unit);
+  return '<span class="money-bill bill-' + unit + ' ' + (IMG['assets/ui/money_' + name + '.png'] ? '' : 'fallback ') + cls + '"' +
+    (style ? ' style="' + style + '"' : '') + ' role="img" aria-label="' + label + '">' +
+    moneyIcon(name) + '<b>' + label + '</b></span>';
+}
+function setHudMoney(value) {
+  const el = $('#coinNum'); if (!el) return;
+  const n = Math.max(0, Math.round(Number(value) || 0));
+  if (n >= 10) {
+    const rest = n % 10;
+    el.innerHTML = '<span class="money-line">' + Math.floor(n / 10) + '만 </span><span class="money-line">' + (rest ? rest + '천원' : '원') + '</span>';
+  } else el.textContent = formatMoney(n);
+  const counter = el.closest('.counter');
+  if (counter) {
+    counter.setAttribute('aria-label', '돈 ' + formatMoney(n));
+    counter.classList.toggle('money-long', n >= 100);
+    counter.classList.toggle('money-mixed', n > 10 && n % 10 !== 0);
+  }
+}
+
+// 농장 이름 게시판
+function farmSignBox() {
+  return layoutName === 'portrait' ? { x: 7, y: 11, w: 52, h: 32 } : { x: 0, y: 10, w: 64, h: 32 };
+}
+function farmSignRect(x, y) {
+  const b = (D.buildings || []).find(v => v.id === 'order_board');
+  if (!b) return null;
+  const r = lyRect(b.sprite, x, y);
+  if (!r) return null;
+  const p = farmSignBox(), c = tileCenter(x, y);
+  const left = c.x - r.im.width / 2;
+  return { x0: left + p.x, y0: r.top + p.y, x1: left + p.x + p.w, y1: r.top + p.y + p.h };
+}
+let farmSignCache = null;
+function signLines(text, measure, maxW, count) {
+  const words = text.split(' ').filter(Boolean);
+  if (count === 1) return measure(text) <= maxW ? [text] : null;
+  // 단어 단위로 나눌 수 있으면 단어를 유지해요.
+  const chars = nameChars(text);
+  let best = null, bestScore = Infinity;
+  function consider(lines) {
+    if (lines.length > count) return;
+    lines = lines.map(l => l.trim());
+    if (lines.some(l => !l)) return;
+    const widths = lines.map(measure);
+    if (Math.max(...widths) > maxW) return;
+    const score = Math.max(...widths) - Math.min(...widths);
+    if (score < bestScore) { best = lines; bestScore = score; }
+  }
+  if (words.length >= count && count <= 3) {
+    if (count === 2) {
+      for (let i = 1; i < words.length; i++) consider([words.slice(0, i).join(' '), words.slice(i).join(' ')]);
+    } else {
+      for (let i = 1; i < words.length - 1; i++) for (let j = i + 1; j < words.length; j++)
+        consider([words.slice(0, i).join(' '), words.slice(i, j).join(' '), words.slice(j).join(' ')]);
+    }
+    if (best) return best;
+  }
+  const per = Math.ceil(chars.length / count);
+  return Array.from({ length: count }, (_, i) => chars.slice(i * per, (i + 1) * per).join('').trim()).filter(Boolean);
+}
+function getFarmSignCanvas() {
+  const p = farmSignBox(), name = farmName();
+  const device = view.scale * (view.dpr || 1);
+  const k = Math.max(1, Math.min(4, Math.round(device)));
+  // 작은 화면에서도 글자를 읽을 수 있도록 기기 픽셀 해상도로 그려요.
+  const sig = [name, p.w, p.h, k, document.fonts ? document.fonts.status : ''].join('|');
+  if (farmSignCache && farmSignCache.sig === sig) return farmSignCache.canvas;
+  const cv = document.createElement('canvas');
+  cv.width = p.w * k; cv.height = p.h * k;
+  const g = cv.getContext('2d');
+  g.imageSmoothingEnabled = false;
+  const rect = (x, y, w, h, color) => { g.fillStyle = color; g.fillRect(x * k, y * k, w * k, h * k); };
+  const W = p.w, H = p.h;
+  rect(2, 0, W - 4, H, '#40291c');
+  rect(0, 2, W, H - 4, '#40291c');
+  rect(1, 1, W - 2, H - 2, '#40291c');
+  rect(2, 1, W - 4, H - 3, '#9b6235');
+  rect(1, 2, W - 2, H - 5, '#9b6235');
+  rect(2, 1, W - 4, 1, '#d99b58');
+  rect(3, 3, W - 6, H - 7, '#f5dfaF');
+  rect(3, 3, W - 6, 1, '#fff0c7');
+  rect(3, H - 5, W - 6, 1, '#e2c18a');
+  rect(4, Math.floor(H / 2), W - 8, 0, '#e8cc98');
+  g.fillStyle = '#ead09f';
+  g.fillRect(4 * k, Math.round(H * .5) * k, (W - 8) * k, Math.max(1, Math.floor(k / 2)));
+  [[2, 2], [W - 3, 2], [2, H - 4], [W - 3, H - 4]].forEach(([x, y]) => rect(x, y, 1, 1, '#5e3b1e'));
+
+  const maxW = (W - 7) * k, maxH = (H - 7) * k;
+  let chosen = null;
+  for (let size = Math.floor(15 * k); size >= 5; size--) {
+    g.font = '700 ' + size + 'px "Gothic A1", Jua, sans-serif';
+    const measure = t => g.measureText(t).width;
+    let candidate = null;
+    for (let count = 1; count <= 3; count++) {
+      const lines = signLines(name, measure, maxW, count);
+      if (lines && lines.every(l => measure(l) <= maxW) && lines.length * size * 1.08 <= maxH) {
+        candidate = lines; break;
+      }
+    }
+    if (candidate) { chosen = { size, lines: candidate }; break; }
+  }
+  if (!chosen) chosen = { size: 5, lines: [name] };
+  const tc = document.createElement('canvas'); tc.width = cv.width; tc.height = cv.height;
+  const tg = tc.getContext('2d');
+  tg.font = '700 ' + chosen.size + 'px "Gothic A1", Jua, sans-serif';
+  tg.textAlign = 'center'; tg.textBaseline = 'middle'; tg.fillStyle = '#4b2d1a';
+  const lh = chosen.size * 1.08;
+  const cy = (H - 1) * k / 2;
+  chosen.lines.forEach((l, i) => tg.fillText(l, Math.round(W * k / 2), Math.round(cy + (i - (chosen.lines.length - 1) / 2) * lh)));
+  const data = tg.getImageData(0, 0, tc.width, tc.height);
+  for (let i = 3; i < data.data.length; i += 4) data.data[i] = data.data[i] >= 105 ? 255 : 0;
+  tg.putImageData(data, 0, 0);
+  g.drawImage(tc, 0, 0);
+  farmSignCache = { sig, canvas: cv };
+  return cv;
+}
+function drawFarmSign(img, c, alpha) {
+  if (!S || !img) return;
+  const p = farmSignBox(), ds = view.scale;
+  const base = fullSpriteRect(img, c.x, c.y + TH / 2, 1);
+  const sign = getFarmSignCanvas();
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(sign, base.x + p.x * ds, base.y + p.y * ds, p.w * ds, p.h * ds);
+  ctx.restore();
+}
+if (document.fonts && document.fonts.addEventListener) {
+  document.fonts.addEventListener('loadingdone', () => { farmSignCache = null; });
+}
+
+// 이름 바꾸기와 새 농장 만들기
+let renameMode = 'rename';
+let renameLayout = '';
+let renameWidth = 0;
+let renameHeight = 0;
+let renameComposing = false;
+
+function renameIsOpen() { const el = $('#renameModal'); return !!el && !el.hidden; }
+function openFarmSwitcher() {
+  if (S) save();
+  closeRename(false);
+  $('#parentSet').hidden = true;
+  showStart();
+  Sound.play('tap');
+}
+function renderFarmSwitcher() {
+  const box = $('#farmChoices'); if (!box) return;
+  box.innerHTML = farmIds.map((id, i) => {
+    const s = id === kid ? S : readFarm(id);
+    const current = id === kid && !!S;
+    return '<button type="button" class="kid-btn' + (current ? ' current' : '') + '" data-kid="' + escapeFarm(id) + '">' +
+      '<img alt="" src="' + (i === 0 ? 'assets/buildings/bld_house.png' : 'assets/animals/chicken/south.png') + '">' +
+      '<div class="farm-choice-info"><b>' + escapeFarm(farmName(id)) + '</b><span><img alt="" class="farm-choice-wallet" src="' + moneyArt('wallet') + '">' +
+      formatMoney(s ? s.coins : D.START_COINS) + ' · 수학 ' + DIFFICULTY_NAMES[(s && s.math) || 'easy'] + '</span></div>' +
+      (current ? '<em>지금 농장</em>' : '') + '</button>';
+  }).join('');
+  $('#addFarm').hidden = farmIds.length >= 2;
+  $('#farmSwitchClose').hidden = !S;
+  $('#farmLimit').textContent = farmIds.length >= 2 ? '농장은 2개까지 만들 수 있어요.' : '농장마다 따로 저장돼요. 농장은 2개까지 만들 수 있어요.';
+}
+function openRename(mode = 'rename') {
+  if (!S) return;
+  renameMode = mode;
+  renameLayout = layoutName;
+  renameWidth = window.innerWidth;
+  renameHeight = window.innerHeight;
+  renameComposing = false;
+  const adding = mode === 'add';
+  $('#renameTitle').textContent = adding ? '새 농장 만들기' : '농장 이름 바꾸기';
+  const input = $('#farmNameInput');
+  input.value = adding ? '' : farmName();
+  const def = adding ? '새 농장' : defaultFarmName();
+  input.placeholder = def;
+  $('#renameNote').textContent = '최대 10글자 · 비워 두면 “' + def + '”';
+  $('#renameConfirm span').textContent = adding ? '농장 만들기' : '확인';
+  $('#renameSwitch').hidden = adding;
+  const suggestions = adding ? ['햇살 농장', '무지개 농장', '토끼네 농장', '별빛 농장'] :
+    ['햇살 농장', '무지개 농장', '토끼네 농장', '행복한 농장'];
+  const imgList = ['assets/ui/ui_star.png', 'assets/ui/ui_heart.png', 'assets/ui/ui_home.png', 'assets/ui/ui_order.png'];
+  $('#farmSuggestions').innerHTML = suggestions.map((n, i) =>
+    '<button type="button" class="farm-chip chip-' + i + '" data-farm-name="' + escapeFarm(n) + '"><img alt="" src="' + imgList[i] + '"><span>' + escapeFarm(n) + '</span></button>').join('');
+  $('#start').hidden = !adding ? true : $('#start').hidden;
+  if (adding) {
+    $('#start').hidden = true;
+    document.body.classList.remove('choosing');
+  }
+  $('#renameModal').hidden = false;
+  $('#renameModal').classList.remove('keyboard-open', 'input-focused');
+  updateRenamePreview();
+  syncRenameViewport();
+  Sound.play('pop');
+}
+function updateRenamePreview() {
+  const input = $('#farmNameInput');
+  const def = renameMode === 'add' ? '새 농장' : defaultFarmName();
+  $('#farmNamePreview').textContent = cleanFarmName(input.value) || def;
+  $('#farmNameCount').textContent = nameChars(input.value).length + '/10';
+  $$('#farmSuggestions [data-farm-name]').forEach(b => b.classList.toggle('on', b.dataset.farmName === input.value));
+}
+function closeRename(restore = true) {
+  const el = $('#renameModal');
+  if (!el || el.hidden) return;
+  $('#farmNameInput').blur();
+  el.hidden = true;
+  el.classList.remove('keyboard-open', 'input-focused');
+  el.removeAttribute('style');
+  renameComposing = false;
+  if (restore && renameMode === 'add') showStart();
+  renameLayout = '';
+  window.scrollTo(0, 0);
+  if (layoutName) fitView();
+}
+function confirmRename() {
+  if (!renameIsOpen() || renameComposing) return;
+  const input = $('#farmNameInput');
+  const cleaned = cleanFarmName(input.value);
+  if (renameMode === 'add') {
+    if (farmIds.length >= 2) { closeRename(); return; }
+    save();
+    let id = 'farm2', n = 2;
+    while (farmIds.includes(id)) id = 'farm' + (++n);
+    // 사용하지 않는 예전 저장이 남아 있어도 새 농장은 처음부터 시작해요.
+    try { localStorage.removeItem(SAVE_PREFIX + id); } catch (e) {}
+    farmIds.push(id);
+    storeFarmIds();
+    closeRename(false);
+    chooseKid(id);
+    S.farmName = cleaned || '새 농장';
+    save(); refreshHud(); fitView();
+    Sound.play('star');
+    toast('새 농장이 시작됐어요!');
+    return;
+  }
+  S.farmName = cleaned || defaultFarmName();
+  save(); refreshHud();
+  closeRename(false);
+  Sound.play('pop');
+  $('#toast').textContent = '';
+}
+function syncRenameViewport() {
+  const el = $('#renameModal');
+  if (!el || el.hidden) return;
+  const vv = window.visualViewport;
+  const h = vv ? vv.height : window.innerHeight;
+  const top = vv ? vv.offsetTop : 0;
+  const focused = document.activeElement === $('#farmNameInput');
+  const reduced = Math.max(renameHeight, window.innerHeight) - h > 100 || renameHeight - window.innerHeight > 100;
+  const rotated = Math.abs(window.innerWidth - renameWidth) > 120;
+  const keyboard = !rotated && reduced;
+  el.style.top = top + 'px';
+  el.style.height = h + 'px';
+  el.style.bottom = 'auto';
+  el.classList.toggle('keyboard-open', keyboard);
+  el.classList.toggle('input-focused', focused && (window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 600));
+  el.classList.toggle('rename-short', h < 430);
+  if (focused || keyboard) {
+    requestAnimationFrame(() => {
+      const card = $('#renameModal .rename-card'), input = $('#farmNameInput');
+      if (!renameIsOpen()) return;
+      const a = input.getBoundingClientRect(), b = card.getBoundingClientRect();
+      if (a.bottom > b.bottom - 8) card.scrollTop += a.bottom - b.bottom + 8;
+      else if (a.top < b.top + 8) card.scrollTop -= b.top + 8 - a.top;
+    });
+  }
+}
+function switchFarm(id) {
+  if (!farmIds.includes(id)) return;
+  if (id === kid && S) {
+    $('#start').hidden = true;
+    document.body.classList.remove('choosing');
+    Sound.play('tap');
+    return;
+  }
+  if (S) save();
+  resetFarmTransient();
+  chooseKid(id);
+}
+function resetFarmTransient() {
+  closeModal();
+  $('#celebrate').hidden = true;
+  $('#clearAsk').hidden = true;
+  const reward = $('#deliveryReward'); if (reward) reward.hidden = true;
+  if (coinRoll && coinRoll.timer) clearInterval(coinRoll.timer);
+  coinRoll = null; coinDisplayRolling = null;
+  $('#fxLayer').innerHTML = '';
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+}
+function deleteSecondFarm(id) {
+  if (farmIds.length !== 2 || id !== farmIds[1]) return false;
+  const first = farmIds[0];
+  const currentDeleted = kid === id;
+  if (!currentDeleted) save();
+  farmIds = [first];
+  storeFarmIds();
+  if (currentDeleted) {
+    S = null; kid = null;
+    resetFarmTransient();
+  }
+  try { localStorage.removeItem(SAVE_PREFIX + id); } catch (e) {}
+  if (currentDeleted) chooseKid(first);
+  return true;
+}
+
+// 거스름돈 문제
+function makeChangeProblem(total, level = mathLevel(), rng = Math.random) {
+  total = Math.max(0, Math.round(Number(total) || 0));
+  if (total <= 0 || level === 'easy') return null;
+  let pay;
+  if (level === 'normal') {
+    if (total < 5) pay = 5;
+    else if (total < 10) pay = 10;
+    else if (total % 10 === 0) pay = total + 5;
+    else pay = Math.ceil(total / 10) * 10;
+  } else {
+    const next5 = (Math.floor(total / 5) + 1) * 5;
+    const next10 = (Math.floor(total / 10) + 1) * 10;
+    if (total < 5) pay = rng() < .5 ? 5 : 10;
+    else pay = rng() < .45 ? next5 : next10;
+  }
+  const bills = [];
+  let rest = pay;
+  while (rest >= 10) { bills.push(10); rest -= 10; }
+  if (rest >= 5) bills.push(5);
+  const answer = pay - total;
+  const count = level === 'hard' ? 4 : 3;
+  const candidates = level === 'hard' ? [1, -1, 2, -2, 5, -5, 3, -3] : [1, -1, 2, -2, 3, -3];
+  const set = new Set([answer]);
+  // 섞어서 다양한 보기를 만들어요.
+  for (let i = candidates.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+  }
+  for (const delta of candidates) {
+    const v = answer + delta;
+    if (v > 0 && v <= pay) set.add(v);
+    if (set.size >= count) break;
+  }
+  let extra = 1;
+  while (set.size < count) set.add(answer + extra++);
+  const choices = [...set];
+  for (let i = choices.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [choices[i], choices[j]] = [choices[j], choices[i]];
+  }
+  return { kind: 'change', total, pay, bills, answer, choices };
+}
+function mixedMoneyHtml(amount, cls = '', animate = false) {
+  const units = [];
+  let rest = amount;
+  if (amount <= 20) { for (let i = 0; i < amount; i++) units.push(1); }
+  else {
+    while (rest >= 10) { units.push(10); rest -= 10; }
+    if (rest >= 5) { units.push(5); rest -= 5; }
+    while (rest > 0) { units.push(1); rest--; }
+  }
+  // 여러 장이면 다섯 장씩 묶어서 보여 줘요.
+  if (amount > 20) {
+    const counts = new Map();
+    units.forEach(u => counts.set(u, (counts.get(u) || 0) + 1));
+    let idx = 0;
+    return [...counts].map(([u, n]) => '<span class="hint-bundle ' + cls + '">' +
+      billHtml(u, 'mini ' + (animate ? 'change-count' : ''), '--n:' + (++idx)) +
+      (n > 1 ? '<b class="bundle-count">× ' + n + '</b>' : '') + '</span>').join('');
+  }
+  let out = '';
+  for (let i = 0; i < units.length; i += 5) {
+    out += '<span class="hint-bundle ' + cls + '">' + units.slice(i, i + 5).map((u, j) =>
+      billHtml(u, 'mini ' + (animate ? 'change-count' : ''), '--n:' + (i + j + 1))).join('') + '</span>';
+  }
+  return out;
+}
+function paidBillsHtml(P) {
+  const counts = new Map();
+  P.bills.forEach(b => counts.set(b, (counts.get(b) || 0) + 1));
+  if (P.bills.length <= 4) return P.bills.map(b => billHtml(b)).join('');
+  return [...counts].map(([b, n]) => '<span class="paid-stack">' + billHtml(b) + '<b>× ' + n + '</b></span>').join('');
+}
+function renderChange() {
+  const d = delivery, P = d.problem, L = d.letter;
+  $('#modalTitle').textContent = window.innerWidth < 440 ? '거스름돈은?' : '거스름돈은 얼마일까요?';
+  const revealed = !!d.reveal;
+  const given = revealed ? P.answer : (d.given || 0);
+  let visual = '';
+  if (d.hint || revealed) {
+    visual = '<div class="change-hint">' +
+      '<div class="change-hint-group cost"><div class="change-hint-title">물건값 <b>' + formatMoney(P.total) + '</b></div><div class="hint-bills">' + mixedMoneyHtml(P.total) + '</div></div>' +
+      '<div class="change-hint-group back"><div class="change-hint-title">돌려줄 돈 <b>' + (revealed ? formatMoney(P.answer) : '?') + '</b></div><div class="hint-bills">' + mixedMoneyHtml(P.answer, '', revealed) + '</div></div>' +
+      '</div>';
+  } else {
+    visual = '<button type="button" class="subtle-btn" data-hint="1">힌트 보기</button>';
+  }
+  const returned = given === 0 ? '<span class="return-empty">여기로 끌어 놓아요</span>' :
+    '<div class="return-bills">' + (given <= 5 ? Array.from({ length: given }, (_, i) => billHtml(1, 'mini' + (revealed ? ' change-count' : ''), '--n:' + (i + 1))).join('') :
+      billHtml(1, 'mini') + '<b class="bundle-count">× ' + given + '</b>') + '</div>';
+  $('#modalBody').innerHTML =
+    '<div class="letter math-letter change-letter ' + (revealed ? 'revealing ' : '') + (d.hint || revealed ? 'has-hint' : '') + '">' +
+    '<div class="change-customer"><img alt="" src="' + customerImg(L.customer, 'happy') + '"><b>' + escapeFarm(customerName(L.customer)) + ': “' + formatMoney(P.pay) + ' 낼게요. 거스름돈은 얼마일까요?”</b></div>' +
+    '<div class="change-summary"><div class="change-paid"><span>받은 돈</span><div class="paid-bills">' + paidBillsHtml(P) + '</div><b>' + formatMoney(P.pay) + '</b></div>' +
+    '<div class="change-minus">−</div><div class="change-cost"><span>물건값</span><b>' + formatMoney(P.total) + '</b></div>' +
+    '<div class="change-minus">=</div><div class="change-result"><span>거스름돈</span><b>' + (revealed ? formatMoney(P.answer) : '?') + '</b></div></div>' +
+    '<div class="change-visual">' + visual + '</div>' +
+    '<div class="change-drag"><div class="change-source-wrap"><button type="button" id="changeSource" class="change-source" aria-label="1천원 거스름돈 추가" ' + (d.locked ? 'disabled' : '') + '>' + billHtml(1) + '<span>끌거나 눌러요</span></button></div>' +
+    '<span class="change-arrow" aria-hidden="true">→</span>' +
+    '<div id="changeTray" class="change-tray"><div class="tray-head"><span>돌려줄 거스름돈</span><b id="changeGiven">' + formatMoney(given) + '</b></div><div class="tray-content">' + returned + '</div></div>' +
+    '<div class="change-tray-actions"><button type="button" data-change="undo" aria-label="거스름돈 하나 빼기" ' + (d.locked || !given ? 'disabled' : '') + '><img class="b14-icon" alt="" src="assets/ui/ui_backspace.png"><span>빼기</span></button>' +
+    '<button type="button" data-change="submit" ' + (d.locked || !given ? 'disabled' : '') + '>돌려주기</button></div></div>' +
+    '<div class="answers money-answers change-answers">' + P.choices.map(c => '<button type="button" data-answer="' + c + '" class="' + (revealed && c === P.answer ? 'correct' : '') + '">' + formatMoney(c) + '</button>').join('') + '</div>' +
+    '<div class="math-msg" id="mathMsg">' + escapeFarm(d.msg || '') + '</div></div>';
+}
+function changeBill(delta, sound = true) {
+  const d = delivery;
+  if (!d || d.phase !== 'payment' || d.problem.kind !== 'change' || d.locked) return;
+  const next = Math.max(0, Math.min(d.problem.pay, (d.given || 0) + delta));
+  if (next === (d.given || 0)) {
+    if (delta > 0) toast('받은 돈보다 많이 돌려줄 수는 없어요');
+    return;
+  }
+  d.given = next;
+  if (sound) Sound.play(delta > 0 ? 'pop' : 'tap');
+  renderDelivery();
+}
+function bindFarmAndMoneyUI() {
+  $('#renameConfirm').addEventListener('click', confirmRename);
+  $('#renameCancel').addEventListener('click', () => { Sound.play('tap'); closeRename(); });
+  $('#renameSwitch').addEventListener('click', openFarmSwitcher);
+  $$('[data-farm-switch]').forEach(b => b.addEventListener('click', openFarmSwitcher));
+  $('#addFarm').addEventListener('click', () => { if (farmIds.length < 2) openRename('add'); });
+  $('#farmSwitchClose').addEventListener('click', () => {
+    $('#start').hidden = true; document.body.classList.remove('choosing'); Sound.play('tap');
+  });
+  $('#start').addEventListener('click', ev => {
+    const b = ev.target.closest('.kid-btn');
+    if (b) switchFarm(b.dataset.kid);
+  });
+  const input = $('#farmNameInput');
+  const enforce = () => {
+    if (!renameComposing) {
+      const limited = limitFarmName(input.value);
+      if (limited !== input.value) input.value = limited;
+    }
+    updateRenamePreview();
+  };
+  input.addEventListener('compositionstart', () => { renameComposing = true; });
+  input.addEventListener('compositionend', () => { renameComposing = false; enforce(); });
+  input.addEventListener('input', ev => {
+    if (ev.isComposing) { updateRenamePreview(); return; }
+    enforce();
+  });
+  input.addEventListener('keydown', ev => {
+    if (ev.key === 'Enter') {
+      if (ev.isComposing || renameComposing || ev.keyCode === 229) return;
+      ev.preventDefault(); confirmRename();
+    }
+  });
+  input.addEventListener('focus', () => {
+    syncRenameViewport();
+    setTimeout(syncRenameViewport, 300);
+  });
+  input.addEventListener('blur', () => setTimeout(syncRenameViewport, 50));
+  $('#farmNameClear').addEventListener('click', () => { input.value = ''; updateRenamePreview(); input.focus(); });
+  $('#farmSuggestions').addEventListener('click', ev => {
+    const b = ev.target.closest('[data-farm-name]'); if (!b) return;
+    input.value = b.dataset.farmName;
+    input.blur();
+    updateRenamePreview(); Sound.play('tap');
+  });
+  $('#renameModal').addEventListener('click', ev => { if (ev.target.id === 'renameModal') closeRename(); });
+  document.addEventListener('keydown', ev => {
+    if (ev.key !== 'Escape') return;
+    if (renameIsOpen()) { closeRename(); return; }
+    if (!$('#start').hidden && S) { $('#start').hidden = true; document.body.classList.remove('choosing'); }
+  });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncRenameViewport);
+    window.visualViewport.addEventListener('scroll', syncRenameViewport);
+  }
+  window.addEventListener('resize', syncRenameViewport);
+
+  const body = $('#modalBody');
+  let drag = null, suppress = false;
+  body.addEventListener('pointerdown', ev => {
+    if (!ev.target.closest('#changeSource') || !delivery || delivery.locked) return;
+    if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+    drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, ghost: null, d: delivery };
+  });
+  window.addEventListener('pointermove', ev => {
+    if (!drag || ev.pointerId !== drag.id) return;
+    if (!drag.ghost && Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) > 8) {
+      const g = document.createElement('div');
+      g.className = 'money-ghost'; g.innerHTML = billHtml(1);
+      document.body.appendChild(g); drag.ghost = g;
+    }
+    if (drag.ghost) {
+      ev.preventDefault();
+      drag.ghost.style.left = ev.clientX + 'px'; drag.ghost.style.top = ev.clientY + 'px';
+      const tray = $('#changeTray');
+      if (tray) {
+        const r = tray.getBoundingClientRect();
+        tray.classList.toggle('drop-hover', ev.clientX >= r.left - 10 && ev.clientX <= r.right + 10 && ev.clientY >= r.top - 10 && ev.clientY <= r.bottom + 10);
+      }
+    }
+  }, { passive: false });
+  const end = ev => {
+    if (!drag || ev.pointerId !== drag.id) return;
+    const dr = drag; drag = null;
+    if (!dr.ghost) return;
+    dr.ghost.remove();
+    suppress = true; setTimeout(() => { suppress = false; }, 350);
+    const tray = $('#changeTray');
+    if (tray) {
+      tray.classList.remove('drop-hover');
+      const r = tray.getBoundingClientRect();
+      if (ev.type === 'pointerup' && delivery === dr.d && ev.clientX >= r.left - 12 && ev.clientX <= r.right + 12 && ev.clientY >= r.top - 12 && ev.clientY <= r.bottom + 12) changeBill(1);
+    }
+  };
+  window.addEventListener('pointerup', end);
+  window.addEventListener('pointercancel', end);
+  body.addEventListener('click', ev => {
+    if (suppress && ev.target.closest('#changeSource')) { ev.stopImmediatePropagation(); ev.preventDefault(); }
+  }, true);
+
+  $('#parentSettingsBody').addEventListener('click', ev => {
+    const set = ev.target.closest('[data-farm-math]');
+    if (set) {
+      const id = set.dataset.farmId, level = set.dataset.farmMath;
+      if (!farmIds.includes(id)) return;
+      if (id === kid) { S.math = level; save(); }
+      else {
+        const other = readFarm(id);
+        if (other) { other.math = level; try { localStorage.setItem(SAVE_PREFIX + id, JSON.stringify(other)); } catch (e) {} }
+      }
+      Sound.play('pop'); renderParentFarms(); return;
+    }
+    if (ev.target.closest('#deleteSecondFarm')) {
+      deleteConfirmId = farmIds[1] || null; renderParentFarms(); Sound.play('tap'); return;
+    }
+    if (ev.target.closest('#deleteFarmCancel')) { deleteConfirmId = null; renderParentFarms(); return; }
+    if (ev.target.closest('#deleteFarmConfirm')) {
+      const id = deleteConfirmId; deleteConfirmId = null;
+      if (id && deleteSecondFarm(id)) {
+        $('#parentSet').hidden = true;
+        toast('두 번째 농장을 삭제했어요');
+      }
+    }
+  });
+}
+let deleteConfirmId = null;
+function renderParentFarms() {
+  const box = $('#parentFarmSettings'); if (!box || !S) return;
+  box.innerHTML = farmIds.map(id => {
+    const s = id === kid ? S : (readFarm(id) || {});
+    const level = DIFFICULTY_NAMES[s.math] ? s.math : 'easy';
+    return '<div class="parent-farm"><div class="parent-label"><b>' + escapeFarm(farmName(id)) + '</b> · 수학 난이도' +
+      (id === kid ? ' <small>(지금 농장)</small>' : '') + '</div><div class="math-levels">' +
+      Object.entries(DIFFICULTY_NAMES).map(([lv, n]) => '<button type="button" class="card-btn ' + (level === lv ? 'on ' : '') + '" ' +
+        (id === kid ? 'data-math="' + lv + '" ' : '') + 'data-farm-id="' + escapeFarm(id) + '" data-farm-math="' + lv + '">' + n + '</button>').join('') +
+      '</div></div>';
+  }).join('');
+  const notes = { easy: '10까지 세기, 10 안의 덧셈', normal: '20 안의 덧셈과 거스름돈', hard: '100 안의 계산과 거스름돈' };
+  $('#mathNote').textContent = notes[mathLevel()];
+  const del = $('#parentDelete');
+  if (farmIds.length < 2) { del.innerHTML = ''; return; }
+  const second = farmIds[1];
+  if (deleteConfirmId === second) {
+    del.innerHTML = '<div class="delete-confirm"><b>“' + escapeFarm(farmName(second)) + '” 농장을 삭제할까요?</b><span>이 농장의 동물, 채소, 돈이 모두 사라지고 되돌릴 수 없어요.</span><div><button type="button" class="card-btn" id="deleteFarmCancel">취소</button><button type="button" class="card-btn danger" id="deleteFarmConfirm">삭제하기</button></div></div>';
+  } else {
+    del.innerHTML = '<button type="button" class="card-btn danger-soft" id="deleteSecondFarm">두 번째 농장 삭제 · ' + escapeFarm(farmName(second)) + '</button>';
+  }
+}
+
 async function init() {
   await loadAssets();
   fitView();
@@ -6057,7 +6846,7 @@ async function init() {
   $('#modal').addEventListener('click', ev => { if (ev.target.id === 'modal') dismissModal(); });
   $('#modalBody').addEventListener('click', onModalClick);
   $('#soundBtn').addEventListener('click', () => { Sound.on = !Sound.on; if (!Sound.on && window.speechSynthesis) speechSynthesis.cancel(); if (S) { S.sound = Sound.on; save(); } Sound.play('tap'); refreshHud(); });
-  $('#kidBtn').addEventListener('click', () => { save(); showStart(); });
+  $('#kidBtn').addEventListener('click', () => { openRename('rename'); });
   const paintBtn = $('#paintBtn');
   if (paintBtn) paintBtn.addEventListener('click', () => setPaintMode(!paintMode));
   const undoBtn = $('#undoBtn');
@@ -6077,27 +6866,26 @@ async function init() {
   const parentBtn = $('#parentBtn');
   const syncParent = () => {
     const box = $('#parentSet'); if (!box || !S) return;
-    $('#parentKid').textContent = (D.kids.find(k => k.id === kid) || {}).name || '';
-    box.querySelectorAll('[data-math]').forEach(b => b.classList.toggle('on', b.dataset.math === mathLevel()));
-    const notes = { easy: '10까지 세기, 10 안의 덧셈', normal: '20 안의 덧셈, 10 안의 뺄셈', hard: '100 안의 계산, 더하기와 빼기' };
-    $('#mathNote').textContent = notes[mathLevel()];
+    deleteConfirmId = null;
+    renderParentFarms();
   };
-  if (parentBtn) parentBtn.addEventListener('click', () => { if (!S) return; syncParent(); $('#parentSet').hidden = false; Sound.play('tap'); });
+  if (parentBtn) parentBtn.addEventListener('click', () => { if (!S) return; save(); syncParent(); $('#parentSet').hidden = false; Sound.play('tap'); });
   const parentClose = $('#parentClose');
   if (parentClose) parentClose.addEventListener('click', () => { $('#parentSet').hidden = true; Sound.play('tap'); });
   const parentSet = $('#parentSet');
   if (parentSet) parentSet.addEventListener('click', ev => {
-    const b = ev.target.closest('[data-math]');
-    if (b && S) { S.math = b.dataset.math; save(); syncParent(); Sound.play('pop'); }
-    else if (ev.target.id === 'parentSet') parentSet.hidden = true;
+    if (ev.target.id === 'parentSet') parentSet.hidden = true;
   });
-  $$('.kid-btn').forEach(b => b.addEventListener('click', () => chooseKid(b.dataset.kid)));
+  bindFarmAndMoneyUI();
   document.addEventListener('visibilitychange', () => { if (document.hidden) save(); else if (S) catchUp(); });
   window.addEventListener('pagehide', save);
   setInterval(save, 5000);
 
+  initFarms();
+  document.querySelectorAll('[data-money-art]').forEach(im => { im.src = moneyArt(im.dataset.moneyArt); });
   let last = null; try { last = localStorage.getItem(SAVE_PREFIX + 'last'); } catch (e) {}
-  if (last && D.kids.some(k => k.id === last)) chooseKid(last); else showStart();
+  chooseKid(last && farmIds.includes(last) ? last : farmIds[0]);
+  save();
   requestAnimationFrame(loop);
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 
@@ -6231,7 +7019,11 @@ async function init() {
     addCoins: n => { S.coins += n; refreshHud(); save(); },
     addInv: (id, n) => { S.inv[id] = (S.inv[id] || 0) + n; refreshHud(); },
     addStars: n => { S.stars += n; refreshHud(); save(); checkUnlocks(); },
-    reset: () => { D.kids.forEach(k => localStorage.removeItem(SAVE_PREFIX + k.id)); localStorage.removeItem(SAVE_PREFIX + 'last'); },
+    reset: () => { farmIds.forEach(k => localStorage.removeItem(SAVE_PREFIX + k)); localStorage.removeItem(SAVE_PREFIX + 'last'); localStorage.removeItem(FARM_LIST_KEY); },
+    formatMoney: n => formatMoney(n),
+    changeProblem: (total, level) => makeChangeProblem(total, level),
+    farms: () => farmIds.map(id => { const f = id === kid ? S : readFarm(id); return { id, name: farmName(id), math: f && f.math, current: id === kid }; }),
+    farmSign: () => { const b = D.buildings.find(v => v.id === 'order_board'); if (!b) return null; const q = farmSignRect(b.x, b.y), r = canvas.getBoundingClientRect(); return q ? { x: r.left + sx(q.x0), y: r.top + sy(q.y0), w: (q.x1-q.x0)*view.scale, h: (q.y1-q.y0)*view.scale, name: farmName() } : null; },
   };
 }
 

@@ -608,6 +608,41 @@
       "w": 32,
       "h": 32,
       "anchor": "bottom"
+    },
+    "assets/ui/money_bill_1000.png": {
+      "w": 45,
+      "h": 24,
+      "anchor": "bottom"
+    },
+    "assets/ui/money_bill_5000.png": {
+      "w": 46,
+      "h": 25,
+      "anchor": "bottom"
+    },
+    "assets/ui/money_bill_10000.png": {
+      "w": 46,
+      "h": 25,
+      "anchor": "bottom"
+    },
+    "assets/ui/money_coin_500.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/ui/money_coin_100.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/ui/money_stack_of_bills.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/ui/money_wallet.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
     }
   },
   "animals": {

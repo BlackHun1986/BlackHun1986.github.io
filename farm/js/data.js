@@ -33,7 +33,6 @@ window.FARM_DATA = {
     { id: 'scarecrow', name: '허수아비', price: 12, stars: 4 },
     { id: 'hay',       name: '건초',     price: 7, stars: 7 },
   ],
-  kids: [ { id: 'aru', name: '아루' }, { id: 'rowoon', name: '로운' } ],
   customers: [
     { id: 'grandma', name: '할머니' }, { id: 'grandpa', name: '할아버지' }, { id: 'baker', name: '빵집 아저씨' },
     { id: 'girl', name: '여자아이' }, { id: 'boy', name: '남자아이' },
