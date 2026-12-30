@@ -523,6 +523,36 @@
     },
     "assets/ui/ui_sickle.png": {
       "file": "assets/ui/ui_sickle.png"
+    },
+    "assets/items/item_carrot.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/items/item_tomato.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/items/item_corn.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/items/item_strawberry.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/items/item_potato.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
+    },
+    "assets/items/item_pumpkin.png": {
+      "w": 32,
+      "h": 32,
+      "anchor": "bottom"
     }
   },
   "animals": {

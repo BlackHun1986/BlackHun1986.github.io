@@ -68,6 +68,24 @@ async function loadAssets() {
     jobs.push(loadImg(e.idle).then(im => IMG[e.idle] = im));
     if (e.walk) jobs.push(loadImg(e.walk).then(im => IMG[e.walk] = im));
   }
+  // 나중에 들어오는 그림(동작, 우편함, 손님, 땅 꾸미기)은 있으면 불러오고 없으면 넘어가요
+  const optional = [];
+  ['water', 'plant', 'harvest', 'chop', 'mine', 'sickle', 'feed', 'jump', 'wave', 'build'].forEach(a => ['south', 'north', 'east', 'west'].forEach(d => optional.push('assets/characters/farmer_' + a + '_' + d + '.png')));
+  ['mailbox_closed', 'mailbox_flag', 'envelope', 'letter_open', 'crate_empty', 'crate_full', 'pickup_table'].forEach(n => optional.push('assets/mail/' + n + '.png'));
+  ['grandma', 'grandpa', 'baker', 'girl', 'boy'].forEach(c => {
+    ['portrait', 'happy', 'happy_s'].forEach(k => optional.push('assets/customers/customer_' + c + '_' + k + '.png'));
+    ['south', 'north', 'east', 'west'].forEach(d => { optional.push('assets/customers/customer_' + c + '_walk_' + d + '.png'); optional.push('assets/customers/customer_' + c + '/' + d + '.png'); });
+  });
+  ['tile_dirt', 'tile_stone', 'tile_sand', 'tile_flower_meadow', 'tile_shallow_water'].forEach(n => optional.push('assets/tiles/' + n + '.png'));
+  ['stone_path', 'dirt_path', 'sand', 'shallow_water'].forEach(n => { for (let i = 1; i <= 16; i++) optional.push('assets/tiles/transitions_grass_' + n + '/transition_' + String(i).padStart(2, '0') + '.png'); });
+  let have = null;
+  try { have = new Set(await fetch('assets/optional.json').then(r => r.ok ? r.json() : [])); } catch (e) { have = new Set(); }
+  optional.filter(src => have.has(src)).forEach(src => jobs.push(new Promise(res => {
+    const im = new Image();
+    im.onload = () => { IMG[src] = im; if (src.startsWith('assets/tiles/')) IMG[src.split('/').pop().replace('.png', '')] = im; res(); };
+    im.onerror = () => res();
+    im.src = src;
+  })));
   await Promise.all(jobs);
   return man;
 }
@@ -81,6 +99,9 @@ function freshState() {
     plots: D.plots.map(() => ({ crop: null, prog: 0, watered: false, t: 0 })),
     animals: [{ type: 'chicken', fedAt: 0, ready: false }],
     inv: {}, decor: [], sound: true, orders: [], lastSeen: now(), cleared: [], stumps: [], clearCount: 0,
+    wood: 0, penGrow: { landscape: 0, portrait: 0 }, math: 'easy', music: false,
+    mail: { letters: [], accepted: [], nextAt: 0, seq: 1 },
+    economyV2: true, hearts: 0,
   };
 }
 function load(k) {
@@ -88,6 +109,33 @@ function load(k) {
   try { const raw = localStorage.getItem(SAVE_PREFIX + k); S = raw ? JSON.parse(raw) : freshState(); }
   catch (e) { S = freshState(); }
   const f = freshState();
+  if (!S.penGrow || typeof S.penGrow !== 'object') S.penGrow = { landscape: 0, portrait: 0 };
+  ['landscape', 'portrait'].forEach(k => { S.penGrow[k] = Math.max(0, Math.min(D.PEN_MAX_STEPS, S.penGrow[k] | 0)); });
+  if (!S.mail || typeof S.mail !== 'object') S.mail = { letters: [], accepted: [], nextAt: 0, seq: 1 };
+  S.mail.letters = S.mail.letters || []; S.mail.accepted = S.mail.accepted || [];
+  if (!['easy', 'normal', 'hard'].includes(S.math)) S.math = 'easy';
+  if (!S.economyV2) {
+    [...S.mail.letters, ...S.mail.accepted].forEach(L => {
+      if (!L || !L.need) return;
+      L.prices = L.prices || {};
+      Object.keys(L.need).forEach(id => {
+        if (MAIL_PRICE_BASE[id]) L.prices[id] = todayPrice(id, L.customer);
+      });
+      const ids = Object.keys(L.need).filter(id => MAIL_PRICE_BASE[id]);
+      const limit = S.math === 'easy' || !S.math ? 10 : S.math === 'normal' ? 20 : 100;
+      let guard = 0;
+      while (ids.reduce((a, id) => a + L.need[id] * L.prices[id], 0) > limit && guard++ < 100) {
+        const reducible = ids.filter(id => L.need[id] > 1);
+        if (!reducible.length) break;
+        reducible.sort((a, b) => L.prices[b] - L.prices[a]);
+        L.need[reducible[0]]--;
+      }
+    });
+    (S.orders || []).forEach(o => {
+      if (o && o.need) o.reward = Object.entries(o.need).reduce((a, [id, q]) => a + q * (MAIL_PRICE_BASE[id] || 1), 0);
+    });
+    S.economyV2 = true;
+  }
   if (!S.fieldV2) {
     S.plotsOwned = Math.min(D.MAX_PLOTS, Math.max(D.START_PLOTS, S.plotsOwned || 0));
     S.fieldV2 = true;
@@ -112,20 +160,51 @@ function save() {
 }
 
 // ---------------------------------------------------------------- 성장 계산
-function plotProgress(p, t = now()) {
-  if (!p.crop) return 0;
-  const c = CROP[p.crop];
-  const dt = Math.max(0, (t - p.t) / 1000) * timeScale;
-  return Math.min(1, p.prog + dt / c.grow * (p.watered ? 1 : D.DRY_FACTOR));
-}
-function plotStage(p) {
-  const g = plotProgress(p);
+// 작물은 단계마다 물을 받아야 다음 단계로 넘어가요. 물을 안 주면 천천히 자라다가 다음 단계 앞에서 기다려요.
+const STAGE_BOUNDS = [D.STAGE_AT[0], D.STAGE_AT[1], 1];
+function stageOfProg(g) {
   if (g >= 1) return 3;
-  if (g >= 0.55) return 2;
-  if (g >= 0.22) return 1;
+  if (g >= D.STAGE_AT[1]) return 2;
+  if (g >= D.STAGE_AT[0]) return 1;
   return 0;
 }
-function settle(p) { if (p.crop) { p.prog = plotProgress(p); p.t = now(); } }
+// p의 진행을 t까지 계산해요. apply=true면 결과를 저장해요.
+function simulatePlot(p, t, apply) {
+  if (!p.crop) return { prog: 0, watered: false, stage: 0 };
+  const c = CROP[p.crop];
+  let prog = p.prog || 0;
+  let watered = !!p.watered;
+  let remain = Math.max(0, (t - (p.t || t)) / 1000) * timeScale;
+  let guard = 0;
+  while (remain > 1e-6 && prog < 1 - 1e-9 && guard++ < 8) {
+    const st = stageOfProg(prog);
+    const next = STAGE_BOUNDS[st];
+    const speed = (watered ? 1 : D.DRY_FACTOR) / c.grow;
+    const need = (next - prog) / speed;
+    if (remain >= need - 1e-9) {
+      prog = next;
+      remain -= need;
+      if (prog < 1 - 1e-9) {
+        if (watered) watered = false; // 다음 단계는 물을 다시 줘야 해요
+        else break;                  // 물이 없으면 단계 끝에서 기다려요
+      }
+    } else {
+      prog += remain * speed;
+      remain = 0;
+    }
+  }
+  prog = Math.min(1, prog);
+  if (apply) { p.prog = prog; p.watered = watered; p.t = t; }
+  return { prog, watered, stage: stageOfProg(prog) };
+}
+function plotProgress(p, t = now()) { return simulatePlot(p, t, false).prog; }
+function plotStage(p) { return stageOfProg(plotProgress(p)); }
+function plotThirsty(p) {
+  if (!p.crop) return false;
+  const r = simulatePlot(p, now(), false);
+  return !r.watered && r.prog < 1;
+}
+function settle(p) { if (p.crop) simulatePlot(p, now(), true); }
 function animalReady(a, t = now()) {
   if (a.ready) return true;
   if (!a.fedAt) return false;
@@ -133,8 +212,9 @@ function animalReady(a, t = now()) {
 }
 function catchUp() {
   const t = now();
-  S.plots.forEach(p => { if (p.crop) { p.prog = plotProgress(p, t); p.t = t; } });
+  S.plots.forEach(p => { if (p.crop) simulatePlot(p, t, true); });
   S.animals.forEach(a => { if (animalReady(a, t)) a.ready = true; });
+  if (typeof mailCatchUp === 'function') mailCatchUp(t);
 }
 
 // ---------------------------------------------------------------- 주문
@@ -186,26 +266,55 @@ function makeOrder() {
 function orderDone(o) { return Object.entries(o.need).every(([k, q]) => (S.inv[k] || 0) >= q); }
 
 function itemInfo(id) {
-  if (CROP[id]) return { name: CROP[id].name, sell: CROP[id].sell, img: 'assets/crops/crop_' + id + '_ripe.png' };
+  if (CROP[id]) return { name: CROP[id].name, sell: CROP[id].sell, img: 'assets/items/item_' + id + '.png' };
   const a = D.animals.find(x => x.product === id);
   return { name: a.pname, sell: a.sell, img: 'assets/items/item_' + id + '.png' };
 }
 
 // ---------------------------------------------------------------- 지도 도우미
 const key = (x, y) => x + ',' + y;
-function plotPrice() { return (S.plotsOwned - D.START_PLOTS + 1) * 10; }
+let basePlotCount = 0;
+function plotOwned(i) { return i >= basePlotCount || i < S.plotsOwned; }
+function plotPrice() { return (S.plotsOwned - D.START_PLOTS + 1) * 5; }
 let plotIndex = {};
 let pathSet = new Set();
 let buildingAt = {};
 let waterSet = new Set();
 let flowerSet = new Set();
 let layoutName = '';
+function penLevel() { return (S && S.penGrow && S.penGrow[layoutName]) ? S.penGrow[layoutName] : 0; }
+function grownPen(base, level) {
+  const pen = { ...base };
+  const steps = (D[layoutName] && D[layoutName].penSteps) || [];
+  for (let i = 0; i < level && i < steps.length; i++) {
+    if (steps[i] === 'east') pen.x1++;
+    else if (steps[i] === 'west') pen.x0--;
+    else if (steps[i] === 'south') pen.y1++;
+    else if (steps[i] === 'north') pen.y0--;
+  }
+  return pen;
+}
+function animalCap() { return D.PEN_BASE_CAP + penLevel() * 2; }
+function gateTile() {
+  const g = D.gate || { side: 'west', at: 8 };
+  if (g.side === 'west') return [D.pen.x0 - 1, g.at];
+  if (g.side === 'east') return [D.pen.x1 + 1, g.at];
+  if (g.side === 'north') return [g.at, D.pen.y0 - 1];
+  return [g.at, D.pen.y1 + 1];
+}
 function applyLayout(name) {
   const L = D[name];
   const previousLayout = layoutName;
   layoutName = name;
-  D.plots = L.plots;
-  D.pen = L.pen;
+  D.plots = L.plots.map(q => q.slice());
+  basePlotCount = L.plots.length;
+  D.basePen = { ...L.pen };
+  D.pen = grownPen(L.pen, penLevel());
+  D.gate = L.gate;
+  D.penSteps = L.penSteps || [];
+  D.mailbox = L.mailbox;
+  D.pickup = L.pickup;
+  D.entrance = L.entrance;
   D.buildings = L.buildings;
   D.paths = L.paths;
   D.scenery = L.decor;
@@ -226,7 +335,10 @@ function applyLayout(name) {
   flowerSet = new Set(D.flowers.map(p => key(p[0], p[1])));
   movers.length = 0;
   resetFarmer();
+  if (typeof applySavedPlaces === 'function') applySavedPlaces();
   rebuildWild();
+  if (typeof rebuildPlots === 'function') rebuildPlots();
+  if (typeof migrateCustomerArea === 'function') migrateCustomerArea();
 }
 function tileCenter(x, y) { return { x: (x - y) * TW / 2, y: (x + y) * TH / 2 }; }
 
@@ -712,6 +824,18 @@ function rebuildWild() {
   (D.buildings || []).forEach(b => blockers.push({ x: b.x, y: b.y, r: 4.6 }));
   (D.scenery || []).forEach(d => { if (/tree|hay|scarecrow|coop/.test(d.sprite)) blockers.push({ x: d.x, y: d.y, r: 2.6 }); });
   wildRocks = wildRocks.filter(rk => !blockers.some(b => Math.hypot(b.x - rk.x, b.y - rk.y) < b.r + (rk.kind === 'boulder' ? 1.2 : 0.4)));
+  // 손님이 다니는 길과 그 주변은 시원하게 비워 둬요.
+  if (D[layoutName] && D[layoutName].customerPath) {
+    const routes = [D[layoutName].customerPath, customerRoute()];
+    wildRocks = wildRocks.filter(rk => !routes.some(route =>
+      route.some(([x, y]) => {
+        const a = tileCenter(x, y), b = tileCenter(rk.x, rk.y);
+        const half = rk.kind === 'boulder' ? 25 : 14;
+        return Math.abs(a.x - b.x) < 14 + half && b.y + 8 > a.y - 48 && b.y - (rk.kind === 'boulder' ? 34 : 16) < a.y + 8;
+      })));
+    D[layoutName].customerPath.forEach(([x, y]) => homeSet.add(key(x, y)));
+    customerRoute().forEach(([x, y]) => homeSet.add(key(x, y)));
+  }
   rebuildOccupancy();
 }
 let occupied = new Map();
@@ -769,6 +893,12 @@ function rebuildOccupancy() {
     const spot = (D.decorSpots || [])[i];
     if (spot) reserve([[Math.round(spot[0]), Math.round(spot[1])]], 'decor');
   });
+  // 문은 지나갈 수 있어요
+  if (D.pen && D.gate) { const g = gateTile(); occupied.delete(key(g[0], g[1])); gateSet = new Set([key(g[0], g[1])]); }
+  if (S && layoutName && S.paint && S.paint[layoutName]) {
+    Object.entries(S.paint[layoutName].ground || {}).forEach(([k, v]) => { if (v === 'water') occupied.set(k, 'water'); });
+  }
+  if (D.mailbox) { const m = mailboxTile(); occupied.set(key(m[0], m[1]), 'building'); const q = pickupTile(); occupied.set(key(q[0], q[1]), 'building'); }
 }
 function tileFree(x, y) {
   return !occupied.has(key(Math.round(x), Math.round(y)));
@@ -781,7 +911,7 @@ function isClearedTile(x, y) { return !!(S && (S.cleared || []).includes(key(x, 
 function isWildTile(x, y) {
   const k = key(x, y);
   const pi = plotIndex[k];
-  if (pi !== undefined) return !!(S && pi >= S.plotsOwned);
+  if (pi !== undefined) return !!(S && !plotOwned(pi));
   if (homeSet.has(k)) return false;
   if (isClearedTile(x, y)) return false;
   return true;
@@ -798,12 +928,13 @@ function rockAt(x, y) {
 function clearCost(kind) {
   if (kind === 'expansion') return plotPrice();
   const n = S.clearCount || 0;
-  const base = kind === 'boulder' ? 16 : kind === 'rock' || kind === 'pile' ? 10 : kind === 'tree' ? 14 : kind === 'stump' ? 6 : 8;
-  return base + Math.floor(n / 2) * 2;
+  const base = kind === 'boulder' ? 8 : kind === 'rock' || kind === 'pile' ? 5 : kind === 'tree' ? 7 : kind === 'stump' ? 3 : 4;
+  return base + Math.floor(n / 3);
 }
 function clearKindAt(x, y) {
+  if (isCustomerRoute(x, y)) return null;
   const pi = plotIndex[key(x, y)];
-  if (pi !== undefined) return S && pi >= S.plotsOwned ? 'expansion' : null;
+  if (pi !== undefined) return S && !plotOwned(pi) ? 'expansion' : null;
   const tree = treeAt(x, y);
   if (tree) {
     if (((S && S.stumps) || []).includes(tree.key)) return 'stump';
@@ -865,6 +996,15 @@ function drawClearFx() {
 }
 function doClear() {
   if (!pendingClear) return;
+  const job = { ...pendingClear };
+  const { cost } = job;
+  if (S.coins < cost) { Sound.play('nope'); toast('동전이 모자라요'); closeClearPrompt(); return; }
+  closeClearPrompt();
+  const act = job.kind === 'tree' || job.kind === 'stump' ? 'chop' : (job.kind === 'rock' || job.kind === 'pile' || job.kind === 'boulder') ? 'mine' : 'sickle';
+  enqueueJob({ type: 'clear', id: 'clear' + job.x + ',' + job.y, tx: job.x, ty: job.y, action: act, dur: 0.9, apply() { applyClear(job); } });
+}
+function applyClear(pendingClear) {
+  if (!pendingClear) return;
   const { x, y, kind, cost } = pendingClear;
   if (S.coins < cost) { Sound.play('nope'); toast('동전이 모자라요'); closeClearPrompt(); return; }
   S.coins -= cost;
@@ -878,39 +1018,47 @@ function doClear() {
     msg = '새 밭 +1';
   } else if (kind === 'tree') {
     if (!S.stumps.includes(k)) S.stumps.push(k);
-    bonus = 4;
+    bonus = 2;
     msg = '나무토막 +' + bonus;
   } else {
     if (kind === 'stump') {
       S.stumps = S.stumps.filter(v => v !== k);
-      bonus = 3;
+      bonus = 1;
       msg = '나무토막 +' + bonus;
     } else if (kind === 'rock' || kind === 'pile' || kind === 'boulder') {
-      bonus = kind === 'boulder' ? 6 : kind === 'pile' ? 4 : 3;
+      bonus = kind === 'boulder' ? 3 : kind === 'pile' ? 2 : 1;
       msg = '돌 +' + bonus;
     }
     if (!S.cleared.includes(k)) S.cleared.push(k);
   }
   if (bonus) S.coins += bonus;
+  if (kind === 'tree' || kind === 'stump') { S.wood = (S.wood || 0) + (kind === 'tree' ? 2 : 1); addFloat(x, y - 0.6, '나무 +' + (kind === 'tree' ? 2 : 1), '#ffe0a8'); }
   spawnClearFx(x, y, kind);
-  sendFarmer(x, y + 0.4);
-  Sound.play('harvest');
+  burst(x, y, kind === 'tree' || kind === 'stump' ? 'wood' : (kind === 'rock' || kind === 'pile' || kind === 'boulder') ? 'stone' : 'leaf', 10);
+  Sound.play(kind === 'tree' || kind === 'stump' ? 'chop' : (kind === 'rock' || kind === 'pile' || kind === 'boulder') ? 'mine' : 'sickle');
   if (msg) addFloat(x, y, msg, '#fff4b8');
   else addFloat(x, y, '깨끗!', '#e7ffd0');
-  closeClearPrompt();
   save(); refreshHud();
 }
 
 function groundName(x, y) {
   const k = key(x, y);
+  const painted = paintedGround(x, y);
   const pi = plotIndex[k];
   if (pi !== undefined) {
-    const owned = pi < S.plotsOwned;
+    const owned = plotOwned(pi);
     const p = S.plots[pi];
     if (!owned) return 'expansion';
     if (p.crop) return 'crop';
     return (p.watered ? 'wet' : 'dry');
   }
+  if (isCustomerRoute(x, y)) return 'dirt';
+  if (painted === 'water') return 'pwater';
+  if (painted === 'dirt') return 'dirt';
+  if (painted === 'stone') return 'stone';
+  if (painted === 'sand') return 'sand';
+  if (painted === 'flowers') return 'flowers';
+  if (painted === 'grass') return 'grass';
   if (pathSet.has(k)) return 'path';
   if (waterSet.has(k)) return 'water';
   if (flowerSet.has(k)) return 'flowers';
@@ -941,17 +1089,38 @@ function drawGround() {
         const st = STAGES[plotStage(p)];
         const wet = p.watered && plotStage(p) < 3;
         const img = IMG['assets/crops/crop_' + p.crop + '_' + st + (wet ? '_wet' : '') + '.png'] || IMG['assets/crops/crop_' + p.crop + '_' + st + '.png'];
-        drawTileImg(img || IMG['tile_soil_dry'], x, y);
+        const ci = plotIndex[key(x, y)];
+        const popAt = cropPops.get(ci);
+        const pk = popAt ? (performance.now() - popAt) / 400 : 1;
+        const sprite = img || IMG['tile_soil_dry'];
+        if (sprite && pk < 1) {
+          const c = tileCenter(x, y);
+          const lift = Math.sin(pk * Math.PI) * 4;
+          const scale = 1 + Math.sin(pk * Math.PI) * 0.12;
+          const w = sprite.width * s * scale, h = sprite.height * s * scale;
+          ctx.drawImage(sprite, Math.round(sx(c.x) - w / 2), Math.round(sy(c.y - lift) - (TH / 2 + TILE_TOP) * s - (h - sprite.height * s)), w, h);
+        } else {
+          if (popAt) cropPops.delete(ci);
+          drawTileImg(sprite, x, y);
+        }
       } else if (g === 'dry') drawTile('tile_soil_dry', x, y);
       else if (g === 'wet') drawTile('tile_soil_wet', x, y);
       else if (g === 'path') drawTile('tile_path', x, y);
+      else if (g === 'dirt') drawTile(IMG['tile_dirt'] ? 'tile_dirt' : 'tile_path', x, y);
+      else if (g === 'stone') drawTile(IMG['tile_stone'] ? 'tile_stone' : 'tile_path', x, y);
+      else if (g === 'sand') drawTile(IMG['tile_sand'] ? 'tile_sand' : 'tile_path', x, y);
+      else if (g === 'pwater') drawTile(IMG['tile_shallow_water'] ? 'tile_shallow_water' : 'tile_water', x, y);
       else if (g === 'water') drawTile('tile_grass_plain', x, y);
       else if (g === 'expansion') drawTile('tile_wild_grass_' + (1 + Math.floor(hash2(x, y) * 3)), x, y);
       else if (S && isWildTile(x, y)) {
         const v = 1 + Math.floor(hash2(x, y) * 3);
         drawTile('tile_wild_grass_' + v, x, y);
-      } else if (g === 'flowers') drawTile('tile_grass_flowers_plain', x, y);
-      else drawTile('tile_grass_plain', x, y);
+      } else if (g === 'flowers') drawTile(paintedGround(x, y) === 'flowers' && IMG['tile_flower_meadow'] ? 'tile_flower_meadow' : 'tile_grass_flowers_plain', x, y);
+      else {
+        const tr = grassTransition(x, y);
+        if (tr) drawTileImg(tr, x, y);
+        else drawTile('tile_grass_plain', x, y);
+      }
     }
   }
 }
@@ -1245,6 +1414,20 @@ function render(t) {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   drawGround();
   drawPond();
+  {
+    const route = customerRoute();
+    if (route.length) {
+      const end = route[route.length - 1], c = tileCenter(end[0], end[1]);
+      ctx.save();
+      ctx.strokeStyle = '#fff0ad'; ctx.fillStyle = 'rgba(255, 230, 145, 0.30)';
+      ctx.lineWidth = Math.max(1.5, s);
+      ctx.beginPath();
+      ctx.moveTo(sx(c.x - 13), sy(c.y)); ctx.lineTo(sx(c.x), sy(c.y - 6.5));
+      ctx.lineTo(sx(c.x + 13), sy(c.y)); ctx.lineTo(sx(c.x), sy(c.y + 6.5));
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+  }
   if (selectedTile) {
     const c = tileCenter(selectedTile.x, selectedTile.y);
     ctx.strokeStyle = '#fff6b0'; ctx.lineWidth = Math.max(2, s);
@@ -1268,6 +1451,7 @@ function render(t) {
   for (let x = -8; x <= 24; x++) for (let y = -8; y <= 26; y++) {
     if (!isWildTile(x, y)) continue;
     if (plotIndex[key(x, y)] !== undefined) continue;
+    if (spriteHitsCustomers('assets/wild/obj_tall_grass.png', x, y)) continue;
     if (wildRocks.some(rk => rk.x === x && rk.y === y && !isClearedTile(x, y))) continue;
     if (treeAt(x, y) && !isClearedTile(x, y)) continue;
     const h = hash2(x + 31, y + 5);
@@ -1279,7 +1463,7 @@ function render(t) {
     objs.push({ d: x + y + 0.15, kind: 'd', item: { sprite: 'assets/wild/obj_tall_grass.png', x, y } });
   }
   D.plots.forEach((pp, i) => {
-    if (i < S.plotsOwned) return;
+    if (plotOwned(i)) return;
     objs.push({ d: pp[0] + pp[1] + 0.1, kind: 'd', item: { sprite: 'assets/wild/obj_tall_grass.png', x: pp[0] - 0.15, y: pp[1] - 0.1, scale: 0.42 } });
   });
   if (D.pond) {
@@ -1301,15 +1485,16 @@ function render(t) {
   if (!farmer.ready) resetFarmer();
   objs.push({ d: farmer.x + farmer.y, kind: 'farmer' });
   const pen = D.pen;
+  const gate = D.gate || { side: 'west', at: 8 };
   for (let x = pen.x0; x <= pen.x1; x++) {
-    objs.push({ d: x + (pen.y0 - 0.5), kind: 'f', x, y: pen.y0 - 0.5, flip: false });
-    objs.push({ d: x + (pen.y1 + 0.5), kind: 'f', x, y: pen.y1 + 0.5, flip: false });
+    if (!(gate.side === 'north' && x === gate.at)) objs.push({ d: x + (pen.y0 - 0.5), kind: 'f', x, y: pen.y0 - 0.5, flip: false });
+    if (!(gate.side === 'south' && x === gate.at)) objs.push({ d: x + (pen.y1 + 0.5), kind: 'f', x, y: pen.y1 + 0.5, flip: false });
   }
   for (let y = pen.y0; y <= pen.y1; y++) {
-    objs.push({ d: (pen.x0 - 0.5) + y, kind: 'f', x: pen.x0 - 0.5, y, flip: true });
-    objs.push({ d: (pen.x1 + 0.5) + y, kind: 'f', x: pen.x1 + 0.5, y, flip: true });
+    if (!(gate.side === 'west' && y === gate.at)) objs.push({ d: (pen.x0 - 0.5) + y, kind: 'f', x: pen.x0 - 0.5, y, flip: true });
+    if (!(gate.side === 'east' && y === gate.at)) objs.push({ d: (pen.x1 + 0.5) + y, kind: 'f', x: pen.x1 + 0.5, y, flip: true });
   }
-  D.plots.forEach((pp, i) => { const p = S.plots[i]; if (p.crop && i < S.plotsOwned) objs.push({ d: pp[0] + pp[1] + 0.5, kind: 'crop', p, x: pp[0], y: pp[1] }); });
+  D.plots.forEach((pp, i) => { const p = S.plots[i]; if (p.crop && plotOwned(i)) objs.push({ d: pp[0] + pp[1] + 0.5, kind: 'crop', p, x: pp[0], y: pp[1] }); });
   ensureMovers();
   movers.forEach((m, i) => objs.push({ d: m.x + m.y, kind: 'animal', m, i }));
   objs.sort((a, b) => a.d - b.d);
@@ -1370,7 +1555,9 @@ function render(t) {
   creatureDraws.clear();
   for (const o of objs) {
     if (o.kind === 'b') {
-      const c = tileCenter(o.b.x, o.b.y);
+      const pv = movePreview('building', o.b.id);
+      const c = tileCenter(o.b.x + pv.dx, o.b.y + pv.dy);
+      c.y -= pv.lift;
       const img = IMG[o.b.sprite];
       if (img) {
         const info = spriteFoot(img, 0, 0, img.width, img.height);
@@ -1380,7 +1567,9 @@ function render(t) {
         drawOccluder(o, img, c, alpha);
       }
     } else if (o.kind === 'd') {
-      const c = tileCenter(o.item.x, o.item.y);
+      const pv = /bld_coop|feed_trough/.test(o.item.sprite || '') ? movePreview('pen', 'pen') : { dx: 0, dy: 0, lift: 0 };
+      const c = tileCenter(o.item.x + pv.dx, o.item.y + pv.dy);
+      c.y -= pv.lift;
       const img = IMG[o.item.sprite];
       if (img) {
         const info = spriteFoot(img, 0, 0, img.width, img.height);
@@ -1396,7 +1585,9 @@ function render(t) {
         }
       }
     } else if (o.kind === 'f') {
-      const c = tileCenter(o.x, o.y);
+      const pv = movePreview('pen', 'pen');
+      const c = tileCenter(o.x + pv.dx, o.y + pv.dy);
+      c.y -= pv.lift;
       drawSprite(IMG[o.flip ? 'assets/buildings/bld_fence_b.png' : 'assets/buildings/bld_fence.png'], c.x, c.y + TH / 2 + 4);
     } else if (o.kind === 'crop') {
       const st = plotStage(o.p);
@@ -1414,23 +1605,48 @@ function render(t) {
       const gy = c.y + TH / 2;
       const walk = IMG['assets/characters/farmer_walk_' + farmer.dir + '.png'];
       let img, frame = null, sc = 0.86;
-      if (farmer.moving && walk) {
+      const acting = farmerAnim.name && !farmer.moving;
+      const sheet = acting ? (actionSheet(farmerAnim.name, farmer.dir) || (farmerAnim.name === 'build' ? actionSheet('chop', farmer.dir) : null)) : null;
+      if (acting && sheet) {
+        const fw = sheet.height;
+        const n = Math.max(1, Math.round(sheet.width / fw));
+        const fr = Math.min(n - 1, Math.floor((farmerAnim.t / Math.max(0.01, farmerAnim.dur)) * n));
+        img = sheet; frame = { x: fr * fw, y: 0, w: fw, h: sheet.height };
+      } else if (farmer.moving && walk) {
         const fw = walk.height;
         const fr = Math.floor(farmer.ph) % Math.max(1, Math.round(walk.width / fw));
         img = walk; frame = { x: fr * fw, y: 0, w: fw, h: walk.height };
       } else {
         img = IMG['assets/characters/farmer/' + farmer.dir + '.png'];
       }
+      // 동작 그림이 아직 없으면 기존 그림으로 동작을 흉내 내요
+      let fakeHop = 0, fakeTilt = 0;
+      if (acting && !sheet) {
+        const k = Math.min(1, farmerAnim.t / Math.max(0.01, farmerAnim.dur));
+        if (farmerAnim.name === 'jump') fakeHop = Math.sin(k * Math.PI) * 12;
+        else if (farmerAnim.name === 'wave') fakeTilt = Math.sin(k * Math.PI * 4) * 0.18;
+        else fakeTilt = Math.sin(k * Math.PI * 3) * 0.22;
+      }
       if (img) {
         const info = spriteFoot(img, frame ? frame.x : 0, 0, frame ? frame.w : img.width, frame ? frame.h : img.height);
         drawGroundShadow(c.x, gy, info.w * sc, view.scale, 0.30);
         ctx.globalAlpha = 1;
-        const fd = drawAnchored(img, c.x, gy, sc, frame);
+        let fd;
+        if (fakeHop || fakeTilt) {
+          ctx.save();
+          ctx.translate(sx(c.x), sy(gy - fakeHop));
+          ctx.rotate(fakeTilt);
+          ctx.translate(-sx(c.x), -sy(gy - fakeHop));
+          fd = drawAnchored(img, c.x, gy - fakeHop, sc, frame);
+          ctx.restore();
+        } else fd = drawAnchored(img, c.x, gy, sc, frame);
         creatureDraws.set('farmer', { ...fd, img, frame, d: o.d });
       }
     } else if (o.kind === 'animal') {
       const a = S.animals[o.i]; const m = o.m;
-      const c = tileCenter(m.x - 0.5, m.y - 0.5);
+      const pv = movePreview('pen', 'pen');
+      const c = tileCenter(m.x - 0.5 + pv.dx, m.y - 0.5 + pv.dy);
+      c.y -= pv.lift;
       const base = 'assets/animals/' + a.type;
       let img, frame = null;
       const walk = IMG[base + '_walk_' + m.dir + '.png'];
@@ -1449,8 +1665,19 @@ function render(t) {
         drawGroundShadow(c.x, gy, info.w * asc, view.scale, 0.32);
         ctx.globalAlpha = 1;
         ctx.filter = 'none';
-        const ad = drawAnchored(img, c.x, gy, asc, frame);
+        const off = animalOffset(m);
+        const sq = squashScale('animal' + o.i);
+        const ad = drawAnchored(img, c.x + off.dx, gy + off.dy, asc * sq, frame);
         creatureDraws.set('animal' + o.i, { ...ad, img, frame, d: o.d });
+        if (m.emote && performance.now() - m.emote.t0 < 1100) {
+          const k = (performance.now() - m.emote.t0) / 1100;
+          ctx.font = Math.round(12 * view.scale) + 'px Jua, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.globalAlpha = 1 - k * 0.6;
+          ctx.fillStyle = m.emote.kind === 'heart' ? '#ff5a7a' : '#5a3a8a';
+          ctx.fillText(m.emote.kind === 'heart' ? '♥' : '♪', sx(c.x + 8), sy(gy - 34 - k * 10));
+          ctx.globalAlpha = 1;
+        }
       }
       if (!animalReady(a) && !a.fedAt) {
         const fi = IMG['assets/ui/ui_feed.png'];
@@ -1494,6 +1721,10 @@ function render(t) {
     ctx.textBaseline = 'alphabetic';
   }
   drawClearFx();
+  drawMailbox();
+  drawVisitors();
+  drawWorldOverlays(t);
+  drawBits();
   floats = floats.filter(f => t - f.t0 < 1100);
   floats.forEach(f => {
     const k = (t - f.t0) / 1100;
@@ -1523,6 +1754,55 @@ function onCanvasTap(ev) {
   Sound.ensure();
   const r = canvas.getBoundingClientRect();
   const px = ev.clientX - r.left, py = ev.clientY - r.top;
+  const tapTile = screenToTile(px, py);
+  if (moveState.active) return; // 옮기는 중에는 손가락을 뗄 때 내려놓아요
+  if (paintMode) { paintTile(tapTile.x, tapTile.y, paintSel); return; }
+  // 눈앞에 보이는 동물 생산물은 농부가 옆에 있어도 바로 받아요
+  {
+    const direct = bubbles.filter(b => px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h);
+    if (direct.length) {
+      direct.sort((a, b) => Math.hypot(px - a.x - a.w / 2, py - a.y - a.h / 2) - Math.hypot(px - b.x - b.w / 2, py - b.y - b.h / 2));
+      return collect(direct[0].i);
+    }
+  }
+  // 울타리 넓히기 +
+  if (penLevel() < D.PEN_MAX_STEPS) {
+    const [ax, ay] = penPlusTile();
+    const ac = tileCenter(ax, ay);
+    if (Math.hypot(px - sx(ac.x), py - sy(ac.y)) < 16 * view.scale) { tapFeedback(ax, ay); doPenExpand(); return; }
+  }
+  {
+    const mb = mailboxTile(), pk = pickupTile();
+    const nearSprite = (tile, up) => {
+      const c = tileCenter(tile[0], tile[1]);
+      const dx = Math.abs(px - sx(c.x)), dy = py - sy(c.y);
+      return dx < 16 * view.scale && dy < 10 * view.scale && dy > -up * view.scale;
+    };
+    if ((tapTile.x === mb[0] && tapTile.y === mb[1]) || (tapTile.x === mb[0] && tapTile.y === mb[1] + 1) || nearSprite(mb, 36)) {
+      tapFeedback(mb[0], mb[1]); squashAt('mailbox');
+      enqueueJob({ type: 'mail', id: 'mailbox', tx: mb[0], ty: mb[1], action: null, apply() { openMailbox(); } });
+      return;
+    }
+    if ((tapTile.x === pk[0] && tapTile.y === pk[1]) || nearSprite(pk, 24)) {
+      tapFeedback(pk[0], pk[1]);
+      const ready = S.mail.accepted.find(L => Object.entries(L.need).every(([id, q]) => (S.inv[id] || 0) >= q));
+      if (ready && !delivery) startDelivery(ready.id); else openMailbox();
+      return;
+    }
+  }
+  // 농부를 누르면 손을 흔들어요. 농부가 서 있는 앞의 밭을 누른 경우에는 밭을 우선해요.
+  {
+    const fc = tileCenter(farmer.x, farmer.y);
+    const under = plotIndex[key(tapTile.x, tapTile.y)];
+    const onPlot = under !== undefined && plotOwned(under);
+    const animalUnder = movers.some(m => {
+      const c = tileCenter(m.x - 0.5, m.y - 0.5);
+      return Math.abs(px - sx(c.x)) < 10 * view.scale && Math.abs(py - sy(c.y - 6)) < 10 * view.scale;
+    });
+    if (!onPlot && !animalUnder && Math.abs(px - sx(fc.x)) < 14 * view.scale && py > sy(fc.y) - 46 * view.scale && py < sy(fc.y) + 8 * view.scale) {
+      farmerReact('wave'); burst(farmer.x, farmer.y, 'sparkle', 5); Sound.play('pop'); return;
+    }
+  }
   const productHits=bubbles.filter(b=>px>=b.x-6&&px<=b.x+b.w+6&&py>=b.y-6&&py<=b.y+b.h+6);
   if(productHits.length){
     productHits.sort((a,b)=>Math.hypot(px-a.x-a.w/2,py-a.y-a.h/2)-Math.hypot(px-b.x-b.w/2,py-b.y-b.h/2));
@@ -1571,7 +1851,7 @@ function onCanvasTap(ev) {
     const pp = D.plots[screenPlot];
     selectedTile = { x: pp[0], y: pp[1] };
     sendFarmer(pp[0] + 0.15, pp[1] + 1.05);
-    if (screenPlot >= S.plotsOwned) { openClearPrompt(pp[0], pp[1]); return; }
+    if (!plotOwned(screenPlot)) { openClearPrompt(pp[0], pp[1]); return; }
     tapPlot(screenPlot); return;
   }
   const t = screenToTile(px, py);
@@ -1592,69 +1872,130 @@ function onCanvasTap(ev) {
   if (pi !== undefined) {
     selectedTile = { x: t.x, y: t.y };
     sendFarmer(t.x + 0.15, t.y + 1.05);
-    if (pi >= S.plotsOwned) { openClearPrompt(t.x, t.y); return; }
+    if (!plotOwned(pi)) { openClearPrompt(t.x, t.y); return; }
     tapPlot(pi); return;
   }
   for (const dy of [0, 1, 2]) {
     const b = buildingAt[key(t.x, t.y - dy)];
     if (b) {
-      if (b.id === 'market') return openModal('sell');
-      if (b.id === 'order_board') return openModal('orders');
+      tapFeedback(b.x, b.y);
+      if (b.id === 'market') return openModal('basket');
+      if (b.id === 'order_board') return openMailbox();
       if (b.id === 'barn') return openModal('shop', 'animals');
       Sound.play('tap'); return;
     }
   }
-  if (openClearPrompt(t.x, t.y)) return;
+  if (openClearPrompt(t.x, t.y)) { tapFeedback(t.x, t.y); return; }
+  tapFeedback(t.x, t.y);
   Sound.play('tap');
 }
 
 function tapPlot(pi) {
   const p = S.plots[pi];
+  const pp = D.plots[pi];
   settle(p);
-  if (p.crop && plotStage(p) === 3) return harvest(pi);
+  tapFeedback(pp[0], pp[1]);
+  squashAt('plot' + pi);
+  if (p.crop && plotStage(p) === 3) return queueHarvest(pi);
   if (tool === 'seed') {
-    if (p.crop) { Sound.play('tap'); toast(CROP[p.crop].name + ' 자라는 중'); return; }
+    if (p.crop) { Sound.play('tap'); showProgressRing(pi); if (plotThirsty(p)) toast('물을 주면 더 잘 자라요'); return; }
     if (!cropUnlocked(seedSel)) { Sound.play('nope'); toast('아직 열리지 않은 씨앗이에요'); return; }
-    if (S.coins < CROP[seedSel].seed) { Sound.play('nope'); toast('동전이 모자라요. 바구니에서 팔아 볼까요?'); return; }
-    S.coins -= CROP[seedSel].seed;
-    p.crop = seedSel; p.prog = 0; p.watered = false; p.t = now();
-    Sound.play('plant');
+    if (S.coins < CROP[seedSel].seed) { Sound.play('nope'); toast('동전이 모자라요. 우편함 편지를 준비해 볼까요?'); return; }
+    const crop = seedSel;
+    enqueueJob({ type: 'plant', id: 'plot' + pi, tx: pp[0], ty: pp[1], action: 'plant', dur: 0.9, apply() {
+      const q = S.plots[pi];
+      if (q.crop || S.coins < CROP[crop].seed) return;
+      S.coins -= CROP[crop].seed;
+      q.crop = crop; q.prog = 0; q.watered = false; q.t = now();
+      burst(pp[0], pp[1], 'seed', 5);
+      burst(pp[0], pp[1], 'dirt', 7);
+      Sound.play('plant');
+      save(); refreshHud();
+    } });
   } else if (tool === 'water') {
     if (!p.crop) { Sound.play('tap'); toast('먼저 씨앗을 심어요'); return; }
-    if (!p.watered) {
-      p.watered = true; Sound.play('water');
-      const pp = D.plots[pi]; addFloat(pp[0], pp[1], '첨벙', '#bfe6ff');
-    } else Sound.play('tap');
-  } else if (tool === 'harvest') {
-    Sound.play('tap'); if (p.crop) toast('아직 자라는 중이에요');
+    if (p.watered) { Sound.play('tap'); showProgressRing(pi); return; }
+    enqueueJob({ type: 'water', id: 'plot' + pi, tx: pp[0], ty: pp[1], action: 'water', dur: 0.9, apply() {
+      const q = S.plots[pi];
+      settle(q);
+      if (!q.crop || q.watered) return;
+      q.watered = true;
+      burst(pp[0], pp[1], 'water', 9);
+      burst(pp[0], pp[1], 'sparkle', 3);
+      Sound.play('splash');
+      addFloat(pp[0], pp[1], '첨벙', '#bfe6ff');
+      save(); refreshHud();
+    } });
   } else {
     Sound.play('tap');
+    if (p.crop) showProgressRing(pi);
   }
-  save(); refreshHud();
+}
+function queueHarvest(pi) {
+  const pp = D.plots[pi];
+  enqueueJob({ type: 'harvest', id: 'plot' + pi, tx: pp[0], ty: pp[1], action: 'harvest', dur: 0.8, apply() { harvest(pi); } });
 }
 function harvest(pi) {
   const p = S.plots[pi];
-  S.inv[p.crop] = (S.inv[p.crop] || 0) + 1;
-  const pp = D.plots[pi]; addFloat(pp[0], pp[1], '+1 ' + CROP[p.crop].name, '#fff4b8');
+  settle(p);
+  if (!p.crop || plotStage(p) !== 3) return;
+  const crop = p.crop;
+  S.inv[crop] = (S.inv[crop] || 0) + 1;
+  const pp = D.plots[pi];
+  addFloat(pp[0], pp[1], '+1 ' + CROP[crop].name, '#fff4b8');
+  const c = tileCenter(pp[0], pp[1]);
+  flyDom(itemInfo(crop).img, c.x, c.y - 8, '#basketNum');
+  burst(pp[0], pp[1], 'sparkle', 8);
   p.crop = null; p.prog = 0; p.watered = false;
-  Sound.play('harvest'); save(); refreshHud();
+  Sound.play('harvest');
+  save(); refreshHud();
 }
 function tapAnimal(i) {
   const a = S.animals[i];
-  if (animalReady(a)) return collect(i);
+  const m = movers[i];
+  if (!a) return;
+  if (m) { tapFeedback(m.x - 0.5, m.y - 0.5); squashAt('animal' + i); }
+  if (animalReady(a)) {
+    enqueueJob({ type: 'collect', id: 'animal' + i, tx: m ? m.x - 0.5 : farmer.x, ty: m ? m.y - 0.5 : farmer.y, action: 'harvest', dur: 0.7, apply() { collect(i); } });
+    return;
+  }
   if (!a.fedAt) {
-    a.fedAt = now(); Sound.play('feed');
-    const m = movers[i]; addFloat(m.x - 0.5, m.y - 0.5, '냠냠', '#fff4b8');
-  } else Sound.play('tap');
-  save(); refreshHud();
+    enqueueJob({ type: 'feed', id: 'animal' + i, tx: m ? m.x - 0.5 : farmer.x, ty: m ? m.y - 0.5 : farmer.y, action: 'feed', dur: 0.8, apply() {
+      const b = S.animals[i];
+      if (!b || b.fedAt) return;
+      b.fedAt = now();
+      Sound.play('feed');
+      const mm = movers[i];
+      if (mm) {
+        addFloat(mm.x - 0.5, mm.y - 0.5, '냠냠', '#fff4b8');
+        const f0 = tileCenter(farmer.x, farmer.y), f1 = tileCenter(mm.x - 0.5, mm.y - 0.5);
+        flies.push({ img: 'assets/ui/ui_feed.png', x0: f0.x, y0: f0.y - 15, x1: f1.x, y1: f1.y - 5, age: 0, dur: 0.65 });
+        burst(mm.x - 0.5, mm.y - 0.5, 'heart', 5);
+      }
+      animalEmote(i, 'heart');
+      save(); refreshHud();
+    } });
+    return;
+  }
+  // 그냥 누르면 반가워해요
+  animalEmote(i, Math.random() < 0.5 ? 'heart' : 'note');
+  Sound.play(a.type);
+  if (m) m.react = performance.now();
 }
 function collect(i) {
   const a = S.animals[i];
-  if (!animalReady(a)) return;
+  if (!a || !animalReady(a)) return;
   const prod = ANIMAL[a.type].product;
   S.inv[prod] = (S.inv[prod] || 0) + 1;
   a.ready = false; a.fedAt = 0;
-  const m = movers[i]; if (m) addFloat(m.x - 0.5, m.y - 1.2, '+1 ' + ANIMAL[a.type].pname, '#fff4b8');
+  const m = movers[i];
+  if (m) {
+    addFloat(m.x - 0.5, m.y - 1.2, '+1 ' + ANIMAL[a.type].pname, '#fff4b8');
+    burst(m.x - 0.5, m.y - 0.5, 'sparkle', 6);
+    animalEmote(i, 'heart');
+    const c = tileCenter(m.x - 0.5, m.y - 0.5);
+    flyDom(itemInfo(prod).img, c.x, c.y - 16, '#basketNum');
+  }
   Sound.play('collect'); save(); refreshHud();
 }
 
@@ -1664,14 +2005,15 @@ function toast(msg) {
   const el = $('#toast'); el.textContent = msg; el.classList.add('show');
   clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
 }
+var coinDisplayRolling = null;
 function refreshHud() {
   if (!S) return;
-  $('#coinNum').textContent = S.coins;
+  if (!(coinDisplayRolling && coinDisplayRolling.to === S.coins)) $('#coinNum').textContent = S.coins;
   $('#starNum').textContent = S.stars;
   $('#kidName').textContent = (D.kids.find(k => k.id === kid) || {}).name || '';
   const total = Object.values(S.inv).reduce((a, b) => a + b, 0);
   $('#basketNum').textContent = total;
-  const ready = S.orders.filter(orderDone).length;
+  const ready = S.mail ? S.mail.letters.length + S.mail.accepted.filter(L => Object.entries(L.need).every(([id, q]) => (S.inv[id] || 0) >= q)).length : 0;
   $('#orderBadge').hidden = ready === 0; $('#orderBadge').textContent = ready;
   $$('.tool').forEach(b => b.classList.toggle('on', b.dataset.tool === tool));
   $$('.seed').forEach(b => {
@@ -1693,7 +2035,7 @@ function buildSeedBar() {
     const b = document.createElement('button');
     b.className = 'seed' + (open ? '' : ' locked');
     b.dataset.crop = c.id; b.type = 'button';
-    b.innerHTML = '<img alt="" src="assets/crops/crop_' + c.id + '_ripe.png">' +
+    b.innerHTML = '<img alt="" src="' + itemInfo(c.id).img + '">' +
       '<span class="seed-name">' + c.name + '</span><span class="seed-price"></span><img class="seed-lock" alt="" src="assets/ui/ui_lock.png">';
     b.addEventListener('click', () => {
       if (!cropUnlocked(c.id)) { Sound.play('nope'); toast('별 ' + c.stars + '개를 모으면 열려요'); return; }
@@ -1704,7 +2046,13 @@ function buildSeedBar() {
 }
 
 let shopTab = 'crops';
+function extraInventory(id) {
+  if (delivery) return 0;
+  const reserved = ((S.mail && S.mail.accepted) || []).reduce((a, L) => a + (L.need[id] || 0), 0);
+  return Math.max(0, (S.inv[id] || 0) - reserved);
+}
 function openModal(kind, tab) {
+  if (kind === 'orders') { openMailbox(); return; }
   Sound.play('tap');
   const m = $('#modal'); m.hidden = false; m.dataset.kind = kind;
   if (tab) shopTab = tab;
@@ -1715,6 +2063,8 @@ function renderModal() {
   const m = $('#modal'); if (m.hidden) return;
   const kind = m.dataset.kind;
   const body = $('#modalBody'); const title = $('#modalTitle');
+  if (kind === 'mail') { renderMail(); return; }
+  if (kind === 'deliver') { renderDelivery(); return; }
   if (kind === 'shop') {
     title.textContent = '가게';
     const tabs = [['crops', '씨앗'], ['animals', '동물'], ['plots', '밭'], ['decor', '꾸미기']];
@@ -1725,8 +2075,8 @@ function renderModal() {
       const open = cropUnlocked(c.id);
       if (!open && i !== next) return;
       const locked = !open;
-      h += '<div class="card ' + (locked ? 'locked silhouette' : '') + '"><img alt="" src="assets/crops/crop_' + c.id + '_ripe.png"><div class="card-name">' + c.name + '</div>' +
-        '<div class="card-sub">' + (locked ? '별 ' + c.stars + '개' : '씨앗 ' + c.seed + ' · 팔면 ' + c.sell) + '</div>' +
+      h += '<div class="card ' + (locked ? 'locked silhouette' : '') + '"><img alt="" src="' + itemInfo(c.id).img + '"><div class="card-name">' + c.name + '</div>' +
+        '<div class="card-sub">' + (locked ? '별 ' + c.stars + '개' : '씨앗 ' + c.seed + ' · 편지 ' + MAIL_PRICE_BASE[c.id] + '동전') + '</div>' +
         '<button type="button" class="card-btn" data-buy="crop" data-id="' + c.id + '" ' + (locked ? 'disabled' : '') + '>' + (locked ? '잠김' : '고르기') + '</button></div>';
     }); }
     if (shopTab === 'animals') {
@@ -1736,7 +2086,7 @@ function renderModal() {
       if (!open && i !== next) return;
       const locked = !open;
       const cnt = S.animals.filter(x => x.type === a.id).length;
-      const full = S.animals.length >= 6;
+      const full = S.animals.length >= animalCap();
       h += '<div class="card ' + (locked ? 'locked silhouette' : '') + '"><img alt="" src="assets/animals/' + a.id + '/south.png"><div class="card-name">' + a.name + (cnt ? ' ×' + cnt : '') + '</div>' +
         '<div class="card-sub">' + (locked ? '별 ' + a.stars + '개' : a.pname + ' · 동전 ' + a.price) + '</div>' +
         '<button type="button" class="card-btn" data-buy="animal" data-id="' + a.id + '" ' + (locked || full ? 'disabled' : '') + '>' + (locked ? '잠김' : full ? '가득' : '사기') + '</button></div>';
@@ -1766,20 +2116,33 @@ function renderModal() {
     }
     h += '</div>';
     body.innerHTML = h;
-  } else if (kind === 'sell') {
-    title.textContent = '바구니 · 팔기';
+  } else if (kind === 'basket') {
+    title.textContent = '내 바구니';
     const ids = Object.keys(S.inv).filter(k => S.inv[k] > 0);
-    let h = '<div class="cards">';
+    let h = '<div class="basket-note">편지로 보내면 동전을 더 받고, 별과 하트도 받아요!</div><div class="basket-grid">';
     if (!ids.length) h += '<div class="empty">바구니가 비었어요.<br>작물을 거두고<br>동물 생산물을 받아 보세요!</div>';
     ids.forEach(id => {
       const it = itemInfo(id);
+      h += '<div class="basket-item"><img alt="" src="' + it.img + '"><span>' + it.name + '</span><b>×' + S.inv[id] + '</b></div>';
+    });
+    h += '</div><div class="modal-foot"><button type="button" class="big-btn" id="goMailbox">편지 주문 보기</button></div>';
+    if (ids.length && !delivery) h += '<div class="modal-foot"><button type="button" class="subtle-btn" id="quickSell">남는 물건 팔기</button></div>';
+    body.innerHTML = h;
+  } else if (kind === 'sell') {
+    title.textContent = '남는 물건 팔기';
+    const ids = Object.keys(S.inv).filter(k => S.inv[k] > 0);
+    let h = '<div class="basket-note">바로 팔면 편지보다 동전을 적게 받아요. 편지에 필요한 물건은 남겨 둬요.</div><div class="cards">';
+    if (!ids.length) h += '<div class="empty">바구니가 비었어요.<br>작물을 거두고<br>동물 생산물을 받아 보세요!</div>';
+    ids.forEach(id => {
+      const it = itemInfo(id);
+      const extra = extraInventory(id);
       h += '<div class="card"><img alt="" src="' + it.img + '"><div class="card-name">' + it.name + ' ×' + S.inv[id] + '</div>' +
-        '<div class="card-sub">하나 ' + it.sell + ' 동전</div>' +
-        '<button type="button" class="card-btn" data-sell="' + id + '">팔기</button></div>';
+        '<div class="card-sub">하나 ' + it.sell + ' 동전 · 남는 것 ' + extra + '</div>' +
+        '<button type="button" class="card-btn" data-sell="' + id + '" ' + (extra && !delivery ? '' : 'disabled') + '>하나 팔기</button></div>';
     });
     h += '</div>';
-    const sum = ids.reduce((a, id) => a + itemInfo(id).sell * S.inv[id], 0);
-    h += '<div class="modal-foot"><button type="button" class="big-btn" id="sellAll" ' + (sum ? '' : 'disabled') + '>모두 팔기 · ' + sum + '</button></div>';
+    const sum = ids.reduce((a, id) => a + itemInfo(id).sell * extraInventory(id), 0);
+    h += '<div class="modal-foot sell-foot"><button type="button" class="subtle-btn" id="goBasket">바구니로</button><button type="button" class="card-btn" id="sellAll" ' + (sum && !delivery ? '' : 'disabled') + '>남는 것 모두 팔기 · ' + sum + '</button></div>';
     body.innerHTML = h;
   } else if (kind === 'orders') {
     title.textContent = '주문서';
@@ -1816,7 +2179,9 @@ function showCelebration() {
   $('#celebrateName').textContent = item.name;
   $('#celebrateImg').src = item.img;
   box.hidden = false;
-  Sound.play('star');
+  Sound.play('fanfare');
+  confettiBurst(70);
+  farmerReact('jump');
 }
 function closeCelebration() {
   const box = $('#celebrate');
@@ -1826,7 +2191,7 @@ function closeCelebration() {
 }
 function checkUnlocks() {
   const groups = [
-    ['crops', D.crops, cropUnlocked, c => 'assets/crops/crop_' + c.id + '_ripe.png', '새 작물이 열렸어요!'],
+    ['crops', D.crops, cropUnlocked, c => itemInfo(c.id).img, '새 작물이 열렸어요!'],
     ['animals', D.animals, animalUnlocked, a => 'assets/animals/' + a.id + '/south.png', '새 친구가 왔어요!'],
     ['decor', D.decor, decorUnlocked, d => 'assets/decor/deco_' + d.id + '.png', '새 꾸미기가 열렸어요!'],
   ];
@@ -1845,12 +2210,38 @@ function checkUnlocks() {
 }
 function onModalClick(ev) {
   const t = ev.target.closest('button'); if (!t) return;
+  if (t.dataset.openletter) { openLetterId = t.dataset.openletter; Sound.play('pop'); renderModal(); return; }
+  if (t.dataset.accept) {
+    const L = S.mail.letters.find(l => l.id === t.dataset.accept);
+    if (L) { S.mail.letters = S.mail.letters.filter(l => l.id !== L.id); L.state = 'accepted'; S.mail.accepted.push(L); }
+    openLetterId = null; Sound.play('chime'); save(); renderModal(); return;
+  }
+  if (t.dataset.decline) {
+    const id = t.dataset.decline;
+    S.mail.letters = S.mail.letters.filter(l => l.id !== id);
+    S.mail.accepted = S.mail.accepted.filter(l => l.id !== id);
+    openLetterId = null; Sound.play('tap'); save(); renderModal(); return;
+  }
+  if (t.dataset.ready) { startDelivery(t.dataset.ready); return; }
+  if (t.id === 'quickSell') { if (!delivery) openModal('sell'); return; }
+  if (t.id === 'goMailbox') { openMailbox(); return; }
+  if (t.id === 'goBasket') { openModal('basket'); return; }
+  if (t.dataset.hint) { if (delivery) { delivery.hint = true; renderDelivery(); } return; }
+  if (t.dataset.pack) { packOne(t.dataset.pack); return; }
+  if (t.dataset.answer !== undefined) { answerMath(+t.dataset.answer); return; }
+  if (t.dataset.digit !== undefined) {
+    const d = t.dataset.digit;
+    if (d === 'ok') { if (delivery && delivery.typed) answerMath(+delivery.typed); return; }
+    if (!delivery) return;
+    delivery.typed = d === 'del' ? (delivery.typed || '').slice(0, -1) : ((delivery.typed || '') + d).slice(0, 3);
+    Sound.play('tap'); renderDelivery(); return;
+  }
   if (t.dataset.tab) { shopTab = t.dataset.tab; Sound.play('tap'); renderModal(); return; }
   if (t.dataset.buy === 'crop') { if (!cropUnlocked(t.dataset.id)) return; seedSel = t.dataset.id; tool = 'seed'; Sound.play('tap'); closeModal(); refreshHud(); toast(CROP[seedSel].name + ' 씨앗을 골랐어요. 밭을 눌러 심어요'); return; }
   if (t.dataset.buy === 'animal') {
     const a = ANIMAL[t.dataset.id];
     if (!animalUnlocked(a.id)) return;
-    if (S.animals.length >= 6) return;
+    if (S.animals.length >= animalCap()) { Sound.play('nope'); toast('우리가 꽉 찼어요. 울타리를 넓혀 보세요'); return; }
     if (S.coins < a.price) { Sound.play('nope'); toast('동전이 모자라요'); return; }
     S.coins -= a.price; S.animals.push({ type: a.id, fedAt: 0, ready: false });
     Sound.play('buy'); save(); refreshHud(); renderModal(); return;
@@ -1876,11 +2267,11 @@ function onModalClick(ev) {
   }
   if (t.dataset.sell) {
     const id = t.dataset.sell;
-    if (S.inv[id] > 0) { S.inv[id]--; S.coins += itemInfo(id).sell; Sound.play('coin'); }
+    if (extraInventory(id) > 0) { S.inv[id]--; S.coins += itemInfo(id).sell; Sound.play('coin'); }
     save(); refreshHud(); renderModal(); return;
   }
   if (t.id === 'sellAll') {
-    let sum = 0; for (const id in S.inv) { sum += itemInfo(id).sell * S.inv[id]; S.inv[id] = 0; }
+    let sum = 0; for (const id in S.inv) { const n = extraInventory(id); sum += itemInfo(id).sell * n; S.inv[id] -= n; }
     if (sum) { S.coins += sum; Sound.play('coin'); }
     save(); refreshHud(); renderModal(); return;
   }
@@ -1902,20 +2293,58 @@ function chooseKid(k) {
   snapshotUnlocks();
   try { localStorage.setItem(SAVE_PREFIX + 'last', k); } catch (e) {}
   $('#start').hidden = true; document.body.classList.remove('choosing');
-  buildSeedBar(); refreshHud(); fitView();
+  openLetterId = null;
+  buildSeedBar(); refreshHud();
+  if (layoutName) applyLayout(layoutName);
+  fitView();
+  refreshGates();
+  catchUp();
   Sound.play('tap');
+  jobs.length = 0; currentJob = null; delivery = null; visitors.length = 0;
+  if (moveState.active) cancelMove();
+  moveReturn = null;
+  if (paintMode) setPaintMode(false);
+  resetFarmer();
+  setTimeout(() => farmerReact('wave'), 400);
+  if (S.music) Music.start(); else Music.stop();
+  const mb = $('#musicBtn'); if (mb) mb.classList.toggle('on', !!S.music);
+  mailCatchUp();
 }
 
+const cropSeen = new WeakMap();
+const cropPops = new Map();
 let lastT = performance.now();
 let hudTick = 0;
 function loop(t) {
   const dt = Math.min(0.1, (t - lastT) / 1000); lastT = t;
   if (S) {
     updateMovers(dt);
-    updateFarmer(dt);
+    updateJobs(dt);
+    updateBits(dt);
+    updateConfetti(dt);
+    updateAnimalIdle(dt);
+    updateVisitors(dt);
+    if (hudTick % 60 === 0) mailCatchUp();
     updateClearFx(dt);
     let changed = false;
-    S.animals.forEach(a => { if (!a.ready && animalReady(a)) { a.ready = true; changed = true; } });
+    S.animals.forEach((a, i) => {
+      if (!a.ready && animalReady(a)) {
+        a.ready = true; changed = true;
+        const m = movers[i];
+        if (m) { burst(m.x - 0.5, m.y - 0.5, 'sparkle', 6); squashAt('animal' + i); Sound.play('pop'); }
+      }
+    });
+    S.plots.forEach((p, i) => {
+      if (!p || !p.crop || !D.plots[i]) { if (p) cropSeen.delete(p); return; }
+      const st = plotStage(p);
+      const tag = p.crop + ':' + layoutName;
+      const prev = cropSeen.get(p);
+      if (prev && prev.tag === tag && st > prev.st) {
+        cropPops.set(i, performance.now());
+        burst(D.plots[i][0], D.plots[i][1], 'sparkle', 6);
+      }
+      cropSeen.set(p, { st, tag });
+    });
     if (changed) save();
     render(t);
     if (++hudTick % 30 === 0) refreshHud();
@@ -1931,6 +2360,8 @@ function bindCamera() {
   let moved = false;
   canvas.addEventListener('pointerdown', ev => {
     try { canvas.setPointerCapture(ev.pointerId); } catch (e) {}
+    if (pts.size === 0 && !paintMode && !moveState.active) armLongPress(ev);
+    else cancelLongPress();
     pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
     if (pts.size === 1) {
       drag = { x: ev.clientX, y: ev.clientY, panX: cam.panX, panY: cam.panY, id: ev.pointerId };
@@ -1957,8 +2388,18 @@ function bindCamera() {
       moved = true;
       return;
     }
+    if (moveState.active && moveState.pointer === ev.pointerId) { dragMoveTo(ev); moved = true; return; }
+    if (paintMode && drag && drag.id === ev.pointerId && pts.size === 1) {
+      const r = canvas.getBoundingClientRect();
+      const t = screenToTile(ev.clientX - r.left, ev.clientY - r.top);
+      const k = t.x + ',' + t.y;
+      if (drag.paintKey !== k) { drag.paintKey = k; paintTile(t.x, t.y, paintSel); }
+      moved = true;
+      return;
+    }
     if (!drag || drag.id !== ev.pointerId) return;
     const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+    if (longPress && Math.hypot(dx, dy) > 10) cancelLongPress();
     if (Math.hypot(dx, dy) > 10) moved = true;
     if (moved) {
       cam.panX = drag.panX + dx;
@@ -1967,6 +2408,13 @@ function bindCamera() {
     }
   });
   function endPointer(ev) {
+    cancelLongPress();
+    if (moveState.active && moveState.pointer === ev.pointerId) {
+      pts.delete(ev.pointerId);
+      drag = null; moved = false;
+      dropMove();
+      return;
+    }
     const wasDrag = moved;
     pts.delete(ev.pointerId);
     if (pts.size < 2) pinch = null;
@@ -1981,12 +2429,2298 @@ function bindCamera() {
     }
   }
   canvas.addEventListener('pointerup', endPointer);
-  canvas.addEventListener('pointercancel', ev => { pts.delete(ev.pointerId); drag = null; pinch = null; moved = false; });
+  canvas.addEventListener('pointercancel', ev => { cancelLongPress(); if (moveState.active) cancelMove(); pts.delete(ev.pointerId); drag = null; pinch = null; moved = false; });
   canvas.addEventListener('wheel', ev => {
     ev.preventDefault();
     const r = canvas.getBoundingClientRect();
     setZoomStep(ev.deltaY < 0 ? 1 : -1, ev.clientX - r.left, ev.clientY - r.top);
   }, { passive: false });
+}
+
+
+// ================================================================ 생활 기능: 길찾기, 동작, 반응, 우리 넓히기, 땅 꾸미기, 옮기기, 우편함
+const DIRS4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+const GRID = { x0: -8, x1: 26, y0: -8, y1: 28 };
+function inGrid(x, y) { return x >= GRID.x0 && x <= GRID.x1 && y >= GRID.y0 && y <= GRID.y1; }
+
+// ---------------------------------------------------------------- 아이별 배치 저장 (방향별)
+function layoutStore(name) {
+  S[name] = S[name] || {};
+  S[name][layoutName] = S[name][layoutName] || {};
+  return S[name][layoutName];
+}
+function paintStore() {
+  S.paint = S.paint || {};
+  const st = S.paint[layoutName] = S.paint[layoutName] || { ground: {}, fields: {}, undo: [] };
+  st.ground = st.ground || {}; st.fields = st.fields || {}; st.undo = st.undo || [];
+  return st;
+}
+function placesStore() {
+  S.places = S.places || {};
+  return S.places[layoutName] = S.places[layoutName] || {};
+}
+
+// ---------------------------------------------------------------- 손님 전용 길
+const customerAlpha = new WeakMap();
+let customerSilhouette = null;
+const corridorCache = new Map();
+
+function pixelMask(im) {
+  let d = customerAlpha.get(im);
+  if (!d) {
+    const cv = document.createElement('canvas');
+    cv.width = im.width; cv.height = im.height;
+    const g = cv.getContext('2d', { willReadFrequently: true });
+    g.drawImage(im, 0, 0);
+    const raw = g.getImageData(0, 0, cv.width, cv.height).data;
+    d = new Uint8Array(cv.width * cv.height);
+    for (let i = 0; i < d.length; i++) d[i] = raw[i * 4 + 3] > 80 ? 1 : 0;
+    customerAlpha.set(im, d);
+  }
+  return d;
+}
+function customerRouteAt(pk) {
+  const L = D[layoutName];
+  if (!L || !L.customerPath) return [];
+  const at = pk || pickupTile();
+  const dx = at[0] - L.pickup[0], dy = at[1] - L.pickup[1];
+  return L.customerPath.map(([x, y]) => [x + dx, y + dy]);
+}
+function customerRoute() { return customerRouteAt(); }
+function isCustomerRoute(x, y) {
+  const L = D[layoutName];
+  if (!L || !L.customerPath) return false;
+  const pk = pickupTile();
+  const bx = Math.round(x) - (pk[0] - L.pickup[0]);
+  const by = Math.round(y) - (pk[1] - L.pickup[1]);
+  return L.customerPath.some(p => p[0] === bx && p[1] === by);
+}
+function getCustomerSilhouette() {
+  if (customerSilhouette) return customerSilhouette;
+  const pts = new Map();
+  let loaded = 0;
+  ['grandma','grandpa','baker','girl','boy'].forEach(cu => {
+    ['south','north','east','west'].forEach(dir => {
+      const im = IMG['assets/customers/customer_' + cu + '/' + dir + '.png'];
+      if (!im) return;
+      loaded++;
+      const f = spriteFoot(im, 0, 0, im.width, im.height), mask = pixelMask(im);
+      for (let y = 0; y < im.height; y += 2) for (let x = 0; x < im.width; x += 2) {
+        if (!mask[y * im.width + x]) continue;
+        const X = Math.round(x - im.width / 2), Y = y - f.foot - 1 + TH / 2;
+        pts.set(X + ',' + Y, [X, Y]);
+      }
+    });
+  });
+  // 손에 든 상자와 살짝 뛰는 높이도 포함해요.
+  for (let y = -14; y <= 3; y += 2) for (let x = -14; x <= 14; x += 2) pts.set(x + ',' + y, [x, y]);
+  if (!loaded) {
+    for (let y = -40; y <= 8; y += 2) for (let x = -12; x <= 12; x += 2) pts.set(x + ',' + y, [x, y]);
+  }
+  const out = Array.from(pts.values());
+  if (loaded) customerSilhouette = out;
+  return out;
+}
+function customerCorridor(route = customerRoute()) {
+  const sig = layoutName + '|' + route.map(p => p.join(',')).join(';') + '|' + !!customerSilhouette;
+  if (corridorCache.has(sig)) return corridorCache.get(sig);
+  const shape = getCustomerSilhouette();
+  const pts = [];
+  route.forEach((p, i) => {
+    const c = tileCenter(p[0], p[1]);
+    pts.push(c);
+    if (i + 1 < route.length) {
+      const n = tileCenter(route[i + 1][0], route[i + 1][1]);
+      pts.push({ x: (c.x + n.x) / 2, y: (c.y + n.y) / 2 });
+    }
+  });
+  if (!pts.length) return null;
+  const minX = Math.floor(Math.min(...pts.map(p => p.x)) - 25);
+  const maxX = Math.ceil(Math.max(...pts.map(p => p.x)) + 25);
+  const minY = Math.floor(Math.min(...pts.map(p => p.y)) - 58);
+  const maxY = Math.ceil(Math.max(...pts.map(p => p.y)) + 12);
+  const w = maxX - minX + 1, h = maxY - minY + 1;
+  const bits = new Uint8Array(w * h);
+  pts.forEach(c => shape.forEach(([x, y]) => {
+    for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) {
+      const X = Math.round(c.x + x + dx) - minX, Y = Math.round(c.y + y + dy) - minY;
+      if (X >= 0 && Y >= 0 && X < w && Y < h) bits[Y * w + X] = 1;
+    }
+  }));
+  const out = { minX, minY, w, h, bits };
+  if (corridorCache.size > 40) corridorCache.clear();
+  if (customerSilhouette) corridorCache.set(sig, out);
+  return out;
+}
+function imageHitsCustomers(im, left, top, sc = 1, route = customerRoute()) {
+  if (!im) return false;
+  const cor = customerCorridor(route);
+  if (!cor) return false;
+  const x0 = Math.max(cor.minX, Math.floor(left)), y0 = Math.max(cor.minY, Math.floor(top));
+  const x1 = Math.min(cor.minX + cor.w, Math.ceil(left + im.width * sc));
+  const y1 = Math.min(cor.minY + cor.h, Math.ceil(top + im.height * sc));
+  if (x0 >= x1 || y0 >= y1) return false;
+  const mask = pixelMask(im);
+  let count = 0;
+  for (let y = y0; y < y1; y += 2) {
+    const py = Math.floor((y - top) / sc);
+    if (py < 0 || py >= im.height) continue;
+    for (let x = x0; x < x1; x += 2) {
+      if (!cor.bits[(y - cor.minY) * cor.w + x - cor.minX]) continue;
+      const px = Math.floor((x - left) / sc);
+      if (px < 0 || px >= im.width) continue;
+      if (mask[py * im.width + px] && ++count >= 3) return true;
+    }
+  }
+  return false;
+}
+function spriteHitsCustomers(sprite, x, y, sc = 1, route = customerRoute()) {
+  const im = IMG[sprite];
+  if (!im) return false;
+  const f = spriteFoot(im, 0, 0, im.width, im.height), c = tileCenter(x, y);
+  return imageHitsCustomers(im, c.x - im.width * sc / 2, c.y + TH / 2 - (f.foot + 1) * sc, sc, route);
+}
+function fieldHitsCustomers(x, y, route = customerRoute()) {
+  const c = tileCenter(x, y);
+  return D.crops.some(cr => {
+    const im = IMG['assets/crops/crop_' + cr.id + '_ripe.png'];
+    return im && imageHitsCustomers(im, c.x - TW / 2, c.y - TH / 2 - TILE_TOP, 1, route);
+  });
+}
+function fenceHitsCustomers(pen, route = customerRoute()) {
+  const a = IMG['assets/buildings/bld_fence.png'], b = IMG['assets/buildings/bld_fence_b.png'];
+  const test = (im, x, y) => {
+    if (!im) return false;
+    const c = tileCenter(x, y);
+    return imageHitsCustomers(im, c.x - TW / 2, c.y + TH / 2 + 4 - im.height, 1, route);
+  };
+  for (let x = pen.x0; x <= pen.x1; x++) {
+    if (test(a, x, pen.y0 - .5) || test(a, x, pen.y1 + .5)) return true;
+  }
+  for (let y = pen.y0; y <= pen.y1; y++) {
+    if (test(b, pen.x0 - .5, y) || test(b, pen.x1 + .5, y)) return true;
+  }
+  return false;
+}
+function movedObjectHitsCustomers(kind, id, x, y, route = customerRoute()) {
+  if (kind === 'building') {
+    const b = D.buildings.find(b => b.id === id);
+    return !!b && spriteHitsCustomers(b.sprite, x, y, 1, route);
+  }
+  if (kind === 'mailbox') {
+    if (spriteHitsCustomers('assets/mail/mailbox_flag.png', x, y, 1, route)) return true;
+    const c = tileCenter(x, y), cor = customerCorridor(route);
+    if (!cor) return false;
+    for (let yy = -34; yy < -14; yy += 2) for (let xx = -10; xx < 10; xx += 2) {
+      const X = Math.round(c.x + xx - cor.minX), Y = Math.round(c.y + yy - cor.minY);
+      if (X >= 0 && Y >= 0 && X < cor.w && Y < cor.h && cor.bits[Y * cor.w + X]) return true;
+    }
+    return false;
+  }
+  if (kind === 'pickup') return spriteHitsCustomers('assets/mail/pickup_table.png', x, y, 1, route);
+  if (kind === 'pen') {
+    const dx = x - D.pen.x0, dy = y - D.pen.y0;
+    return fenceHitsCustomers({ x0: x, y0: y, x1: D.pen.x1 + dx, y1: D.pen.y1 + dy }, route) ||
+      (D.scenery || []).some(d => /bld_coop|feed_trough/.test(d.sprite) &&
+        spriteHitsCustomers(d.sprite, d.x + dx, d.y + dy, d.scale || 1, route));
+  }
+  return false;
+}
+function rockSprite(rk) {
+  return rk.kind === 'boulder' ? 'assets/wild/obj_boulder.png' : rk.kind === 'pile' ? 'assets/wild/obj_rock_pile.png' : 'assets/wild/obj_rock.png';
+}
+// 수령대를 옮기면 손님 길도 함께 옮겨요. 새 길도 비어 있어야 해요.
+function relocatedCustomerRouteOk(x, y) {
+  if (delivery) return false;
+  const route = customerRouteAt([x, y]);
+  const currentPk = pickupTile();
+  for (const [tx, ty] of route) {
+    if (tx < -6 || tx > 24 || ty < -6 || ty > 26) return false;
+    const k = key(tx, ty);
+    const tag = occupied.get(k);
+    if (tag && !(tx === currentPk[0] && ty === currentPk[1])) {
+      if (tag !== 'path') return false;
+    }
+    if (plotIndex[k] !== undefined || insidePen(tx, ty) || isFenceTile(tx, ty) || waterSet.has(k)) return false;
+    const c = tileCenter(tx, ty), sc = view.scale;
+    if (sx(c.x - 16) < 0 || sx(c.x + 16) > canvas.clientWidth || sy(c.y - 44) < 0 || sy(c.y + 8) > canvas.clientHeight) return false;
+  }
+  for (const b of D.buildings) if (spriteHitsCustomers(b.sprite, b.x, b.y, 1, route)) return false;
+  for (const d of D.scenery || []) {
+    const tr = /deco_tree/.test(d.sprite) ? treeAt(Math.round(d.x), Math.round(d.y)) : null;
+    if (tr && isClearedTile(tr.x, tr.y)) continue;
+    if (spriteHitsCustomers(d.sprite, d.x, d.y, d.scale || 1, route)) return false;
+  }
+  for (const rk of wildRocks) if (!isClearedTile(rk.x, rk.y) && spriteHitsCustomers(rockSprite(rk), rk.x, rk.y, 1, route)) return false;
+  // 앞으로 꾸미기를 놓을 자리도 손님 길과 겹치지 않아야 해요.
+  for (const sp of D.decorSpots || []) {
+    for (const id of ['tree','flowers','scarecrow','hay']) {
+      if (spriteHitsCustomers('assets/decor/deco_' + id + '.png', sp[0], sp[1], 1, route)) return false;
+    }
+  }
+  for (let i = 0; i < (S.decor || []).length; i++) {
+    const sp = (D.decorSpots || [])[i];
+    if (sp && spriteHitsCustomers('assets/decor/deco_' + S.decor[i] + '.png', sp[0], sp[1], 1, route)) return false;
+  }
+  const mb = mailboxTile();
+  if (movedObjectHitsCustomers('mailbox', 'mailbox', mb[0], mb[1], route)) return false;
+  if (movedObjectHitsCustomers('pickup', 'pickup', x, y, route)) return false;
+  if (D.pen && fenceHitsCustomers(D.pen, route)) return false;
+  const cor = customerCorridor(route);
+  if (cor) {
+    for (let i = S.plotsOwned; i < Math.min(D.plots.length, D.MAX_PLOTS); i += 3) {
+      if (i !== S.plotsOwned) continue;
+      const g = D.plots.slice(i, Math.min(D.plots.length, i + 3));
+      const ax = g.reduce((a, q) => a + q[0], 0) / g.length;
+      const ay = g.reduce((a, q) => a + q[1], 0) / g.length;
+      const c = tileCenter(ax, ay);
+      for (let yy = -8; yy < 8; yy += 2) for (let xx = -17; xx < 17; xx += 2) {
+        const X = Math.round(c.x + xx - cor.minX), Y = Math.round(c.y + yy - cor.minY);
+        if (X >= 0 && Y >= 0 && X < cor.w && Y < cor.h && cor.bits[Y * cor.w + X]) return false;
+      }
+    }
+    const pc = tileCenter(D.pond.x, D.pond.y);
+    for (const [tx, ty] of route) {
+      const c = tileCenter(tx, ty);
+      if (((c.x - pc.x) / (D.pond.rx + 12)) ** 2 + ((c.y - pc.y) / (D.pond.ry + 8)) ** 2 < 1) return false;
+    }
+  }
+  for (let i = 0; i < D.plots.length; i++) {
+    const [px, py] = D.plots[i];
+    if (Math.abs(px - x) + Math.abs(py - y) > 18) continue;
+    if (fieldHitsCustomers(px, py, route)) return false;
+  }
+  return true;
+}
+
+// 이전 저장에서 손님 길을 막았던 것은 아이 손해가 없게 정리해요.
+function migrateCustomerArea() {
+  if (!S || !layoutName || !D[layoutName].customerPath) return;
+  S.customerPathV2 = S.customerPathV2 || {};
+  if (S.customerPathV2[layoutName]) return;
+  const pl = placesStore();
+  // 예전에 옮긴 수령대는 새 손님 길을 쓸 수 있도록 기본 자리로 돌려놓아요.
+  if (pl.pickup) delete pl.pickup;
+  const route = customerRoute();
+  D.buildings.forEach(b => {
+    if (!pl[b.id]) return;
+    const [w, h] = buildingFoot(b);
+    if (footprintTiles(b.x, b.y, w, h).some(t => isCustomerRoute(t[0], t[1])) ||
+        spriteHitsCustomers(b.sprite, b.x, b.y)) delete pl[b.id];
+  });
+  if (pl.mailbox) {
+    const m = pl.mailbox;
+    if (isCustomerRoute(m[0], m[1]) || movedObjectHitsCustomers('mailbox', 'mailbox', m[0], m[1])) delete pl.mailbox;
+  }
+  if (pl.pen) {
+    if (moveFootprint('pen', 'pen', D.pen.x0, D.pen.y0).some(t => isCustomerRoute(t[0], t[1])) ||
+        fenceHitsCustomers(D.pen, route)) delete pl.pen;
+  }
+  const st = paintStore();
+  Object.keys({ ...st.fields }).forEach(k => {
+    const [x, y] = k.split(',').map(Number);
+    if (!isCustomerRoute(x, y) && !fieldHitsCustomers(x, y, route)) return;
+    const ps = S.extraPlots && S.extraPlots[layoutName] && S.extraPlots[layoutName][k];
+    if (ps && ps.crop) S.inv[ps.crop] = (S.inv[ps.crop] || 0) + 1;
+    delete st.fields[k];
+    if (S.extraPlots && S.extraPlots[layoutName]) delete S.extraPlots[layoutName][k];
+    S.coins += 5; // 이전 가격으로 산 밭
+  });
+  route.forEach(([x, y]) => {
+    const k = key(x, y);
+    delete st.ground[k];
+  });
+  // 예전 되돌리기로 손님 길이 다시 막히지 않게 해요.
+  st.undo = (st.undo || []).filter(u => {
+    const [x, y] = u.k.split(',').map(Number);
+    return !isCustomerRoute(x, y) && !(u.field && fieldHitsCustomers(x, y, route));
+  });
+  S.customerPathV2[layoutName] = true;
+  applySavedPlaces();
+  rebuildWild();
+  rebuildPlots();
+  save();
+}
+
+// 저장된 건물·우편함·우리 위치를 적용해요
+let penOffset = [0, 0];
+function applySavedPlaces() {
+  penOffset = [0, 0];
+  if (!S) return;
+  const pl = placesStore();
+  (D.buildings || []).forEach(b => {
+    if (!b._base) b._base = [b.x, b.y];
+    const saved = pl[b.id];
+    b.x = saved ? saved[0] : b._base[0];
+    b.y = saved ? saved[1] : b._base[1];
+  });
+  if (pl.pen) {
+    penOffset = [pl.pen[0], pl.pen[1]];
+    D.pen = grownPen(D[layoutName].pen, penLevel());
+    D.pen = { x0: D.pen.x0 + penOffset[0], y0: D.pen.y0 + penOffset[1], x1: D.pen.x1 + penOffset[0], y1: D.pen.y1 + penOffset[1] };
+    (D.scenery || []).forEach(d => {
+      if (!/bld_coop|feed_trough/.test(d.sprite)) return;
+      if (!d._base) d._base = [d.x, d.y];
+      d.x = d._base[0] + penOffset[0]; d.y = d._base[1] + penOffset[1];
+    });
+  } else {
+    (D.scenery || []).forEach(d => { if (d._base && /bld_coop|feed_trough/.test(d.sprite)) { d.x = d._base[0]; d.y = d._base[1]; } });
+  }
+  buildingAt = {}; D.buildings.forEach(b => buildingAt[key(b.x, b.y)] = b);
+}
+function mailboxTile() {
+  const pl = S ? placesStore() : {};
+  const m = pl.mailbox || D.mailbox || [2, 9];
+  return [Math.round(m[0]), Math.round(m[1])];
+}
+function pickupTile() {
+  const pl = S ? placesStore() : {};
+  const m = pl.pickup || D.pickup || [3, 9];
+  return [Math.round(m[0]), Math.round(m[1])];
+}
+
+// 칠한 밭을 밭 목록에 더해요
+function rebuildPlots() {
+  if (!S || !layoutName) return;
+  const st = paintStore();
+  const L = D[layoutName];
+  D.plots = L.plots.map(q => q.slice());
+  basePlotCount = L.plots.length;
+  S.extraPlots = S.extraPlots || {};
+  const states = S.extraPlots[layoutName] = S.extraPlots[layoutName] || {};
+  Object.keys(st.fields).forEach(k => {
+    const [x, y] = k.split(',').map(Number);
+    D.plots.push([x, y]);
+    states[k] = states[k] || { crop: null, prog: 0, watered: false, t: 0 };
+  });
+  // S.plots: 기본 밭 상태 + 칠한 밭 상태
+  while (S.plots.length < basePlotCount) S.plots.push({ crop: null, prog: 0, watered: false, t: 0 });
+  const extras = D.plots.slice(basePlotCount).map(p => states[key(p[0], p[1])]);
+  S.plots = S.plots.slice(0, basePlotCount).concat(extras);
+  plotIndex = {}; D.plots.forEach((p, i) => plotIndex[key(p[0], p[1])] = i);
+  rebuildOccupancy();
+}
+function extraPlotCount() { return Math.max(0, D.plots.length - basePlotCount); }
+function totalPlotsOwned() { return S.plotsOwned + extraPlotCount(); }
+
+// ---------------------------------------------------------------- 땅 종류
+const GROUND_TYPES = {
+  grass:   { name: '잔디', tile: 'tile_grass_plain', cost: 0 },
+  dirt:    { name: '흙길', tile: 'tile_dirt', cost: 0 },
+  stone:   { name: '돌길', tile: 'tile_stone', cost: 0 },
+  flowers: { name: '꽃밭', tile: 'tile_flower_meadow', cost: 0 },
+  sand:    { name: '모래', tile: 'tile_sand', cost: 0 },
+  field:   { name: '밭', tile: 'tile_soil_dry', cost: 3 },
+  water:   { name: '물', tile: 'tile_shallow_water', cost: 0 },
+};
+function paintedGround(x, y) {
+  if (!S || !layoutName) return null;
+  const st = S.paint && S.paint[layoutName];
+  return st && st.ground ? st.ground[key(x, y)] || null : null;
+}
+function isPathTile(x, y) {
+  const g = paintedGround(x, y);
+  if (g) return g === 'dirt' || g === 'stone';
+  return pathSet.has(key(x, y));
+}
+
+// ---------------------------------------------------------------- 길찾기
+let gateSet = new Set();
+function refreshGates() {
+  gateSet = new Set();
+  if (!D.pen) return;
+  const g = gateTile();
+  gateSet.add(key(g[0], g[1]));
+}
+function fenceTiles() {
+  const out = [];
+  const pen = D.pen;
+  if (!pen) return out;
+  for (let x = pen.x0 - 1; x <= pen.x1 + 1; x++) out.push([x, pen.y0 - 1], [x, pen.y1 + 1]);
+  for (let y = pen.y0; y <= pen.y1; y++) out.push([pen.x0 - 1, y], [pen.x1 + 1, y]);
+  return out;
+}
+function isFenceTile(x, y) {
+  const k = key(x, y);
+  if (gateSet.has(k)) return false;
+  return fenceTiles().some(f => f[0] === x && f[1] === y);
+}
+function insidePen(x, y) {
+  const pen = D.pen;
+  return !!pen && x >= pen.x0 && x <= pen.x1 && y >= pen.y0 && y <= pen.y1;
+}
+// 농부가 지나갈 수 있는 칸
+function farmerWalkable(x, y) {
+  x = Math.round(x); y = Math.round(y);
+  if (!inGrid(x, y)) return false;
+  const k = key(x, y);
+  if (isCustomerRoute(x, y)) return true;
+  if (gateSet.has(k)) return true;
+  if (isFenceTile(x, y)) return false;
+  const tag = occupied.get(k);
+  if (tag === 'building' || tag === 'water' || tag === 'tree' || tag === 'rock' || tag === 'fence') return false;
+  if (paintedGround(x, y) === 'water') return false;
+  const mb = mailboxTile(), pk = pickupTile();
+  if ((x === mb[0] && y === mb[1]) || (x === pk[0] && y === pk[1])) return false;
+  if (((S && S.stumps) || []).includes(k)) return false;
+  const pi = plotIndex[k];
+  if (pi !== undefined) return plotOwned(pi);
+  if (isWildTile(x, y)) return false;
+  return true;
+}
+function nearestWalkable(x, y, maxR = 6) {
+  x = Math.round(x); y = Math.round(y);
+  if (farmerWalkable(x, y)) return [x, y];
+  let best = null, bd = 1e9;
+  for (let r = 1; r <= maxR; r++) {
+    for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+      const nx = x + dx, ny = y + dy;
+      if (!farmerWalkable(nx, ny)) continue;
+      const d = Math.hypot(dx, dy);
+      if (d < bd) { bd = d; best = [nx, ny]; }
+    }
+    if (best) return best;
+  }
+  return null;
+}
+// 목표 칸 옆에 설 수 있는 칸들
+function standTilesNear(tx, ty, allowInside) {
+  tx = Math.round(tx); ty = Math.round(ty);
+  const out = [];
+  for (const [dx, dy] of DIRS4.concat([[1, 1], [-1, 1], [1, -1], [-1, -1], [0, 0]])) {
+    const x = tx + dx, y = ty + dy;
+    if (farmerWalkable(x, y)) out.push([x, y]);
+  }
+  return out;
+}
+function astar(start, goals, walkFn) {
+  walkFn = walkFn || farmerWalkable;
+  const goalSet = new Set(goals.map(g => key(g[0], g[1])));
+  if (!goalSet.size) return null;
+  const sk = key(start[0], start[1]);
+  if (goalSet.has(sk)) return [start.slice()];
+  const open = [{ x: start[0], y: start[1], g: 0, f: 0 }];
+  const came = new Map();
+  const cost = new Map([[sk, 0]]);
+  const h = (x, y) => { let b = 1e9; goals.forEach(g => { b = Math.min(b, Math.abs(g[0] - x) + Math.abs(g[1] - y)); }); return b; };
+  let guard = 0;
+  while (open.length && guard++ < 4000) {
+    let bi = 0;
+    for (let i = 1; i < open.length; i++) if (open[i].f < open[bi].f) bi = i;
+    const cur = open.splice(bi, 1)[0];
+    const ck = key(cur.x, cur.y);
+    if (goalSet.has(ck)) {
+      const path = [[cur.x, cur.y]];
+      let k = ck;
+      while (came.has(k)) { const p = came.get(k); path.push(p); k = key(p[0], p[1]); }
+      return path.reverse();
+    }
+    for (const [dx, dy] of DIRS4) {
+      const nx = cur.x + dx, ny = cur.y + dy;
+      if (!inGrid(nx, ny)) continue;
+      const nk = key(nx, ny);
+      if (!walkFn(nx, ny) && !goalSet.has(nk)) continue;
+      if (goalSet.has(nk) && !walkFn(nx, ny)) continue;
+      const step = isPathTile(nx, ny) ? 0.75 : 1;
+      const ng = cur.g + step;
+      if (cost.has(nk) && cost.get(nk) <= ng) continue;
+      cost.set(nk, ng);
+      came.set(nk, [cur.x, cur.y]);
+      open.push({ x: nx, y: ny, g: ng, f: ng + h(nx, ny) });
+    }
+  }
+  return null;
+}
+// 시작점에서 갈 수 있는 칸 가운데 목표에 가장 가까운 칸
+function closestReachable(start, tx, ty, walkFn) {
+  walkFn = walkFn || farmerWalkable;
+  const seen = new Set([key(start[0], start[1])]);
+  const q = [start.slice()];
+  let best = start.slice(), bd = Math.hypot(start[0] - tx, start[1] - ty);
+  while (q.length) {
+    const [x, y] = q.shift();
+    for (const [dx, dy] of DIRS4) {
+      const nx = x + dx, ny = y + dy, nk = key(nx, ny);
+      if (seen.has(nk) || !inGrid(nx, ny) || !walkFn(nx, ny)) continue;
+      seen.add(nk);
+      q.push([nx, ny]);
+      const d = Math.hypot(nx - tx, ny - ty);
+      if (d < bd - 1e-6) { bd = d; best = [nx, ny]; }
+    }
+  }
+  return best;
+}
+function farmerTile() {
+  const t = [Math.round(farmer.x), Math.round(farmer.y)];
+  if (farmerWalkable(t[0], t[1])) return t;
+  return nearestWalkable(t[0], t[1]) || t;
+}
+// 목표 옆까지 가는 길. 못 가면 가장 가까운 곳까지.
+function planPath(tx, ty, adjacent) {
+  refreshGates();
+  const start = farmerTile();
+  let goals;
+  if (adjacent) goals = standTilesNear(tx, ty);
+  else goals = farmerWalkable(Math.round(tx), Math.round(ty)) ? [[Math.round(tx), Math.round(ty)]] : standTilesNear(tx, ty);
+  let path = goals.length ? astar(start, goals) : null;
+  if (!path) {
+    const c = closestReachable(start, tx, ty);
+    path = astar(start, [c]) || [start];
+  }
+  return path;
+}
+function pathCrossesBlocked(path) {
+  return path.some(([x, y]) => !farmerWalkable(x, y));
+}
+
+// ---------------------------------------------------------------- 농부 동작과 할 일 줄
+const ACTION_FPS = { water: 8, plant: 8, harvest: 8, chop: 9, mine: 9, sickle: 9, feed: 8, jump: 9, wave: 7, build: 9 };
+const farmerAnim = { name: null, t: 0, dur: 0, dir: 'south' };
+const jobs = [];
+let currentJob = null;
+let idleTimer = 0, idleAct = 0;
+const actionLog = [];
+function queueSpeed() {
+  const n = jobs.length + (currentJob ? 1 : 0);
+  return n >= 5 ? 2.4 : n >= 3 ? 1.7 : n >= 2 ? 1.25 : 1;
+}
+function faceToward(tx, ty) {
+  const dx = tx - farmer.x, dy = ty - farmer.y;
+  if (Math.abs(dx) < 0.01 && Math.abs(dy) < 0.01) return;
+  const hx = dx - dy, vy = dx + dy;
+  farmer.dir = Math.abs(hx) > Math.abs(vy) ? (hx > 0 ? 'east' : 'west') : (vy > 0 ? 'south' : 'north');
+}
+function actionSheet(name, dir) {
+  return IMG['assets/characters/farmer_' + name + '_' + dir + '.png'] || null;
+}
+function startAction(name, dur) {
+  farmerAnim.name = name; farmerAnim.t = 0; farmerAnim.dur = dur; farmerAnim.dir = farmer.dir;
+  actionLog.push(name);
+  if (actionLog.length > 40) actionLog.shift();
+}
+function enqueueJob(job) {
+  // 같은 대상에 같은 일을 또 누르면 겹치지 않게 해요
+  const same = j => j.type === job.type && j.id === job.id && job.id !== undefined;
+  if ((currentJob && same(currentJob) && job.type !== 'wave') || jobs.some(same)) { tapFeedback(job.tx, job.ty); return; }
+  if (jobs.length >= 12) jobs.shift();
+  jobs.push(job);
+  farmer.idle = 0;
+}
+function beginJob(job) {
+  currentJob = job;
+  job.phase = 'walk';
+  const path = planPath(job.tx, job.ty, job.adjacent !== false);
+  job.path = path.map(([x, y]) => [x, y]);
+  // 지금 위치에서 첫 칸 중심으로
+  job.pi = 0;
+  if (job.path.length > 1 && Math.hypot(job.path[0][0] - farmer.x, job.path[0][1] - farmer.y) < 0.2) job.pi = 1;
+  job.speed = queueSpeed();
+}
+function finishJob() {
+  const job = currentJob;
+  currentJob = null;
+  farmerAnim.name = null;
+  if (job && job.after) job.after();
+  if (job && job.type === 'harvest' && !jobs.length) {
+    startAction('jump', 0.65);
+    farmerAnim.idle = true;
+  }
+}
+function updateJobs(dt) {
+  if (!currentJob && jobs.length) beginJob(jobs.shift());
+  const job = currentJob;
+  if (!job) { updateFarmerIdle(dt); return; }
+  const sp = job.speed || 1;
+  if (job.phase === 'walk') {
+    if (job.pi >= job.path.length) {
+      job.phase = 'act';
+      farmer.moving = false;
+      faceToward(job.tx, job.ty);
+      if (job.action) {
+        const dur = (job.dur || 0.8) / sp;
+        startAction(job.action, dur);
+        job.actT = 0; job.acted = false;
+        job.actDur = dur;
+      } else {
+        if (job.apply) job.apply();
+        finishJob();
+      }
+      return;
+    }
+    const [tx, ty] = job.path[job.pi];
+    if (!farmerWalkable(tx, ty)) {
+      const end = job.path[job.path.length - 1];
+      job.reroutes = (job.reroutes || 0) + 1;
+      if (job.reroutes > 4) {
+        // 길이 계속 막히면 주변의 안전한 곳에서 멈춤
+        const safe = farmerTile();
+        farmer.x = safe[0]; farmer.y = safe[1];
+        job.pi = job.path.length;
+        return;
+      }
+      const goal = job.tx !== undefined ? [job.tx, job.ty] : end;
+      job.path = planPath(goal[0], goal[1], job.adjacent !== false);
+      job.pi = 0;
+      return;
+    }
+    const dx = tx - farmer.x, dy = ty - farmer.y, d = Math.hypot(dx, dy);
+    if (d < 0.08) { job.pi++; return; }
+    const fast = isPathTile(Math.round(farmer.x), Math.round(farmer.y)) ? 1.3 : 1;
+    const step = 3.8 * sp * fast * dt;
+    farmer.x += dx / d * Math.min(step, d);
+    farmer.y += dy / d * Math.min(step, d);
+    farmer.moving = true;
+    const hx = dx - dy, vy = dx + dy;
+    farmer.dir = Math.abs(hx) > Math.abs(vy) ? (hx > 0 ? 'east' : 'west') : (vy > 0 ? 'south' : 'north');
+    farmer.ph += dt * 9 * sp;
+    return;
+  }
+  if (job.phase === 'act') {
+    job.actT += dt;
+    farmerAnim.t = job.actT;
+    if (!job.acted && job.actT >= job.actDur * (job.impact == null ? 0.55 : job.impact)) {
+      job.acted = true;
+      if (job.apply) job.apply();
+    }
+    if (job.actT >= job.actDur) {
+      if (!job.acted && job.apply) job.apply();
+      finishJob();
+    }
+  }
+}
+function updateFarmerIdle(dt) {
+  farmer.moving = false;
+  if (farmerAnim.name && farmerAnim.idle) {
+    farmerAnim.t += dt;
+    if (farmerAnim.t >= farmerAnim.dur) farmerAnim.name = null;
+    return;
+  }
+  idleTimer += dt;
+  const away = Math.hypot(farmer.x - farmer.hx, farmer.y - farmer.hy) > 0.3;
+  if (away && idleTimer > 3.2) {
+    idleTimer = 0;
+    const path = planPath(farmer.hx, farmer.hy, false);
+    currentJob = { type: 'home', phase: 'walk', path, pi: 0, speed: 1, tx: farmer.hx, ty: farmer.hy };
+    return;
+  }
+  if (!away && idleTimer > 5.5) {
+    idleTimer = 0;
+    idleAct = (idleAct + 1) % 3;
+    if (idleAct === 0) { farmer.dir = farmer.dir === 'south' ? 'east' : farmer.dir === 'east' ? 'north' : farmer.dir === 'north' ? 'west' : 'south'; }
+    else if (idleAct === 1) { startAction('wave', 1.1); farmerAnim.idle = true; }
+    else { startAction('jump', 0.7); farmerAnim.idle = true; } // 기지개 대신 폴짝
+  }
+}
+function farmerReact(name) {
+  if (currentJob || jobs.length) return;
+  farmer.dir = 'south';
+  startAction(name, name === 'wave' ? 1.2 : 0.9);
+  farmerAnim.idle = true;
+}
+
+// ---------------------------------------------------------------- 효과 (가벼운 파티클)
+const bits = [];
+const flies = [];
+function burst(tx, ty, kind, n = 8) {
+  const c = tileCenter(tx, ty);
+  const colors = {
+    sparkle: ['#fff6b0', '#ffffff', '#ffe27a'],
+    leaf: ['#7dbe55', '#a6d96a', '#5a9a3c'],
+    dirt: ['#8a5a32', '#a8744a', '#6b4226'],
+    seed: ['#f4e3a1', '#d9b45c', '#fff4cc'],
+    water: ['#7ec8f0', '#bfe6ff', '#4aa3d8'],
+    wood: ['#c08a4a', '#8a5a32', '#e0b070'],
+    stone: ['#b8b2a6', '#8d877c', '#d8d2c6'],
+    heart: ['#ff7a9a', '#ff4f7a'],
+    dust: ['#d8c8a0', '#c2b08a', '#efe3c4'],
+  }[kind] || ['#fff6b0'];
+  for (let i = 0; i < n && bits.length < 140; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const v = 10 + Math.random() * 26;
+    bits.push({
+      x: c.x + (Math.random() - 0.5) * 8, y: c.y + 2, vx: Math.cos(a) * v, vy: -Math.abs(Math.sin(a)) * v - 8,
+      life: 0.45 + Math.random() * 0.4, age: 0, color: colors[i % colors.length], size: kind === 'heart' ? 3 : 2, kind,
+    });
+  }
+}
+function updateBits(dt) {
+  bits.forEach(p => { p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.kind === 'water' ? 70 : 46) * dt; });
+  for (let i = bits.length - 1; i >= 0; i--) if (bits[i].age >= bits[i].life) bits.splice(i, 1);
+  for (let i = flies.length - 1; i >= 0; i--) { flies[i].age += dt; if (flies[i].age >= flies[i].dur) flies.splice(i, 1); }
+}
+function drawBits() {
+  const s = view.scale;
+  bits.forEach(p => {
+    ctx.globalAlpha = Math.max(0, 1 - p.age / p.life);
+    ctx.fillStyle = p.color;
+    const sz = Math.max(2, Math.round(p.size * s));
+    if (p.kind === 'heart') {
+      const x = Math.round(sx(p.x)), y = Math.round(sy(p.y));
+      ctx.fillRect(x, y, sz, sz); ctx.fillRect(x + sz, y, sz, sz); ctx.fillRect(x, y + sz, sz * 2, sz); ctx.fillRect(x + Math.round(sz / 2), y + sz * 2, sz, sz);
+    } else if (p.kind === 'sparkle') {
+      const x = Math.round(sx(p.x)), y = Math.round(sy(p.y));
+      ctx.fillRect(x, y - sz, sz, sz * 3); ctx.fillRect(x - sz, y, sz * 3, sz);
+    } else {
+      ctx.fillRect(Math.round(sx(p.x)), Math.round(sy(p.y)), sz, sz);
+    }
+  });
+  ctx.globalAlpha = 1;
+  flies.forEach(f => {
+    if (f.age < 0) return;
+    const k = Math.min(1, f.age / f.dur);
+    const e = 1 - Math.pow(1 - k, 2);
+    const x = f.x0 + (f.x1 - f.x0) * e;
+    const y = f.y0 + (f.y1 - f.y0) * e - Math.sin(k * Math.PI) * 40;
+    const img = IMG[f.img];
+    const sz = 26 * s * (1 - k * 0.3);
+    if (img) ctx.drawImage(img, Math.round(x - sz / 2), Math.round(y - sz / 2), sz, sz);
+  });
+}
+// 월드 좌표에서 화면 요소로 날아가는 그림 (DOM)
+function flyDom(imgSrc, wx, wy, targetSel, delay = 0) {
+  const layer = $('#fxLayer'); const target = $(targetSel);
+  if (!layer || !target) return;
+  const lr = layer.getBoundingClientRect();
+  const tr = target.getBoundingClientRect();
+  const img = document.createElement('img');
+  img.className = 'fly'; img.src = imgSrc; img.alt = '';
+  const x0 = sx(wx), y0 = sy(wy);
+  img.style.left = x0 + 'px'; img.style.top = y0 + 'px';
+  layer.appendChild(img);
+  const x1 = tr.left + tr.width / 2 - lr.left, y1 = tr.top + tr.height / 2 - lr.top;
+  setTimeout(() => {
+    img.style.transform = 'translate(' + (x1 - x0) + 'px,' + (y1 - y0) + 'px) scale(.6)';
+    img.style.opacity = '0.2';
+  }, 20 + delay);
+  setTimeout(() => { img.remove(); bumpEl(targetSel); }, 760 + delay);
+}
+function bumpEl(sel) {
+  const el = $(sel); if (!el) return;
+  const box = el.closest('.counter, .act, .pill') || el;
+  box.classList.remove('bump'); void box.offsetWidth; box.classList.add('bump');
+}
+function tapFeedback(tx, ty) {
+  if (tx == null) return;
+  burst(tx, ty, 'sparkle', 4);
+  burst(tx, ty, 'leaf', 3);
+}
+const squash = new Map();
+function squashAt(id) { squash.set(id, performance.now()); }
+function squashScale(id) {
+  const t0 = squash.get(id); if (!t0) return 1;
+  const k = (performance.now() - t0) / 320;
+  if (k >= 1) { squash.delete(id); return 1; }
+  return 1 + Math.sin(k * Math.PI) * 0.16;
+}
+
+// ---------------------------------------------------------------- 색종이
+const confettiBits = [];
+function confettiBurst(n = 70) {
+  const cv = $('#confetti'); if (!cv) return;
+  const colors = ['#ff6b6b', '#ffd93d', '#6bcB77', '#4d96ff', '#ff8fab', '#c77dff'];
+  for (let i = 0; i < n; i++) confettiBits.push({
+    x: cv.clientWidth * (0.2 + Math.random() * 0.6), y: -10 - Math.random() * 40,
+    vx: (Math.random() - 0.5) * 120, vy: 80 + Math.random() * 120,
+    r: Math.random() * 6, vr: (Math.random() - 0.5) * 10, c: colors[i % colors.length], life: 2.2,
+  });
+}
+function updateConfetti(dt) {
+  const cv = $('#confetti'); if (!cv) return;
+  if (!confettiBits.length) { if (cv._dirty) { cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); cv._dirty = false; } return; }
+  const dpr = 1;
+  if (cv.width !== cv.clientWidth || cv.height !== cv.clientHeight) { cv.width = cv.clientWidth; cv.height = cv.clientHeight; }
+  const g = cv.getContext('2d');
+  g.clearRect(0, 0, cv.width, cv.height);
+  cv._dirty = true;
+  for (let i = confettiBits.length - 1; i >= 0; i--) {
+    const p = confettiBits[i];
+    p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt;
+    if (p.life <= 0 || p.y > cv.height + 10) { confettiBits.splice(i, 1); continue; }
+    g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-4, -3, 8, 6); g.restore();
+  }
+}
+
+// ---------------------------------------------------------------- 소리 추가
+Sound.noise = function (t0, dur, vol, freq, type) {
+  const c = this.ctx; if (!c) return;
+  const n = Math.floor(c.sampleRate * dur);
+  const buf = c.createBuffer(1, n, c.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const src = c.createBufferSource(); src.buffer = buf;
+  const f = c.createBiquadFilter(); f.type = type || 'bandpass'; f.frequency.value = freq || 1200;
+  const g = c.createGain(); g.gain.value = vol;
+  src.connect(f).connect(g).connect(c.destination);
+  src.start(c.currentTime + t0);
+};
+Sound.sweep = function (f0, f1, t0, dur, type, vol) {
+  const c = this.ctx; if (!c) return;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type || 'sine';
+  o.frequency.setValueAtTime(f0, c.currentTime + t0);
+  o.frequency.exponentialRampToValueAtTime(Math.max(30, f1), c.currentTime + t0 + dur);
+  g.gain.setValueAtTime(vol, c.currentTime + t0);
+  g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + t0 + dur);
+  o.connect(g).connect(c.destination); o.start(c.currentTime + t0); o.stop(c.currentTime + t0 + dur + 0.02);
+};
+const extraSounds = {
+  pop: s => s.sweep(500, 1100, 0, 0.09, 'sine', 0.16),
+  plop: s => s.sweep(420, 160, 0, 0.12, 'sine', 0.18),
+  splash: s => { s.noise(0, 0.25, 0.18, 1800, 'bandpass'); s.sweep(900, 500, 0.02, 0.18, 'sine', 0.06); },
+  coin: s => { s.tone(1319, 0, 0.07, 'square', 0.06); s.tone(1760, 0.06, 0.18, 'square', 0.06); },
+  chaching: s => { s.tone(1568, 0, 0.06, 'square', 0.06); s.tone(2093, 0.05, 0.08, 'square', 0.06); s.tone(2637, 0.12, 0.22, 'triangle', 0.08); },
+  chime: s => { [1319, 1760, 2093].forEach((f, i) => s.tone(f, i * 0.09, 0.35, 'sine', 0.09)); },
+  fanfare: s => { [523, 659, 784, 1047].forEach((f, i) => s.tone(f, i * 0.11, 0.22, 'triangle', 0.12)); s.tone(1319, 0.46, 0.4, 'triangle', 0.12); },
+  thud: s => { s.sweep(160, 60, 0, 0.16, 'sine', 0.25); s.noise(0, 0.08, 0.08, 400, 'lowpass'); },
+  hammer: s => { for (let i = 0; i < 3; i++) { s.noise(i * 0.16, 0.06, 0.16, 900, 'bandpass'); s.sweep(300, 140, i * 0.16, 0.08, 'square', 0.06); } },
+  chop: s => { s.noise(0, 0.09, 0.2, 700, 'bandpass'); s.sweep(220, 90, 0, 0.1, 'triangle', 0.12); },
+  mine: s => { s.noise(0, 0.07, 0.22, 2600, 'highpass'); s.tone(1800, 0, 0.05, 'square', 0.04); },
+  sickle: s => { s.noise(0, 0.18, 0.14, 3200, 'highpass'); },
+  dig: s => { s.noise(0, 0.14, 0.14, 600, 'lowpass'); },
+  chicken: s => { s.sweep(900, 1300, 0, 0.07, 'square', 0.05); s.sweep(1200, 800, 0.09, 0.1, 'square', 0.05); },
+  duck: s => { s.sweep(500, 380, 0, 0.12, 'sawtooth', 0.06); s.sweep(500, 380, 0.15, 0.12, 'sawtooth', 0.06); },
+  sheep: s => { const c = s.ctx; s.sweep(600, 520, 0, 0.4, 'sawtooth', 0.05); },
+  pig: s => { s.sweep(240, 180, 0, 0.12, 'sawtooth', 0.07); s.sweep(220, 160, 0.14, 0.14, 'sawtooth', 0.07); },
+  cow: s => { s.sweep(180, 140, 0, 0.55, 'sawtooth', 0.07); },
+  heart: s => { s.tone(880, 0, 0.1, 'sine', 0.08); s.tone(1175, 0.08, 0.16, 'sine', 0.08); },
+  nope2: s => { s.tone(330, 0, 0.1, 'sine', 0.08); },
+};
+const basePlay = Sound.play.bind(Sound);
+Sound.play = function (name) {
+  if (!this.on) return;
+  if (extraSounds[name]) { this.ensure(); if (this.ctx) extraSounds[name](this); return; }
+  basePlay(name);
+};
+// 잔잔한 배경 음악 (기본 꺼짐)
+const Music = {
+  timer: 0, step: 0,
+  notes: [392, 440, 494, 587, 494, 440, 392, 330, 349, 392, 440, 392, 330, 294, 330, 0],
+  start() {
+    if (this.timer) return;
+    this.timer = setInterval(() => {
+      if (!S || !S.music || !Sound.on) return;
+      Sound.ensure(); if (!Sound.ctx) return;
+      const f = this.notes[this.step % this.notes.length]; this.step++;
+      if (f) Sound.tone(f, 0, 0.42, 'triangle', 0.035);
+    }, 460);
+  },
+  stop() { if (this.timer) { clearInterval(this.timer); this.timer = 0; } },
+};
+
+// ---------------------------------------------------------------- 동물 반응
+function animalEmote(i, kind) {
+  const m = movers[i]; if (!m) return;
+  m.emote = { kind, t0: performance.now() };
+  m.react = performance.now();
+}
+function updateAnimalIdle(dt) {
+  movers.forEach((m, i) => {
+    m.idleT = (m.idleT || Math.random() * 3) - dt;
+    if (m.idleT <= 0) {
+      m.idleT = 2.5 + Math.random() * 4;
+      const kinds = ['peck', 'look', 'wag', 'hop'];
+      m.idleKind = kinds[Math.floor(Math.random() * kinds.length)];
+      m.idleAnim = performance.now();
+    }
+  });
+}
+function animalOffset(m) {
+  // 그리기 위치 보정: 폴짝, 쪼기
+  let dy = 0, dx = 0, sq = 1;
+  const nowT = performance.now();
+  if (m.react) {
+    const k = (nowT - m.react) / 520;
+    if (k < 1) dy -= Math.sin(k * Math.PI) * 9; else m.react = 0;
+  }
+  if (m.idleAnim) {
+    const k = (nowT - m.idleAnim) / 700;
+    if (k < 1) {
+      if (m.idleKind === 'hop') dy -= Math.sin(k * Math.PI) * 5;
+      else if (m.idleKind === 'peck') dy += Math.sin(k * Math.PI) * 2;
+      else if (m.idleKind === 'wag') dx += Math.sin(k * Math.PI * 4) * 1.2;
+    }
+  }
+  return { dx, dy, sq };
+}
+
+// ---------------------------------------------------------------- 우리(울타리) 넓히기
+function penStepCost(level) {
+  return { coins: [20, 36, 60][level] || 60, wood: [4, 8, 12][level] || 12 };
+}
+function penLevelOf(name) { return (S && S.penGrow && S.penGrow[name]) ? S.penGrow[name] : 0; }
+// 다음 단계로 넓힐 때 새로 생기는 칸들
+function penExpansionTiles(level) {
+  const L = D[layoutName];
+  const before = grownPen(L.pen, level);
+  const after = grownPen(L.pen, level + 1);
+  const dir = (L.penSteps || [])[level];
+  const tiles = [];
+  if (!dir) return { dir, tiles, after };
+  if (dir === 'east') {
+    for (let y = before.y0 - 1; y <= before.y1 + 1; y++) tiles.push([before.x1 + 1, y], [before.x1 + 2, y]);
+  } else if (dir === 'west') {
+    for (let y = before.y0 - 1; y <= before.y1 + 1; y++) tiles.push([before.x0 - 1, y], [before.x0 - 2, y]);
+  } else if (dir === 'south') {
+    for (let x = before.x0 - 1; x <= before.x1 + 1; x++) tiles.push([x, before.y1 + 1], [x, before.y1 + 2]);
+  } else if (dir === 'north') {
+    for (let x = before.x0 - 1; x <= before.x1 + 1; x++) tiles.push([x, before.y0 - 1], [x, before.y0 - 2]);
+  }
+  const off = penOffset || [0, 0];
+  return { dir, tiles: tiles.map(([x, y]) => [x + off[0], y + off[1]]), after };
+}
+function penExpandCheck() {
+  const level = penLevel();
+  if (level >= D.PEN_MAX_STEPS) return { ok: false, why: 'max' };
+  const { tiles, after: expanded } = penExpansionTiles(level);
+  const penOff = penOffset || [0, 0];
+  const expandedPen = { x0: expanded.x0 + penOff[0], y0: expanded.y0 + penOff[1], x1: expanded.x1 + penOff[0], y1: expanded.y1 + penOff[1] };
+  if (fenceHitsCustomers(expandedPen)) return { ok: false, why: 'blocked' };
+  for (const [x, y] of tiles) {
+    const k = key(x, y);
+    if (isCustomerRoute(x, y)) return { ok: false, why: 'blocked', tile: [x, y] };
+    const tag = occupied.get(k);
+    if (tag === 'plot' || tag === 'building' || tag === 'water' || tag === 'tree' || tag === 'rock' || tag === 'path') return { ok: false, why: 'blocked', tile: [x, y] };
+    if (paintedGround(x, y) === 'water' || paintedGround(x, y) === 'field') return { ok: false, why: 'blocked', tile: [x, y] };
+    if (isWildTile(x, y)) return { ok: false, why: 'wild', tile: [x, y] };
+    const mb = mailboxTile(), pk = pickupTile();
+    if ((x === mb[0] && y === mb[1]) || (x === pk[0] && y === pk[1])) return { ok: false, why: 'blocked', tile: [x, y] };
+  }
+  return { ok: true, tiles };
+}
+function penExpandCost() { return penStepCost(penLevel()); }
+function penPlusTile() {
+  const level = penLevel();
+  const L = D[layoutName];
+  const dir = (L.penSteps || [])[Math.min(level, D.PEN_MAX_STEPS - 1)];
+  const pen = D.pen;
+  if (dir === 'east') return [pen.x1 + 1, Math.round((pen.y0 + pen.y1) / 2)];
+  if (dir === 'west') return [pen.x0 - 1, Math.round((pen.y0 + pen.y1) / 2)];
+  if (dir === 'south') return [Math.round((pen.x0 + pen.x1) / 2), pen.y1 + 1];
+  return [Math.round((pen.x0 + pen.x1) / 2), pen.y0 - 1];
+}
+let penBuildFx = null;
+function doPenExpand() {
+  const chk = penExpandCheck();
+  if (!chk.ok) {
+    Sound.play('nope');
+    toast(chk.why === 'max' ? '울타리를 다 넓혔어요!' : chk.why === 'wild' ? '먼저 그 땅을 개간해요' : '그쪽으로는 넓힐 수 없어요');
+    return false;
+  }
+  const cost = penExpandCost();
+  if (S.coins < cost.coins || (S.wood || 0) < cost.wood) {
+    Sound.play('nope');
+    toast('동전 ' + cost.coins + '개와 나무 ' + cost.wood + '개가 필요해요');
+    return false;
+  }
+  const spot = penPlusTile();
+  enqueueJob({
+    type: 'expand', id: 'pen', tx: spot[0], ty: spot[1], action: 'build', dur: 1.1,
+    apply() {
+      const again = penExpandCheck();
+      if (!again.ok) return;
+      const c = penExpandCost();
+      if (S.coins < c.coins || (S.wood || 0) < c.wood) return;
+      S.coins -= c.coins; S.wood -= c.wood;
+      S.penGrow[layoutName] = penLevel() + 1;
+      D.pen = grownPen(D[layoutName].pen, penLevel());
+      if (penOffset[0] || penOffset[1]) D.pen = { x0: D.pen.x0 + penOffset[0], y0: D.pen.y0 + penOffset[1], x1: D.pen.x1 + penOffset[0], y1: D.pen.y1 + penOffset[1] };
+      rebuildWild();
+      refreshGates();
+      // 새 울타리가 농부가 서 있던 곳에 생기면 가까운 빈 칸으로 비켜서요
+      if (!farmerWalkable(farmer.x, farmer.y)) {
+        let best = null, bd = Infinity;
+        for (let x = Math.round(farmer.x) - 3; x <= Math.round(farmer.x) + 3; x++)
+          for (let y = Math.round(farmer.y) - 3; y <= Math.round(farmer.y) + 3; y++) {
+            if (!farmerWalkable(x, y)) continue;
+            const d = Math.hypot(x - farmer.x, y - farmer.y);
+            if (d < bd) { bd = d; best = [x, y]; }
+          }
+        if (best) { farmer.x = best[0]; farmer.y = best[1]; }
+      }
+      penBuildFx = { t0: performance.now(), tiles: again.tiles };
+      again.tiles.forEach(([x, y]) => burst(x, y, 'dust', 4));
+      Sound.play('hammer');
+      addFloat(spot[0], spot[1], '우리가 넓어졌어요!', '#fff4b8');
+      confettiBurst(30);
+      save(); refreshHud();
+    },
+  });
+  return true;
+}
+
+// ---------------------------------------------------------------- 땅 꾸미기
+let paintMode = false;
+let paintSel = 'dirt';
+const shakeTiles = new Map();
+function paintBlockReason(x, y) {
+  if (isCustomerRoute(x, y)) return 'customer';
+  if (!inGrid(x, y) || x < -6 || x > 24 || y < -6 || y > 26) return 'outside';
+  const k = key(x, y);
+  const tag = occupied.get(k);
+  if (tag === 'building' || tag === 'fence' || tag === 'tree' || tag === 'rock' || tag === 'water') return 'occupied';
+  if (isFenceTile(x, y) || gateSet.has(k)) return 'occupied';
+  if (insidePen(x, y)) return 'occupied';
+  const mb = mailboxTile(), pk = pickupTile();
+  if ((Math.abs(x - mb[0]) <= 0 && y === mb[1]) || (x === pk[0] && y === pk[1])) return 'occupied';
+  if (isWildTile(x, y) && plotIndex[k] === undefined) return 'wild';
+  const pi = plotIndex[k];
+  if (pi !== undefined && !plotOwned(pi)) return 'wild';
+  if (pi !== undefined && S.plots[pi] && S.plots[pi].crop) return 'crop';
+  if (((S && S.stumps) || []).includes(k)) return 'occupied';
+  for (const m of movers) if (Math.round(m.x - 0.5) === x && Math.round(m.y - 0.5) === y) return 'animal';
+  return null;
+}
+function currentGroundType(x, y) {
+  const k = key(x, y);
+  const pi = plotIndex[k];
+  if (pi !== undefined && plotOwned(pi)) return 'field';
+  const g = paintedGround(x, y);
+  if (g) return g;
+  if (pathSet.has(k)) return 'dirt';
+  if (flowerSet.has(k)) return 'flowers';
+  return 'grass';
+}
+function paintTile(x, y, type) {
+  refreshGates();
+  const why = paintBlockReason(x, y);
+  if (why) {
+    if (why === 'customer') toast('손님이 다니는 길이에요. 그대로 두어요');
+    shakeTiles.set(key(x, y), performance.now()); Sound.play('nope2'); return false;
+  }
+  const st = paintStore();
+  const k = key(x, y);
+  const before = currentGroundType(x, y);
+  if (before === type) return false;
+  const pi = plotIndex[k];
+  const wasField = pi !== undefined && plotOwned(pi);
+  if (type === 'field' && fieldHitsCustomers(x, y)) {
+    toast('손님을 가리지 않게 다른 곳에 밭을 만들어요');
+    shakeTiles.set(k, performance.now()); Sound.play('nope2'); return false;
+  }
+  if (type === 'field') {
+    if (totalPlotsOwned() >= D.MAX_PLOTS + 6) { toast('밭이 너무 많아요'); Sound.play('nope'); return false; }
+    if (S.coins < GROUND_TYPES.field.cost) { toast('동전이 모자라요'); Sound.play('nope'); return false; }
+  }
+  const undo = { k, ground: st.ground[k] || null, field: !!st.fields[k], coins: 0 };
+  if (wasField && type !== 'field') {
+    if (pi >= basePlotCount) {
+      delete st.fields[k];
+      if (S.extraPlots && S.extraPlots[layoutName]) delete S.extraPlots[layoutName][k];
+    } else {
+      shakeTiles.set(k, performance.now()); Sound.play('nope2'); return false;
+    }
+  }
+  if (type === 'field') {
+    if (pi !== undefined && pi < basePlotCount) { shakeTiles.set(k, performance.now()); return false; }
+    S.coins -= GROUND_TYPES.field.cost; undo.coins = -GROUND_TYPES.field.cost;
+    st.fields[k] = true;
+    delete st.ground[k];
+  } else if (type === 'grass') {
+    delete st.ground[k];
+  } else {
+    st.ground[k] = type;
+  }
+  st.undo.push(undo);
+  if (st.undo.length > 40) st.undo.shift();
+  rebuildPlots();
+  refreshGates();
+  burst(x, y, type === 'water' ? 'water' : 'dust', 5);
+  Sound.play(type === 'water' ? 'splash' : 'pop');
+  save(); refreshHud(); updatePaintUi();
+  return true;
+}
+function undoPaint() {
+  const st = paintStore();
+  const u = st.undo.pop();
+  if (!u) { Sound.play('nope2'); return; }
+  const [ux, uy] = u.k.split(',').map(Number);
+  if (isCustomerRoute(ux, uy) || (u.field && fieldHitsCustomers(ux, uy))) {
+    if (u.coins) S.coins -= u.coins;
+    // 손님 길을 막는 꾸미기는 되살리지 않아요.
+    save(); refreshHud(); updatePaintUi();
+    return;
+  }
+  if (u.field) st.fields[u.k] = true; else delete st.fields[u.k];
+  if (u.ground) st.ground[u.k] = u.ground; else delete st.ground[u.k];
+  if (u.coins) S.coins -= u.coins;
+  rebuildPlots();
+  Sound.play('pop');
+  save(); refreshHud(); updatePaintUi();
+}
+function buildPalette() {
+  const pal = $('#palette'); if (!pal) return;
+  pal.innerHTML = '';
+  Object.entries(GROUND_TYPES).forEach(([id, g]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pal' + (paintSel === id ? ' on' : ''); b.dataset.ground = id;
+    b.innerHTML = '<img alt="" src="assets/tiles/' + g.tile + '.png"><span>' + g.name + '</span>' + (g.cost ? '<small>🪙' + g.cost + '</small>' : '');
+    b.addEventListener('click', () => { paintSel = id; Sound.play('tap'); buildPalette(); });
+    pal.appendChild(b);
+  });
+}
+function updatePaintUi() {
+  const pal = $('#palette'), pb = $('#paintBtn'), ub = $('#undoBtn'), pd = $('#paintDone');
+  if (!pal) return;
+  pal.hidden = !paintMode;
+  ub.hidden = !paintMode; pd.hidden = !paintMode;
+  pb.classList.toggle('on', paintMode);
+  pb.hidden = paintMode;
+}
+function setPaintMode(on) {
+  paintMode = on;
+  if (on) buildPalette();
+  updatePaintUi();
+  Sound.play('pop');
+}
+
+// ---------------------------------------------------------------- 길게 눌러 옮기기
+const moveState = { active: false, kind: null, id: null, ox: 0, oy: 0, x: 0, y: 0, valid: false, tiles: [] };
+function movableAt(x, y) {
+  // 건물
+  for (const b of D.buildings) {
+    const [w, h] = buildingFoot(b);
+    const tiles = footprintTiles(b.x, b.y, w, h);
+    if (tiles.some(([tx, ty]) => tx === x && ty === y) || (Math.abs(b.x - x) <= 1 && Math.abs(b.y - y) <= 1 && y <= b.y + 1 && y >= b.y - 2)) {
+      if (tiles.some(([tx, ty]) => tx === x && ty === y)) return { kind: 'building', id: b.id, x: b.x, y: b.y };
+    }
+  }
+  const mb = mailboxTile(), pk = pickupTile();
+  if (x === mb[0] && y === mb[1]) return { kind: 'mailbox', id: 'mailbox', x, y };
+  if (x === pk[0] && y === pk[1]) return { kind: 'pickup', id: 'pickup', x, y };
+  if (D.pen && x >= D.pen.x0 - 1 && x <= D.pen.x1 + 1 && y >= D.pen.y0 - 1 && y <= D.pen.y1 + 1) return { kind: 'pen', id: 'pen', x: D.pen.x0, y: D.pen.y0 };
+  return null;
+}
+function moveFootprint(kind, id, x, y) {
+  if (kind === 'building') {
+    const b = D.buildings.find(b => b.id === id);
+    const [w, h] = buildingFoot(b);
+    return footprintTiles(x, y, w, h);
+  }
+  if (kind === 'pen') {
+    const dx = x - D.pen.x0, dy = y - D.pen.y0;
+    const out = [];
+    for (let tx = D.pen.x0 - 1; tx <= D.pen.x1 + 1; tx++) for (let ty = D.pen.y0 - 1; ty <= D.pen.y1 + 1; ty++) out.push([tx + dx, ty + dy]);
+    return out;
+  }
+  return [[x, y]];
+}
+function placementValid(kind, id, x, y) {
+  const tiles = moveFootprint(kind, id, x, y);
+  const own = new Set();
+  if (kind === 'building') {
+    const b = D.buildings.find(b => b.id === id);
+    const [w, h] = buildingFoot(b);
+    footprintTiles(b.x, b.y, w, h).forEach(([tx, ty]) => own.add(key(tx, ty)));
+  } else if (kind === 'pen') {
+    moveFootprint('pen', 'pen', D.pen.x0, D.pen.y0).forEach(([tx, ty]) => own.add(key(tx, ty)));
+  } else if (kind === 'mailbox') { const m = mailboxTile(); own.add(key(m[0], m[1])); }
+  else { const m = pickupTile(); own.add(key(m[0], m[1])); }
+  const route = kind === 'pickup' ? customerRouteAt([x, y]) : customerRoute();
+  if (kind === 'pickup') {
+    const pk = pickupTile();
+    if ((x !== pk[0] || y !== pk[1]) && !relocatedCustomerRouteOk(x, y)) return false;
+  }
+  for (const [tx, ty] of tiles) {
+    if (tx < -6 || tx > 24 || ty < -6 || ty > 26) return false;
+    const k = key(tx, ty);
+    if (route.some(t => t[0] === tx && t[1] === ty) || isCustomerRoute(tx, ty)) return false;
+    if (own.has(k)) continue;
+    const tag = occupied.get(k);
+    if (tag && tag !== 'behind-tree' && !(kind === 'pen' && tag === 'decor')) return false;
+    if (isWildTile(tx, ty) && plotIndex[k] === undefined) return false;
+    if (paintedGround(tx, ty) === 'water') return false;
+    if (kind !== 'pen' && (insidePen(tx, ty) || isFenceTile(tx, ty) || gateSet.has(k))) return false;
+    if (!homeSet.has(k) && plotIndex[k] === undefined && !pathSet.has(k)) return false;
+    if (pathSet.has(k) && kind !== 'pen') {
+      // 손님이 다니는 길을 막지 않아요
+      return false;
+    }
+    const mb = mailboxTile(), pk = pickupTile();
+    if (kind !== 'mailbox' && tx === mb[0] && ty === mb[1]) return false;
+    if (kind !== 'pickup' && tx === pk[0] && ty === pk[1]) return false;
+    if (((S && S.stumps) || []).includes(k)) return false;
+  }
+  if (movedObjectHitsCustomers(kind, id, x, y, route)) return false;
+  return reachabilityOk(kind, id, x, y, tiles, own);
+}
+// 옮긴 뒤에도 입구에서 우편함, 밭, 우리 문에 갈 수 있어야 해요
+function reachabilityOk(kind, id, x, y, tiles, own) {
+  const blocked = new Set(tiles.map(t => key(t[0], t[1])));
+  const walk = (tx, ty) => {
+    const k = key(tx, ty);
+    if (blocked.has(k) && !own.has(k)) return false;
+    if (own.has(k) && !blocked.has(k)) {
+      // 원래 자리는 비게 돼요
+      if (isWildTile(tx, ty)) return false;
+      return paintedGround(tx, ty) !== 'water';
+    }
+    return farmerWalkable(tx, ty) || (own.has(k) && blocked.has(k) && farmerWalkable(tx, ty));
+  };
+  const home = nearestWalkable(D.farmerHome.x, D.farmerHome.y) || [Math.round(D.farmerHome.x), Math.round(D.farmerHome.y)];
+  const seen = new Set([key(home[0], home[1])]);
+  const q = [home];
+  while (q.length) {
+    const [cx, cy] = q.shift();
+    for (const [dx, dy] of DIRS4) {
+      const nx = cx + dx, ny = cy + dy, nk = key(nx, ny);
+      if (seen.has(nk) || !inGrid(nx, ny) || !walk(nx, ny)) continue;
+      seen.add(nk); q.push([nx, ny]);
+    }
+  }
+  const targets = [];
+  const mb = mailboxTile();
+  if (kind !== 'mailbox') targets.push(mb);
+  D.plots.forEach((p, i) => { if (plotOwned(i)) targets.push(p); });
+  const g = gateTile();
+  if (kind === 'pen') {
+    const dx = x - D.pen.x0, dy = y - D.pen.y0;
+    targets.push([g[0] + dx, g[1] + dy]);
+  } else targets.push(g);
+  return targets.every(([tx, ty]) => {
+    if (seen.has(key(tx, ty))) return true;
+    return DIRS4.some(([dx, dy]) => seen.has(key(tx + dx, ty + dy)));
+  });
+}
+let moveReturn = null;
+const MOVE_RETURN_MS = 420;
+function beginMoveReturn() {
+  const { kind, id, x, y, ox, oy } = moveState;
+  const bob = 6 + Math.sin(performance.now() / 160) * 1.5;
+  const far = Math.hypot(x - ox, y - oy);
+  moveReturn = { kind, id, dx: x - ox, dy: y - oy, lift: bob, ox, oy, start: performance.now(), duration: far > 0 ? MOVE_RETURN_MS + Math.min(180, far * 20) : 220 };
+}
+function startMove(obj) {
+  moveReturn = null;
+  moveState.active = true; moveState.kind = obj.kind; moveState.id = obj.id;
+  moveState.ox = obj.x; moveState.oy = obj.y; moveState.x = obj.x; moveState.y = obj.y;
+  moveState.valid = true;
+  $('#moveCancel').hidden = false;
+  Sound.play('pop');
+  if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {}
+}
+function cancelMove() {
+  if (moveState.active) beginMoveReturn();
+  moveState.active = false;
+  $('#moveCancel').hidden = true;
+  Sound.play('plop');
+}
+function dropMove() {
+  if (!moveState.active) return;
+  const { kind, id, x, y, ox, oy, valid } = moveState;
+  moveState.active = false;
+  $('#moveCancel').hidden = true;
+  if (!valid || (x === ox && y === oy)) { beginMoveReturn(); Sound.play('plop'); return; }
+  const pl = placesStore();
+  if (kind === 'building') {
+    const b = D.buildings.find(b => b.id === id);
+    pl[id] = [x, y];
+    b.x = x; b.y = y;
+  } else if (kind === 'mailbox') pl.mailbox = [x, y];
+  else if (kind === 'pickup') pl.pickup = [x, y];
+  else if (kind === 'pen') {
+    const dx = x - ox, dy = y - oy;
+    pl.pen = [(pl.pen ? pl.pen[0] : 0) + dx, (pl.pen ? pl.pen[1] : 0) + dy];
+    movers.length = 0;
+  }
+  applySavedPlaces();
+  rebuildWild();
+  refreshGates();
+  burst(x, y, 'dust', 10);
+  squashAt('move:' + id);
+  Sound.play('thud');
+  save();
+}
+function drawMoveOverlay() {
+  if (!moveState.active) return;
+  const tiles = moveFootprint(moveState.kind, moveState.id, moveState.x, moveState.y);
+  const s = view.scale;
+  tiles.forEach(([x, y]) => {
+    const c = tileCenter(x, y);
+    ctx.fillStyle = moveState.valid ? 'rgba(70, 220, 60, 0.62)' : 'rgba(235, 60, 50, 0.62)';
+    ctx.strokeStyle = moveState.valid ? '#1f8f2a' : '#a3201a';
+    ctx.lineWidth = Math.max(2, 1.5 * s);
+    ctx.beginPath();
+    ctx.moveTo(sx(c.x - TW / 2), sy(c.y)); ctx.lineTo(sx(c.x), sy(c.y - TH / 2));
+    ctx.lineTo(sx(c.x + TW / 2), sy(c.y)); ctx.lineTo(sx(c.x), sy(c.y + TH / 2));
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  });
+}
+
+// ---------------------------------------------------------------- 우편함 편지 주문
+const CUSTOMERS = D.customers || [];
+const MAIL_PRICE_BASE = { carrot: 2, tomato: 3, corn: 3, strawberry: 4, potato: 4, pumpkin: 5, egg: 3, duck_egg: 3, wool: 4, truffle: 5, milk: 4 };
+function dayKey(t = now()) { const d = new Date(t); return d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate(); }
+// 오늘의 가격: 손님과 날짜에 따라 조금씩 달라져요
+function todayPrice(id, customer, t = now()) {
+  const base = MAIL_PRICE_BASE[id] || 2;
+  const ci = (D.customers || []).findIndex(c => c.id === customer) + 1;
+  const h = hash2(ci * 31 + id.charCodeAt(0) * 3 + id.charCodeAt(id.length - 1) + id.length * 3, dayKey(t));
+  let p = base;
+  if (h > 0.72) p = base + 1;
+  else if (h < 0.2 && base - 1 > itemInfo(id).sell) p = base - 1;
+  return Math.max(1, p);
+}
+function mathLevel() { return (S && S.math) || 'easy'; }
+function letterItems() { return unlockedItems(); }
+
+// 난이도에 맞춰 편지 내용을 만들어요
+function makeLetter(rng = Math.random) {
+  const level = mathLevel();
+  const items = letterItems();
+  if (!items.length) return null;
+  const cust = CUSTOMERS[Math.floor(rng() * CUSTOMERS.length)] || { id: 'grandma', name: '할머니' };
+  let types = 1;
+  if (level === 'normal') types = Math.min(2, items.length);
+  if (level === 'hard') types = Math.min(items.length, rng() < 0.5 ? 3 : 2);
+  const pool = items.slice();
+  const need = {};
+  const prices = {};
+  for (let i = 0; i < types; i++) {
+    const it = pool.splice(Math.floor(rng() * pool.length), 1)[0];
+    need[it.id] = 1;
+    prices[it.id] = todayPrice(it.id, cust.id);
+  }
+  const ids = Object.keys(need);
+  const maxTotal = level === 'easy' ? 10 : level === 'normal' ? 20 : 100;
+  // 수량 정하기
+  if (level === 'easy') {
+    const cheap = items.filter(it => todayPrice(it.id, cust.id) <= 3);
+    const progress = S ? (S.deliveries || 0) : 0;
+    if (cheap.length >= 2 && rng() < 0.55) {
+      ids.forEach(k => { delete need[k]; delete prices[k]; });
+      ids.length = 0;
+      const cp = cheap.slice();
+      for (let i = 0; i < 2; i++) {
+        const it = cp.splice(Math.floor(rng() * cp.length), 1)[0];
+        need[it.id] = 1 + Math.floor(rng() * 2);
+        prices[it.id] = todayPrice(it.id, cust.id);
+        ids.push(it.id);
+      }
+      while (ids.reduce((a, k) => a + need[k] * prices[k], 0) > 10) {
+        const k = ids.find(k => need[k] > 1);
+        if (!k) break;
+        need[k]--;
+      }
+    } else {
+      let id = ids[0];
+      // 쉬움에서 비싼 물건은 한 가지만 주문해요
+      const p = prices[id];
+      const maxQ = Math.max(1, Math.min(progress >= 3 ? 6 : 4, Math.floor(maxTotal / p)));
+      const minQ = Math.min(2, maxQ);
+      need[id] = minQ + Math.floor(rng() * Math.max(1, maxQ - minQ + 1));
+    }
+  } else {
+    ids.forEach(id => { need[id] = 1 + Math.floor(rng() * (level === 'hard' ? 4 : 3)); });
+  }
+  let guard = 0;
+  const total = () => ids.reduce((a, id) => a + prices[id] * need[id], 0);
+  while (total() > maxTotal && guard++ < 30) {
+    const id = ids[Math.floor(rng() * ids.length)];
+    if (need[id] > 1) need[id]--; else break;
+  }
+  S.mail.seq = (S.mail.seq || 1) + 1;
+  return { id: 'L' + S.mail.seq, customer: cust.id, need, prices, at: now(), state: 'letter' };
+}
+function mailCount() { return S.mail.letters.length + S.mail.accepted.length; }
+function mailCatchUp(t = now()) {
+  if (!S || !S.mail) return;
+  if (!S.mail.nextAt) { S.mail.nextAt = t + 8000; }
+  let guard = 0;
+  let added = false;
+  while (t >= S.mail.nextAt && guard++ < 20) {
+    if (mailCount() < D.LETTER_MAX) {
+      const L = makeLetter();
+      if (L) { S.mail.letters.push(L); added = true; }
+    }
+    S.mail.nextAt += D.LETTER_INTERVAL * 1000;
+  }
+  if (t >= S.mail.nextAt) {
+    const step = D.LETTER_INTERVAL * 1000;
+    S.mail.nextAt += (Math.floor((t - S.mail.nextAt) / step) + 1) * step;
+  }
+  if (added) { Sound.play('chime'); save(); }
+}
+function letterText(L) {
+  return Object.entries(L.need).map(([id, q]) => itemInfo(id).name + ' ' + q + '개').join(', ') + ' 주세요!';
+}
+function speak(text) {
+  try {
+    if (!Sound.on || !window.speechSynthesis) return;
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ko-KR'; u.rate = 0.95;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch (e) {}
+}
+const COUNT_WORDS = ['', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열'];
+function countWord(n) { return COUNT_WORDS[n] || String(n); }
+
+function customerImg(id, kind) {
+  const base = 'assets/customers/customer_' + id;
+  if (kind === 'happy') return IMG[base + '_happy.png'] ? base + '_happy.png' : base + '_portrait.png';
+  return IMG[base + '_portrait.png'] ? base + '_portrait.png' : base + '_happy_s.png';
+}
+function priceTagHtml(id, price) {
+  return '<span class="price-tag"><img alt="" src="assets/ui/ui_coin.png">' + price + '</span>';
+}
+function needsHtml(L, showHave) {
+  return '<div class="letter-needs">' + Object.entries(L.need).map(([id, q]) => {
+    const it = itemInfo(id);
+    const have = Math.min(q, S.inv[id] || 0);
+    return '<div class="need-big"><img class="item" alt="" src="' + it.img + '"><b>×' + q + '</b>' +
+      priceTagHtml(id, L.prices[id]) + (showHave ? '<span>' + have + '/' + q + '</span>' : '') + '</div>';
+  }).join('') + '</div>';
+}
+
+let openLetterId = null;
+function openMailbox() {
+  if (typeof delivery !== 'undefined' && delivery && delivery.phase === 'payment') { openPayment(); return; }
+  Sound.play('pop');
+  const m = $('#modal'); m.hidden = false; m.dataset.kind = 'mail';
+  renderModal();
+}
+function renderMail() {
+  const title = $('#modalTitle'); const body = $('#modalBody');
+  title.textContent = '우편함';
+  if (openLetterId) {
+    const L = S.mail.letters.find(l => l.id === openLetterId);
+    if (L) {
+      body.innerHTML = '<div class="letter letter-anim"><img class="letter-paper" alt="" src="assets/mail/letter_open.png"><div class="letter-from"><img alt="" src="' + customerImg(L.customer) + '"><b>' +
+        ((CUSTOMERS.find(c => c.id === L.customer) || {}).name || '') + '의 편지</b></div>' +
+        needsHtml(L, false) + '<div class="letter-text">' + letterText(L) + '</div>' +
+        '<div class="letter-price-note">오늘 편지의 가격이에요 · 바로 팔기보다 동전을 더 받아요</div>' +
+        '<div class="letter-thanks"><span class="thanks-label">고마워요</span><span><img alt="" src="assets/ui/ui_star.png">별</span><span><i class="heart-icon">♥</i>하트 1</span>' +
+        (thanksWood() ? '<span><img alt="" src="assets/wild/obj_wood_log.png">나무 1</span>' : '') + '</div>' +
+        '<div class="letter-actions"><button type="button" class="card-btn" data-accept="' + L.id + '">좋아요, 준비할게요</button>' +
+        '<button type="button" class="card-btn" data-decline="' + L.id + '">다음에 할게요</button></div></div>';
+      speak(letterText(L));
+      return;
+    }
+    openLetterId = null;
+  }
+  let h = '<div class="mail-list">';
+  if (!S.mail.letters.length && !S.mail.accepted.length) h += '<div class="empty">아직 편지가 없어요.<br>조금만 기다리면 편지가 와요!</div>';
+  S.mail.letters.forEach(L => {
+    h += '<div class="mail-card"><img class="who" alt="" src="' + customerImg(L.customer) + '"><div><img class="letter-icon" alt="" src="assets/mail/envelope.png"> 새 편지</div>' +
+      '<button type="button" class="card-btn" data-openletter="' + L.id + '">편지 열기</button></div>';
+  });
+  S.mail.accepted.forEach(L => {
+    const ready = Object.entries(L.need).every(([id, q]) => (S.inv[id] || 0) >= q);
+    h += '<div class="mail-card ' + (ready ? 'ready' : '') + '"><img class="who" alt="" src="' + customerImg(L.customer) + '">' +
+      Object.entries(L.need).map(([id, q]) => { const have = Math.min(q, S.inv[id] || 0); return '<div class="row ' + (have < q ? 'lack' : '') + '"><img alt="" src="' + itemInfo(id).img + '"><b>' + have + '/' + q + '</b>' + priceTagHtml(id, L.prices[id]) + '</div>'; }).join('') +
+      '<button type="button" class="card-btn" data-ready="' + L.id + '" ' + (ready && !delivery ? '' : 'disabled') + '>' + (ready ? '준비 완료' : '모으는 중') + '</button>' +
+      '<button type="button" class="card-btn" data-decline="' + L.id + '">접어두기</button></div>';
+  });
+  h += '</div>';
+  // 남는 물건은 작게 바로 팔 수 있어요
+  const extra = Object.keys(S.inv).filter(k => S.inv[k] > 0);
+  if (extra.length) h += '<div class="letter-actions"><button type="button" class="subtle-btn" id="quickSell">남는 물건 팔기</button></div>';
+  body.innerHTML = h;
+}
+
+// ---------------------------------------------------------------- 수학 문제
+function makeChoices(answer, rng = Math.random) {
+  const set = new Set([answer]);
+  const deltas = mathLevel() === 'hard' ? [1, -1, 2, -2, 3, -3, 10, -10] : [1, -1, 2, -2, 3, -3];
+  let guard = 0;
+  while (set.size < 3 && guard++ < 40) {
+    const d = deltas[Math.floor(rng() * deltas.length)];
+    const v = answer + d;
+    if (v >= 0 && v !== answer) set.add(v);
+  }
+  const arr = [...set];
+  for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+  return arr;
+}
+// 주문 하나에 수학 문제 하나
+function makeMathProblem(L, rng = Math.random) {
+  const level = mathLevel();
+  const ids = Object.keys(L.need);
+  const totalCount = ids.reduce((a, id) => a + L.need[id], 0);
+  const totalPrice = ids.reduce((a, id) => a + L.need[id] * L.prices[id], 0);
+  let kind;
+  if (ids.length >= 2 && rng() < 0.4) kind = 'sum';
+  else if (rng() < 0.5) kind = 'pack';
+  else kind = 'pay';
+  if (kind === 'sum') return sumProblem(L, rng);
+  if (kind === 'pack') {
+    const id = ids[0];
+    return { kind, id, answer: L.need[id] };
+  }
+  return payProblem(L, rng);
+}
+function sumProblem(L, rng = Math.random) {
+  const ids = Object.keys(L.need);
+  const answer = ids.reduce((a, id) => a + L.need[id], 0);
+  return { kind: 'sum', answer, choices: makeChoices(answer, rng), parts: ids.map(id => L.need[id]) };
+}
+// 한 가지 물건만 주문했을 때: 쉬움은 세어 담기만 하고, 보통부터 작은 계산을 해요.
+function singleCountProblem(L, rng = Math.random) {
+  const id = Object.keys(L.need)[0];
+  const q = L.need[id];
+  const level = mathLevel();
+  let op = '+', n = 1 + Math.floor(rng() * 2);
+  if (level === 'hard') {
+    if (rng() < 0.5) { op = '×'; n = 2; }
+    else if (q >= 2 && rng() < 0.5) { op = '-'; n = 1 + Math.floor(rng() * Math.min(3, q - 1)); }
+    else n = 3 + Math.floor(rng() * 3);
+  } else if (q >= 2 && rng() < 0.5) {
+    op = '-'; n = 1;
+  }
+  const answer = op === '-' ? q - n : op === '×' ? q * n : q + n;
+  return { kind: 'single', id, q, op, n, answer, choices: makeChoices(answer, rng) };
+}
+function singleQuestionText(P) {
+  return P.op === '-' ? P.n + '개를 덜어 내면 몇 개 남을까?' :
+    P.op === '×' ? '똑같은 상자가 두 개면 모두 몇 개일까?' :
+    P.n + '개 더 있으면 몇 개일까?';
+}
+function payProblem(L, rng = Math.random) {
+  const ids = Object.keys(L.need);
+  const totalPrice = ids.reduce((a, id) => a + L.need[id] * L.prices[id], 0);
+  return { kind: 'pay', answer: totalPrice, choices: makeChoices(totalPrice, rng), groups: ids.map(id => ({ id, q: L.need[id], price: L.prices[id] })) };
+}
+// 동전은 계산한 금액만 받아요. 감사 선물은 나무 한 개로, 세 번마다 받아요.
+function thanksWood() { return ((S.deliveries || 0) + 1) % 3 === 0 ? 1 : 0; }
+function customerName(id) { return (CUSTOMERS.find(c => c.id === id) || {}).name || '손님'; }
+
+let delivery = null; // { letter, problem, tries, packed, phase }
+function showDelivery() {
+  const m = $('#modal'); m.hidden = false; m.dataset.kind = 'deliver';
+  renderDelivery();
+}
+function startDelivery(id) {
+  const L = S.mail.accepted.find(l => l.id === id);
+  if (!L || delivery) return;
+  if (!Object.entries(L.need).every(([k, q]) => (S.inv[k] || 0) >= q)) return;
+  const first = Object.keys(L.need)[0];
+  delivery = {
+    letter: L, problem: { kind: 'pack', id: first, answer: L.need[first] },
+    tries: 0, packed: {}, phase: 'pack', packIndex: 0, customer: null,
+    bonus: true, locked: false, msg: ''
+  };
+  showDelivery();
+}
+function dismissModal() {
+  const m = $('#modal');
+  if (delivery && m.dataset.kind === 'deliver') {
+    if (delivery.phase === 'payment') {
+      // 손님은 기다렸다가 우편함이나 편지 버튼으로 다시 볼 수 있어요
+      toast('손님이 기다리고 있어요. 편지 버튼을 눌러 주세요');
+    } else if (delivery.phase === 'pack' || delivery.phase === 'question') {
+      delivery = null;
+      toast('주문을 잠깐 멈췄어요. 다시 준비할 수 있어요');
+    }
+  }
+  closeModal();
+}
+function renderDelivery() {
+  const m = $('#modal'); if (m.hidden || m.dataset.kind !== 'deliver' || !delivery) return;
+  const body = $('#modalBody'); const title = $('#modalTitle');
+  const L = delivery.letter;
+  const P = delivery.problem;
+  if (delivery.phase === 'pack') {
+    title.textContent = '상자에 담기';
+    const id = P.id;
+    const have = S.inv[id] || 0;
+    const packed = delivery.packed[id] || 0;
+    const ids = Object.keys(L.need);
+    // 필요한 개수보다 하나 더 보여 주고, 너무 많이 넣으면 다시 나와요
+    const showCount = Math.min(have, P.answer + 1);
+    let items = '';
+    for (let i = packed; i < showCount; i++) {
+      items += '<button type="button" data-pack="' + id + '" aria-label="' + itemInfo(id).name + ' 담기"><img alt="" draggable="false" src="' + itemInfo(id).img + '"></button>';
+    }
+    let packedHtml = '';
+    ids.forEach(k => {
+      const n = delivery.packed[k] || 0;
+      for (let i = 0; i < n; i++) packedHtml += '<img alt="" src="' + itemInfo(k).img + '"' + (k === id && i === n - 1 ? ' class="just-packed"' : '') + '>';
+    });
+    const steps = ids.length > 1 ? '<div class="pack-steps">' + ids.map((k, i) =>
+      '<span class="' + (i === delivery.packIndex ? 'on' : '') + '"><img alt="" src="' + itemInfo(k).img + '">' + (delivery.packed[k] || 0) + '/' + L.need[k] + '</span>').join('') + '</div>' : '';
+    body.innerHTML = '<div class="letter pack-letter">' +
+      '<div class="letter-from pack-from"><img alt="" src="' + customerImg(L.customer) + '"><div class="letter-text">' + customerName(L.customer) + ': ' + letterText(L) + '</div></div>' +
+      '<div class="pack-instruction">' + itemInfo(id).name + ' <b>' + P.answer + '개</b>를 눌러서 담거나 상자로 끌어요</div>' + steps +
+      '<div class="pack-area"><div class="pack-items">' + items + '</div>' +
+      '<div class="pack-crate' + (Object.keys(L.need).every(k => (delivery.packed[k] || 0) >= L.need[k]) ? ' pack-complete' : '') + '" id="packCrate"><div class="packed-items">' + packedHtml + '</div><img class="crate-img" alt="" src="assets/mail/' + (Object.keys(L.need).every(k => (delivery.packed[k] || 0) >= L.need[k]) ? 'crate_full' : 'crate_empty') + '.png">' +
+      (Object.keys(L.need).every(k => (delivery.packed[k] || 0) >= L.need[k]) ? '' : '<img class="crate-img crate-front" alt="" src="assets/mail/crate_front.png">') +
+      '</div></div>' +
+      '<div class="pack-counter"><div class="pack-count" id="packCount">' + (packed ? countWord(packed) + '!' : '0') + '</div><div class="pack-fraction">' + packed + ' / ' + P.answer + '</div></div>' +
+      '<div class="math-msg" id="packMsg">' + (delivery.msg || '') + '</div></div>';
+    return;
+  }
+  if (delivery.phase === 'question' || delivery.phase === 'payment') {
+    const hard = mathLevel() === 'hard';
+    let q = '', visual = '';
+    if (P.kind === 'sum') {
+      title.textContent = '모두 몇 개일까?';
+      q = P.parts.join(' + ') + ' = ' + (delivery.reveal ? P.answer : '?');
+      let n = 0;
+      visual = '<div class="sum-visual">' + Object.entries(L.need).map(([id, qty]) =>
+        '<div class="sum-group">' + Array.from({ length: qty }, () => {
+          n++;
+          return '<span class="count-item" style="--n:' + n + '"><img alt="" src="' + itemInfo(id).img + '"><b>' + n + '</b></span>';
+        }).join('') + '</div>').join('<b class="plus">+</b>') + '</div>';
+    } else if (P.kind === 'single') {
+      title.textContent = singleQuestionText(P);
+      q = '<span class="pay-part"><img alt="" src="' + itemInfo(P.id).img + '"></span>' +
+        '<span>' + P.q + ' ' + P.op + ' ' + P.n + ' = ' + (delivery.reveal ? P.answer : '?') + '</span>';
+      const item = (extra = '') => '<span class="count-item ' + extra + '" style="--n:1"><img alt="" src="' + itemInfo(P.id).img + '"><b></b></span>';
+      let first = '', second = '';
+      for (let i = 0; i < P.q; i++) first += item(P.op === '-' && i >= P.q - P.n ? 'taken-away' : '');
+      if (P.op !== '-') for (let i = 0; i < (P.op === '×' ? P.q : P.n); i++) second += item();
+      visual = '<div class="sum-visual"><div class="sum-group single-group">' + first + '</div>' +
+        (second ? '<b class="plus">+</b><div class="sum-group single-group">' + second + '</div>' : '') + '</div>';
+    } else if (P.kind === 'change') {
+      title.textContent = '거스름돈은 얼마일까?';
+      q = '<span class="big-coin">' + P.pay + '</span> 동전을 받았어요. 물건값은 ' + P.total + '코인!';
+      visual = coinGroupsHtml(L);
+    } else {
+      title.textContent = '얼마 받으면 될까?';
+      q = P.groups.map(g => '<span class="pay-part"><img alt="" src="' + itemInfo(g.id).img + '">' + g.price + '코인 × ' + g.q + '개</span>').join('<span class="plus">+</span>');
+      visual = coinGroupsHtml(L);
+    }
+    let answers;
+    if (hard && P.kind !== 'sum' && P.kind !== 'single') {
+      answers = '<div class="num-show" id="numShow">' + (delivery.typed || (delivery.reveal ? P.answer : '')) + '</div><div class="numpad">' +
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(n => '<button type="button" data-digit="' + n + '">' + n + '</button>').join('') +
+        '<button type="button" data-digit="del">←</button><button type="button" data-digit="ok">확인</button></div>';
+    } else {
+      answers = '<div class="answers">' + P.choices.map(c => '<button type="button" data-answer="' + c + '" class="' + (delivery.reveal && c === P.answer ? 'correct' : '') + '">' + c + '</button>').join('') + '</div>';
+    }
+    const showVisual = (P.kind !== 'sum' && !(P.kind === 'single' && hard)) || delivery.hint || delivery.reveal || mathLevel() === 'easy';
+    body.innerHTML = '<div class="letter math-letter ' + (delivery.reveal ? 'revealing' : '') + '">' +
+      '<div class="letter-from math-customer"><img alt="" src="' + customerImg(L.customer, delivery.phase === 'payment' ? 'happy' : 'portrait') + '"><b>' +
+      (delivery.phase === 'payment' ? customerName(L.customer) + '에게 오늘의 가격을 알려 줘요' : customerName(L.customer) + '에게 줄 상자') + '</b></div>' +
+      '<div class="math-q">' + q + '</div>' +
+      '<div class="math-visual-wrap">' + (showVisual ? visual : '<button type="button" class="subtle-btn" data-hint="1">힌트 보기</button>') + '</div>' +
+      answers +
+      '<div class="math-msg" id="mathMsg">' + (delivery.msg || '') + '</div></div>';
+  }
+}
+function coinGroupsHtml(L) {
+  let n = 0;
+  return '<div class="math-visual">' + Object.entries(L.need).map(([id, q]) => {
+    let groups = '';
+    for (let i = 0; i < q; i++) {
+      groups += '<span class="coin-unit"><span class="coins">' +
+        Array.from({ length: L.prices[id] }, () => '<img alt="" class="count-coin" style="--n:' + (++n) + '" src="assets/ui/ui_coin.png">').join('') + '</span></span>';
+    }
+    return '<div class="coin-row"><div class="coin-label"><img alt="" src="' + itemInfo(id).img + '"><b>' + itemInfo(id).name + ' ' + q + '개</b><span class="price-tag"><img alt="" src="assets/ui/ui_coin.png">' + L.prices[id] + '</span></div><div class="coin-units">' + groups + '</div></div>';
+  }).join('') + '</div>';
+}
+function continueAfterQuestion(d) {
+  if (delivery !== d) return;
+  d.tries = 0; d.hint = false; d.reveal = false; d.msg = ''; d.typed = ''; d.locked = false;
+  if (d.phase === 'question') beginCustomerVisit();
+  else if (d.phase === 'payment') {
+    closeModal();
+    finishDeliveryPay();
+  }
+}
+function answerMath(v) {
+  if (!delivery || delivery.locked || (delivery.phase !== 'question' && delivery.phase !== 'payment')) return;
+  const d = delivery;
+  if (v === d.problem.answer) {
+    Sound.play('fanfare'); confettiBurst(50);
+    d.locked = true; d.reveal = true;
+    d.msg = '정답이에요! 잘했어요 ★';
+    document.querySelectorAll('#modalBody [data-answer]').forEach(b => { if (+b.dataset.answer === v) b.classList.add('correct'); });
+    const msg = $('#mathMsg'); if (msg) msg.textContent = d.msg;
+    setTimeout(() => continueAfterQuestion(d), 650);
+  } else {
+    d.tries++;
+    Sound.play('nope2');
+    d.hint = true; d.typed = '';
+    if (d.tries >= 2) {
+      d.msg = '같이 세어 봐요. 답은 ' + d.problem.answer + '이에요!';
+      d.bonus = false;
+      d.locked = true; d.reveal = true;
+      speak('답은 ' + d.problem.answer + '이에요');
+      const countStep = Math.min(150, 1400 / Math.max(1, d.problem.answer));
+      for (let i = 0; i < Math.min(d.problem.answer, 12); i++) setTimeout(() => { if (delivery === d) Sound.play('pop'); }, i * countStep);
+      setTimeout(() => continueAfterQuestion(d), 2400);
+    } else {
+      d.msg = '다시 해볼까?';
+      speak('다시 해볼까?');
+    }
+    renderDelivery();
+  }
+}
+function afterPacking(d) {
+  if (delivery !== d || d.phase !== 'pack') return;
+  const L = d.letter;
+  d.msg = ''; d.locked = false;
+  if (Object.keys(L.need).length >= 2) {
+    d.phase = 'question'; d.problem = sumProblem(L);
+    showDelivery();
+    speak('모두 몇 개일까?');
+  } else if (mathLevel() !== 'easy') {
+    d.phase = 'question'; d.problem = singleCountProblem(L);
+    showDelivery();
+    speak(singleQuestionText(d.problem));
+  } else beginCustomerVisit();
+}
+function packOne(id) {
+  if (!delivery || delivery.phase !== 'pack') return;
+  const d = delivery;
+  const P = d.problem;
+  if (id !== P.id) return;
+  const packed = d.packed[id] || 0;
+  if (packed >= P.answer) {
+    d.msg = '충분히 담았어요! 이 ' + itemInfo(id).name + '은 바구니로 돌아가요';
+    // 받침에 따른 조사
+    d.msg = '충분히 담았어요! 하나만 바구니로 돌아갈게요';
+    Sound.play('plop');
+    renderDelivery();
+    const c = $('#packCrate');
+    if (c) {
+      c.classList.add('hop');
+      const extra = document.createElement('img');
+      extra.src = itemInfo(id).img; extra.alt = ''; extra.className = 'pack-reject';
+      c.appendChild(extra);
+      setTimeout(() => extra.remove(), 800);
+    }
+    schedulePackAdvance(d, 1100);
+    return;
+  }
+  if ((S.inv[id] || 0) <= packed) return;
+  d.packed[id] = packed + 1;
+  d.msg = '';
+  Sound.play('pop');
+  speak(countWord(packed + 1));
+  const done = d.packed[id] >= P.answer;
+  if (done) d.locked = true;
+  renderDelivery();
+  if (done) schedulePackAdvance(d, 950);
+}
+function schedulePackAdvance(d, delay) {
+  clearTimeout(d.packTimer);
+  d.packTimer = setTimeout(() => {
+    if (delivery !== d || d.phase !== 'pack') return;
+    const ids = Object.keys(d.letter.need);
+    if (d.packIndex + 1 < ids.length) {
+      d.packIndex++;
+      const id = ids[d.packIndex];
+      d.problem = { kind: 'pack', id, answer: d.letter.need[id] };
+      d.locked = false; d.msg = '';
+      renderDelivery();
+    } else afterPacking(d);
+  }, delay);
+}
+
+// 상자로 끌어다 담기
+let packDrag = null;
+let suppressPackClick = false;
+function bindPackDrag() {
+  const body = $('#modalBody');
+  body.addEventListener('pointerdown', ev => {
+    const b = ev.target.closest('[data-pack]');
+    if (!b || !delivery || delivery.phase !== 'pack') return;
+    packDrag = { id: b.dataset.pack, x: ev.clientX, y: ev.clientY, ghost: null, pointer: ev.pointerId };
+  });
+  window.addEventListener('pointermove', ev => {
+    if (!packDrag || ev.pointerId !== packDrag.pointer) return;
+    if (!packDrag.ghost && Math.hypot(ev.clientX - packDrag.x, ev.clientY - packDrag.y) > 10) {
+      const g = document.createElement('img');
+      g.src = itemInfo(packDrag.id).img; g.alt = ''; g.className = 'pack-ghost';
+      document.body.appendChild(g); packDrag.ghost = g;
+    }
+    if (packDrag.ghost) {
+      packDrag.ghost.style.left = ev.clientX + 'px';
+      packDrag.ghost.style.top = ev.clientY + 'px';
+      const c = $('#packCrate');
+      if (c) {
+        const r = c.getBoundingClientRect();
+        c.classList.toggle('drop-hover', ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom);
+      }
+    }
+  });
+  const end = ev => {
+    if (!packDrag || ev.pointerId !== packDrag.pointer) return;
+    const dr = packDrag; packDrag = null;
+    if (!dr.ghost) return;
+    dr.ghost.remove();
+    suppressPackClick = true;
+    setTimeout(() => { suppressPackClick = false; }, 350);
+    const c = $('#packCrate');
+    if (c) {
+      c.classList.remove('drop-hover');
+      const r = c.getBoundingClientRect();
+      if (ev.type === 'pointerup' && ev.clientX >= r.left - 12 && ev.clientX <= r.right + 12 && ev.clientY >= r.top - 12 && ev.clientY <= r.bottom + 12) packOne(dr.id);
+    }
+  };
+  window.addEventListener('pointerup', end);
+  window.addEventListener('pointercancel', end);
+  body.addEventListener('click', ev => {
+    if (suppressPackClick && ev.target.closest('[data-pack]')) { ev.stopImmediatePropagation(); ev.preventDefault(); }
+  }, true);
+}
+
+// 손님이 걸어와서 상자를 가져가요
+const visitors = [];
+function customerWalkable(x, y) {
+  // 손님은 길과 마당을 걸어요. 울타리 안, 건물, 물은 피해요.
+  if (insidePen(x, y)) return false;
+  return farmerWalkable(x, y) || isPathTile(x, y);
+}
+function beginCustomerVisit() {
+  if (!delivery || delivery.phase === 'visit') return;
+  delivery.phase = 'loading';
+  closeModal();
+  const d = delivery;
+  const L = delivery.letter;
+  const pk = pickupTile();
+  const pc = tileCenter(pk[0], pk[1]);
+  let i = 0;
+  Object.entries(L.need).forEach(([id, q]) => {
+    for (let j = 0; j < q; j++) {
+      const src = itemInfo(id).img;
+      if (IMG[src]) flies.push({ img: src, x0: pc.x - 28 + (i % 4) * 8, y0: pc.y + 18, x1: pc.x, y1: pc.y - 25, age: -i * 0.035, dur: 0.65 });
+      i++;
+    }
+  });
+  Sound.play('chime');
+  setTimeout(() => {
+    if (delivery !== d) return;
+    d.phase = 'visit';
+    const path = customerRoute().map(p => p.slice());
+    const start = path[0];
+    const v = { customer: L.customer, path, pi: 0, x: start[0], y: start[1], dir: 'south', state: 'in', t: 0, moving: false, ph: 0, carrying: false };
+    d.customer = v;
+    visitors.push(v);
+  }, 650);
+}
+function openPayment() {
+  if (!delivery || !delivery.customer) return;
+  if (delivery.phase === 'visit') {
+    delivery.phase = 'payment';
+    delivery.problem = payProblem(delivery.letter);
+    delivery.tries = 0; delivery.hint = false; delivery.reveal = false; delivery.msg = ''; delivery.typed = ''; delivery.locked = false;
+  }
+  showDelivery();
+  speak(delivery.problem.kind === 'change' ? '거스름돈은 얼마일까?' : '얼마 받으면 될까?');
+}
+function updateVisitors(dt) {
+  visitors.forEach(v => {
+    if (v.state === 'happy') {
+      v.t += dt;
+      if (v.t > 0.9) {
+        v.state = 'waiting'; v.dir = 'south';
+        const otherOpen = !$('#modal').hidden;
+        if (!otherOpen && $('#celebrate').hidden && $('#parentSet').hidden && $('#start').hidden) openPayment();
+        else v.pendingPayment = true;
+      }
+      return;
+    }
+    if (v.state === 'waiting') {
+      v.t += dt;
+      if (v.pendingPayment && $('#modal').hidden && $('#celebrate').hidden && $('#parentSet').hidden && $('#start').hidden) {
+        v.pendingPayment = false; openPayment();
+      }
+      return;
+    }
+    if (v.state === 'thanks') {
+      v.t += dt;
+      if (v.t > 1.8) { v.state = 'out'; v.path = v.path.slice().reverse(); v.pi = 0; }
+      return;
+    }
+    if (v.pi >= v.path.length) {
+      v.moving = false;
+      if (v.state === 'in') {
+        v.state = 'happy'; v.t = 0; v.carrying = true; v.dir = 'south';
+        const pk = pickupTile();
+        burst(v.x, v.y, 'heart', 6);
+        burst(pk[0], pk[1], 'sparkle', 6);
+        Sound.play('heart');
+      } else if (v.state === 'out') {
+        v.state = 'gone';
+      }
+      return;
+    }
+    const [tx, ty] = v.path[v.pi];
+    const dx = tx - v.x, dy = ty - v.y, d = Math.hypot(dx, dy);
+    if (d < 0.08) { v.pi++; return; }
+    const step = 2.6 * dt;
+    v.x += dx / d * Math.min(step, d);
+    v.y += dy / d * Math.min(step, d);
+    v.moving = true; v.ph += dt * 8;
+    const hx = dx - dy, vy = dx + dy;
+    v.dir = Math.abs(hx) > Math.abs(vy) ? (hx > 0 ? 'east' : 'west') : (vy > 0 ? 'south' : 'north');
+  });
+  for (let i = visitors.length - 1; i >= 0; i--) if (visitors[i].state === 'gone') visitors.splice(i, 1);
+}
+let coinRoll = null;
+function rollCoins(from, to) {
+  coinRoll = { from, to, start: performance.now() };
+  coinDisplayRolling = coinRoll;
+  if (coinRoll.timer) clearInterval(coinRoll.timer);
+  const r = coinRoll;
+  r.timer = setInterval(() => {
+    const k = Math.min(1, (performance.now() - r.start) / 800);
+    if (!S || coinRoll !== r || S.coins !== to) { clearInterval(r.timer); if (coinRoll === r) { coinRoll = null; coinDisplayRolling = null; } refreshHud(); return; }
+    $('#coinNum').textContent = Math.round(from + (to - from) * k);
+    if (k >= 1) { clearInterval(r.timer); coinRoll = null; coinDisplayRolling = null; }
+  }, 40);
+}
+let rewardTimer = null;
+function flyPaymentBadge(c, total) {
+  const layer = $('#fxLayer'), target = $('#coinNum');
+  if (!layer || !target) return;
+  const lr = layer.getBoundingClientRect(), tr = target.getBoundingClientRect();
+  const badge = document.createElement('div');
+  badge.className = 'payment-fly';
+  badge.innerHTML = '<img alt="" src="assets/ui/ui_coin.png"><b>+' + total + '</b>';
+  const x0 = sx(c.x), y0 = sy(c.y - 12);
+  badge.style.left = x0 + 'px'; badge.style.top = y0 + 'px';
+  layer.appendChild(badge);
+  const x1 = tr.left + tr.width / 2 - lr.left, y1 = tr.top + tr.height / 2 - lr.top;
+  if (badge.animate) {
+    const anim = badge.animate([
+      { transform: 'translate(-50%, -50%) scale(.7)', opacity: 0, offset: 0 },
+      { transform: 'translate(-50%, -80%) scale(1.12)', opacity: 1, offset: .18 },
+      { transform: 'translate(-50%, -80%) scale(1)', opacity: 1, offset: .4 },
+      { transform: 'translate(calc(-50% + ' + (x1 - x0) + 'px), calc(-50% + ' + (y1 - y0) + 'px)) scale(.65)', opacity: .9, offset: .9 },
+      { transform: 'translate(calc(-50% + ' + (x1 - x0) + 'px), calc(-50% + ' + (y1 - y0) + 'px)) scale(.5)', opacity: 0, offset: 1 }
+    ], { duration: 1500, easing: 'ease-in-out', fill: 'forwards' });
+    anim.onfinish = () => badge.remove();
+  }
+  setTimeout(() => badge.remove(), 1700);
+}
+function showReward(total, stars, wood) {
+  let el = $('#deliveryReward');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'deliveryReward'; el.setAttribute('role', 'status');
+    $('#stage').appendChild(el);
+  }
+  el.innerHTML = '<div class="reward-coins"><img alt="" src="assets/ui/ui_coin.png"><b>동전 +' + total + '</b></div>' +
+    '<div class="reward-thanks"><small>고마워요</small><span><img alt="" src="assets/ui/ui_star.png">별 +' + stars + '</span>' +
+    '<span><i class="heart-icon">♥</i>하트 +1</span>' +
+    (wood ? '<span><img alt="" src="assets/wild/obj_wood_log.png">나무 +' + wood + '</span>' : '') + '</div>';
+  el.hidden = false;
+  clearTimeout(rewardTimer);
+  rewardTimer = setTimeout(() => { el.hidden = true; }, 3800);
+}
+function finishDeliveryPay() {
+  if (!delivery) return;
+  const L = delivery.letter;
+  const total = Object.keys(L.need).reduce((a, id) => a + L.need[id] * L.prices[id], 0);
+  const stars = 1 + (delivery.bonus ? 1 : 0);
+  const wood = thanksWood();
+  Object.entries(L.need).forEach(([id, q]) => { S.inv[id] = Math.max(0, (S.inv[id] || 0) - q); });
+  const before = S.coins;
+  S.coins += total;
+  S.stars += stars;
+  S.hearts = (S.hearts || 0) + 1;
+  S.wood = (S.wood || 0) + wood;
+  S.deliveries = (S.deliveries || 0) + 1;
+  S.mail.accepted = S.mail.accepted.filter(l => l.id !== L.id);
+  // 빈 우편함에 새 편지가 너무 늦게 오지 않게
+  if (mailCount() === 0 && S.mail.nextAt > now() + 20000) S.mail.nextAt = now() + 20000;
+  const pk = pickupTile();
+  const v = delivery.customer;
+  if (v) { v.state = 'thanks'; v.t = 0; v.dir = 'south'; v.carrying = true; }
+  burst(v ? v.x : pk[0], v ? v.y : pk[1], 'heart', 8);
+  confettiBurst(40);
+  Sound.play('chaching');
+  const c = v ? tileCenter(v.x, v.y) : tileCenter(pk[0], pk[1]);
+  const coinCount = Math.min(20, Math.max(1, total));
+  for (let i = 0; i < coinCount; i++) {
+    flyDom('assets/ui/ui_coin.png', c.x + (i % 5 - 2) * 3, c.y - 20 + Math.floor(i / 5) * 2, '#coinNum', i * Math.min(80, 800 / coinCount));
+  }
+  flyPaymentBadge(c, total);
+  flyDom('assets/ui/ui_star.png', c.x - 10, c.y - 35, '#starNum', 250);
+  speak('고마워요!');
+  farmerReact('jump');
+  delivery = null;
+  save(); refreshHud(); rollCoins(before, S.coins); showReward(total, stars, wood); checkUnlocks();
+}
+function drawSpeech(x, y, text) {
+  const s = view.scale;
+  ctx.save();
+  const fs = Math.max(13, Math.round(10 * s));
+  ctx.font = fs + 'px Jua, sans-serif';
+  const w = ctx.measureText(text).width + 16, h = fs + 10;
+  const X = Math.round(sx(x) - w / 2), Y = Math.round(sy(y) - h);
+  ctx.fillStyle = '#fffaf0'; ctx.strokeStyle = '#5e3b1e'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(X, Y, w, h, 8); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#4a3222'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(text, X + w / 2, Y + h / 2 + 1);
+  ctx.restore();
+}
+function drawVisitors() {
+  visitors.forEach(v => {
+    const c = tileCenter(v.x, v.y);
+    const happy = v.state === 'happy' || v.state === 'thanks';
+    const sheet = IMG['assets/customers/customer_' + v.customer + '_walk_' + v.dir + '.png'];
+    const idle = IMG['assets/customers/customer_' + v.customer + '/' + v.dir + '.png'];
+    const still = idle || IMG[customerImg(v.customer, 'portrait')];
+    const happySheet = IMG['assets/customers/customer_' + v.customer + '_happy_s.png'];
+    let img = still, frame = null;
+    if (!happy && v.moving && sheet) {
+      const fw = sheet.height;
+      const fr = Math.floor(v.ph) % Math.max(1, Math.round(sheet.width / fw));
+      img = sheet; frame = { x: fr * fw, y: 0, w: fw, h: sheet.height };
+    } else if (happy && happySheet) {
+      const fw = happySheet.height;
+      const n = Math.max(1, Math.round(happySheet.width / fw));
+      const fr = Math.floor(v.t * 8) % n;
+      img = happySheet; frame = { x: fr * fw, y: 0, w: fw, h: sheetHeight(happySheet) };
+    }
+    if (!img) return;
+    drawGroundShadow(c.x, c.y + TH / 2, 18, view.scale, 0.28);
+    const hop = happy ? Math.abs(Math.sin(v.t * 8)) * 4 : 0;
+    drawAnchored(img, c.x, c.y + TH / 2 - hop, 1, frame);
+    const crate = IMG['assets/mail/crate_full.png'];
+    if (v.carrying && crate) {
+      const s = view.scale;
+      // 상자를 몸의 앞쪽, 두 손 높이에 들고 있어요.
+      const small = v.customer === 'girl' || v.customer === 'boy';
+      const side = v.dir === 'west' ? -5 : v.dir === 'east' ? 5 : 0;
+      const cw = small ? 17 : 19;
+      const ch = Math.round(cw * crate.height / crate.width);
+      const bob = v.moving ? Math.round(Math.sin(v.ph * Math.PI / 2)) * 0.5 : 0;
+      const bottom = c.y + TH / 2 - (small ? 9 : 11) - hop + bob;
+      const X = c.x + side;
+      ctx.drawImage(crate, Math.round(sx(X - cw / 2)), Math.round(sy(bottom - ch)), Math.round(cw * s), Math.round(ch * s));
+      // 상자 양옆을 잡은 손
+      ctx.fillStyle = '#8c5135';
+      const hy = bottom - ch / 2;
+      [-cw / 2, cw / 2 - 2].forEach(dx => {
+        ctx.fillRect(Math.round(sx(X + dx)), Math.round(sy(hy - 1)), Math.round(3 * s), Math.round(4 * s));
+      });
+      ctx.fillStyle = '#f8cda4';
+      [-cw / 2, cw / 2 - 2].forEach(dx => {
+        ctx.fillRect(Math.round(sx(X + dx)), Math.round(sy(hy - 1)), Math.round(2 * s), Math.round(3 * s));
+      });
+    }
+    if (v.state === 'thanks') drawSpeech(c.x, c.y - 48 - hop, '고마워요!');
+    else if (v.state === 'happy') drawSpeech(c.x, c.y - 48 - hop, '와아!');
+  });
+}
+function sheetHeight(img) { return img.height; }
+
+function drawMailbox() {
+  const mb0 = mailboxTile();
+  const pm = movePreview('mailbox', 'mailbox');
+  const mb = [mb0[0] + pm.dx, mb0[1] + pm.dy];
+  const flag = S.mail && S.mail.letters.length > 0;
+  const img = IMG[flag ? 'assets/mail/mailbox_flag.png' : 'assets/mail/mailbox_closed.png'];
+  const c = tileCenter(mb[0], mb[1]);
+  c.y -= pm.lift;
+  if (img) {
+    drawGroundShadow(c.x, c.y + TH / 2, 14, view.scale, 0.25);
+    drawAnchored(img, c.x, c.y + TH / 2, 1);
+  }
+  if (flag) {
+    const bob = Math.sin(performance.now() / 220) * 3;
+    const env = IMG['assets/mail/envelope.png'];
+    if (env) ctx.drawImage(env, Math.round(sx(c.x) - 10 * view.scale), Math.round(sy(c.y - 34 + bob) ), 20 * view.scale, 20 * view.scale);
+  }
+  const pk0 = pickupTile();
+  const ppv = movePreview('pickup', 'pickup');
+  const pk = [pk0[0] + ppv.dx, pk0[1] + ppv.dy];
+  const pc = tileCenter(pk[0], pk[1]);
+  pc.y -= ppv.lift;
+  const table = IMG['assets/mail/pickup_table.png'];
+  // 새 수령대 그림에는 상자가 함께 들어 있어요
+  if (table) {
+    drawGroundShadow(pc.x, pc.y + TH / 2, 20, view.scale, 0.22);
+    drawAnchored(table, pc.x, pc.y + TH / 2, 1);
+  }
+  if (delivery && (delivery.phase === 'visit') && delivery.customer && !delivery.customer.carrying) {
+    const ids = Object.keys(delivery.letter.need);
+    ids.forEach((id, i) => {
+      const im = IMG[itemInfo(id).img];
+      if (im) {
+        const s = view.scale, w = 12 * s;
+        ctx.drawImage(im, Math.round(sx(pc.x + (i - (ids.length - 1) / 2) * 10) - w / 2), Math.round(sy(pc.y - 40 + Math.sin(performance.now() / 180 + i) * 1.5)), Math.round(w), Math.round(w));
+      }
+    });
+  }
+}
+
+
+let progressRing = null; // { pi, until }
+function showProgressRing(pi) { progressRing = { pi, until: performance.now() + 2600 }; }
+function drawWorldOverlays(t) {
+  const s = view.scale;
+  // 목마른 작물: 작은 물방울
+  D.plots.forEach((pp, i) => {
+    const p = S.plots[i];
+    if (!p || !p.crop || !plotOwned(i) || plotStage(p) === 3 || !plotThirsty(p)) return;
+    const c = tileCenter(pp[0], pp[1]);
+    const bob = Math.sin(t / 260 + i) * 1.5;
+    const x = Math.round(sx(c.x + 10)), y = Math.round(sy(c.y - 20 + bob));
+    ctx.fillStyle = '#5ab4ee';
+    ctx.beginPath(); ctx.arc(x, y, 3.2 * s, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#dff4ff'; ctx.fillRect(x - Math.round(s), y - Math.round(s), Math.max(1, Math.round(s)), Math.max(1, Math.round(s)));
+  });
+  if (progressRing && performance.now() < progressRing.until) {
+    const pp = D.plots[progressRing.pi];
+    const p = S.plots[progressRing.pi];
+    if (pp && p && p.crop) {
+      const c = tileCenter(pp[0], pp[1]);
+      const g = plotProgress(p);
+      const cx = sx(c.x), cy = sy(c.y - 26);
+      const R = 11 * s;
+      ctx.lineWidth = 3.5 * s;
+      ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = g >= 1 ? '#ffb52e' : '#5fbf4a';
+      ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * g); ctx.stroke();
+      const left = Math.max(0, Math.ceil((1 - g) * CROP[p.crop].grow));
+      ctx.fillStyle = '#5a3418';
+      ctx.font = Math.round(8 * s) + 'px Jua, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(g >= 1 ? '다 자람' : (left >= 60 ? Math.ceil(left / 60) + '분' : left + '초'), cx, cy);
+      ctx.textBaseline = 'alphabetic';
+    }
+  } else progressRing = null;
+  // 울타리 넓히기 +
+  if (penLevel() < D.PEN_MAX_STEPS) {
+    const [x, y] = penPlusTile();
+    const c = tileCenter(x, y);
+    const cost = penExpandCost();
+    const afford = S.coins >= cost.coins && (S.wood || 0) >= cost.wood && penExpandCheck().ok;
+    const bob = Math.sin(t / 300) * 2;
+    const cx = sx(c.x), cy = sy(c.y) + bob;
+    ctx.fillStyle = afford ? '#7ed957' : '#f3e6c8';
+    ctx.strokeStyle = '#5e3b1e'; ctx.lineWidth = Math.max(1, s);
+    ctx.beginPath(); ctx.arc(cx, cy, 10 * s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#3f6b2a';
+    ctx.fillRect(cx - 6 * s, cy - 1.5 * s, 12 * s, 3 * s);
+    ctx.fillRect(cx - 1.5 * s, cy - 6 * s, 3 * s, 12 * s);
+  }
+  shakeTiles.forEach((t0, k) => {
+    const age = (performance.now() - t0) / 400;
+    if (age > 1) { shakeTiles.delete(k); return; }
+    const [x, y] = k.split(',').map(Number);
+    const c = tileCenter(x, y);
+    const dx = Math.sin(age * 30) * 3 * (1 - age);
+    ctx.strokeStyle = '#e0503a'; ctx.lineWidth = 2 * s;
+    ctx.beginPath();
+    ctx.moveTo(sx(c.x - TW / 2) + dx, sy(c.y)); ctx.lineTo(sx(c.x) + dx, sy(c.y - TH / 2));
+    ctx.lineTo(sx(c.x + TW / 2) + dx, sy(c.y)); ctx.lineTo(sx(c.x) + dx, sy(c.y + TH / 2));
+    ctx.closePath(); ctx.stroke();
+  });
+  drawMoveOverlay();
+  drawLongPressRing();
+}
+
+
+// ---------------------------------------------------------------- 꾹 누르기 (약 0.6초)
+let longPress = null;
+const LONG_MS = 600;
+function cancelLongPress() {
+  if (!longPress) return;
+  clearTimeout(longPress.timer);
+  longPress = null;
+}
+function armLongPress(ev) {
+  cancelLongPress();
+  if (!S) return;
+  const r = canvas.getBoundingClientRect();
+  const px = ev.clientX - r.left, py = ev.clientY - r.top;
+  const t = screenToTile(px, py);
+  let obj = movableAt(t.x, t.y);
+  if (!obj) obj = movableAt(t.x, t.y - 1);
+  if (!obj) return;
+  const lp = { x: ev.clientX, y: ev.clientY, px, py, t0: performance.now(), obj, pointer: ev.pointerId, timer: 0 };
+  lp.timer = setTimeout(() => {
+    if (longPress !== lp) return;
+    longPress = null;
+    startMove(obj);
+    moveState.pointer = lp.pointer;
+    moveState.grabDX = 0; moveState.grabDY = 0;
+  }, LONG_MS);
+  longPress = lp;
+}
+function drawLongPressRing() {
+  if (!longPress) return;
+  const k = Math.min(1, (performance.now() - longPress.t0) / LONG_MS);
+  const x = longPress.px, y = longPress.py - 26;
+  ctx.save();
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = 'rgba(255,255,255,0.7)';
+  ctx.beginPath(); ctx.arc(x, y, 14, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = '#ffb52e';
+  ctx.beginPath(); ctx.arc(x, y, 14, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k); ctx.stroke();
+  ctx.restore();
+}
+function dragMoveTo(ev) {
+  const r = canvas.getBoundingClientRect();
+  const t = screenToTile(ev.clientX - r.left, ev.clientY - r.top);
+  if (t.x === moveState.x && t.y === moveState.y) return;
+  moveState.x = t.x; moveState.y = t.y;
+  moveState.valid = placementValid(moveState.kind, moveState.id, t.x, t.y);
+}
+
+
+function movePreview(kind, id) {
+  if (!moveState.active && moveReturn) {
+    const r = moveReturn;
+    const k = Math.min(1, (performance.now() - r.start) / r.duration);
+    if (k >= 1) {
+      moveReturn = null;
+      burst(r.ox, r.oy, 'dust', 5);
+      squashAt('move:' + r.id);
+      return { dx: 0, dy: 0, lift: 0 };
+    }
+    if (r.kind === kind && r.id === id) {
+      const e = k * k * (3 - 2 * k);
+      const arc = (Math.abs(r.dx) + Math.abs(r.dy)) > 0 ? Math.sin(k * Math.PI) * 12 : 0;
+      return { dx: r.dx * (1 - e), dy: r.dy * (1 - e), lift: r.lift * (1 - e) + arc };
+    }
+    return { dx: 0, dy: 0, lift: 0 };
+  }
+  if (!moveState.active || moveState.kind !== kind || moveState.id !== id) return { dx: 0, dy: 0, lift: 0 };
+  const bob = 6 + Math.sin(performance.now() / 160) * 1.5;
+  return { dx: moveState.x - moveState.ox, dy: moveState.y - moveState.oy, lift: bob };
+}
+
+
+// 잔디 칸이 꾸민 땅(돌길·흙길·모래·물)과 맞닿으면 가장자리를 부드럽게 이어요
+const TRANSITION_OF = { stone: 'stone_path', dirt: 'dirt_path', sand: 'sand', pwater: 'shallow_water' };
+function terrainKind(x, y) {
+  const g = groundName(x, y);
+  if (g === 'dirt' || g === 'stone' || g === 'sand' || g === 'pwater') return g;
+  return null;
+}
+function grassTransition(x, y) {
+  // 모서리 기준: 위(x-1,y-1), 오른쪽(x+1,y-1), 아래(x+1,y+1), 왼쪽(x-1,y+1)
+  // 그림의 비트 순서: 위 꼭짓점, 오른쪽 꼭짓점, 왼쪽 꼭짓점, 아래 꼭짓점 (아래/왼쪽 비트가 서로 바뀌어 있음)
+  const corners = [
+    [[-1, 0], [0, -1], [-1, -1]],
+    [[1, 0], [0, -1], [1, -1]],
+    [[-1, 0], [0, 1], [-1, 1]],
+    [[1, 0], [0, 1], [1, 1]],
+  ];
+  const votes = {};
+  const bits = [0, 0, 0, 0];
+  corners.forEach((list, ci) => {
+    const near = list.map(([dx, dy]) => terrainKind(x + dx, y + dy));
+    const diag = near[2];
+    const edgeA = near[0], edgeB = near[1];
+    let kind = null;
+    if (edgeA && edgeA === edgeB) kind = edgeA;
+    else if (diag && (edgeA === diag || edgeB === diag)) kind = diag;
+    else if (edgeA && !edgeB && !diag) kind = edgeA;
+    else if (edgeB && !edgeA && !diag) kind = edgeB;
+    else if (diag && !edgeA && !edgeB) kind = null; // 대각선만 닿으면 모서리만 살짝
+    if (diag && !kind) kind = diag;
+    if (kind) { bits[ci] = 1; votes[kind] = (votes[kind] || 0) + 1; }
+  });
+  const kinds = Object.keys(votes);
+  if (!kinds.length) return null;
+  kinds.sort((a, b) => votes[b] - votes[a]);
+  const set = TRANSITION_OF[kinds[0]];
+  // 비트가 1이면 그 모서리가 꾸민 땅 쪽이에요. 1번은 네 모서리 모두 땅, 16번은 모두 잔디
+  const grassBits = bits.map(b => b ? 0 : 1);
+  const idx = 1 + grassBits[0] * 8 + grassBits[1] * 4 + grassBits[2] * 2 + grassBits[3];
+  if (idx === 16) return null;
+  return IMG['assets/tiles/transitions_grass_' + set + '/transition_' + String(idx).padStart(2, '0') + '.png'] || null;
 }
 
 async function init() {
@@ -2004,16 +4738,50 @@ async function init() {
     refreshHud();
   }));
   $('#shopBtn').addEventListener('click', () => openModal('shop'));
-  $('#sellBtn').addEventListener('click', () => openModal('sell'));
-  $('#orderBtn').addEventListener('click', () => openModal('orders'));
-  $('#modalClose').addEventListener('click', () => { Sound.play('tap'); closeModal(); });
+  $('#sellBtn').addEventListener('click', () => openModal('basket'));
+  $('#orderBtn').addEventListener('click', () => openMailbox());
+  bindPackDrag();
+  $('#modalClose').addEventListener('click', () => { Sound.play('tap'); dismissModal(); });
   $('#celebrateOk').addEventListener('click', () => { Sound.play('tap'); closeCelebration(); });
   $('#clearAskGo').addEventListener('click', () => doClear());
   $('#clearAskNo').addEventListener('click', () => { Sound.play('tap'); closeClearPrompt(); });
-  $('#modal').addEventListener('click', ev => { if (ev.target.id === 'modal') closeModal(); });
+  $('#modal').addEventListener('click', ev => { if (ev.target.id === 'modal') dismissModal(); });
   $('#modalBody').addEventListener('click', onModalClick);
-  $('#soundBtn').addEventListener('click', () => { Sound.on = !Sound.on; if (S) { S.sound = Sound.on; save(); } Sound.play('tap'); refreshHud(); });
+  $('#soundBtn').addEventListener('click', () => { Sound.on = !Sound.on; if (!Sound.on && window.speechSynthesis) speechSynthesis.cancel(); if (S) { S.sound = Sound.on; save(); } Sound.play('tap'); refreshHud(); });
   $('#kidBtn').addEventListener('click', () => { save(); showStart(); });
+  const paintBtn = $('#paintBtn');
+  if (paintBtn) paintBtn.addEventListener('click', () => setPaintMode(!paintMode));
+  const undoBtn = $('#undoBtn');
+  if (undoBtn) undoBtn.addEventListener('click', undoPaint);
+  const paintDone = $('#paintDone');
+  if (paintDone) paintDone.addEventListener('click', () => setPaintMode(false));
+  const moveCancel = $('#moveCancel');
+  if (moveCancel) moveCancel.addEventListener('click', () => { cancelLongPress(); cancelMove(); });
+  const musicBtn = $('#musicBtn');
+  if (musicBtn) musicBtn.addEventListener('click', () => {
+    if (!S) return;
+    S.music = !S.music;
+    if (S.music) Music.start(); else Music.stop();
+    musicBtn.classList.toggle('on', !!S.music);
+    save();
+  });
+  const parentBtn = $('#parentBtn');
+  const syncParent = () => {
+    const box = $('#parentSet'); if (!box || !S) return;
+    $('#parentKid').textContent = (D.kids.find(k => k.id === kid) || {}).name || '';
+    box.querySelectorAll('[data-math]').forEach(b => b.classList.toggle('on', b.dataset.math === mathLevel()));
+    const notes = { easy: '10까지 세기, 10 안의 덧셈', normal: '20 안의 덧셈, 10 안의 뺄셈', hard: '100 안의 계산, 더하기와 빼기' };
+    $('#mathNote').textContent = notes[mathLevel()];
+  };
+  if (parentBtn) parentBtn.addEventListener('click', () => { if (!S) return; syncParent(); $('#parentSet').hidden = false; Sound.play('tap'); });
+  const parentClose = $('#parentClose');
+  if (parentClose) parentClose.addEventListener('click', () => { $('#parentSet').hidden = true; Sound.play('tap'); });
+  const parentSet = $('#parentSet');
+  if (parentSet) parentSet.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-math]');
+    if (b && S) { S.math = b.dataset.math; save(); syncParent(); Sound.play('pop'); }
+    else if (ev.target.id === 'parentSet') parentSet.hidden = true;
+  });
   $$('.kid-btn').forEach(b => b.addEventListener('click', () => chooseKid(b.dataset.kid)));
   document.addEventListener('visibilitychange', () => { if (document.hidden) save(); else if (S) catchUp(); });
   window.addEventListener('pagehide', save);
@@ -2025,8 +4793,86 @@ async function init() {
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 
   window.__farm = {
+    debug: () => ({ farmer: { x: farmer.x, y: farmer.y }, jobs: jobs.map(j => j.type), current: currentJob && { type: currentJob.type, phase: currentJob.phase, path: currentJob.path, pi: currentJob.pi }, mb: mailboxTile(), pk: pickupTile(), mail: JSON.parse(JSON.stringify(S.mail)), move: { ...moveState }, pen: { ...D.pen }, gate: gateTile(), actions: actionLog.slice(), paintMode, wood: S.wood }),
+    walkable: (x, y) => farmerWalkable(x, y),
+    planPath: (x, y, adj) => planPath(x, y, adj),
+    placementValid: (kind, id, x, y) => placementValid(kind, id, x, y),
+    customerRoute: () => customerRoute(),
+    spriteHitsCustomers: (sprite, x, y) => spriteHitsCustomers(sprite, x, y),
+    itemInfo: id => itemInfo(id),
+    dropTestMove: (kind, id, ox, oy, x, y) => {
+      const valid = placementValid(kind, id, x, y);
+      startMove({ kind, id, x: ox, y: oy });
+      moveState.x = x; moveState.y = y; moveState.valid = valid;
+      dropMove();
+      return valid;
+    },
+    testRoute: (kind, id, x, y) => {
+      const tiles = moveFootprint(kind, id, x, y);
+      let origin;
+      if (kind === 'building') { const b = D.buildings.find(b => b.id === id); origin = buildingFoot(b); origin = footprintTiles(b.x, b.y, origin[0], origin[1]); }
+      else if (kind === 'mailbox') origin = [mailboxTile()];
+      else if (kind === 'pickup') origin = [pickupTile()];
+      else origin = moveFootprint('pen', 'pen', D.pen.x0, D.pen.y0);
+      return reachabilityOk(kind, id, x, y, tiles, new Set(origin.map(t => key(t[0], t[1]))));
+    },
+    delivery: () => delivery ? JSON.parse(JSON.stringify(delivery)) : null,
+    visitors: () => JSON.parse(JSON.stringify(visitors)),
+    addTestLetter: (custom) => {
+      const L = makeLetter();
+      if (custom) Object.assign(L, custom);
+      S.mail.seq = (S.mail.seq || 0) + 1;
+      L.id = 'L' + S.mail.seq;
+      S.mail.letters.push(L); save(); refreshHud(); return L;
+    },
+    clearMail: () => { S.mail.letters = []; S.mail.accepted = []; refreshHud(); save(); },
+    payProblem: L => payProblem(L),
+    sumProblem: L => sumProblem(L),
+    expansionTiles: () => penExpansionTiles(penLevel()).tiles,
+    clearTiles: tiles => { tiles.forEach(([x, y]) => { const k = key(x, y); if (!S.cleared.includes(k)) S.cleared.push(k); }); rebuildWild(); refreshGates(); save(); },
+    addWood: n => { S.wood = (S.wood || 0) + n; save(); },
+    movers: () => JSON.parse(JSON.stringify(movers)),
+    farmerAnim: () => ({ ...farmerAnim }),
+    movableAt: (x, y) => movableAt(x, y),
+    movePreview: (kind, id) => movePreview(kind, id),
+    paintBlockReason: (x, y) => paintBlockReason(x, y),
+    moveFootprint: (kind, id, x, y) => moveFootprint(kind, id, x, y),
+    buildings: () => D.buildings.map(b => ({ id: b.id, x: b.x, y: b.y })),
+    penExpandCheck: () => penExpandCheck(),
+    penPlusTile: () => penPlusTile(),
+    animalCap: () => animalCap(),
+    paintTile: (x, y, t) => paintTile(x, y, t),
+    undoPaint: () => undoPaint(),
+    groundName: (x, y) => groundName(x, y),
+    makeLetter: () => makeLetter(),
+    makeMathProblem: L => makeMathProblem(L),
+    todayPrice: (id, c) => todayPrice(id, c),
+    setMath: v => { S.math = v; },
+    mailCatchUp: t => mailCatchUp(t),
+    plotStage: i => plotStage(S.plots[i]),
+    plotProgress: i => plotProgress(S.plots[i]),
+
     state: () => JSON.parse(JSON.stringify(S)),
-    setTimeScale: v => { timeScale = v; },
+    setTimeScale: v => {
+      if (S && v !== timeScale) {
+        // 배율을 바꾸기 전까지의 진행을 보존해요
+        S.plots.forEach(p => { if (p && p.crop) settle(p); });
+        S.animals.forEach(a => {
+          if (a.fedAt && !a.ready) {
+            const elapsed = (now() - a.fedAt) * timeScale;
+            a._scaledElapsed = elapsed;
+          }
+        });
+      }
+      const old = timeScale;
+      timeScale = v;
+      if (S && old !== v) S.animals.forEach(a => {
+        if (a._scaledElapsed !== undefined) {
+          a.fedAt = now() - (v ? a._scaledElapsed / v : 0);
+          delete a._scaledElapsed;
+        }
+      });
+    },
     plotScreen: i => { const p = D.plots[i]; const c = tileCenter(p[0], p[1]); const r = canvas.getBoundingClientRect(); return { x: r.left + sx(c.x), y: r.top + sy(c.y) }; },
     buildingScreen: id => { const b = D.buildings.find(b => b.id === id); const c = tileCenter(b.x, b.y); const r = canvas.getBoundingClientRect(); return { x: r.left + sx(c.x), y: r.top + sy(c.y) }; },
     animalScreen: i => { const m = movers[i]; const c = tileCenter(m.x - 0.5, m.y - 0.5); const r = canvas.getBoundingClientRect(); return { x: r.left + sx(c.x), y: r.top + sy(c.y) }; },
