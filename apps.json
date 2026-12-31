@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30T10:44:32Z",
+  "generated": "2026-12-31T06:18:33Z",
   "apps": [
     {
       "id": "sticker",
@@ -11,8 +11,8 @@
       "theme_color": "#FFB703",
       "background_color": "#FFF7E6",
       "order": 1,
-      "version": "28320c61d99f4752297e7d9cd48e9fab91ee16cd",
-      "updatedAt": "2026-11-29T12:06:04Z"
+      "version": "16b3de32c2587b0c8396ebb6c0286ec961e204b0",
+      "updatedAt": "2026-12-31T06:18:08Z"
     },
     {
       "id": "space",
@@ -24,8 +24,8 @@
       "theme_color": "#12183A",
       "background_color": "#070B1C",
       "order": 2,
-      "version": "b546319b0db9a77017ff91ed291da5da774dbfae",
-      "updatedAt": "2026-11-29T06:51:16Z"
+      "version": "16b3de32c2587b0c8396ebb6c0286ec961e204b0",
+      "updatedAt": "2026-12-31T06:18:08Z"
     },
     {
       "id": "dino",
@@ -37,8 +37,8 @@
       "theme_color": "#0E1B3D",
       "background_color": "#0F2152",
       "order": 3,
-      "version": "5db0e3249eca1837b616954e4e9f018c9f5549f5",
-      "updatedAt": "2026-11-29T10:32:34Z"
+      "version": "16b3de32c2587b0c8396ebb6c0286ec961e204b0",
+      "updatedAt": "2026-12-31T06:18:08Z"
     },
     {
       "id": "trike",
@@ -50,8 +50,8 @@
       "theme_color": "#f6c86a",
       "background_color": "#f6c86a",
       "order": 4,
-      "version": "f8521497050c379b8f94aa147283164d00337c49",
-      "updatedAt": "2026-11-29T09:05:12Z"
+      "version": "16b3de32c2587b0c8396ebb6c0286ec961e204b0",
+      "updatedAt": "2026-12-31T06:18:08Z"
     },
     {
       "id": "gym",
@@ -63,8 +63,8 @@
       "theme_color": "#ff6b6b",
       "background_color": "#1d2b4f",
       "order": 103,
-      "version": "ba891acad5e403cd951aa1fd187e37c9c922e54d",
-      "updatedAt": "2026-12-09T14:26:42Z"
+      "version": "16b3de32c2587b0c8396ebb6c0286ec961e204b0",
+      "updatedAt": "2026-12-31T06:18:08Z"
     },
     {
       "id": "hangul",
@@ -76,8 +76,8 @@
       "theme_color": "#FF8C5A",
       "background_color": "#FFF9F0",
       "order": 106,
-      "version": "81735e9ec8d3d1a8a85abfb208692e3b1a7a307e",
-      "updatedAt": "2026-12-19T03:46:50Z"
+      "version": "16b3de32c2587b0c8396ebb6c0286ec961e204b0",
+      "updatedAt": "2026-12-31T06:18:08Z"
     },
     {
       "id": "math",
@@ -89,8 +89,8 @@
       "theme_color": "#FF9F5A",
       "background_color": "#FFF9F0",
       "order": 107,
-      "version": "d6082f951c67b48a1ee56bc627c762a34449a73c",
-      "updatedAt": "2026-12-29T13:03:21Z"
+      "version": "16b3de32c2587b0c8396ebb6c0286ec961e204b0",
+      "updatedAt": "2026-12-31T06:18:08Z"
     },
     {
       "id": "english",
@@ -102,8 +102,8 @@
       "theme_color": "#4A90E2",
       "background_color": "#F7FBFF",
       "order": 108,
-      "version": "da58ebe85497bb316dde8a4d9c90bac4fcb94ad1",
-      "updatedAt": "2026-12-26T12:43:18Z"
+      "version": "16b3de32c2587b0c8396ebb6c0286ec961e204b0",
+      "updatedAt": "2026-12-31T06:18:08Z"
     },
     {
       "id": "phonectl",
@@ -115,8 +115,8 @@
       "theme_color": "#5cc8ff",
       "background_color": "#2a2f6b",
       "order": 108,
-      "version": "07fe8d3832d50bcf0755519d28292662df083afc",
-      "updatedAt": "2026-12-09T08:14:20Z"
+      "version": "16b3de32c2587b0c8396ebb6c0286ec961e204b0",
+      "updatedAt": "2026-12-31T06:18:08Z"
     },
     {
       "id": "fairytale",
@@ -128,8 +128,8 @@
       "theme_color": "#f3c27a",
       "background_color": "#f6deb0",
       "order": 109,
-      "version": "75b2e72d3f63402d1f0a977f2b409bffdf254c86",
-      "updatedAt": "2026-12-30T00:52:48Z"
+      "version": "16b3de32c2587b0c8396ebb6c0286ec961e204b0",
+      "updatedAt": "2026-12-31T06:18:08Z"
     },
     {
       "id": "insect",
@@ -141,8 +141,8 @@
       "theme_color": "#4CAF50",
       "background_color": "#F3FBF0",
       "order": 110,
-      "version": "d6082f951c67b48a1ee56bc627c762a34449a73c",
-      "updatedAt": "2026-12-29T13:03:21Z"
+      "version": "16b3de32c2587b0c8396ebb6c0286ec961e204b0",
+      "updatedAt": "2026-12-31T06:18:08Z"
     },
     {
       "id": "farm",
@@ -154,8 +154,8 @@
       "theme_color": "#7CC35A",
       "background_color": "#9fd47a",
       "order": 111,
-      "version": "003798ce724abcfbd08ca197b5f626136e7f5831",
-      "updatedAt": "2026-12-30T10:44:17Z"
+      "version": "16b3de32c2587b0c8396ebb6c0286ec961e204b0",
+      "updatedAt": "2026-12-31T06:18:08Z"
     }
   ]
 }
