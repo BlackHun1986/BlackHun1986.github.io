@@ -1,32 +1,6 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta http-equiv="refresh" content="0; url=https://blackhun1986.github.io/hun-tools/projmap/">
-<link rel="canonical" href="https://blackhun1986.github.io/hun-tools/projmap/">
-<title>빔 영역 맞추기 — 이동했어요</title>
-<style>body{background:#000;color:#ddd;font-family:sans-serif;text-align:center;padding-top:20vh}a{color:#6ea8fe}</style>
-</head>
-<body>
-<p>빔 영역 맞추기는 <strong>Hun's Games &amp; Tools</strong>로 옮겨졌어요.<br>
-<a id="go" href="https://blackhun1986.github.io/hun-tools/projmap/">새 주소로 이동하기</a></p>
-<script>
-(async function () {
-  var target = "https://blackhun1986.github.io/hun-tools/projmap/" + location.search + location.hash;
-  document.getElementById("go").href = target;
-  try {
-    if ("serviceWorker" in navigator) {
-      var regs = await navigator.serviceWorker.getRegistrations();
-      for (var i = 0; i < regs.length; i++) {
-        // 예전 /projmap/ 서비스 워커만 해제 (새 위치 /hun-tools/ 는 건드리지 않아요)
-        if (/\/projmap\/$/.test(regs[i].scope) && regs[i].scope.indexOf("/hun-tools/") === -1) await regs[i].unregister();
-      }
-    }
-  } catch (e) {}
-  location.replace(target);
-})();
-</script>
-</body>
-</html>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>점검 중이에요</title>
+<style>html,body{margin:0;height:100%;background:#fff6e5;font-family:system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#5e3b1e}
+.w{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 24px 48px;box-sizing:border-box}
+.e{font-size:72px}h1{font-size:30px;margin:12px 0 8px}p{font-size:18px;line-height:1.6;margin:0}</style></head>
+<body><div class="w"><div class="e">🔧</div><h1>지금은 점검 중이에요</h1><p>더 재미있게 고치고 있어요.<br>조금만 기다려 주세요!</p></div>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));}if(window.caches){caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)));}</script></body></html>
